@@ -1,5 +1,6 @@
 (() => {
   const views = document.querySelector(".table-views");
+  const viewLinks = document.querySelectorAll(".view-links a");
   const controls = document.getElementById("placement-filter");
   const options = controls.querySelector(".placement-filter-options");
   const group = document.getElementById("group");
@@ -155,8 +156,30 @@
   views.addEventListener("focusout", event => { focused = systemAt(event.relatedTarget); updateHighlight(); });
   document.getElementById("placement-filter-all").onclick = () => { allowed = null; readTables(); };
   document.addEventListener("placements-updated", readTables);
-  window.addEventListener("hashchange", readTables);
+  function syncView() {
+    const active = matrixView() ? "matrix" : "by-handheld";
+    if (document.body.dataset.tableView === active) return;
+    document.body.dataset.tableView = active;
+    for (const link of viewLinks) {
+      if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    readTables();
+  }
+
+  for (const link of viewLinks) {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hash === "#" + document.body.dataset.tableView) return;
+      // Switching tables is an in-place action. Keep the fragment shareable without jumping to the section.
+      history.pushState(null, "", link.hash);
+      syncView();
+    });
+  }
+  window.addEventListener("popstate", syncView);
+  window.addEventListener("hashchange", syncView);
   group.addEventListener("change", renderFilters);
-  readTables();
+  syncView();
   controls.hidden = false;
 })();

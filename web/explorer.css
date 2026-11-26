@@ -23,15 +23,15 @@ main{padding-bottom:50px}.page-head{display:flex;align-items:flex-end;justify-co
 .view-links{display:inline-flex;gap:0;border:1px solid var(--control-border,#adbbad);border-radius:.4rem;overflow:hidden}
 .view-links a{display:block;padding:.5rem .9rem;color:var(--ink);font-size:.95rem}
 .view-links a:focus-visible{outline-offset:-3px}
-.view-links a:first-child,body:has(#matrix:target) .view-links a:last-child{background:var(--pine);color:white}
-body:has(#matrix:target) .view-links a:first-child{background:transparent;color:var(--ink)}
+.view-links a[aria-current="page"],body:not([data-table-view]):not(:has(#matrix:target)) .view-links a:first-child,body:not([data-table-view]):has(#matrix:target) .view-links a:last-child{background:var(--pine);color:white}
 .group-filter,.preferences label{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.9rem}
 .group-filter select,.preferences select{border:1px solid var(--control-border,#adbbad);border-radius:.3rem;padding:.3rem .55rem;background:var(--surface,#fffef7)}
 .preferences{margin:0 0 1rem;font-size:.9rem}
 .preferences summary{width:fit-content;cursor:pointer;color:var(--muted)}
 .preferences[open] label{margin-top:.55rem}
 .table-views section{scroll-margin-top:16rem}
-#matrix:not(:target),.table-views:has(#matrix:target) #by-handheld{display:none}
+body[data-table-view="by-handheld"] #matrix,body[data-table-view="matrix"] #by-handheld,
+body:not([data-table-view]) #matrix:not(:target),body:not([data-table-view]):has(#matrix:target) #by-handheld{display:none}
 .table-scroll{max-width:100%;overflow:auto;border:1px solid var(--hair);background:var(--surface,#fffef7)}
 .table-scroll:focus-visible{outline:2px solid var(--accent-ink,var(--pine))}
 .table-scroll table{border-spacing:0;width:100%;font-size:.94rem}
