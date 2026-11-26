@@ -1,0 +1,1973 @@
+{
+  "ambiguous": {
+    "esde-android": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    },
+    "esde-linux": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    },
+    "esde-linuxarm": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    },
+    "esde-macos": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    },
+    "esde-windows": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    }
+  },
+  "cores": {
+    "core-ardens": {
+      "databases": [
+        "Arduboy Inc - Arduboy"
+      ],
+      "declared_version": "Git",
+      "experimental": false,
+      "extensions": [
+        "hex",
+        "arduboy"
+      ],
+      "firmware": [],
+      "name": "Arduboy (Ardens)",
+      "system": "Arduboy",
+      "upstream_experimental": false
+    },
+    "core-bbkemu": {
+      "databases": [
+        "BBK"
+      ],
+      "declared_version": "0.1.0",
+      "experimental": false,
+      "extensions": [
+        "gam"
+      ],
+      "firmware": [
+        {
+          "optional": true,
+          "path": "BBKEmu/A4980/8.BIN"
+        },
+        {
+          "optional": true,
+          "path": "BBKEmu/A4980/E.BIN"
+        }
+      ],
+      "name": "BBKEmu (BBK Electronic Dictionary)",
+      "system": "BBK Electronic Dictionary",
+      "upstream_experimental": false
+    },
+    "core-emucv": {
+      "databases": [],
+      "declared_version": "0.00",
+      "experimental": true,
+      "extensions": [
+        "bin"
+      ],
+      "firmware": [],
+      "name": "EPOCH - Cassette Vision (EmuCV)",
+      "system": "Cassette Vision",
+      "upstream_experimental": true
+    },
+    "core-emuscv": {
+      "databases": [
+        "Epoch - Super Cassette Vision"
+      ],
+      "declared_version": "0.15",
+      "experimental": false,
+      "extensions": [
+        "cart",
+        "bin",
+        "rom",
+        "0",
+        "zip"
+      ],
+      "firmware": [
+        {
+          "optional": false,
+          "path": "upd7801g.s01"
+        }
+      ],
+      "name": "EPOCH/YENO Super Cassette Vision (EmuSCV)",
+      "system": "Super Cassette Vision",
+      "upstream_experimental": false
+    },
+    "core-fbneo": {
+      "databases": [
+        "FBNeo - Arcade Games"
+      ],
+      "declared_version": "v1.0.0.03",
+      "experimental": null,
+      "extensions": [
+        "zip",
+        "7z",
+        "cue",
+        "ccd"
+      ],
+      "firmware": [
+        {
+          "optional": true,
+          "path": "fbneo/neogeo.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/neocdz.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/decocass.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/isgsm.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/midssio.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/nmk004.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/pgm.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/skns.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/ym2608.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/cchip.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/bubsys.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/namcoc69.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/namcoc70.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/namcoc75.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/coleco.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/fdsbios.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/msx.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/ngp.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/spectrum.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/spec128.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/spec1282a.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/channelf.zip"
+        },
+        {
+          "optional": true,
+          "path": "fbneo/hiscore.dat"
+        }
+      ],
+      "name": "Arcade (FinalBurn Neo)",
+      "system": "Arcade (various)",
+      "upstream_experimental": null
+    },
+    "core-hyperscanemu": {
+      "databases": [
+        "HyperScan"
+      ],
+      "declared_version": "0.1.0",
+      "experimental": false,
+      "extensions": [
+        "bin",
+        "cue",
+        "zip"
+      ],
+      "firmware": [
+        {
+          "optional": false,
+          "path": "spg290.bin"
+        },
+        {
+          "optional": false,
+          "path": "hyperscan.bin"
+        }
+      ],
+      "name": "HyperScan (HyperScanEmu)",
+      "system": "HyperScan",
+      "upstream_experimental": false
+    },
+    "core-mgba": {
+      "databases": [
+        "Nintendo - Game Boy",
+        "Nintendo - Game Boy Color",
+        "Nintendo - Game Boy Advance"
+      ],
+      "declared_version": "0.10-dev",
+      "experimental": false,
+      "extensions": [
+        "gb",
+        "gbc",
+        "gba"
+      ],
+      "firmware": [
+        {
+          "optional": true,
+          "path": "gba_bios.bin"
+        },
+        {
+          "optional": true,
+          "path": "gb_bios.bin"
+        },
+        {
+          "optional": true,
+          "path": "gbc_bios.bin"
+        },
+        {
+          "optional": true,
+          "path": "sgb_bios.bin"
+        }
+      ],
+      "name": "Nintendo - Game Boy Advance (mGBA)",
+      "system": "Game Boy/Game Boy Color/Game Boy Advance",
+      "upstream_experimental": false
+    },
+    "core-parallel-xbox": {
+      "databases": [
+        "Microsoft - Xbox"
+      ],
+      "declared_version": "Git",
+      "experimental": true,
+      "extensions": [
+        "iso",
+        "xiso",
+        "bin"
+      ],
+      "firmware": [
+        {
+          "optional": true,
+          "path": "xemu/mcpx_1.0.bin"
+        },
+        {
+          "optional": false,
+          "path": "xemu/Complex_4627v1.03.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/xbox_hdd.img"
+        },
+        {
+          "optional": true,
+          "path": "xemu/xbox_eeprom.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/Chihiro/chihiro_xbox_bios.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/Chihiro/fpr21042_m29w160et.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/Chihiro/ic10_g24lc64.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/Chihiro/ic11_24lc024.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/Chihiro/pc20_g24lc64.bin"
+        },
+        {
+          "optional": true,
+          "path": "xemu/Chihiro/ver1305.bin"
+        }
+      ],
+      "name": "Microsoft - Xbox / Sega Chihiro (ParaLLEl Xbox)",
+      "system": "Xbox",
+      "upstream_experimental": true
+    },
+    "core-piece": {
+      "databases": [],
+      "declared_version": "0.3",
+      "experimental": null,
+      "extensions": [
+        "pfi"
+      ],
+      "firmware": [],
+      "name": "Aquaplus - P/ECE (piece-emu)",
+      "system": "P/ECE",
+      "upstream_experimental": null
+    },
+    "core-playdiaemu": {
+      "databases": [
+        "Playdia"
+      ],
+      "declared_version": "0.1.0",
+      "experimental": false,
+      "extensions": [
+        "cue",
+        "zip",
+        "iso",
+        "bin"
+      ],
+      "firmware": [],
+      "name": "Playdia (PlaydiaEmu)",
+      "system": "Playdia",
+      "upstream_experimental": false
+    },
+    "core-pokket": {
+      "databases": [
+        "Sony - PocketStation"
+      ],
+      "declared_version": "v1.14",
+      "experimental": false,
+      "extensions": [
+        "bin",
+        "gme",
+        "mcd",
+        "mcr",
+        "mcs",
+        "pss"
+      ],
+      "firmware": [
+        {
+          "optional": true,
+          "path": "pocketstation.bin"
+        }
+      ],
+      "name": "Sony - PocketStation (Pokket)",
+      "system": "PocketStation",
+      "upstream_experimental": false
+    },
+    "core-wqxemu": {
+      "databases": [
+        "Wenquxing"
+      ],
+      "declared_version": "0.1.0",
+      "experimental": false,
+      "extensions": [],
+      "firmware": [
+        {
+          "optional": true,
+          "path": "WQXEmu/nc1020/obj_lu.bin"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc1020/nc1020.fls"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/pc1000/pc1000.rom"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/pc1000/pc1000.fls"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/cc800/obj.bin"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/cc800/cc800.fls"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc2000/nc2000.nor"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc2000/nc2000.nand"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc2000/nc2000.nand0"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc3000/nc3000.nor"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc3000/nc3000.nand"
+        },
+        {
+          "optional": true,
+          "path": "WQXEmu/nc3000/nc3000.nand0"
+        }
+      ],
+      "name": "Wenquxing (WQXEmu)",
+      "system": "Wenquxing",
+      "upstream_experimental": false
+    }
+  },
+  "emudeck-nintendo": [
+    {
+      "bios": "Not Required",
+      "folder": "gba",
+      "formats": ".7z .gba .zip",
+      "system": "Nintendo Game Boy Advance (Standalone)"
+    },
+    {
+      "bios": "Not Required",
+      "folder": "gba",
+      "formats": ".7z .gba .zip",
+      "system": "Nintendo Game Boy Advance"
+    }
+  ],
+  "mame-machines": {
+    "build": "0.289 (unknown)",
+    "machines": [
+      {
+        "controls": [
+          {
+            "player": "1",
+            "reverse": "no",
+            "type": "joy",
+            "ways": "4"
+          },
+          {
+            "player": "2",
+            "reverse": "no",
+            "type": "joy",
+            "ways": "4"
+          }
+        ],
+        "device_refs": [
+          "z80",
+          "ls259",
+          "watchdog",
+          "gfxdecode",
+          "palette",
+          "screen",
+          "speaker",
+          "namco_wsg"
+        ],
+        "disks": [],
+        "displays": [
+          {
+            "flipx": "no",
+            "hbend": "0",
+            "hbstart": "288",
+            "height": "224",
+            "htotal": "384",
+            "pixclock": "6144000",
+            "refresh": "60.606061",
+            "rotate": "90",
+            "tag": "screen",
+            "type": "raster",
+            "vbend": "0",
+            "vbstart": "224",
+            "vtotal": "264",
+            "width": "288"
+          }
+        ],
+        "driver": {
+          "emulation": "good",
+          "incomplete": "no",
+          "nosoundhardware": "no",
+          "requiresartwork": "no",
+          "savestate": "supported",
+          "status": "good",
+          "unofficial": "no"
+        },
+        "driver_file": "pacman/pacman.cpp",
+        "input": {
+          "coins": "2",
+          "players": "2",
+          "service": "no",
+          "tilt": "no"
+        },
+        "key": "pacman",
+        "parent": "puckman",
+        "rom_parent": "puckman",
+        "sample_parent": null,
+        "title": "Pac-Man (Midway)"
+      },
+      {
+        "controls": [
+          {
+            "buttons": "3",
+            "reverse": "no",
+            "type": "joy",
+            "ways": "4"
+          }
+        ],
+        "device_refs": [
+          "z80",
+          "rp2a03",
+          "apu2a03",
+          "nvram",
+          "ls259",
+          "gfxdecode",
+          "palette",
+          "screen",
+          "screen",
+          "speaker",
+          "generic_latch_8",
+          "generic_latch_8",
+          "vlm5030"
+        ],
+        "disks": [],
+        "displays": [
+          {
+            "flipx": "no",
+            "height": "224",
+            "refresh": "60.000000",
+            "rotate": "0",
+            "tag": "top",
+            "type": "raster",
+            "width": "256"
+          },
+          {
+            "flipx": "no",
+            "height": "224",
+            "refresh": "60.000000",
+            "rotate": "0",
+            "tag": "bottom",
+            "type": "raster",
+            "width": "256"
+          }
+        ],
+        "driver": {
+          "emulation": "good",
+          "incomplete": "no",
+          "nosoundhardware": "no",
+          "requiresartwork": "no",
+          "savestate": "unsupported",
+          "status": "good",
+          "unofficial": "no"
+        },
+        "driver_file": "nintendo/punchout.cpp",
+        "input": {
+          "coins": "1",
+          "players": "1",
+          "service": "no",
+          "tilt": "no"
+        },
+        "key": "punchout",
+        "parent": null,
+        "rom_parent": null,
+        "sample_parent": null,
+        "title": "Punch-Out!! (Rev B)"
+      },
+      {
+        "controls": [
+          {
+            "buttons": "6",
+            "player": "1",
+            "reverse": "no",
+            "type": "joy",
+            "ways": "8"
+          },
+          {
+            "buttons": "6",
+            "player": "2",
+            "reverse": "no",
+            "type": "joy",
+            "ways": "8"
+          }
+        ],
+        "device_refs": [
+          "m68000",
+          "z80",
+          "screen",
+          "gfxdecode",
+          "palette",
+          "speaker",
+          "generic_latch_8",
+          "generic_latch_8",
+          "ym2151",
+          "okim6295"
+        ],
+        "disks": [],
+        "displays": [
+          {
+            "flipx": "no",
+            "hbend": "64",
+            "hbstart": "448",
+            "height": "224",
+            "htotal": "512",
+            "pixclock": "8000000",
+            "refresh": "59.637405",
+            "rotate": "0",
+            "tag": "screen",
+            "type": "raster",
+            "vbend": "16",
+            "vbstart": "240",
+            "vtotal": "262",
+            "width": "384"
+          }
+        ],
+        "driver": {
+          "emulation": "good",
+          "incomplete": "no",
+          "nosoundhardware": "no",
+          "requiresartwork": "no",
+          "savestate": "supported",
+          "status": "good",
+          "unofficial": "no"
+        },
+        "driver_file": "capcom/cps1.cpp",
+        "input": {
+          "coins": "2",
+          "players": "2",
+          "service": "yes",
+          "tilt": "no"
+        },
+        "key": "sf2",
+        "parent": null,
+        "rom_parent": null,
+        "sample_parent": null,
+        "title": "Street Fighter II: The World Warrior (World 910522)"
+      }
+    ]
+  },
+  "profiles": {
+    "esde-android": {
+      "ambiguous": 1,
+      "pending": 130,
+      "resolved": 64,
+      "total": 195
+    },
+    "esde-linux": {
+      "ambiguous": 1,
+      "pending": 130,
+      "resolved": 64,
+      "total": 195
+    },
+    "esde-linuxarm": {
+      "ambiguous": 1,
+      "pending": 130,
+      "resolved": 64,
+      "total": 195
+    },
+    "esde-macos": {
+      "ambiguous": 1,
+      "pending": 130,
+      "resolved": 64,
+      "total": 195
+    },
+    "esde-windows": {
+      "ambiguous": 1,
+      "pending": 130,
+      "resolved": 64,
+      "total": 195
+    }
+  },
+  "recalbox-gba": {
+    "core_candidates": [
+      "mgba",
+      "gpsp",
+      "meteor"
+    ],
+    "folder": "%ROOT%/gba"
+  },
+  "review_queue": {
+    "3do": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "adam": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "ags": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "amiga": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "amiga600": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "amstradcpc": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "android": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "androidapps": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "androidgames": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "apple2": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "apple2gs": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "arcadia": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "archimedes": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "astrocde": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atari2600": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atari5200": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atari7800": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atari800": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atarijaguar": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atarijaguarcd": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atarilynx": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atarist": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atarixe": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "atomiswave": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "bbcmicro": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "cdimono1": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "cdtv": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "chailove": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "channelf": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "coco": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "colecovision": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "consolearcade": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "cps": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "cps3": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "crvision": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "daphne": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "desktop": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "doom": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "dragon32": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "electron": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "emulators": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "epic": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "flash": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "fm7": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "fmtowns": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "fpinball": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "gamate": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "gamecom": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "gmaster": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "gx4000": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "intellivision": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "kodi": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "laserdisc": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "lcdgames": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "lowresnx": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "lutris": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "lutro": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "macintosh": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "mame-advmame": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "mark3": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "mastersystem": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "megaduck": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "mess": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "model2": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "model3": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "moto": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "msx": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "msx1": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "msx2": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "msxturbor": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "mugen": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "multivision": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "naomi2": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "naomigd": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "neogeo": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "neogeocd": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "neogeocdjp": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "ngp": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "odyssey2": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "openbor": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "oric": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "palm": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pc": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pc88": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pc98": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pcarcade": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pcenginecd": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pcfx": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "plus4": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "ps3": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "ps4": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "psvita": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "pv1000": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "quake": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "samcoupe": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "sg-1000": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "solarus": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "spectravideo": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "stv": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "sufami": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "supracan": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "switch": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "symbian": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "tanodragon": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "tg-cd": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "ti99": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "to8": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "triforce": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "trs-80": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "type-x": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "uzebox": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "vectrex": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "vic20": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "videopac": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "vircon32": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "vpinball": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "vsmile": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "wasm4": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "windows": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "windows3x": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "windows9x": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "wonderswancolor": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "x1": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "x68000": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "xbox": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "xbox360": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "xboxone": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "zmachine": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "zx81": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ],
+    "zxnext": [
+      "esde-android",
+      "esde-linux",
+      "esde-linuxarm",
+      "esde-macos",
+      "esde-windows"
+    ]
+  },
+  "software-pokemini": {
+    "list": "pokemini",
+    "titles": [
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "lunchtme",
+        "parent": "snorlax",
+        "title": "Lunch Time (USA, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pichubro",
+        "parent": null,
+        "title": "Pichu Bros. Mini (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pichuhop",
+        "parent": null,
+        "title": "Pichu Bros. Mini - Hoppip's Jump Match (Jpn, Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pichunts",
+        "parent": null,
+        "title": "Pichu Bros. Mini - Netsukikyuu (Jpn, Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pichuskt",
+        "parent": null,
+        "title": "Pichu Bros. Mini - Skateboard (Jpn, Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokeacrd",
+        "parent": "pokezcrd",
+        "title": "Pokémon Anime Card Daisakusen (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokerace",
+        "parent": null,
+        "title": "Pokémon Race Mini (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokeracep",
+        "parent": "pokerace",
+        "title": "Pokémon Race Mini (Jpn, Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokesoda",
+        "parent": null,
+        "title": "Pokémon Sodateyasan Mini (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokezcrd",
+        "parent": null,
+        "title": "Pokémon Zany Cards (Aus, Euro, USA)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokezcrdf",
+        "parent": "pokezcrd",
+        "title": "Pokémon Zany Cards (Fra)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pokezcrdg",
+        "parent": "pokezcrd",
+        "title": "Pokémon Zany Cards (Ger)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pparty",
+        "parent": null,
+        "title": "Pokémon Party Mini (Euro)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppartyj",
+        "parent": "pparty",
+        "title": "Pokémon Party Mini (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppartyu",
+        "parent": "pparty",
+        "title": "Pokémon Party Mini (Aus, USA)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppinb",
+        "parent": null,
+        "title": "Pokémon Pinball Mini (Aus, Euro, USA)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppinbj",
+        "parent": "ppinb",
+        "title": "Pokémon Pinball Mini (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppinbjp",
+        "parent": "ppinb",
+        "title": "Pokémon Pinball Mini (Jpn, Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppinbp",
+        "parent": "ppinb",
+        "title": "Pokémon Pinball Mini (USA, GameCube Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptbasej",
+        "parent": null,
+        "title": "Pokémon Party Mini - Baseline Judge (Euro, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptbasejj",
+        "parent": "pptbasej",
+        "title": "Pokémon Party Mini - Baseline Judge (Jpn, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptbaseju",
+        "parent": "pptbasej",
+        "title": "Pokémon Party Mini - Baseline Judge (USA, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptdribl",
+        "parent": null,
+        "title": "Pokémon Party Mini - Chansey's Dribble (Euro, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptdriblj",
+        "parent": "pptdribl",
+        "title": "Pokémon Party Mini - Ricochet Dribble (Jpn, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptdriblu",
+        "parent": "pptdribl",
+        "title": "Pokémon Party Mini - Ricochet Dribble (USA, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptrocks",
+        "parent": null,
+        "title": "Pokémon Party Mini - Pikachu's Rocket Start (Euro, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptrocksu",
+        "parent": "pptrocks",
+        "title": "Pokémon Party Mini - Rocket Start (USA, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "pptslowj",
+        "parent": "pptbasej",
+        "title": "Pokémon Party Mini - Slowking's Judge (Euro, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlc",
+        "parent": null,
+        "title": "Pokémon Puzzle Collection (Aus, Euro, USA)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcp",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (USA, GameCube Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcf",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (Fra)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcfp",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (France, GameCube preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcg",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (Ger)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcgp",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (Ger, GameCube Preview)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcj",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlcj1",
+        "parent": "ppuzzlc",
+        "title": "Pokémon Puzzle Collection (Jpn, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ppuzzlc2",
+        "parent": null,
+        "title": "Pokémon Puzzle Collection Vol. 2 (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ptetris",
+        "parent": null,
+        "title": "Pokémon Tetris (Euro)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "ptetrisj",
+        "parent": "ptetris",
+        "title": "Pokémon Shock Tetris (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "snorlax",
+        "parent": null,
+        "title": "Snorlax's Lunch Time (Euro, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "snorlaxj",
+        "parent": "snorlax",
+        "title": "Snorlax's Lunch Time (Jpn, GameCube)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "togepi",
+        "parent": null,
+        "title": "Togepi no Daibouken (Jpn)"
+      },
+      {
+        "interfaces": [
+          "pokemini_cart"
+        ],
+        "key": "togepip",
+        "parent": "togepi",
+        "title": "Togepi no Daibouken (Jpn, Preview)"
+      }
+    ]
+  }
+}

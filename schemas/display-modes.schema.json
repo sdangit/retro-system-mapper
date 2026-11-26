@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "display-modes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "entity": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "mode": {
+        "type": "string",
+        "minLength": 1
+      },
+      "region": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "raster_px": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "active_px": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "par": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "active_dar": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "display_dar": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "overscan": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "entity",
+      "mode",
+      "region",
+      "raster_px",
+      "active_px",
+      "par",
+      "active_dar",
+      "display_dar",
+      "overscan",
+      "evidence"
+    ],
+    "additionalProperties": false
+  }
+}

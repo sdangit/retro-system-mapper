@@ -1,0 +1,60 @@
+[
+  {
+    "entity": "nintendo.game-boy-advance",
+    "mode": "built-in LCD",
+    "region": null,
+    "raster_px": [
+      240,
+      160
+    ],
+    "active_px": [
+      240,
+      160
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      2
+    ],
+    "display_dar": [
+      3,
+      2
+    ],
+    "overscan": "none",
+    "evidence": [
+      "nintendo-gba"
+    ]
+  },
+  {
+    "entity": "nintendo.nes",
+    "mode": "NTSC 256-wide picture",
+    "region": "NTSC",
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      8,
+      7
+    ],
+    "active_dar": [
+      128,
+      105
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "CRT-dependent; side borders in the reference frame, visible crop varies",
+    "evidence": [
+      "nesdev-overscan"
+    ]
+  }
+]

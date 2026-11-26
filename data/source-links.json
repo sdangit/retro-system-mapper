@@ -1,0 +1,68 @@
+[
+  {
+    "source": "batocera",
+    "key": "gba",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.game-boy-advance"
+    ]
+  },
+  {
+    "source": "recalbox-gba",
+    "key": "system/gba",
+    "relation": "frontend_profile",
+    "targets": [
+      "nintendo.game-boy-advance"
+    ]
+  },
+  {
+    "source": "emudeck-nintendo",
+    "key": "gba",
+    "relation": "frontend_folder",
+    "targets": [
+      "nintendo.game-boy-advance"
+    ]
+  },
+  {
+    "source": "core-mgba",
+    "key": "mgba",
+    "relation": "emulates",
+    "targets": [
+      "nintendo.game-boy",
+      "nintendo.game-boy-color",
+      "nintendo.game-boy-advance"
+    ]
+  },
+  {
+    "source": "database-arduboy",
+    "key": "Arduboy Inc - Arduboy",
+    "relation": "software_index",
+    "targets": [
+      "arduboy.arduboy"
+    ]
+  },
+  {
+    "source": "mister",
+    "key": "gba",
+    "relation": "discovery_tag",
+    "targets": [
+      "nintendo.game-boy-advance"
+    ]
+  },
+  {
+    "source": "software-pokemini",
+    "key": "pokemini",
+    "relation": "software_index",
+    "targets": [
+      "nintendo.pokemon-mini"
+    ]
+  },
+  {
+    "source": "mame-machines",
+    "key": "sf2",
+    "relation": "runs_on",
+    "targets": [
+      "capcom.cps1"
+    ]
+  }
+]

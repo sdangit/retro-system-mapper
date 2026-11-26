@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "source-links",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "key": {
+        "type": "string",
+        "minLength": 1
+      },
+      "relation": {
+        "enum": [
+          "platform_definition",
+          "frontend_profile",
+          "frontend_folder",
+          "emulates",
+          "software_index",
+          "discovery_tag",
+          "runs_on"
+        ]
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "source",
+      "key",
+      "relation",
+      "targets"
+    ],
+    "additionalProperties": false
+  }
+}

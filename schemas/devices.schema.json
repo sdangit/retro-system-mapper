@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "devices",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "role": {
+        "enum": [
+          "owned",
+          "future",
+          "possible",
+          "fallback"
+        ]
+      },
+      "os": {
+        "type": "string",
+        "minLength": 1
+      },
+      "os_build": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "frontend": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "frontend_version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "physical_screens": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1
+      },
+      "panel_px": {
+        "anyOf": [
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "target_aspect": {
+        "anyOf": [
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "chip": {
+        "type": "string",
+        "minLength": 1
+      },
+      "controls": {
+        "type": "object",
+        "properties": {
+          "sticks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "face_buttons": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "touch": {
+            "type": "boolean"
+          },
+          "analog_triggers": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "role",
+      "physical_screens",
+      "evidence"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "role": {
+          "const": "owned"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "os",
+        "os_build",
+        "frontend",
+        "frontend_version",
+        "panel_px",
+        "chip",
+        "controls"
+      ]
+    }
+  }
+}

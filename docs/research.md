@@ -1,0 +1,40 @@
+# Research ledger
+
+Research snapshot dated November 25, 2026. The owner establishes which devices and frontends are installed. Manufacturer pages establish advertised model specifications. Source configuration establishes what a project declares at a specific revision. Gameplay on the owner's hardware requires separate evidence.
+
+## Hardware audit
+
+| Device | Confirmed model facts | Outstanding |
+| --- | --- | --- |
+| Newer RG SP | Anbernic explicitly calls this model RG SP. Stickless H700 clamshell, 720 × 480. Use its own product page. | Stock firmware version and built-in core/settings. [Anbernic](https://anbernic.com/products/rg-sp) |
+| RG477V | Dimensity 8300, 1280 × 960 multi-touch screen. | Installed OS/build and emulator versions. [Anbernic](https://anbernic.com/products/rg477v) |
+| Pocket Classic | G1 Gen 2 and 1240 × 1080 AMOLED. The pixel ratio reduces to 31:27, close to 8:7. Owner identifies the six-button model. | Unit memory variant and installed builds. [Retroid](https://www.goretroid.com/products/retroid-pocket-classic) |
+| Pocket Nova | QCS8550, hall sticks, analog L2/R2. Retroid's gallery specifies 1280 × 960, 4:3 and 120 Hz. | Unit RAM configuration and actual emulator performance. [Retroid](https://www.goretroid.com/products/retroid-pocket-nova) · [Retroid display specification](https://cdn.shopify.com/s/files/1/0321/7516/1479/files/4_36c914da-b58f-426c-8054-52c25f129c5b.jpg?v=1782382557) |
+| RG CubeXX | Linux H700 model, 720 × 720. | Installed stock build and runtime availability. [Anbernic](https://anbernic.com/products/rg-cubexx) |
+| BATLEXP G350 | Batocera's G350 device tree identifies RK3326, two thumb-stick inputs, four face buttons and a 640 × 480 default panel mode. The owner reports custom Linux. | The installed distribution, build, frontend and exact panel revision are unknown. [Board source in lock](../data/sources.lock.json) · [Community panel and revision notes](https://handhelds.wiki/BATLEXP_G350_Overview) |
+
+Capture OS build, active frontend, its version, actual ROM roots, package/core versions, renderer, input bindings and usable panel mode on each unit when available. A vendor's Android version is a shipping specification. It cannot establish the version currently running.
+
+## Source register and first findings
+
+Each machine input has a revision, file path or generating command, date and SHA-256 in the [source lock](../data/sources.lock.json). The [reviewed relationships](../data/source-links.json) state what each example means. Web references without a published version carry an access date in the [reference register](../data/references.json).
+
+| Upstream | Material used in this milestone | Next pass |
+| --- | --- | --- |
+| ES-DE | Parsed Android, desktop Linux, AArch64 Linux, macOS and Windows system XML. Each has 195 system keys at the pin. Each has 64 unique-key resolutions, one ambiguous key and 130 pending review. These are configuration counts. Platform-specific launch routes vary. | Compare launcher discovery rules, Android package IDs and overrides, platform docs, extensions and folder changes across releases. [Upstream configuration](https://gitlab.com/es-de/emulationstation-de/-/tree/master/resources/systems) |
+| Libretro core info | Parsed twelve selected core records, including firmware optionality, supported extensions, databases, core version strings and experimental declarations. Cassette Vision uses EmuCV and Super Cassette Vision uses EmuSCV. Playdia, HyperScan, PocketStation, P/ECE and two electronic dictionary families have corresponding metadata at the pinned revision. | Check builds and upstream emulator documentation by host OS/ABI before claiming availability. Exercise a representative title before claiming playability. [Core metadata](https://github.com/libretro/libretro-core-info) |
+| Libretro database | Reviewed an Arduboy DAT header dated 2023.11.20 and its hash-bearing software record. A database describes identifiable content and may include variants requiring a particular model. | Parse DAT dialects and RDB records into a separate release/hash namespace. Cross-check No-Intro/Redump metadata where permitted. [Database](https://github.com/libretro/libretro-database) |
+| Batocera | Inspected the system YAML's GBA key, manufacturer and portable classification, and the RK3326 board declaration/device tree for G350. | Parse native YAML, generated system profiles and architecture-specific emulator settings. Keep board support within its distribution. [Batocera source](https://github.com/batocera-linux/batocera.linux) |
+| Recalbox | Parsed GBA system.ini. The folder is %ROOT%/gba. The definition lists mGBA, gpSP and Meteor cores. | Resolve board-specific section and key overrides plus package build conditions before making availability claims. [Recalbox systems](https://gitlab.com/recalbox/recalbox/-/tree/master/package/recalbox-romfs2/systems) |
+| MAME | Local MAME 0.289 generated listxml for pacman, sf2 and punchout without any game images. Separate upstream software-list XML at tag mame0289 yields 43 Pokémon mini software entries. | Stream the full machine inventory, devices, BIOS, disks, samples, displays and controls. Import software lists with scoped keys and link compatible machines through their interfaces. [MAME commands](https://docs.mamedev.org/commandline/commandline-all.html) · [Software lists](https://github.com/mamedev/mame/tree/mame0289/hash) |
+| MiSTer | Inspected distribution filter tags for console, computer and arcade material, including GBA, PocketStation, cabinet rotation and control types. Tags mix hardware, presentation and utilities. | Resolve tags to actual core projects, releases and MRA definitions. MiSTer provides hardware discovery evidence only for handheld matching. [Distribution](https://github.com/MiSTer-devel/Distribution_MiSTer) |
+| EmuDeck | Inspected the guide and parsed its Nintendo CSV. Both mGBA routes in the GBA rows use the gba folder. EmuDeck says BIOS is unnecessary for that route, while core info lists optional BIOS files. Those statements can coexist. | Read additional platform tables and launcher configurations. Test non-default paths and distinguish platform packages. [Guide](https://emudeck.github.io/cheat-sheet/) |
+| Original hardware and timing | Nintendo specifies both physical and pixel dimensions for the GBA. NESdev documents a timing-based NTSC NES PAR and measured variation in overscan. | Research PAL, SNES modes, titles with authored exceptions, non-square handheld LCDs, vector/segmented games and cabinet monitor layouts. [Nintendo](https://www.nintendo.com/en-gb/Support/Legacy-system/Technical-data-619479.html) · [NESdev](https://www.nesdev.org/w/index.php?title=Overscan&oldid=22760) |
+
+## Claim review and unknowns
+
+The earlier catalog is preserved as a [discovery backlog](discovery-backlog.md). Existence, identity, membership in a frontend list, emulator availability and enjoyable performance each need their own evidence. Regional names can share a canonical ID. Distinct software libraries, expansions and adapter environments may warrant separate records. The original Odyssey, electronic toys, unusual computers and modern consoles can remain research candidates without any viable handheld assignment.
+
+The specific Libretro core records confirm that several obscure leads exist. They do not verify their installed presence, BIOS completeness or performance on any of the six handhelds. In particular, the owner has three Android ES-DE devices, but listing a core in an Android configuration is weaker evidence than finding that core installed on one of them. Also check standalone projects and compatibility databases directly when a frontend omits a route.
+
+Keep disagreements with their original sources, scope and dates. Flag stale builds or contradictory values for review. An unresolved hardware revision, virtual keyboard burden or unknown folder alias is an actionable gap in the evidence. It should never silently become a positive recommendation.

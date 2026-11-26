@@ -1,0 +1,183 @@
+[
+  {
+    "id": "rg-sp",
+    "name": "Anbernic RG SP",
+    "role": "owned",
+    "os": "stock Linux",
+    "os_build": null,
+    "frontend": null,
+    "frontend_version": null,
+    "physical_screens": 1,
+    "panel_px": [
+      720,
+      480
+    ],
+    "chip": "Allwinner H700",
+    "controls": {
+      "sticks": 0
+    },
+    "evidence": [
+      "owner",
+      "anbernic-sp"
+    ]
+  },
+  {
+    "id": "rg477v",
+    "name": "Anbernic RG477V",
+    "role": "owned",
+    "os": "Android",
+    "os_build": null,
+    "frontend": "ES-DE",
+    "frontend_version": null,
+    "physical_screens": 1,
+    "panel_px": [
+      1280,
+      960
+    ],
+    "chip": "Dimensity 8300",
+    "controls": {
+      "touch": true
+    },
+    "evidence": [
+      "owner",
+      "anbernic-477v"
+    ]
+  },
+  {
+    "id": "pocket-classic",
+    "name": "Retroid Pocket Classic (six-button)",
+    "role": "owned",
+    "os": "Android",
+    "os_build": null,
+    "frontend": "ES-DE",
+    "frontend_version": null,
+    "physical_screens": 1,
+    "panel_px": [
+      1240,
+      1080
+    ],
+    "chip": "Snapdragon G1 Gen 2",
+    "controls": {
+      "face_buttons": 6,
+      "sticks": 0
+    },
+    "evidence": [
+      "owner",
+      "retroid-classic"
+    ]
+  },
+  {
+    "id": "pocket-nova",
+    "name": "Retroid Pocket Nova",
+    "role": "owned",
+    "os": "Android",
+    "os_build": null,
+    "frontend": "ES-DE",
+    "frontend_version": null,
+    "physical_screens": 1,
+    "panel_px": [
+      1280,
+      960
+    ],
+    "chip": "QCS8550",
+    "controls": {
+      "analog_triggers": true,
+      "sticks": 2,
+      "face_buttons": 4
+    },
+    "evidence": [
+      "owner",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ]
+  },
+  {
+    "id": "cube-xx",
+    "name": "Anbernic RG CubeXX",
+    "role": "owned",
+    "os": "stock Linux",
+    "os_build": null,
+    "frontend": null,
+    "frontend_version": null,
+    "physical_screens": 1,
+    "panel_px": [
+      720,
+      720
+    ],
+    "chip": "Allwinner H700",
+    "controls": {},
+    "evidence": [
+      "owner",
+      "anbernic-cube"
+    ]
+  },
+  {
+    "id": "g350",
+    "name": "BATLEXP G350",
+    "role": "owned",
+    "os": "custom Linux",
+    "os_build": null,
+    "frontend": null,
+    "frontend_version": null,
+    "physical_screens": 1,
+    "panel_px": [
+      640,
+      480
+    ],
+    "chip": "RK3326",
+    "controls": {
+      "face_buttons": 4,
+      "sticks": 2
+    },
+    "evidence": [
+      "owner",
+      "g350-dts"
+    ]
+  },
+  {
+    "id": "dual-screen",
+    "name": "Future dual-screen handheld",
+    "role": "future",
+    "physical_screens": 2,
+    "target_aspect": null,
+    "evidence": [
+      "owner"
+    ]
+  },
+  {
+    "id": "wide-16-9",
+    "name": "Future 16:9 handheld",
+    "role": "future",
+    "physical_screens": null,
+    "target_aspect": [
+      16,
+      9
+    ],
+    "evidence": [
+      "owner"
+    ]
+  },
+  {
+    "id": "wide-16-10",
+    "name": "Possible 16:10 handheld",
+    "role": "possible",
+    "physical_screens": null,
+    "target_aspect": [
+      16,
+      10
+    ],
+    "evidence": [
+      "owner"
+    ]
+  },
+  {
+    "id": "computer",
+    "name": "Desktop or laptop",
+    "role": "fallback",
+    "physical_screens": null,
+    "target_aspect": null,
+    "evidence": [
+      "owner"
+    ]
+  }
+]

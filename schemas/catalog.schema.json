@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "kind": {
+        "enum": [
+          "console",
+          "handheld",
+          "expansion",
+          "dedicated_family",
+          "adapter",
+          "computer",
+          "arcade_board",
+          "runtime",
+          "fantasy_console",
+          "interpreter",
+          "engine",
+          "collection",
+          "emulator_set",
+          "distribution"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "requires_base": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "required_physical_screens": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "screen_rule": {
+        "enum": [
+          "per-title"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "kind",
+      "name",
+      "evidence"
+    ],
+    "additionalProperties": false
+  }
+}

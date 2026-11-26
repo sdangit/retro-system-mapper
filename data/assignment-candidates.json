@@ -1,0 +1,93 @@
+[
+  {
+    "entity": "nintendo.game-boy-advance",
+    "device": "rg-sp",
+    "proposed_state": "primary",
+    "rationale": "The GBA image fills the panel at 3× in each axis. Check the stock emulator and button mapping.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "sega.mega-drive",
+    "device": "pocket-classic",
+    "proposed_state": "primary",
+    "rationale": "Six face buttons suit six-button games. Check CRT correction and the selected core.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "sega.mega-drive",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "4:3 presentation candidate for overlap, subject to the title’s controls.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.snes",
+    "device": "rg477v",
+    "proposed_state": "primary",
+    "rationale": "4:3 CRT presentation, subject to region, core settings and title.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.snes",
+    "device": "pocket-nova",
+    "proposed_state": "secondary",
+    "rationale": "Alternative 4:3 screen and horizontal layout.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "fantasy.pico-8",
+    "device": "cube-xx",
+    "proposed_state": "primary",
+    "rationale": "Square presentation. Verify a suitable runtime and title compatibility on stock Linux.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "commodore.c64",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "Joystick-oriented titles, after confirming firmware, core and any keyboard bindings.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "commodore.c64",
+    "device": "computer",
+    "proposed_state": "conditional",
+    "rationale": "Prefer a keyboard-equipped computer for typing-heavy titles.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "sony.psp",
+    "device": "wide-16-9",
+    "proposed_state": "reserved",
+    "rationale": "Widescreen candidate. Confirm physical controls and performance on the eventual device.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.ds",
+    "device": "dual-screen",
+    "proposed_state": "reserved",
+    "rationale": "Two independent physical displays are required. Validate touch, layout, OS and emulator.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.dsi",
+    "device": "dual-screen",
+    "proposed_state": "reserved",
+    "rationale": "Two independent physical displays are required. Validate touch, layout, OS and emulator.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.3ds",
+    "device": "dual-screen",
+    "proposed_state": "reserved",
+    "rationale": "Two independent physical displays are required. Validate touch, layout, OS and emulator.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "device": "dual-screen",
+    "proposed_state": "reserved",
+    "rationale": "Two independent physical displays are required. Validate touch, layout, OS and emulator.",
+    "status": "unvalidated"
+  }
+]

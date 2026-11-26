@@ -1,0 +1,200 @@
+{
+  "esde": {
+    "amiga1200": [
+      "commodore.amiga-1200"
+    ],
+    "amigacd32": [
+      "commodore.cd32"
+    ],
+    "arcade": [
+      "collection.arcade"
+    ],
+    "arduboy": [
+      "arduboy.arduboy"
+    ],
+    "c64": [
+      "commodore.c64"
+    ],
+    "cps1": [
+      "capcom.cps1"
+    ],
+    "cps2": [
+      "capcom.cps2"
+    ],
+    "dos": [
+      "runtime.dos"
+    ],
+    "dreamcast": [
+      "sega.dreamcast"
+    ],
+    "easyrpg": [
+      "engine.easyrpg"
+    ],
+    "famicom": [
+      "nintendo.nes"
+    ],
+    "fba": [
+      "set.fba"
+    ],
+    "fbneo": [
+      "set.fbneo"
+    ],
+    "fds": [
+      "nintendo.fds"
+    ],
+    "gameandwatch": [
+      "nintendo.game-and-watch"
+    ],
+    "gamegear": [
+      "sega.game-gear"
+    ],
+    "gb": [
+      "nintendo.game-boy"
+    ],
+    "gba": [
+      "nintendo.game-boy-advance"
+    ],
+    "gbc": [
+      "nintendo.game-boy-color"
+    ],
+    "gc": [
+      "nintendo.gamecube"
+    ],
+    "genesis": [
+      "sega.mega-drive"
+    ],
+    "j2me": [
+      "runtime.java-me"
+    ],
+    "mame": [
+      "set.mame"
+    ],
+    "megacd": [
+      "sega.mega-cd"
+    ],
+    "megacdjp": [
+      "sega.mega-cd"
+    ],
+    "megadrive": [
+      "sega.mega-drive"
+    ],
+    "megadrivejp": [
+      "sega.mega-drive"
+    ],
+    "n3ds": [
+      "nintendo.3ds"
+    ],
+    "n64": [
+      "nintendo.n64"
+    ],
+    "n64dd": [
+      "nintendo.64dd"
+    ],
+    "naomi": [
+      "sega.naomi"
+    ],
+    "nds": [
+      "nintendo.ds",
+      "nintendo.dsi"
+    ],
+    "nes": [
+      "nintendo.nes"
+    ],
+    "ngage": [
+      "nokia.n-gage"
+    ],
+    "ngpc": [
+      "snk.pocket-color"
+    ],
+    "pcengine": [
+      "nec.pc-engine"
+    ],
+    "pico8": [
+      "fantasy.pico-8"
+    ],
+    "pokemini": [
+      "nintendo.pokemon-mini"
+    ],
+    "ports": [
+      "collection.ports"
+    ],
+    "ps2": [
+      "sony.ps2"
+    ],
+    "psp": [
+      "sony.psp"
+    ],
+    "psx": [
+      "sony.playstation"
+    ],
+    "satellaview": [
+      "nintendo.satellaview"
+    ],
+    "saturn": [
+      "sega.saturn"
+    ],
+    "saturnjp": [
+      "sega.saturn"
+    ],
+    "scummvm": [
+      "engine.scummvm"
+    ],
+    "scv": [
+      "epoch.super-cassette-vision"
+    ],
+    "sega32x": [
+      "sega.32x"
+    ],
+    "sega32xjp": [
+      "sega.32x"
+    ],
+    "sega32xna": [
+      "sega.32x"
+    ],
+    "segacd": [
+      "sega.mega-cd"
+    ],
+    "sfc": [
+      "nintendo.snes"
+    ],
+    "sgb": [
+      "nintendo.super-game-boy"
+    ],
+    "snes": [
+      "nintendo.snes"
+    ],
+    "snesna": [
+      "nintendo.snes"
+    ],
+    "steam": [
+      "service.steam"
+    ],
+    "supergrafx": [
+      "nec.supergrafx"
+    ],
+    "supervision": [
+      "watara.supervision"
+    ],
+    "tg16": [
+      "nec.pc-engine"
+    ],
+    "tic80": [
+      "fantasy.tic-80"
+    ],
+    "virtualboy": [
+      "nintendo.virtual-boy"
+    ],
+    "wii": [
+      "nintendo.wii"
+    ],
+    "wiiu": [
+      "nintendo.wii-u"
+    ],
+    "wonderswan": [
+      "bandai.wonderswan"
+    ],
+    "zxspectrum": [
+      "sinclair.zx-spectrum"
+    ]
+  }
+}

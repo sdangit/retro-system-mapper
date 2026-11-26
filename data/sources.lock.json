@@ -1,0 +1,233 @@
+[
+  {
+    "id": "batocera",
+    "revision": "5b17f4530a0cfdf1194102a77ad5c95de9ca3e38",
+    "path": "package/batocera/emulationstation/batocera-es-system/es_systems.yml",
+    "url": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/package/batocera/emulationstation/batocera-es-system/es_systems.yml",
+    "sha256": "047f539c007f3b1481aa5b8fc243d0f03df3a4476d310cf99725c83b51d83c77",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-ardens",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "ardens_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/ardens_libretro.info",
+    "sha256": "58dac1d776f5539d88c5bbeef94df80de377d3e7a261aacb4f3c258592559a0e",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-bbkemu",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "bbkemu_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/bbkemu_libretro.info",
+    "sha256": "4962947fdc0bbe39b8f59f3643089836b82a6e940ac440b4243a2a5b41ffc145",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-emucv",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "emucv_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/emucv_libretro.info",
+    "sha256": "e9b1a60c4660f5ca808b55cd66653870a16803ea9b90926aa4a1b88021d41039",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-emuscv",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "emuscv_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/emuscv_libretro.info",
+    "sha256": "b2746ea7b039570d5da512f6e46f73e50f239f19c9a683f01ef4f916b7348a56",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-fbneo",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "fbneo_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/fbneo_libretro.info",
+    "sha256": "c95c3e177d61adf6662af7adf7361d7fefd9cd87ab0773d105a97818767e5815",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-hyperscanemu",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "hyperscanemu_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/hyperscanemu_libretro.info",
+    "sha256": "210203a9bbc1aa1bce88e5e0951d5d43b91406bdf9fdcec7f35d8068a365775c",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-mgba",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "mgba_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/mgba_libretro.info",
+    "sha256": "64444beb8268d3a57d53a45564c55049f39ff621315401fef86e82f3849042d6",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-parallel-xbox",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "parallel_xbox_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/parallel_xbox_libretro.info",
+    "sha256": "8506d3251f55e99342926916eb0e9916452166834f04e44719cdd6dc4f742e0a",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-piece",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "piece_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/piece_libretro.info",
+    "sha256": "3cf29e1954f61a1054e5ece75ea2a7f26b8d12a45488f79159bb3fbcfa6b1c1f",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-playdiaemu",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "playdiaemu_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/playdiaemu_libretro.info",
+    "sha256": "be694ba8a45f6aabbba9d32645d0e45ce9caab95c579228ad711cc3bc6945e93",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-pokket",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "pokket_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/pokket_libretro.info",
+    "sha256": "c9a20e02849e98500025fdf648acbbd40c775fd9c4bd1e7536c28b137a249ef6",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "core-wqxemu",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "path": "wqxemu_libretro.info",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-core-info/eac3a2784d428444aa2bd472039b5c5540141af1/wqxemu_libretro.info",
+    "sha256": "8aee972f0dbfece068aff5fd60f4bc2deb36bc9bd1371186ff83a7ca15e0be0a",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "database-arduboy",
+    "revision": "f89f09cbe13f9f7863ecf20d0ebf2c5ce53be029",
+    "path": "dat/Arduboy Inc - Arduboy.dat",
+    "url": "https://raw.githubusercontent.com/libretro/libretro-database/f89f09cbe13f9f7863ecf20d0ebf2c5ce53be029/dat/Arduboy%20Inc%20-%20Arduboy.dat",
+    "sha256": "3f7fe49d37ca5669be97793c800f280c5e08c7beff71375ed88f730966c843a8",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "emudeck",
+    "revision": "e24050bb9e7aeaabd2efb3fc3516b5a54af81b00",
+    "path": "docs/cheat-sheet.md",
+    "url": "https://raw.githubusercontent.com/EmuDeck/emudeck.github.io/e24050bb9e7aeaabd2efb3fc3516b5a54af81b00/docs/cheat-sheet.md",
+    "sha256": "eed68e331c04e5f9d08557be73637977da1032a2aaa9bc306a58a0528d398c5c",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "emudeck-nintendo",
+    "revision": "e24050bb9e7aeaabd2efb3fc3516b5a54af81b00",
+    "path": "docs/tables/nintendo-cheat-sheet.csv",
+    "url": "https://raw.githubusercontent.com/EmuDeck/emudeck.github.io/e24050bb9e7aeaabd2efb3fc3516b5a54af81b00/docs/tables/nintendo-cheat-sheet.csv",
+    "sha256": "084b930169f5d26f8baeacf90cc1be54c31e3c673e1e15b6938fc6f1b0acafbe",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "esde-android",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/android/es_systems.xml",
+    "url": "https://gitlab.com/es-de/emulationstation-de/-/raw/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/android/es_systems.xml",
+    "sha256": "9cfcf82f370fe24deca04f045270d3ec0515dcf7192bafb569a6e1ebedaf73cd",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "esde-linux",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/linux/es_systems.xml",
+    "url": "https://gitlab.com/es-de/emulationstation-de/-/raw/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/linux/es_systems.xml",
+    "sha256": "275bcd127fece2e467fd2e24976e05767c5d1308a1509f84d6733eff5abb7f89",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "esde-linuxarm",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/linuxarm/es_systems.xml",
+    "url": "https://gitlab.com/es-de/emulationstation-de/-/raw/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/linuxarm/es_systems.xml",
+    "sha256": "39efc2fdb645f0c670d074b27359f04ae07d65df374676cc9381b8f75bef3f05",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "esde-macos",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/macos/es_systems.xml",
+    "url": "https://gitlab.com/es-de/emulationstation-de/-/raw/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/macos/es_systems.xml",
+    "sha256": "65d671c6db022a192c7d7c726f4ba3a4e323dc432eb31359590bf368fa81e0be",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "esde-windows",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/windows/es_systems.xml",
+    "url": "https://gitlab.com/es-de/emulationstation-de/-/raw/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/windows/es_systems.xml",
+    "sha256": "d8d866c8d65efad5738f8b0b717111bf71fbb028b34d138d9b2be96e32d29d76",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "g350-board",
+    "revision": "5b17f4530a0cfdf1194102a77ad5c95de9ca3e38",
+    "path": "configs/batocera-rk3326.board",
+    "url": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/configs/batocera-rk3326.board",
+    "sha256": "e9ed2cfc76c45c4f5b2391873f6bd4c01c5584a152d6b5dfd2ad6b7807e70550",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "g350-board-base",
+    "revision": "5b17f4530a0cfdf1194102a77ad5c95de9ca3e38",
+    "path": "board/batocera/rockchip/rk3326/dts/rockchip/rk3326-gameconsole-r3xs.dtsi",
+    "url": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/board/batocera/rockchip/rk3326/dts/rockchip/rk3326-gameconsole-r3xs.dtsi",
+    "sha256": "505ca1a7e213dd15d10630b895db2a044f892d913f146d7d0a5a5ead00a4d771",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "g350-dts",
+    "revision": "5b17f4530a0cfdf1194102a77ad5c95de9ca3e38",
+    "path": "board/batocera/rockchip/rk3326/dts/rockchip/rk3326-batlexp-g350.dts",
+    "url": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/board/batocera/rockchip/rk3326/dts/rockchip/rk3326-batlexp-g350.dts",
+    "sha256": "b6a40493498d26547ce0479b5b112d9e1d0f46ab1d88acb5ac45579a1d7026bd",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "mame-machines",
+    "revision": "MAME 0.289 (unknown), Homebrew",
+    "accessed": "2026-11-25",
+    "command": [
+      "mame",
+      "-noreadconfig",
+      "-listxml",
+      "pacman",
+      "sf2",
+      "punchout"
+    ],
+    "url": "https://docs.mamedev.org/commandline/commandline-all.html#listxml",
+    "sha256": "f0b8a409c4c932c98b6abb94a6de8f83ac2d98201e71ed303aac0c18ec30445d"
+  },
+  {
+    "id": "mister",
+    "revision": "4c08635a0a47e9e3c1ed57affc973657a5f4d2c7",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/4c08635a0a47e9e3c1ed57affc973657a5f4d2c7/README.md",
+    "sha256": "1610c2634c61b7f2c46566927e11a3fc92747e7e5f7bbb3a707271e5070c867d",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "recalbox-gba",
+    "revision": "158c2417a38a779c2f08f11b8351e2391eb78807",
+    "path": "package/recalbox-romfs2/systems/gba/system.ini",
+    "url": "https://gitlab.com/recalbox/recalbox/-/raw/158c2417a38a779c2f08f11b8351e2391eb78807/package/recalbox-romfs2/systems/gba/system.ini",
+    "sha256": "07eec84710654241e86de67695c15cf6a16f670c92f1931f8330dcace53e44ce",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "software-pokemini",
+    "revision": "f34f02505e32c1993c6a782b6814232cbfc74e36",
+    "path": "hash/pokemini.xml",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/f34f02505e32c1993c6a782b6814232cbfc74e36/hash/pokemini.xml",
+    "sha256": "40677b94d6703f9e31e039f521b742b6a40f114c344142f20845b579f9db6dad",
+    "accessed": "2026-11-25"
+  }
+]

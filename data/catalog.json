@@ -1,0 +1,511 @@
+[
+  {
+    "id": "nintendo.nes",
+    "kind": "console",
+    "name": "Nintendo Entertainment System / Family Computer",
+    "evidence": [
+      "esde-linux#nes"
+    ]
+  },
+  {
+    "id": "nintendo.fds",
+    "kind": "expansion",
+    "name": "Family Computer Disk System",
+    "evidence": [
+      "esde-linux#fds"
+    ],
+    "requires_base": "nintendo.nes"
+  },
+  {
+    "id": "nintendo.snes",
+    "kind": "console",
+    "name": "Super Nintendo / Super Famicom",
+    "evidence": [
+      "esde-linux#snes"
+    ]
+  },
+  {
+    "id": "nintendo.satellaview",
+    "kind": "expansion",
+    "name": "Satellaview",
+    "evidence": [
+      "esde-linux#satellaview"
+    ],
+    "requires_base": "nintendo.snes"
+  },
+  {
+    "id": "nintendo.n64",
+    "kind": "console",
+    "name": "Nintendo 64",
+    "evidence": [
+      "esde-linux#n64"
+    ]
+  },
+  {
+    "id": "nintendo.64dd",
+    "kind": "expansion",
+    "name": "Nintendo 64DD",
+    "evidence": [
+      "esde-linux#n64dd"
+    ],
+    "requires_base": "nintendo.n64"
+  },
+  {
+    "id": "nintendo.gamecube",
+    "kind": "console",
+    "name": "Nintendo GameCube",
+    "evidence": [
+      "esde-linux#gc"
+    ]
+  },
+  {
+    "id": "nintendo.wii",
+    "kind": "console",
+    "name": "Nintendo Wii",
+    "evidence": [
+      "esde-linux#wii"
+    ]
+  },
+  {
+    "id": "nintendo.wii-u",
+    "kind": "console",
+    "name": "Nintendo Wii U",
+    "evidence": [
+      "esde-linux#wiiu"
+    ],
+    "required_physical_screens": 2
+  },
+  {
+    "id": "nintendo.game-boy",
+    "kind": "handheld",
+    "name": "Game Boy",
+    "evidence": [
+      "esde-linux#gb",
+      "core-mgba"
+    ]
+  },
+  {
+    "id": "nintendo.game-boy-color",
+    "kind": "handheld",
+    "name": "Game Boy Color",
+    "evidence": [
+      "esde-linux#gbc",
+      "core-mgba"
+    ]
+  },
+  {
+    "id": "nintendo.game-boy-advance",
+    "kind": "handheld",
+    "name": "Game Boy Advance",
+    "evidence": [
+      "esde-linux#gba",
+      "core-mgba"
+    ]
+  },
+  {
+    "id": "nintendo.pokemon-mini",
+    "kind": "handheld",
+    "name": "Pokémon mini",
+    "evidence": [
+      "esde-linux#pokemini"
+    ]
+  },
+  {
+    "id": "nintendo.ds",
+    "kind": "handheld",
+    "name": "Nintendo DS",
+    "evidence": [
+      "esde-linux#nds"
+    ],
+    "required_physical_screens": 2
+  },
+  {
+    "id": "nintendo.dsi",
+    "kind": "handheld",
+    "name": "Nintendo DSi",
+    "evidence": [
+      "nintendo-dsi-manual"
+    ],
+    "required_physical_screens": 2
+  },
+  {
+    "id": "nintendo.3ds",
+    "kind": "handheld",
+    "name": "Nintendo 3DS",
+    "evidence": [
+      "esde-linux#n3ds"
+    ],
+    "required_physical_screens": 2
+  },
+  {
+    "id": "nintendo.game-and-watch",
+    "kind": "dedicated_family",
+    "name": "Game & Watch",
+    "evidence": [
+      "esde-linux#gameandwatch"
+    ],
+    "screen_rule": "per-title"
+  },
+  {
+    "id": "nintendo.virtual-boy",
+    "kind": "console",
+    "name": "Virtual Boy",
+    "evidence": [
+      "esde-linux#virtualboy"
+    ]
+  },
+  {
+    "id": "nintendo.super-game-boy",
+    "kind": "adapter",
+    "name": "Super Game Boy",
+    "evidence": [
+      "esde-linux#sgb"
+    ]
+  },
+  {
+    "id": "sega.mega-drive",
+    "kind": "console",
+    "name": "Mega Drive / Genesis",
+    "evidence": [
+      "esde-linux#genesis"
+    ]
+  },
+  {
+    "id": "sega.mega-cd",
+    "kind": "expansion",
+    "name": "Mega-CD / Sega CD",
+    "evidence": [
+      "esde-linux#megacd"
+    ],
+    "requires_base": "sega.mega-drive"
+  },
+  {
+    "id": "sega.32x",
+    "kind": "expansion",
+    "name": "32X",
+    "evidence": [
+      "esde-linux#sega32x"
+    ],
+    "requires_base": "sega.mega-drive"
+  },
+  {
+    "id": "sega.saturn",
+    "kind": "console",
+    "name": "Sega Saturn",
+    "evidence": [
+      "esde-linux#saturn"
+    ]
+  },
+  {
+    "id": "sega.dreamcast",
+    "kind": "console",
+    "name": "Dreamcast",
+    "evidence": [
+      "esde-linux#dreamcast"
+    ]
+  },
+  {
+    "id": "sega.game-gear",
+    "kind": "handheld",
+    "name": "Game Gear",
+    "evidence": [
+      "esde-linux#gamegear"
+    ]
+  },
+  {
+    "id": "nec.pc-engine",
+    "kind": "console",
+    "name": "PC Engine / TurboGrafx-16",
+    "evidence": [
+      "esde-linux#pcengine"
+    ]
+  },
+  {
+    "id": "nec.supergrafx",
+    "kind": "console",
+    "name": "PC Engine SuperGrafx",
+    "evidence": [
+      "esde-linux#supergrafx"
+    ]
+  },
+  {
+    "id": "snk.pocket-color",
+    "kind": "handheld",
+    "name": "Neo Geo Pocket Color",
+    "evidence": [
+      "esde-linux#ngpc"
+    ]
+  },
+  {
+    "id": "sony.playstation",
+    "kind": "console",
+    "name": "PlayStation",
+    "evidence": [
+      "esde-linux#psx"
+    ]
+  },
+  {
+    "id": "sony.ps2",
+    "kind": "console",
+    "name": "PlayStation 2",
+    "evidence": [
+      "esde-linux#ps2"
+    ]
+  },
+  {
+    "id": "sony.psp",
+    "kind": "handheld",
+    "name": "PlayStation Portable",
+    "evidence": [
+      "esde-linux#psp"
+    ]
+  },
+  {
+    "id": "bandai.wonderswan",
+    "kind": "handheld",
+    "name": "WonderSwan",
+    "evidence": [
+      "esde-linux#wonderswan"
+    ]
+  },
+  {
+    "id": "watara.supervision",
+    "kind": "handheld",
+    "name": "Supervision",
+    "evidence": [
+      "esde-linux#supervision"
+    ]
+  },
+  {
+    "id": "epoch.super-cassette-vision",
+    "kind": "console",
+    "name": "Super Cassette Vision",
+    "evidence": [
+      "esde-linux#scv"
+    ]
+  },
+  {
+    "id": "arduboy.arduboy",
+    "kind": "handheld",
+    "name": "Arduboy",
+    "evidence": [
+      "esde-linux#arduboy"
+    ]
+  },
+  {
+    "id": "commodore.c64",
+    "kind": "computer",
+    "name": "Commodore 64",
+    "evidence": [
+      "esde-linux#c64"
+    ]
+  },
+  {
+    "id": "commodore.amiga-1200",
+    "kind": "computer",
+    "name": "Amiga 1200",
+    "evidence": [
+      "esde-linux#amiga1200"
+    ]
+  },
+  {
+    "id": "commodore.cd32",
+    "kind": "console",
+    "name": "Amiga CD32",
+    "evidence": [
+      "esde-linux#amigacd32"
+    ]
+  },
+  {
+    "id": "sinclair.zx-spectrum",
+    "kind": "computer",
+    "name": "ZX Spectrum",
+    "evidence": [
+      "esde-linux#zxspectrum"
+    ]
+  },
+  {
+    "id": "capcom.cps1",
+    "kind": "arcade_board",
+    "name": "CP System",
+    "evidence": [
+      "esde-linux#cps1"
+    ]
+  },
+  {
+    "id": "capcom.cps2",
+    "kind": "arcade_board",
+    "name": "CP System II",
+    "evidence": [
+      "esde-linux#cps2"
+    ]
+  },
+  {
+    "id": "sega.naomi",
+    "kind": "arcade_board",
+    "name": "NAOMI",
+    "evidence": [
+      "esde-linux#naomi"
+    ]
+  },
+  {
+    "id": "nokia.n-gage",
+    "kind": "handheld",
+    "name": "Nokia N-Gage",
+    "evidence": [
+      "esde-linux#ngage"
+    ]
+  },
+  {
+    "id": "runtime.java-me",
+    "kind": "runtime",
+    "name": "Java ME",
+    "evidence": [
+      "esde-linux#j2me"
+    ]
+  },
+  {
+    "id": "runtime.dos",
+    "kind": "runtime",
+    "name": "DOS gaming environment",
+    "evidence": [
+      "esde-linux#dos"
+    ]
+  },
+  {
+    "id": "fantasy.pico-8",
+    "kind": "fantasy_console",
+    "name": "PICO-8",
+    "evidence": [
+      "esde-linux#pico8"
+    ]
+  },
+  {
+    "id": "fantasy.tic-80",
+    "kind": "fantasy_console",
+    "name": "TIC-80",
+    "evidence": [
+      "esde-linux#tic80"
+    ]
+  },
+  {
+    "id": "engine.scummvm",
+    "kind": "interpreter",
+    "name": "ScummVM",
+    "evidence": [
+      "esde-linux#scummvm"
+    ]
+  },
+  {
+    "id": "engine.easyrpg",
+    "kind": "engine",
+    "name": "EasyRPG",
+    "evidence": [
+      "esde-linux#easyrpg"
+    ]
+  },
+  {
+    "id": "collection.arcade",
+    "kind": "collection",
+    "name": "Arcade",
+    "evidence": [
+      "esde-linux#arcade"
+    ]
+  },
+  {
+    "id": "collection.ports",
+    "kind": "collection",
+    "name": "Ports",
+    "evidence": [
+      "esde-linux#ports"
+    ]
+  },
+  {
+    "id": "set.mame",
+    "kind": "emulator_set",
+    "name": "MAME catalog",
+    "evidence": [
+      "esde-linux#mame"
+    ]
+  },
+  {
+    "id": "set.fbneo",
+    "kind": "emulator_set",
+    "name": "FinalBurn Neo catalog",
+    "evidence": [
+      "esde-linux#fbneo"
+    ]
+  },
+  {
+    "id": "set.fba",
+    "kind": "emulator_set",
+    "name": "FinalBurn Alpha catalog",
+    "evidence": [
+      "esde-linux#fba"
+    ]
+  },
+  {
+    "id": "service.steam",
+    "kind": "distribution",
+    "name": "Steam",
+    "evidence": [
+      "esde-linux#steam"
+    ]
+  },
+  {
+    "id": "epoch.cassette-vision",
+    "kind": "console",
+    "name": "Cassette Vision",
+    "evidence": [
+      "core-emucv"
+    ]
+  },
+  {
+    "id": "bandai.playdia",
+    "kind": "console",
+    "name": "Playdia",
+    "evidence": [
+      "core-playdiaemu"
+    ]
+  },
+  {
+    "id": "mattel.hyperscan",
+    "kind": "console",
+    "name": "HyperScan",
+    "evidence": [
+      "core-hyperscanemu"
+    ]
+  },
+  {
+    "id": "aquaplus.piece",
+    "kind": "handheld",
+    "name": "P/ECE",
+    "evidence": [
+      "core-piece"
+    ]
+  },
+  {
+    "id": "sony.pocketstation",
+    "kind": "handheld",
+    "name": "PocketStation",
+    "evidence": [
+      "core-pokket"
+    ]
+  },
+  {
+    "id": "bbk.dictionary",
+    "kind": "dedicated_family",
+    "name": "BBK electronic dictionaries",
+    "evidence": [
+      "core-bbkemu"
+    ]
+  },
+  {
+    "id": "wqx.dictionary",
+    "kind": "dedicated_family",
+    "name": "Wenquxing electronic dictionaries",
+    "evidence": [
+      "core-wqxemu"
+    ]
+  }
+]

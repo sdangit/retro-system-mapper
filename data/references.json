@@ -1,0 +1,62 @@
+[
+  {
+    "id": "owner",
+    "url": null,
+    "description": "Owner inventory and matching policy in Map Handhelds To Systems, 2026-11-25.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "anbernic-sp",
+    "url": "https://anbernic.com/products/rg-sp",
+    "description": "New RG SP model and controls.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "anbernic-477v",
+    "url": "https://anbernic.com/products/rg477v",
+    "description": "Retail RG 477V model specifications.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "anbernic-cube",
+    "url": "https://anbernic.com/products/rg-cubexx",
+    "description": "Linux CubeXX model specifications.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "retroid-classic",
+    "url": "https://www.goretroid.com/products/retroid-pocket-classic",
+    "description": "Pocket Classic family specifications. Owner identifies the six-button configuration.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "retroid-nova",
+    "url": "https://www.goretroid.com/products/retroid-pocket-nova",
+    "description": "Retail Nova product listing.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "nintendo-gba",
+    "url": "https://www.nintendo.com/en-gb/Support/Legacy-system/Technical-data-619479.html",
+    "description": "GBA panel dimensions and raster.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "nintendo-dsi-manual",
+    "url": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DSi_English",
+    "description": "DSi manual, upper and lower displays.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "nesdev-overscan",
+    "url": "https://www.nesdev.org/w/index.php?title=Overscan&oldid=22760",
+    "description": "NTSC timing and measurements. Historical wiki revision 22760.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "retroid-nova-panel",
+    "url": "https://cdn.shopify.com/s/files/1/0321/7516/1479/files/4_36c914da-b58f-426c-8054-52c25f129c5b.jpg?v=1782382557",
+    "description": "Retroid product gallery, panel dimensions and control layout.",
+    "accessed": "2026-11-25"
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compatibility",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "entity": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "emulator": {
+        "type": "string",
+        "minLength": 1
+      },
+      "form": {
+        "enum": [
+          "libretro_core",
+          "standalone"
+        ]
+      },
+      "host": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "frontend": {
+        "type": "string",
+        "minLength": 1
+      },
+      "frontend_profile": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "os": {
+        "type": "string",
+        "minLength": 1
+      },
+      "architecture": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "os_build": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "device": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "emulator_build": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "renderer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "launcher_label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "frontend_route": {
+        "enum": [
+          "listed",
+          "unlisted",
+          "placeholder"
+        ]
+      },
+      "binary_availability": {
+        "enum": [
+          "available",
+          "unavailable",
+          "unknown"
+        ]
+      },
+      "port_maturity": {
+        "enum": [
+          "stable",
+          "experimental",
+          "deprecated",
+          "unknown"
+        ]
+      },
+      "performance": {
+        "enum": [
+          "untested",
+          "playable",
+          "conditional",
+          "unplayable"
+        ]
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "source_key": {
+        "type": "string",
+        "minLength": 1
+      },
+      "lookup_label": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "entity",
+      "emulator",
+      "form",
+      "host",
+      "frontend",
+      "frontend_profile",
+      "os",
+      "architecture",
+      "os_build",
+      "device",
+      "emulator_build",
+      "title",
+      "renderer",
+      "launcher_label",
+      "frontend_route",
+      "binary_availability",
+      "port_maturity",
+      "performance",
+      "evidence",
+      "source_key",
+      "lookup_label"
+    ],
+    "additionalProperties": false
+  }
+}

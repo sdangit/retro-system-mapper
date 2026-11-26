@@ -1,0 +1,52 @@
+# Requirements and assignment policy
+
+The master inventory is independent of this owner's collection. Evaluate a canonical system or a particular title on each destination, then choose a preferred home and useful overlaps. Preserve options to reserve a system or leave it unassigned.
+
+## Owner's collection
+
+| Destination | Installed environment reported by owner | Role to investigate |
+| --- | --- | --- |
+| Anbernic RG SP, newer stickless model | Stock Linux | GBA and other digital-control games suited to a 3:2 clamshell. |
+| Anbernic RG477V | Android with ES-DE | 4:3 CRT-oriented libraries, touch or analog input where appropriate. |
+| Retroid Pocket Classic, six face buttons | Android with ES-DE | Fighting layouts, digital games and original near-square handheld displays. |
+| Retroid Pocket Nova | Android with ES-DE | Horizontal 4:3 alternative, analog sticks and analog triggers. |
+| Anbernic RG CubeXX | Stock Linux | Square libraries and vertical arcade titles where the image and controls fit. |
+| BATLEXP G350 | Custom Linux, distribution unspecified | Digital classics and joystick-oriented microcomputer games once the installed environment is identified. |
+| Future two-screen handheld | Model and OS open | Reserve independent-screen experiences. Check screen sizes, positioning, touch and emulator output routing. |
+| Future 16:9 handheld | Model and OS open | Native widescreen experiences, including PSP candidates. |
+| Possible 16:10 handheld | Purchase and role open | Evaluate its incremental coverage with the gap analyzer. A 320 × 200 framebuffer alone gives no preference. |
+| Computer | Desktop or laptop, OS and peripherals open | Keyboard, pointer, specialized controllers and demanding games. Check a second physical display when required. |
+
+Stock Linux describes the installed firmware choice. Its frontend, folder conventions, supported emulators and cores require a per-image inventory. The G350's exact firmware and the build versions on all six devices remain open. Owner-reported frontend choices are independent of factory specifications.
+
+## Eligibility and ranking
+
+1. Resolve the game, system, media and presentation mode. Keep ambiguous titles pending. A platform default can supply a starting point for title-specific research.
+2. Check physical displays. DS, DSi, 3DS and, by collection policy, Wii U require two physical screens even when an individual title has a workaround. Apply the same gate to dual-screen Game & Watch and dual-display arcade games at title level. Single-screen Game & Watch titles remain candidates. Virtual Boy needs a stereoscopic assessment. Two eye views serve a different purpose from two independent playfields.
+3. Confirm a viable runtime on the installed OS, CPU architecture and firmware. Check essential inputs, BIOS and other dependencies. A listed launch route with unknown performance stays a candidate. A failed hard gate always overrides any score.
+4. Rank eligible destinations by corrected geometry, usable image size, controls, consistent emulation, integer scaling and collection specialization. Form factor and ergonomic preference can break ties. Keep component explanations visible. Fixed score weights await comparison against actual play.
+5. Choose at most one primary for a title and configuration. Allow multiple secondary homes, explicit per-title exceptions and an unassigned result. An override cannot bypass the two-screen rule. Never promote an untested suggestion to a deployable assignment.
+
+| State | Meaning for a future manifest |
+| --- | --- |
+| Primary | Preferred home. Include in the proposed default plan after resolving gates. |
+| Secondary | Useful overlap. Include only when overlap is enabled. |
+| Conditional | Name the condition, such as a per-game key map or attached peripheral. Require opt-in and satisfaction of that condition. |
+| Reserved | Hold for a suitable future environment. Generate no copy operation. |
+| Excluded | Ineligible on this target. Show the reason and omit it from deployment. |
+
+Unknown is an evidence state. It must stay distinguishable from a policy exclusion. A computer fallback can itself have unknown or inadequate hardware. A split-screen layout, screen swapping, picture-in-picture and a powerful single display all fail the independent-screen gate.
+
+## Practical inputs
+
+Record digital directions (including four-way restriction), action and shoulder counts, simultaneous chords, analog sticks and triggers, touch/stylus, keyboard, mouse and title-specific peripherals. Count comfortable actions during play. A theoretical mapping that requires releasing the movement control to reach a frequent action can fail the gate.
+
+- Ordinary joystick and fire inputs can qualify a microcomputer title for a handheld. A small number of stable bindings can cover start, function or menu keys.
+- Occasional virtual keyboard, mouse emulation or per-game modifier chords make the match conditional. Record the actual binding, frequency and test result. Touch is useful only if the runtime exposes a usable pointer.
+- Continuous typing, dense simultaneous commands or frequent switching to the virtual keyboard favor a computer. Other titles from the same system can still qualify for handhelds.
+- Distinguish console derivatives such as Amiga CD32 from general-purpose Amigas. Treat ports on different original systems as separate game releases with separate input profiles.
+- For arcade games record cabinet controls, players, rotation, screen count and board. Six face buttons help Street Fighter II. Pac-Man needs usable four-way movement. Trackball, rotary stick, spinner, twin-stick, light gun, pedals and steering require individual evaluation.
+
+## Scope
+
+Cover consoles, expansions, handhelds, dedicated games, mobile runtimes, fantasy consoles, microcomputers, arcade boards, interpreters and ports. Preserve obscure and newer platforms even when practical emulation is unknown. Prioritize computers with substantial gaming libraries for full display/input research. Keep preservation-oriented entries discoverable. Ownership of a title, a system's historical existence and its emulation status are separate facts.
