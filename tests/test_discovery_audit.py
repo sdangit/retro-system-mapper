@@ -34,7 +34,7 @@ class DiscoveryReviewTests(unittest.TestCase):
 
     def test_scope_ambiguity_constraints_and_machine_evidence(self):
         self.assertEqual(self.records["console/Nintendo NES / Famicom"]["assessment"]["entity"], "nintendo.nes")
-        self.assertEqual(self.records["esde/nds"]["assessment"]["test_destinations"], ["dual-screen"])
+        self.assertEqual(self.records["esde/nds"]["assessment"]["test_destinations"], ["rg-ds"])
         self.assertEqual(self.records["esde/nds"]["identity"]["status"], "related_only")
         self.assertEqual(self.records["batocera/xegs"]["identity"]["status"], "related_only")
         self.assertEqual(self.records["handheld/Atari Lynx"]["identity"]["canonical_ids"], ["atari.lynx"])

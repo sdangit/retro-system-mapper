@@ -30,7 +30,7 @@ SPLITS = {
 }
 # Owner-policy triage: these are places to test, never deployment assignments.
 PLANS = {
-    "console": ("try_device", ["rg477v", "pocket-nova"], "Compare the two 4:3 Android handhelds after establishing the controller layout, source presentation and a working emulator build."),
+    "console": ("try_device", [], "Compare current Android handhelds after establishing the controller layout, source presentation and a working emulator build."),
     "handheld": ("try_device", ["pocket-classic", "cube-xx"], "Measure the original panel, orientation, screen count and controls before choosing between the Pocket Classic and CubeXX."),
     "computer": ("try_computer", ["computer"], "Start with a keyboard-equipped computer. Test a handheld only after identifying a joystick-driven title and verifying its keyboard or pointer requirements."),
     "arcade": ("release_required", [], "Identify a cabinet release and check its rotation, monitor count, controls and emulator set. Board membership alone cannot choose a handheld."),
@@ -38,7 +38,7 @@ PLANS = {
     "virtual": ("try_computer", ["computer"], "Identify the cartridge or program format and a compatible runtime on the computer, then check for an owned-device runtime and suitable inputs."),
     "engine": ("build_required", [], "Identify the engine version and game-data format, then verify a local build and controls on the target OS."),
     "module": ("base_required", [], "Resolve the base machine and its media or peripheral interface before testing an emulator and assigning a device."),
-    "dual": ("reserve_dual_screen", ["dual-screen"], "Exclude all six single-screen handhelds. Resolve the software identity, then confirm touch and panel layout on a future dual-screen device."),
+    "dual": ("reserve_dual_screen", ["dual-screen"], "Resolve DS versus DSi mode and verify the emulator, touch routing and gameplay on an eligible two-screen device."),
     "recent": ("build_required", [], "Check a maintained emulator for this generation, its supported OS and an actual performance result before proposing a home."),
     "dedicated": ("release_required", [], "Identify the unit or title and record the number of physical displays, artwork and input layout before considering a handheld."),
     "collection": ("contents_required", [], "Inspect member software and resolve its actual platform before assigning any games."),
@@ -109,6 +109,7 @@ def read_machine_evidence():
 def build_audit():
     review = read_json("discovery-review.json")
     entities = {e["id"]: e for e in read_json("catalog.json")}
+    owned = [d for d in read_json("devices.json") if d["role"] == "owned"]
     origin_groups = {}
     discussion_keys = set()
     for category, name, origin in discussion_leads():
@@ -165,6 +166,12 @@ def build_audit():
             if not set(related) <= entities.keys():
                 raise ValueError(related)
             outcome, devices, check = PLANS[domain]
+            if domain == "dual":
+                eligible = [d["id"] for d in owned if (d["physical_screens"] or 0) >= 2]
+                if eligible:
+                    outcome, devices = "try_device", eligible
+            elif domain == "console":
+                devices = [d["id"] for d in owned if d["os"] == "Android" and d["controls"].get("sticks", 0) >= 2]
             identity = {"status": "related_only" if related else "discovery_lead", "canonical_ids": related}
             attempt = {"outcome": outcome, "test_destinations": devices, "next_check": check}
             if reason:

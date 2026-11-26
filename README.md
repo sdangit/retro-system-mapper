@@ -9,7 +9,7 @@ The Game Boy Advance is a useful first example. Its 240 × 160 LCD image fits th
 | File | Contents |
 | --- | --- |
 | [Canonical catalog](data/catalog.json) and [aliases](data/aliases.json) | 188 reviewed identities spanning hardware, engines, runtimes, sets, services and collections. A source key can resolve to several candidates. |
-| [Devices](data/devices.json) and [candidate assignments](data/assignment-candidates.json) | Six owned devices, three prospective hardware profiles, one computer fallback and provisional roles. |
+| [Devices](data/devices.json) and [candidate assignments](data/assignment-candidates.json) | Six active devices, two reference models, three prospective hardware profiles, one computer fallback and provisional roles. |
 | [Display modes](data/display-modes.json) | GBA, NTSC NES and low-resolution NTSC SNES examples with separate active image, PAR and intended display geometry. |
 | [Compatibility](data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |
 | [Source lock](data/sources.lock.json), [references](data/references.json) and [reviewed source relationships](data/source-links.json) | Source revisions, content digests, field evidence and typed links across projects. |
@@ -24,11 +24,11 @@ Run the build from the repository root, then open [dist/index.html](dist/index.h
 make build
 ```
 
-To add an owned handheld in the current version, add its profile to [data/devices.json](data/devices.json) with a unique ID, the owned role, its hardware and its installed software. Run `make build` and reload the overview. The new column includes screen checks and matching model evidence. A published run can suggest a conditional placement. Primary and overlap recommendations still depend on reviewed decisions. Changing a placement preference in the page takes effect immediately.
+Set a removed handheld’s role to `reference` to preserve its research while excluding it from placement. To add an owned handheld in the current version, add its profile to [data/devices.json](data/devices.json) with a unique ID, the owned role, its hardware and its installed software. Run `make build` and reload the overview. The new column includes screen checks and matching model evidence. A published run can suggest a conditional placement. Primary and overlap recommendations still depend on reviewed decisions. Changing a placement preference in the page takes effect immediately.
 
 The [mapping review](dist/review.html) covers every canonical entry and records the proposed destinations, conditions and upstream launcher evidence. The matrix includes systems, runtimes and engines. Collections, emulator sets and storefronts refer back to the member system in the review. The [discovery review](dist/discovery.html) also accounts for names from the project discussion and unresolved frontend records. Its test suggestions are preliminary. See the [discovery mapping notes](docs/discovery-mapping.md) for the underlying inventories and their overlap. The [staging key audit](docs/staging-mapping.md) accounts for all 16 unresolved source keys in the saved local inventory.
 
-The source-linked [hardware research](data/conditional-hardware-research.json) and [platform research](data/conditional-platform-research.json) cover every system that originally had a Conditional or Candidate placement. A gameplay report records the model, outcome, and software or title when known. A firmware or core listing carries less weight. [Reviewed decisions](data/assignment-decisions.json) cite the findings that earned each promotion. For example, both the RG477V and Pocket Nova have demonstrated NES and SNES gameplay and render the same modeled active picture. Either can be selected in strict mode. **To test** identifies weaker leads in the matrix and mapping review. When the reviewed device and its installed platform have a concrete launcher, the mapper can name a first trial. Remaining leads stay in the matrix.
+The source-linked [hardware research](data/conditional-hardware-research.json) and [platform research](data/conditional-platform-research.json) cover every system that originally had a Conditional or Candidate placement. A gameplay report records the model, outcome, and software or title when known. A firmware or core listing carries less weight. [Reviewed decisions](data/assignment-decisions.json) cite the findings that earned each promotion. For example, both the RG477V and Pocket Nova have demonstrated NES and SNES gameplay and render the same modeled active picture. Only the Nova is in the current test inventory, so it becomes primary. **To test** identifies weaker leads in the matrix and mapping review. When the reviewed device and its installed platform have a concrete launcher, the mapper can name a first trial. Remaining leads stay in the matrix.
 
 The build also produces `dist/mapping-review.json` and `dist/discovery-review.json`. Use the following commands to reproduce the assessment and verify its frontend evidence against the pinned source cache.
 
@@ -49,7 +49,7 @@ python3 -m tools.compare gba
 python3 -m tools.compare ds
 ```
 
-The GBA report shows the largest exact integer image on each full panel, the percentage of panel area it uses, and the upstream Android launcher choices. The DS report checks the independent-display requirement before considering scaling or emulator routes. Installed software and gameplay still need observation on each owned unit.
+The GBA report shows the largest exact integer image on each full panel, the percentage of panel area it uses, and the upstream Android launcher choices. The DS, DSi and 3DS reports fit the upper and lower source images to each physical panel independently. Installed software and gameplay still need observation on each owned unit.
 
 ## How to inspect or reproduce the data
 

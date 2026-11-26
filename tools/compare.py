@@ -1,21 +1,10 @@
 """Compare original systems and selected arcade games across the owner's handhelds using committed evidence."""
 from argparse import ArgumentParser
-from fractions import Fraction
 
 from .catalog import read_json
+from .display_geometry import integer_geometry, paired_fit
 from .policy import display_gate
 from .presentation import compare_arcade, compare_crt
-
-
-def integer_geometry(active_px, par, panel_px):
-    """Largest exact, aspect-correct pixel blocks on a square-pixel panel."""
-    width, height = active_px
-    panel_width, panel_height = panel_px
-    aspect = Fraction(*par)
-    block_width = width * aspect.numerator
-    block_height = height * aspect.denominator
-    scale = min(panel_width // block_width, panel_height // block_height)
-    return scale, scale * block_width, scale * block_height
 
 
 def integer_fit(active_px, par, panel_px):
@@ -33,6 +22,7 @@ def compare(entity_id):
         machines = read_json("imports/baseline.json")["mame-machines"]["machines"]
         return compare_arcade(entity_id.split(":", 1)[1], devices, machines)
     entity = next(row for row in read_json("catalog.json") if row["id"] == entity_id)
+    source_screens = read_json("display-observations.json")["systems"].get(entity_id, {}).get("screen_pixels")
     mode = next((m for m in read_json("display-modes.json") if m["entity"] == entity_id), None)
     if mode and "reference_height_lines" in mode:
         return compare_crt(entity, mode, devices)
@@ -54,6 +44,17 @@ def compare(entity_id):
         else:
             screens = f"Pass ({count} of {required})"
             fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and d["panel_px"] else "Unknown"
+            if source_screens:
+                fits = paired_fit(source_screens, d)
+                rows = []
+                for side in source_screens:
+                    measure = fits.get(side)
+                    if measure is None:
+                        rows.append(side.title() + " unknown")
+                        continue
+                    w, h = measure["aspect"]
+                    rows.append(f'{side.title()} {measure["scale"]}× integer · {w} × {h} aspect fit')
+                fit = "<br>".join(rows)
             # Only this specific upstream profile has been audited for the owned devices.
             if d["frontend"] == "ES-DE" and d["os"] == "Android":
                 candidates = [r for r in observations if r["frontend_profile"] == "esde-android"
@@ -75,7 +76,7 @@ def compare(entity_id):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    systems = {"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds", "nes": "nintendo.nes", "snes": "nintendo.snes"}
+    systems = {"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds", "dsi": "nintendo.dsi", "3ds": "nintendo.3ds", "nes": "nintendo.nes", "snes": "nintendo.snes"}
     for machine in read_json("imports/baseline.json")["mame-machines"]["machines"]:
         systems[machine["key"]] = "mame:" + machine["key"]
     parser.add_argument("system", choices=systems)

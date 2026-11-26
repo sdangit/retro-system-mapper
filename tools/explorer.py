@@ -107,7 +107,7 @@ def build_data():
                       folder_aliases=sorted(aliases[key]), screens=entity.get("required_physical_screens"),
                       per_title=entity.get("screen_rule") == "per-title", mode=available[0] if available else None,
                       screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
-                      frame_dar=row.get("frame_dar"), display_note=note, raster_example=observation_text(row),
+                      frame_dar=row.get("frame_dar"), screen_pixels=row.get("screen_pixels"), display_note=note, raster_example=observation_text(row),
                       driver_url=("https://github.com/mamedev/mame/blob/mame0289/src/mame/" + row["sample"]["driver"]
                                   if row.get("sample") else None),
                       evidence=list(dict.fromkeys(evidence)))
@@ -140,7 +140,17 @@ def comparison_row(device, result, names):
             scale = " (" + " × ".join(map(str, view["pixel_block"])) + " px per source pixel)"
         extent = "frame" if view.get("frame_only") or view.get("basis") == "output" else "active"
         measurements.append(f'<strong>{escape(label)}{scale}</strong> · {active} {extent}{frame}')
-    if measurements:
+    if "screen_fits" in result:
+        lines = []
+        for side in ("upper", "lower"):
+            fit = result["screen_fits"].get(side)
+            if not fit:
+                lines.append(side.title() + " panel dimensions unknown")
+                continue
+            integral = f'{fit["scale"]}× · {pixels(fit["integer"])}' if fit["scale"] else "no integer fit"
+            lines.append(f'{side.title()} · {pixels(fit["source"])} source · {pixels(fit["aspect"])} aspect fit · {integral}')
+        miniature, outcome = "", "<br>".join(lines)
+    elif measurements:
         view = next(iter(result["views"].values()))
         w, h = view["active"]
         miniature = (f'<span class="report-panel" aria-hidden="true" '
@@ -157,8 +167,12 @@ def comparison_row(device, result, names):
         outcome = {"excluded": "Excluded · too few physical screens",
                    "pass": "Screen count passes · display geometry unaudited"}.get(
                        result["gate"], "Screen count unknown · display geometry unaudited")
+    panel_label = pixels(panel) if panel else "Unknown"
+    if device.get("panels"):
+        panel_label = "<br>".join(side.title() + " · " + (pixels(p["px"]) if p.get("px") else "Unknown")
+                                  for side, p in device["panels"].items())
     return (f'<tr><th scope="row">{escape(device["name"])}</th>'
-            f'<td>{miniature}{pixels(panel) if panel else "Unknown"}</td><td>{outcome}</td></tr>')
+            f'<td>{miniature}{panel_label}</td><td>{outcome}</td></tr>')
 
 
 def comparison_report(data):

@@ -40,11 +40,11 @@ class HandheldEvidenceTests(unittest.TestCase):
         candidate_pairs = [(r["entity"], p["device"]) for r in original["records"] for p in r["proposals"]
                            if p["proposed_state"] == "unranked"]
         self.assertEqual(set(candidate_pairs), {(s, d) for s in ("nintendo.nes", "nintendo.snes")
-                                               for d in ("rg477v", "pocket-nova")})
+                                               for d in ("pocket-nova",)})
         rows = {r["entity"]: r for r in report["records"]}
         for system, device in candidate_pairs:
             proposal = next(p for p in rows[system]["proposals"] if p["device"] == device)
-            self.assertEqual(proposal["proposed_state"], "equivalent")
+            self.assertEqual(proposal["proposed_state"], "primary")
             self.assertTrue(proposal["review_sources"])
 
     def test_upgrade_requires_a_matching_success_with_compatible_os(self):

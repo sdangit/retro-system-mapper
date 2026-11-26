@@ -23,7 +23,8 @@
           "owned",
           "future",
           "possible",
-          "fallback"
+          "fallback",
+          "reference"
         ]
       },
       "os": {
@@ -56,20 +57,8 @@
         "minimum": 1
       },
       "panel_px": {
-        "anyOf": [
-          {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "$ref": "#/$defs/pixels",
+        "description": "Default panel for one-screen software. On a stacked device this is the upper panel."
       },
       "target_aspect": {
         "anyOf": [
@@ -130,6 +119,22 @@
           "type": "string",
           "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]*$"
         }
+      },
+      "panels": {
+        "type": "object",
+        "properties": {
+          "upper": {
+            "$ref": "#/$defs/panel"
+          },
+          "lower": {
+            "$ref": "#/$defs/panel"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "upper",
+          "lower"
+        ]
       }
     },
     "required": [
@@ -157,6 +162,42 @@
         "chip",
         "controls"
       ]
+    }
+  },
+  "$defs": {
+    "pixels": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "panel": {
+      "type": "object",
+      "properties": {
+        "px": {
+          "$ref": "#/$defs/pixels"
+        },
+        "touch": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "px"
+      ],
+      "additionalProperties": false
     }
   }
 }

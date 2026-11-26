@@ -1,5 +1,5 @@
 """Choose an initial destination using reviewed routes, then comparable picture geometry."""
-from .display_geometry import device_results
+from .display_geometry import device_results, paired_fit
 from .handheld_evidence import compatible_os
 
 
@@ -27,6 +27,21 @@ def display_shortlist(entity, modes, devices):
             comparisons.append(dict(mode=mode["mode"], coverage=coverage))
             for device, measures in coverage.items():
                 scores[device].extend(measures)
+
+    if entity.get("screen_pixels"):
+        fits = {d["id"]: paired_fit(entity["screen_pixels"], d) for d in devices}
+        for side in entity["screen_pixels"]:
+            if any(side not in fit for fit in fits.values()):
+                # A missing panel prevents comparing the complete two-screen experience.
+                return list(scores), []
+            coverage = {}
+            for key, panels in fits.items():
+                fit = panels[side]
+                w, h = fit["panel"]
+                coverage[key] = [round(100 * x * y / (w * h), 1)
+                                 for x, y in (fit["aspect"], fit["integer"] or [0, 0])]
+                scores[key].extend(coverage[key])
+            comparisons.append(dict(mode=side.title() + " LCD", coverage=coverage))
 
     def dominates(other, target):
         return other != target and all(x >= y for x, y in zip(other, target))
@@ -80,6 +95,15 @@ def choose_default(row, entity, modes, owned):
     first = leaders[0]  # Stable inventory order resolves a tie only when one destination is needed.
     proposal = by_device[first]
     state = proposal["proposed_state"]
+    if state == "equivalent" and comparisons and len(leaders) < len(eligible):
+        for device in eligible:
+            key = device["id"]
+            if by_device[key]["proposed_state"] != "equivalent":
+                continue
+            placement = "primary" if leaders == [key] else "equivalent" if key in leaders else "secondary"
+            by_device[key].update(reviewed_state="equivalent", proposed_state=placement)
+            row["owned_checks"][key]["decision"] = placement
+        state = proposal["proposed_state"]
     if state in ("primary", "equivalent"):
         reason = proposal.get("review_reason", proposal["rationale"])
     else:

@@ -43,3 +43,11 @@ A zero integer factor means the chosen mode cannot fit at native size. At 8:7 PA
 Select a source mode before comparing devices. For example, 1280 × 720 and 1920 × 1080 have the same 16:9 shape but different integer fits. A sampled output can be scaled by a whole number even if the game was rendered internally at a lower or changing resolution. The Explorer labels that calculation as output scaling.
 
 For a TV mode, fit the transmitted frame to the target panel first. A game can fill that frame, place a 4:3 picture inside a 16:9 frame with side bars, or place a widescreen picture inside a 4:3 frame with top and bottom bars. The picture selector illustrates these scenarios. It defaults to unknown. A game-specific finding must identify the render grid, intended picture aspect and in-signal crop before a game-pixel scale or a placement based on that crop can be inferred. Cropping bars in an emulator is a different presentation.
+
+## Independent LCDs
+
+DS and DSi have two 256 × 192 source pictures. In the standard 2D layout the 3DS uses a 400 × 240 upper picture and a 320 × 240 lower touch picture. Its stereoscopic upper panel allocates 400 columns to each eye. [Nintendo 3DS specifications](https://www.nintendo.co.jp/hardware/3dsseries/specs/index.html)
+
+The model maps upper to upper and lower to lower. It reports proportional fit and the largest exact integer scale independently for each picture. For single-screen software the upper panel is the default. The RG DS has a 640 × 480 panel in each position. DS gets a 2× integer fit or a 2.5× proportional fit on both. For 3DS, the upper picture fits at 640 × 384 with 48-pixel bars above and below, or at 1× integer. The lower picture fills its panel at 2× integer. [RG DS specifications](https://win.anbernic.com/product/637.html)
+
+When two eligible devices compete, compare all four coverage measures across the two panels. If one wins on top and the other wins below, retain both for the next tie-breaker. Missing panel dimensions leave that comparison unresolved. Each panel diagram illustrates pixel coverage within that panel. Physical diagonals and hinge gaps are outside this calculation. These calculations assume a borderless viewport. A working emulator, independent output routing and lower-screen touch remain separate requirements.

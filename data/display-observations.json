@@ -1369,7 +1369,17 @@
       "note": "Upper LCD: 800 × 240 physical columns, 400 × 240 per eye in 3D. Lower LCD: 320 × 240.",
       "evidence": [
         "3ds-pixels"
-      ]
+      ],
+      "screen_pixels": {
+        "upper": [
+          400,
+          240
+        ],
+        "lower": [
+          320,
+          240
+        ]
+      }
     },
     "nintendo.64dd": {
       "note": "The 64DD uses Nintendo 64 video hardware. One available framebuffer mode is 320 × 240. The game controls the VI output and borders.",
@@ -1385,13 +1395,33 @@
       "note": "Upper and lower LCDs each display 256 × 192 pixels.",
       "evidence": [
         "nintendo-ds-displays"
-      ]
+      ],
+      "screen_pixels": {
+        "upper": [
+          256,
+          192
+        ],
+        "lower": [
+          256,
+          192
+        ]
+      }
     },
     "nintendo.dsi": {
       "note": "Upper and lower LCDs each display 256 × 192 pixels.",
       "evidence": [
         "dsi-pixels"
-      ]
+      ],
+      "screen_pixels": {
+        "upper": [
+          256,
+          192
+        ],
+        "lower": [
+          256,
+          192
+        ]
+      }
     },
     "nintendo.fds": {
       "sample": {

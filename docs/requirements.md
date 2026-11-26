@@ -4,20 +4,20 @@ The master inventory is independent of this owner's collection. Evaluate a canon
 
 ## Owner's collection
 
-| Destination | Installed environment reported by owner | Role to investigate |
+| Destination | Environment for this collection | Role to investigate |
 | --- | --- | --- |
 | Anbernic RG SP, newer stickless model | Stock Linux | GBA and other digital-control games suited to a 3:2 clamshell. |
-| Anbernic RG477V | Android with ES-DE | 4:3 CRT-oriented libraries, touch or analog input where appropriate. |
+| AYN Odin 3 | Android assumed from retail hardware, frontend unknown | Widescreen systems with a viable emulator, starting with PSP. |
 | Retroid Pocket Classic, six face buttons | Android with ES-DE | Fighting layouts, digital games and original near-square handheld displays. |
 | Retroid Pocket Nova | Android with ES-DE | Horizontal 4:3 alternative, analog sticks and analog triggers. |
 | Anbernic RG CubeXX | Stock Linux | Square libraries and vertical arcade titles where the image and controls fit. |
-| BATLEXP G350 | Custom Linux, distribution unspecified | Digital classics and joystick-oriented microcomputer games once the installed environment is identified. |
+| Anbernic RG DS | Android assumed from retail hardware, frontend unknown | Two independent 640 × 480 panels with touch. Nintendo DS gameplay is demonstrated. |
 | Future two-screen handheld | Model and OS open | Reserve independent-screen experiences. Check screen sizes, positioning, touch and emulator output routing. |
 | Future 16:9 handheld | Model and OS open | Native widescreen experiences, including PSP candidates. |
 | Possible 16:10 handheld | Purchase and role open | Evaluate its incremental coverage with the gap analyzer. A 320 × 200 framebuffer alone gives no preference. |
 | Computer | Desktop or laptop, OS and peripherals open | Keyboard, pointer, specialized controllers and demanding games. Check a second physical display when required. |
 
-Stock Linux describes the installed firmware choice. Its frontend, folder conventions, supported emulators and cores require a per-image inventory. The G350's exact firmware and the build versions on all six devices remain open. Owner-reported frontend choices are independent of factory specifications.
+Stock Linux describes the installed firmware choice. Its frontend, folder conventions, supported emulators and cores require a per-image inventory. The G350 and RG477V are reference models outside the current test collection. Installed build versions remain open. Owner-reported frontend choices are independent of factory specifications.
 
 ## Eligibility and ranking
 

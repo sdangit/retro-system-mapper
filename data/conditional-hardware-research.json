@@ -400,6 +400,21 @@
       "title": "ArkOS emulator and supported platform guide",
       "url": "https://github.com/christianhaitian/arkos/wiki/ArkOS-Emulators-and-Ports-information",
       "accessed": "2026-11-25"
+    },
+    "rg-ds-test": {
+      "title": "TechXReviews hands-on RG DS test",
+      "url": "https://techxreviews.com/anbernic-rg-ds-review/",
+      "accessed": "2026-11-26"
+    },
+    "rg-ds-limits": {
+      "title": "Digitally Downloaded hands-on RG DS review",
+      "url": "https://www.digitallydownloaded.net/2026/01/gadget-review-anbernic-rg-ds.html",
+      "accessed": "2026-11-26"
+    },
+    "odin3-test": {
+      "title": "Joey’s Retro Handhelds Odin 3 emulator tests",
+      "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-3-review/",
+      "accessed": "2026-11-26"
     }
   },
   "records": [
@@ -839,6 +854,16 @@
           "result": "failed",
           "os": "Android 14",
           "game": "Star Wars Rogue Squadron III: Rebel Strike"
+        },
+        {
+          "device": "odin-3",
+          "source": "odin3-test",
+          "level": "observed_run",
+          "os": "Android",
+          "emulator": "Dolphin",
+          "game": "Pokémon Colosseum",
+          "result": "ran",
+          "note": "The reviewer resolved graphics issues in Pokémon Colosseum by using OpenGL. Confirm the renderer for other games."
         }
       ],
       "summary": "Hands-on evidence on Anbernic RG477V, Retroid Pocket Nova. Consult the individual tests for firmware, controls and title limits."
@@ -876,6 +901,16 @@
           "emulator": "Dolphin for Handheld",
           "build": "1.2.1",
           "os": "Android"
+        },
+        {
+          "device": "odin-3",
+          "source": "odin3-test",
+          "level": "observed_run",
+          "os": "Android",
+          "emulator": "Dolphin",
+          "game": "Super Paper Mario",
+          "result": "ran",
+          "note": "The reviewer resolved graphics issues with Dolphin settings. Verify the controller configuration and motion requirements for each title."
         }
       ],
       "summary": "Hands-on evidence on Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
@@ -1497,6 +1532,16 @@
           "result": "ran",
           "game": "Star Ocean 3; Grand Theft Auto III; Persona 3 FES",
           "os": "Android"
+        },
+        {
+          "device": "odin-3",
+          "source": "odin3-test",
+          "level": "observed_run",
+          "os": "Android",
+          "emulator": "NetherSX2",
+          "game": "The Getaway",
+          "result": "ran",
+          "note": "The opening of The Getaway ran well in NetherSX2 on the Odin 3. This is an additional PS2 home subject to title and control support."
         }
       ],
       "summary": "Hands-on evidence on Anbernic RG477V, Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
@@ -1571,9 +1616,18 @@
           "result": "ran",
           "game": "Street Fighter Alpha 3 Max",
           "os": "Android"
+        },
+        {
+          "device": "odin-3",
+          "source": "odin3-test",
+          "level": "observed_run",
+          "note": "The reviewer ran several PSP games with upscaling. The individual games and emulator version are unspecified.",
+          "os": "Android",
+          "result": "ran",
+          "emulator": "PPSSPP"
         }
       ],
-      "summary": "Hands-on evidence on Anbernic RG CubeXX, BATLEXP G350, Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+      "summary": "PSP gameplay is reported on the Nova and Odin 3. Compare their native-picture scaling and installed PPSSPP builds."
     },
     {
       "entity": "bandai.wonderswan",
@@ -2565,6 +2619,16 @@
           "note": "The reviewer reports graphical glitches in some Switch games. Titles, build and settings are unspecified.",
           "result": "limited",
           "os": "Android"
+        },
+        {
+          "device": "odin-3",
+          "source": "odin3-test",
+          "level": "observed_run",
+          "os": "Android",
+          "emulator": "Eden and Citron",
+          "game": "Captain Toad: Treasure Tracker",
+          "result": "limited",
+          "note": "Captain Toad ran in a battery test. The reviewer encountered graphics errors and crashes across other games and builds. Check each title and driver."
         }
       ],
       "summary": "Hands-on evidence on Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
@@ -3352,6 +3416,58 @@
         }
       ],
       "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "nintendo.ds",
+      "queries": [
+        "Anbernic RG DS nintendo.ds DraStic melonDS 3DS dual screen hands-on"
+      ],
+      "findings": [
+        {
+          "device": "rg-ds",
+          "source": "rg-ds-test",
+          "level": "observed_run",
+          "note": "The reviewer played Sonic Rush at full speed across the two panels. Check touch calibration and frame pacing on the installed build.",
+          "os": "Android",
+          "result": "ran",
+          "emulator": "DraStic",
+          "game": "Sonic Rush"
+        }
+      ],
+      "summary": "The reviewer played Sonic Rush at full speed across the two panels. Check touch calibration and frame pacing on the installed build."
+    },
+    {
+      "entity": "nintendo.dsi",
+      "queries": [
+        "Anbernic RG DS nintendo.dsi DraStic melonDS 3DS dual screen hands-on"
+      ],
+      "findings": [
+        {
+          "device": "rg-ds",
+          "source": "rg-ds-limits",
+          "level": "port_or_listing",
+          "note": "The review found melonDS slow and DraStic lacks DSi mode. A successful DSi-exclusive or DSiWare run is still needed.",
+          "os": "Android",
+          "emulator": "melonDS"
+        }
+      ],
+      "summary": "The review found melonDS slow and DraStic lacks DSi mode. A successful DSi-exclusive or DSiWare run is still needed."
+    },
+    {
+      "entity": "nintendo.3ds",
+      "queries": [
+        "Anbernic RG DS nintendo.3ds DraStic melonDS 3DS dual screen hands-on"
+      ],
+      "findings": [
+        {
+          "device": "rg-ds",
+          "source": "rg-ds-limits",
+          "level": "port_or_listing",
+          "note": "The reviewer considers 3DS beyond the device. A two-panel 2D layout is geometrically possible. No playable test with an identified title and emulator build was established.",
+          "os": "Android"
+        }
+      ],
+      "summary": "The reviewer considers 3DS beyond the device. A two-panel 2D layout is geometrically possible. No playable test with an identified title and emulator build was established."
     }
   ]
 }

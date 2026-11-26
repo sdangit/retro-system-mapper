@@ -88,7 +88,8 @@ class CatalogTests(unittest.TestCase):
         required = {s["id"] for s in read_json("catalog.json") if s.get("required_physical_screens") == 2}
         self.assertEqual(required, {"nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"})
         for device in owned:
-            self.assertEqual(display_gate(2, device["physical_screens"], title_screens=1), "excluded")
+            self.assertEqual(display_gate(2, device["physical_screens"], title_screens=1),
+                             "pass" if device["physical_screens"] >= 2 else "excluded")
         self.assertEqual(display_gate(2, 2), "pass")
         self.assertEqual(display_gate(2, None), "unknown")
         self.assertEqual(display_gate(1, 1, per_title=True), "unknown")
@@ -132,9 +133,9 @@ class CatalogTests(unittest.TestCase):
         gba = compare("nintendo.game-boy-advance")
         self.assertIn("3× · 720 × 480 · 100.0%", gba)
         self.assertIn("2× · 480 × 320 · 50.0%", gba)
-        self.assertEqual(gba.count("Android ES-DE (13 listed)"), 3)
-        self.assertEqual(gba.count("Linux, unaudited"), 3)
-        self.assertEqual(compare("nintendo.ds").count("Excluded (1 of 2) | — | —"), 6)
+        self.assertEqual(gba.count("Android ES-DE (13 listed)"), 2)
+        self.assertEqual(gba.count("Linux, unaudited"), 2)
+        self.assertEqual(compare("nintendo.ds").count("Excluded (1 of 2) | — | —"), 5)
 
     def test_small_panel(self):
         self.assertEqual(integer_fit([240, 160], [1, 1], [160, 144]), "No integer fit")

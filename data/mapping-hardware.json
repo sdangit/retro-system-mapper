@@ -270,35 +270,56 @@
   },
   {
     "entity": "nintendo.ds",
-    "assessment": "The collection requires independent physical screens for DS. Every owned handheld has one. Retain the future dual-screen reservation and check touch routing when a device is chosen.",
+    "assessment": "DraStic has an observed dual-screen DS run on the original RG DS.",
     "evidence": [
       "esde-linux#nds",
       "nintendo-ds-displays",
       "esde-android#nds",
-      "owner"
+      "owner",
+      "anbernic-rg-ds"
     ],
-    "proposals": []
+    "proposals": [
+      {
+        "device": "rg-ds",
+        "proposed_state": "conditional",
+        "rationale": "DraStic has an observed dual-screen DS run on the original RG DS."
+      }
+    ]
   },
   {
     "entity": "nintendo.dsi",
-    "assessment": "DSi requires independent screens. The shared nds folder key cannot establish that a launcher runs in DSi mode. Validate mode, firmware and touch on the reserved dual-screen device.",
+    "assessment": "DSi mode needs suitable firmware and a capable emulator. The RG DS panel geometry fits, but the reviewed stock software has runtime limitations.",
     "evidence": [
       "nintendo-dsi-manual",
       "esde-android#nds",
-      "owner"
+      "owner",
+      "anbernic-rg-ds"
     ],
-    "proposals": []
+    "proposals": [
+      {
+        "device": "rg-ds",
+        "proposed_state": "conditional",
+        "rationale": "DSi mode needs suitable firmware and a capable emulator. The RG DS panel geometry fits, but the reviewed stock software has runtime limitations."
+      }
+    ]
   },
   {
     "entity": "nintendo.3ds",
-    "assessment": "The independent-screen gate excludes all six owned devices. The future dual-screen target still needs a suitable native build, tested touch routing and per-title performance.",
+    "assessment": "The RG DS can display a 2D view on its upper panel and touch on its lower panel. Playable 3DS performance on this model remains unestablished.",
     "evidence": [
       "esde-linux#n3ds",
       "nintendo-3ds-displays",
       "esde-android#n3ds",
-      "owner"
+      "owner",
+      "anbernic-rg-ds"
     ],
-    "proposals": []
+    "proposals": [
+      {
+        "device": "rg-ds",
+        "proposed_state": "conditional",
+        "rationale": "The RG DS can display a 2D view on its upper panel and touch on its lower panel. Playable 3DS performance on this model remains unestablished."
+      }
+    ]
   },
   {
     "entity": "nintendo.game-and-watch",
@@ -579,7 +600,7 @@
   },
   {
     "entity": "sony.psp",
-    "assessment": "The uncropped 480 × 272 image fits a 1280 × 960 panel at 2× integer scale with bars. Keep the existing widescreen reservation. ES-DE lists PPSSPP for Android.",
+    "assessment": "The uncropped PSP source is 480 × 272. PPSSPP has been tested on both Nova and Odin 3.",
     "evidence": [
       "esde-linux#psp",
       "sony-psp-display",
@@ -587,13 +608,19 @@
       "esde-android#psp",
       "retroid-nova",
       "retroid-nova-panel",
-      "owner"
+      "owner",
+      "ayn-odin-3"
     ],
     "proposals": [
       {
         "device": "pocket-nova",
         "proposed_state": "conditional",
         "rationale": "Try PPSSPP on the Nova for its analog stick and horizontal layout. Confirm frame pacing and whether the reduced image size is comfortable."
+      },
+      {
+        "device": "odin-3",
+        "proposed_state": "conditional",
+        "rationale": "The uncropped PSP source is 480 × 272. PPSSPP has been tested on both Nova and Odin 3."
       }
     ]
   },

@@ -39,10 +39,10 @@ class RecommendationTests(unittest.TestCase):
 
     def test_routes_and_hard_gates_outrank_panel_fit(self):
         for system, state, devices in (("microsoft.xbox", "computer_candidate", ["computer"]),
-                                       ("nintendo.ds", "reserved", ["dual-screen"]),
+                                       ("nintendo.ds", "primary", ["rg-ds"]),
                                        ("runtime.palm-os", "open", []),
                                        ("nintendo.game-and-watch", "open", []),
-                                       ("nintendo.snes", "equivalent", ["rg477v", "pocket-nova"]),
+                                       ("nintendo.snes", "primary", ["pocket-nova"]),
                                        ("sega.mega-drive", "primary", ["pocket-classic"])):
             default = self.rows[system]["default_destination"]
             self.assertEqual((default["state"], default["devices"]), (state, devices))
@@ -60,3 +60,26 @@ class RecommendationTests(unittest.TestCase):
         self.assertEqual(display_shortlist(entity, [wide], devices)[0], ["wide"])
         self.assertEqual(display_shortlist(entity, [wide, square], devices)[0], ["wide", "square"])
         self.assertEqual(display_shortlist(entity, [dict(wide, basis="output")], devices), (["wide", "square"], []))
+
+    def test_independent_target_panels_and_conflicting_screen_preferences(self):
+        from tools.display_geometry import paired_fit
+        def target(name, upper, lower):
+            return dict(id=name, physical_screens=2, panel_px=upper,
+                        panels={"upper": {"px": upper}, "lower": {"px": lower}})
+        equal = target("equal", [640, 480], [640, 480])
+        asymmetric = target("asymmetric", [1280, 720], [640, 480])
+        source = {"upper": [400, 240], "lower": [320, 240]}
+        entity = dict(required_physical_screens=2, screen_pixels=source)
+        self.assertEqual(paired_fit(source, equal)["upper"]["aspect"], [640, 384])
+        fits = paired_fit(source, asymmetric)
+        self.assertEqual(fits["upper"]["integer"], [1200, 720])
+        self.assertEqual(fits["upper"]["aspect"], [1200, 720])
+        self.assertEqual(fits["lower"]["integer"], [640, 480])
+        self.assertEqual(display_shortlist(entity, [], [equal, asymmetric])[0], ["asymmetric"])
+        tradeoff = target("tradeoff", [1280, 720], [640, 360])
+        self.assertEqual(display_shortlist(entity, [], [equal, tradeoff])[0], ["equal", "tradeoff"])
+        unknown = target("unknown", [1280, 720], None)
+        self.assertEqual(display_shortlist(entity, [], [unknown, equal]), (["unknown", "equal"], []))
+        ds = paired_fit({"upper": [256, 192], "lower": [256, 192]}, equal)
+        for side in ds.values():
+            self.assertEqual((side["aspect"], side["integer"], side["scale"]), ([640, 480], [512, 384], 2))

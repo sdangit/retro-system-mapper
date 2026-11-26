@@ -530,11 +530,8 @@
         "ordinal": 262,
         "tag": "ay-3-8500",
         "outcome": "console_trial",
-        "test_destinations": [
-          "rg477v",
-          "pocket-nova"
-        ],
-        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+        "test_destinations": [],
+        "next_check": "Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator."
       },
       {
         "ordinal": 263,
@@ -1185,11 +1182,8 @@
         "ordinal": 415,
         "tag": "myvision",
         "outcome": "console_trial",
-        "test_destinations": [
-          "rg477v",
-          "pocket-nova"
-        ],
-        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+        "test_destinations": [],
+        "next_check": "Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator."
       },
       {
         "ordinal": 416,
@@ -1597,11 +1591,8 @@
         "ordinal": 501,
         "tag": "studio-ii",
         "outcome": "console_trial",
-        "test_destinations": [
-          "rg477v",
-          "pocket-nova"
-        ],
-        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+        "test_destinations": [],
+        "next_check": "Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator."
       },
       {
         "ordinal": 502,
@@ -1678,11 +1669,8 @@
         "ordinal": 510,
         "tag": "super_vision_8000",
         "outcome": "console_trial",
-        "test_destinations": [
-          "rg477v",
-          "pocket-nova"
-        ],
-        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+        "test_destinations": [],
+        "next_check": "Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator."
       },
       {
         "ordinal": 511,
@@ -1736,11 +1724,8 @@
         "ordinal": 517,
         "tag": "supervision8000",
         "outcome": "console_trial",
-        "test_destinations": [
-          "rg477v",
-          "pocket-nova"
-        ],
-        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+        "test_destinations": [],
+        "next_check": "Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator."
       },
       {
         "ordinal": 518,
@@ -1911,11 +1896,8 @@
         "ordinal": 544,
         "tag": "vc4000",
         "outcome": "console_trial",
-        "test_destinations": [
-          "rg477v",
-          "pocket-nova"
-        ],
-        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+        "test_destinations": [],
+        "next_check": "Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator."
       },
       {
         "ordinal": 545,

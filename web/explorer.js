@@ -19,7 +19,16 @@ const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"").replace(
 const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, view:null, profile:null, sourceMode:0, contentAspect:""};
 const query = new URLSearchParams(location.search);
 if(db.systems.some(s=>s.id===query.get("system")))pick.system=query.get("system");
+function preferPairedDevice() {
+  const system = db.systems.find(s => s.id === pick.system);
+  if (system.screen_pixels && !system.results[pick.device]?.screen_fits) {
+    const candidate = db.devices.find(d => system.results[d.id]?.screen_fits);
+    if (candidate) pick.device = candidate.id;
+  }
+}
 if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device");
+else preferPairedDevice();
+pick.panelScaling = "aspect";
 const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
   computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
   runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
@@ -130,6 +139,7 @@ function renderFleet(s){
       info=pc(fillPct(fit,d))+" fit · "+(integer ? pc(fillPct(integer,d))+
         (integer.frame ? " whole scanlines" : " integer") : "no integer fit");
     }
+    if (r.screen_fits) info = Object.keys(r.screen_fits).length + " of 2 panel fits modeled";
     b.append(wrap,el("b",nameOf(d)),el("small",info));$("devices").append(b);
     if(oldFocus===d.id)b.focus({preventScroll:true});
   }
@@ -176,6 +186,51 @@ function renderEvidence(s,d){
     }else li.textContent=desc;
     $("sources").append(li);
   }
+}
+function renderPaired(fits, d) {
+  const preview = $("paired-preview");
+  preview.replaceChildren();
+  $("detail-list").replaceChildren();
+  $("views").replaceChildren();
+  const descriptions = [];
+  for (const [side, label] of [["upper", "Upper"], ["lower", "Lower"]]) {
+    const fit = fits[side];
+    if (!fit) {
+      fact(label + " panel", "Dimensions unknown");
+      preview.append(el("span", label + " panel unknown"));
+      continue;
+    }
+    const image = fit[pick.panelScaling];
+    const frame = el("span");
+    frame.className = "paired-frame";
+    frame.style.aspectRatio = fit.panel.join("/");
+    const active = el("span", label);
+    active.className = "paired-active";
+    position(active, image, fit.panel);
+    frame.append(active);
+    preview.append(frame);
+    const bounds = image ? px(image) + " px" : "No integer fit";
+    descriptions.push(label + " " + bounds);
+    fact(label + " source → panel", px(fit.source) + " → " + px(fit.panel) + " px");
+    fact(label + " aspect fit", px(fit.aspect) + " px");
+    fact(label + " integer fit", fit.scale ? fit.scale + "× · " + px(fit.integer) + " px" : "No integer fit");
+  }
+  for (const [key, label] of [["aspect", "Aspect fit"], ["integer", "Integer scale"]]) {
+    const button = actionButton(label, pick.panelScaling === key, () => {
+      pick.panelScaling = key;
+      render();
+      $("views").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+    $("views").append(button);
+  }
+  $("metric-a").textContent = fits.upper ? (fits.upper[pick.panelScaling] ? px(fits.upper[pick.panelScaling]) : "No fit") : "Unknown";
+  $("metric-b").textContent = fits.lower ? (fits.lower[pick.panelScaling] ? px(fits.lower[pick.panelScaling]) : "No fit") : "Unknown";
+  $("metric-a-label").textContent = "Upper picture · px";
+  $("metric-b-label").textContent = "Lower picture · px";
+  $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
+  $("diagram-caption").textContent = "Upper and lower pictures in their physical panels";
+  $("panel-aspect").textContent = "";
+  $("result-note").textContent = "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
 }
 function render(){
   const base=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
@@ -275,6 +330,9 @@ function render(){
     !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
     (pick.view==="Integer scale"?"Whole source pixels, centered with no crop.":"Proportional scaling fills the largest available rectangle.");
+  $("panel").hidden = !!r.screen_fits;
+  $("paired-preview").hidden = !r.screen_fits;
+  if (r.screen_fits) renderPaired(r.screen_fits, d);
   renderFleet(s);renderEvidence(s,d);
 }
 render();
@@ -388,6 +446,7 @@ function setupSystemPicker() {
   function choose(id) {
     if (id !== pick.system) {
       pick.system = id;
+      preferPairedDevice();
       pick.sourceMode = 0;
       pick.contentAspect = "";
       pick.view = null;

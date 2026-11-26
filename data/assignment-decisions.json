@@ -316,10 +316,82 @@
   {
     "entity": "sony.psp",
     "device": "pocket-nova",
-    "proposed_state": "primary",
-    "rationale": "The Nova is the current handheld choice for PSP. Gameplay is demonstrated on this model, with letterboxing on its 4:3 panel. Revisit placement when a 16:9 handheld joins the collection.",
+    "proposed_state": "equivalent",
+    "rationale": "PSP gameplay is documented on the Nova. Compare the active PSP picture across reviewed handhelds.",
     "sources": [
       "hardware/nova-eta"
+    ]
+  },
+  {
+    "entity": "sony.psp",
+    "device": "odin-3",
+    "proposed_state": "equivalent",
+    "rationale": "PPSSPP was tested on this model. Its widescreen panel fits the native PSP image at 3× integer or nearly edge-to-edge proportional scaling.",
+    "sources": [
+      "hardware/odin3-test"
+    ]
+  },
+  {
+    "entity": "nintendo.ds",
+    "device": "rg-ds",
+    "proposed_state": "primary",
+    "rationale": "Sonic Rush ran in DraStic across both screens. The lower touch panel matches the original layout.",
+    "sources": [
+      "hardware/rg-ds-test"
+    ]
+  },
+  {
+    "entity": "nintendo.dsi",
+    "device": "rg-ds",
+    "proposed_state": "test_lead",
+    "rationale": "DS games in DraStic do not demonstrate DSi mode. The available melonDS test reported poor speed.",
+    "sources": [
+      "hardware/rg-ds-limits"
+    ]
+  },
+  {
+    "entity": "nintendo.3ds",
+    "device": "rg-ds",
+    "proposed_state": "test_lead",
+    "rationale": "Two panels allow a 2D layout. The available review identifies a performance limit and no verified playable 3DS configuration.",
+    "sources": [
+      "hardware/rg-ds-limits"
+    ]
+  },
+  {
+    "entity": "sony.ps2",
+    "device": "odin-3",
+    "proposed_state": "secondary",
+    "rationale": "The opening of The Getaway ran well in NetherSX2 on the Odin 3. This is an additional PS2 home subject to title and control support.",
+    "sources": [
+      "hardware/odin3-test"
+    ]
+  },
+  {
+    "entity": "nintendo.gamecube",
+    "device": "odin-3",
+    "proposed_state": "secondary",
+    "rationale": "The reviewer resolved graphics issues in Pokémon Colosseum by using OpenGL. Confirm the renderer for other games.",
+    "sources": [
+      "hardware/odin3-test"
+    ]
+  },
+  {
+    "entity": "nintendo.wii",
+    "device": "odin-3",
+    "proposed_state": "conditional",
+    "rationale": "The reviewer resolved graphics issues with Dolphin settings. Verify the controller configuration and motion requirements for each title.",
+    "sources": [
+      "hardware/odin3-test"
+    ]
+  },
+  {
+    "entity": "nintendo.switch",
+    "device": "odin-3",
+    "proposed_state": "conditional",
+    "rationale": "Captain Toad ran in a battery test. The reviewer encountered graphics errors and crashes across other games and builds. Check each title and driver.",
+    "sources": [
+      "hardware/odin3-test"
     ]
   }
 ]

@@ -21,7 +21,7 @@ class StagingTests(unittest.TestCase):
         self.assertEqual(crt_view(modes["nintendo.nes"], (720, 720))["frame"], (720, 540))
 
     def test_game_specific_arcade(self):
-        self.assertEqual(compare("mame:punchout").count("Excluded ("), 6)
+        self.assertEqual(compare("mame:punchout").count("Excluded ("), 5)
         self.assertIn("90° rotation", compare("mame:pacman"))
         self.assertIn("6 face buttons for 6 actions", compare("mame:sf2"))
 

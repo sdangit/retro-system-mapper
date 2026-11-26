@@ -52,21 +52,21 @@ class ExplorerTests(unittest.TestCase):
                 self.assertEqual(result, {"gate": "unknown", "views": {}})
         gba = self.systems["nintendo.game-boy-advance"]["results"]
         self.assertEqual(gba["rg-sp"]["views"]["Integer scale"]["active"], [720, 480])
-        self.assertEqual(gba["g350"]["views"]["Integer scale"]["active"], [480, 320])
-        self.assertEqual(gba["g350"]["views"]["Aspect fit"]["active"], [640, 427])
-        snes = self.systems["nintendo.snes"]["results"]["rg477v"]["views"]
+        self.assertEqual(gba["rg-ds"]["views"]["Integer scale"]["active"], [480, 320])
+        self.assertEqual(gba["rg-ds"]["views"]["Aspect fit"]["active"], [640, 427])
+        snes = self.systems["nintendo.snes"]["results"]["pocket-nova"]["views"]
         self.assertEqual(snes["Reference fit"]["frame"], (1280, 960))
         self.assertEqual(snes["Reference fit"]["active"], (1170, 896))
         results = self.systems["nintendo.snes"]["results"]
-        self.assertEqual(results["pocket-nova"]["views"], snes)
-        self.assertEqual(results["rg477v"]["same_geometry_as"], ["pocket-nova"])
-        self.assertEqual(results["pocket-nova"]["same_geometry_as"], ["rg477v"])
+        self.assertEqual(results["pocket-nova"]["same_geometry_as"], [])
         self.assertEqual({a["device"] for a in self.snapshot["assignments"]
-                          if a["entity"] == "nintendo.snes" and a["proposed_state"] == "equivalent"},
-                         {"rg477v", "pocket-nova"})
+                          if a["entity"] == "nintendo.snes" and a["proposed_state"] == "primary"}, {"pocket-nova"})
         for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
-            for r in self.systems[key]["results"].values():
-                self.assertEqual(r, {"gate": "excluded", "views": {}})
+            for device, r in self.systems[key]["results"].items():
+                if device == "rg-ds":
+                    self.assertEqual(r["gate"], "pass")
+                else:
+                    self.assertEqual(r, {"gate": "excluded", "views": {}})
         self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
 
     def test_picker_indexes_names_and_reviewed_folder_aliases(self):
@@ -82,25 +82,25 @@ class ExplorerTests(unittest.TestCase):
 
     def test_expanded_system_display_modes(self):
         for key in ("nintendo.game-boy", "nintendo.game-boy-color"):
-            views = self.systems[key]["results"]["rg477v"]["views"]
+            views = self.systems[key]["results"]["pocket-nova"]["views"]
             self.assertEqual(views["Integer scale"]["active"], [960, 864])
         pico = self.systems["fantasy.pico-8"]["results"]["cube-xx"]["views"]
         self.assertEqual(pico["Aspect fit"]["active"], [720, 720])
         self.assertEqual(pico["Integer scale"]["active"], [640, 640])
-        psp = self.systems["sony.psp"]["results"]["rg477v"]["views"]
+        psp = self.systems["sony.psp"]["results"]["pocket-nova"]["views"]
         self.assertEqual(psp["Integer scale"]["active"], [960, 544])
-        genesis = self.systems["sega.mega-drive"]["results"]["rg477v"]["views"]["Reference fit"]
+        genesis = self.systems["sega.mega-drive"]["results"]["pocket-nova"]["views"]["Reference fit"]
         self.assertEqual(genesis, dict(active=(1170, 896), frame=(1280, 960)))
         gg = self.systems["sega.game-gear"]
         self.assertEqual(gg["mode"]["par"], [6, 5])
-        self.assertEqual(gg["results"]["g350"]["views"], {"Aspect fit": {"active": [640, 480]}})
+        self.assertEqual(gg["results"]["rg-ds"]["views"], {"Aspect fit": {"active": [640, 480]}})
         for key in ("snk.pocket", "snk.pocket-color"):
             system = self.systems[key]
             self.assertEqual(system["mode"]["raster_px"], [160, 152])
             self.assertEqual(system["results"]["cube-xx"]["views"]["Integer scale"]["active"], [640, 608])
         c64 = self.systems["commodore.c64"]
         self.assertIsNone(c64["mode"])
-        self.assertTrue(c64["results"]["rg477v"]["views"]["Monitor fit"]["frame_only"])
+        self.assertTrue(c64["results"]["pocket-nova"]["views"]["Monitor fit"]["frame_only"])
         self.assertIn("403 × 284", c64["raster_example"])
 
     def test_regions_and_scan_modes_do_not_imply_game_pixel_dimensions(self):
@@ -108,13 +108,13 @@ class ExplorerTests(unittest.TestCase):
         variants = {v["mode"]["mode"]: v for v in [xbox, *xbox["alternate_modes"]]}
         pal = variants["PAL · 576i · 4:3"]
         self.assertEqual(pal["mode"]["rate_class_hz"], 50)
-        self.assertEqual(pal["results"]["rg477v"]["views"], {"Output frame": {"active": [1280, 960], "frame_only": True, "basis": "output"}})
+        self.assertEqual(pal["results"]["pocket-nova"]["views"], {"Output frame": {"active": [1280, 960], "frame_only": True, "basis": "output"}})
         for label in ("NTSC · 720p · 16:9", "NTSC · 1080i · 16:9"):
-            views = variants[label]["results"]["rg477v"]["views"]
+            views = variants[label]["results"]["pocket-nova"]["views"]
             self.assertEqual(views["Aspect fit"]["active"], [1280, 720])
             self.assertEqual("Integer scale" in views, label.startswith("NTSC · 720p"))
             self.assertEqual(views["Aspect fit"]["basis"], "output")
-        self.assertNotIn("basis", self.systems["snk.pocket"]["results"]["rg477v"]["views"]["Aspect fit"])
+        self.assertNotIn("basis", self.systems["snk.pocket"]["results"]["pocket-nova"]["views"]["Aspect fit"])
         self.assertEqual(self.systems["bandai.wonderswan"]["alternate_modes"][0]["mode"]["raster_px"], [144, 224])
         self.assertIn("256 × 192", self.systems["nintendo.ds"]["display_note"])
 
@@ -181,6 +181,9 @@ class ExplorerTests(unittest.TestCase):
                 content = "".join(row.findall("td")[1].itertext())
                 if result["gate"] == "excluded":
                     self.assertIn("Excluded", content)
+                elif result.get("screen_fits"):
+                    for fit in result["screen_fits"].values():
+                        self.assertIn(" × ".join(map(str, fit["aspect"])) + " px aspect fit", content)
                 elif not result["views"]:
                     self.assertIn("unaudited", content)
                 for label, view in result["views"].items():

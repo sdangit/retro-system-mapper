@@ -28,6 +28,8 @@ def mapping_review(*, apply_research=True):
             raise ValueError(f"Unknown assignment entity {record['entity']}")
         seeds[record["entity"]].append(record)
 
+    reference = {key for key, d in devices.items() if d["role"] == "reference"}
+    removed_leaders = set()
     results = []
     for entity in catalog:
         key = entity["id"]
@@ -44,6 +46,9 @@ def mapping_review(*, apply_research=True):
                 raise ValueError(f"Invalid or duplicate proposal: {key}, {target}, {state}")
             by_device[target] = state
 
+        if any(by_device.get(key) in {"primary", "equivalent"} for key in reference):
+            removed_leaders.add(entity["id"])
+        proposals = [p for p in proposals if p["device"] not in reference]
         checks = {}
         for d in owned:
             gate = display_gate(entity.get("required_physical_screens"), d["physical_screens"],
@@ -65,12 +70,26 @@ def mapping_review(*, apply_research=True):
     decisions = {(d["entity"], d["device"]): d for d in choices}
     if len(decisions) != len(choices):
         raise ValueError("Duplicate evidence-based assignment decisions")
+    for (entity_id, device_id), choice in list(decisions.items()):
+        if device_id in reference:
+            if choice["proposed_state"] in {"primary", "equivalent"}:
+                removed_leaders.add(entity_id)
+            del decisions[entity_id, device_id]
     owned_by_id = {d["id"]: d for d in owned}
     for row in results:
         recommendation_review(row, owned_by_id, decisions)
         proposals = row["proposals"]
         if sum(p["proposed_state"] == "primary" for p in proposals) > 1:
             raise ValueError(f"Multiple primary placements for {row['entity']}")
+        current = [p for p in proposals if p["device"] in owned_by_id]
+        peers = [p for p in current if p["proposed_state"] == "equivalent"]
+        if not peers and row["entity"] in removed_leaders and not any(p["proposed_state"] == "primary" for p in current):
+            peers = [p for p in current if p["proposed_state"] == "secondary"]
+        for p in peers:
+            state = "primary" if len(peers) == 1 else "equivalent"
+            if p["proposed_state"] != state:
+                p.update(proposed_state=state, review_reason="This is a remaining reviewed placement in the current inventory. " + p.get("review_reason", p["rationale"]))
+                row["owned_checks"][p["device"]]["decision"] = state
         handheld_roles = Counter(c["decision"] for c in row["owned_checks"].values())
         if handheld_roles["secondary"] and not (handheld_roles["primary"] or handheld_roles["equivalent"] >= 2):
             raise ValueError(f"Handheld overlap needs a primary or a pair of equal fits for {row['entity']}")
@@ -90,8 +109,10 @@ def mapping_review(*, apply_research=True):
         modes = defaultdict(list)
         for mode in read_json("display-modes.json"):
             modes[mode["entity"]].append(mode)
+        observations = read_json("display-observations.json")["systems"]
         for row, entity in zip(results, catalog):
-            choose_default(row, entity, modes[entity["id"]], owned_by_id)
+            geometry = dict(entity, screen_pixels=observations.get(entity["id"], {}).get("screen_pixels"))
+            choose_default(row, geometry, modes[entity["id"]], owned_by_id)
     if decisions:
         raise ValueError(f"Assignment reviews without a matching proposal: {sorted(decisions)}")
     report["outcomes"] = dict(Counter(row["outcome"] for row in results))

@@ -1,17 +1,19 @@
 # Research ledger
 
-Research snapshot dated November 25, 2026. The owner establishes which devices and frontends are installed. Manufacturer pages establish advertised model specifications. Source configuration establishes what a project declares at a specific revision. Gameplay on the owner's hardware requires separate evidence.
+Research snapshot updated November 26, 2026. The owner establishes which devices and frontends are installed. Manufacturer pages establish advertised model specifications. Source configuration establishes what a project declares at a specific revision. Gameplay on the owner's hardware requires separate evidence.
 
 ## Hardware audit
 
 | Device | Confirmed model facts | Outstanding |
 | --- | --- | --- |
 | Newer RG SP | Anbernic explicitly calls this model RG SP. Stickless H700 clamshell, 720 × 480. Use its own product page. | Stock firmware version and built-in core/settings. [Anbernic](https://anbernic.com/products/rg-sp) |
-| RG477V | Dimensity 8300, 1280 × 960 multi-touch screen. | Installed OS/build and emulator versions. [Anbernic](https://anbernic.com/products/rg477v) |
+| RG477V (reference) | Dimensity 8300, 1280 × 960 multi-touch screen. | Installed OS/build and emulator versions. [Anbernic](https://anbernic.com/products/rg477v) |
 | Pocket Classic | G1 Gen 2 and 1240 × 1080 AMOLED. The pixel ratio reduces to 31:27, close to 8:7. Owner identifies the six-button model. | Unit memory variant and installed builds. [Retroid](https://www.goretroid.com/products/retroid-pocket-classic) |
 | Pocket Nova | QCS8550, hall sticks, analog L2/R2. Retroid's gallery specifies 1280 × 960, 4:3 and 120 Hz. | Unit RAM configuration and actual emulator performance. [Retroid](https://www.goretroid.com/products/retroid-pocket-nova) · [Retroid display specification](https://cdn.shopify.com/s/files/1/0321/7516/1479/files/4_36c914da-b58f-426c-8054-52c25f129c5b.jpg?v=1782382557) |
 | RG CubeXX | Linux H700 model, 720 × 720. | Installed stock build and runtime availability. [Anbernic](https://anbernic.com/products/rg-cubexx) |
-| BATLEXP G350 | Batocera's G350 device tree identifies RK3326, two thumb-stick inputs, four face buttons and a 640 × 480 default panel mode. The owner reports custom Linux. | The installed distribution, build, frontend and exact panel revision are unknown. [Board source in lock](../data/sources.lock.json) · [Community panel and revision notes](https://handhelds.wiki/BATLEXP_G350_Overview) |
+| BATLEXP G350 (reference) | Batocera's G350 device tree identifies RK3326, two thumb-stick inputs, four face buttons and a 640 × 480 default panel mode. The owner reports custom Linux. | The installed distribution, build, frontend and exact panel revision are unknown. [Board source in lock](../data/sources.lock.json) · [Community panel and revision notes](https://handhelds.wiki/BATLEXP_G350_Overview) |
+| AYN Odin 3 | Retail listing specifies a 6-inch Full HD AMOLED, Qualcomm Dragonwing Q8 and Android 15. | Installed firmware, frontend and memory variant. [AYN](https://www.ayntec.com/products/ayn-odin-3) |
+| Anbernic RG DS | The original RG DS has two 4-inch 640 × 480 touchscreens and an RK3568. | Installed build, emulator versions and lower-screen touch calibration. [Anbernic](https://win.anbernic.com/product/637.html) |
 
 Capture OS build, active frontend, its version, actual ROM roots, package/core versions, renderer, input bindings and usable panel mode on each unit when available. A vendor's Android version is a shipping specification. It cannot establish the version currently running.
 
@@ -35,6 +37,6 @@ Each machine input has a revision, file path or generating command, date and SHA
 
 The earlier catalog is preserved as a [discovery backlog](discovery-backlog.md). Existence, identity, membership in a frontend list, emulator availability and enjoyable performance each need their own evidence. Regional names can share a canonical ID. Distinct software libraries, expansions and adapter environments may warrant separate records. The original Odyssey, electronic toys, unusual computers and modern consoles can remain research candidates without any viable handheld assignment.
 
-The specific Libretro core records confirm that several obscure leads exist. They do not verify their installed presence, BIOS completeness or performance on any of the six handhelds. In particular, the owner has three Android ES-DE devices, but listing a core in an Android configuration is weaker evidence than finding that core installed on one of them. Also check standalone projects and compatibility databases directly when a frontend omits a route.
+The specific Libretro core records confirm that several obscure leads exist. They do not verify their installed presence, BIOS completeness or performance on any of the six handhelds. In particular, the test inventory has two confirmed Android ES-DE devices, but listing a core in an Android configuration is weaker evidence than finding that core installed on one of them. Also check standalone projects and compatibility databases directly when a frontend omits a route.
 
 Keep disagreements with their original sources, scope and dates. Flag stale builds or contradictory values for review. An unresolved hardware revision, virtual keyboard burden or unknown folder alias is an actionable gap in the evidence. It should never silently become a positive recommendation.

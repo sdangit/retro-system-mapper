@@ -191,8 +191,8 @@ def mister_report(raw, catalog):
             row.update(outcome="computer_trial", test_destinations=["computer"],
                        next_check="Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial.")
         elif tag in CONSOLES:
-            row.update(outcome="console_trial", test_destinations=["rg477v","pocket-nova"],
-                       next_check="Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route.")
+            row.update(outcome="console_trial", test_destinations=[],
+                       next_check="Check the canonical mapping against the current inventory after identifying the original video, controls and a compatible Android emulator.")
         elif tag in PORTABLES | DEDICATED:
             row.update(outcome="display_and_controls_required",
                        next_check="Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld.")

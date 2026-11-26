@@ -442,5 +442,17 @@
     "url": "https://www.dosbox-staging.org/0.83/manual/graphics/adapters/",
     "description": "DOSBox Staging graphics adapter modes including VGA.",
     "accessed": "2026-11-26"
+  },
+  {
+    "id": "ayn-odin-3",
+    "description": "AYN Odin 3 retail specification. Six-inch Full HD display, Android 15 and Dragonwing Q8.",
+    "url": "https://www.ayntec.com/products/ayn-odin-3",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "anbernic-rg-ds",
+    "description": "Anbernic RG DS specifications. Both 4-inch touch panels are 640 × 480. RK3568 and Android 14.",
+    "url": "https://win.anbernic.com/product/637.html",
+    "accessed": "2026-11-26"
   }
 ]

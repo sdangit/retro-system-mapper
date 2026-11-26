@@ -74,3 +74,7 @@ body:has(#matrix:target) .view-links a:first-child{background:transparent;color:
 .outside ul{columns:3 14rem;padding-left:1.3rem}
 .outside li{break-inside:avoid}
 body:has(#group option:checked:not([value=""])) .outside .total{display:none}
+
+#paired-preview{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}
+.paired-frame{display:grid;place-items:center;max-width:90%;height:42%;background:#14201f;outline:1px solid #96a69b}
+.paired-active{display:grid;place-items:center;background:#8cbd9e;color:#14201f;font-size:.75rem;font-weight:600}

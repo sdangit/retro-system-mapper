@@ -26,29 +26,49 @@ class MappingTests(unittest.TestCase):
                 self.assertEqual(row["outcome"], "resolve_member_system")
                 self.assertFalse(row["proposals"])
 
-    def test_nes_has_equal_candidates_and_dual_screen_systems_are_reserved(self):
+    def test_recommendations_follow_the_active_collection(self):
         nes = self.rows["nintendo.nes"]
-        for device in ("rg477v", "pocket-nova"):
-            self.assertEqual(nes["owned_checks"][device], {"screen_gate": "pass", "decision": "equivalent"})
+        self.assertEqual(nes["owned_checks"]["pocket-nova"]["decision"], "primary")
         self.assertIn("Mesen", nes["esde_profiles"]["esde-android"]["nes"]["listed"])
+        for row in self.rows.values():
+            self.assertTrue({"rg477v", "g350"}.isdisjoint(p["device"] for p in row["proposals"]))
         for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
-            row = self.rows[key]
-            self.assertEqual(row["outcome"], "reserved")
-            self.assertTrue(all(c["decision"] == "excluded" for c in row["owned_checks"].values()))
+            checks = self.rows[key]["owned_checks"]
+            self.assertEqual(checks["rg-ds"]["screen_gate"], "pass")
+            self.assertTrue(all(v["decision"] == "excluded" for k, v in checks.items() if k != "rg-ds"))
+        self.assertEqual(self.rows["nintendo.ds"]["default_destination"]["first"], "rg-ds")
+        self.assertEqual(self.rows["engine.ags"]["outcome"], "computer_candidate")
+        for key in ("nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
+            self.assertEqual(self.rows[key]["outcome"], "reserved")
 
-    def test_ags_primary_and_orphan_overlap_guard(self):
-        self.assertEqual(self.rows["engine.ags"]["owned_checks"]["rg477v"]["decision"], "primary")
-
-        def orphaned_ags(name):
+    def test_restoring_previous_collection_recovers_reviewed_placements(self):
+        def previous_collection(name):
             data = read_json(name)
-            if name == "assignment-decisions.json":
-                for proposal in data:
-                    if proposal["entity"] == "engine.ags" and proposal["device"] == "rg477v":
-                        proposal["proposed_state"] = "secondary"
+            if name == "devices.json":
+                for device in data:
+                    if device["id"] in {"rg477v", "g350"}:
+                        device["role"] = "owned"
+                    elif device["id"] in {"rg-ds", "odin-3"}:
+                        device["role"] = "reference"
             return data
 
-        with patch("tools.mapping.read_json", side_effect=orphaned_ags):
-            with self.assertRaisesRegex(ValueError, "Handheld overlap.*engine[.]ags"):
+        with patch("tools.mapping.read_json", side_effect=previous_collection):
+            rows = {r["entity"]: r for r in mapping_review()["records"]}
+        self.assertEqual(rows["nintendo.ds"]["outcome"], "reserved")
+        self.assertEqual(rows["sony.psp"]["default_destination"]["first"], "pocket-nova")
+        self.assertEqual(rows["engine.ags"]["default_destination"]["first"], "rg477v")
+        self.assertEqual(rows["nintendo.nes"]["default_destination"]["devices"], ["rg477v", "pocket-nova"])
+
+    def test_orphan_overlap_guard(self):
+        def orphaned(name):
+            data = read_json(name)
+            if name == "assignment-decisions.json":
+                for p in data:
+                    if p["entity"] == "nintendo.ds" and p["device"] == "rg-ds":
+                        p["proposed_state"] = "secondary"
+            return data
+        with patch("tools.mapping.read_json", side_effect=orphaned):
+            with self.assertRaisesRegex(ValueError, "Handheld overlap.*nintendo[.]ds"):
                 mapping_review()
 
     def test_esde_route_index_tracks_only_unambiguous_system_keys(self):
