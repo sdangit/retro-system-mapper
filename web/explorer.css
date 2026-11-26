@@ -68,3 +68,9 @@ body:has(#matrix:target) .view-links a:first-child{background:transparent;color:
 #gate-icon.text-label {font-size:clamp(14px,5cqw,23px);text-align:center}
 #source-mode-field,#content-field {margin:.65rem 0;max-width:100%}
 #source-mode-field select,#content-field select {max-width:100%}
+
+.outside{margin-top:.7rem}
+.outside summary{cursor:pointer}
+.outside ul{columns:3 14rem;padding-left:1.3rem}
+.outside li{break-inside:avoid}
+body:has(#group option:checked:not([value=""])) .outside .total{display:none}

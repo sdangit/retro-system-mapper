@@ -16,8 +16,7 @@ const rows = Array.from(matrix.tBodies[0].rows, row => {
     if (!state || state === "reserved" || state === "excluded" || state === "test_lead") return [];
     return [{cell, index, id: devices[index].dataset.device, state, label: cell.textContent}];
   });
-  const primaries = candidates.filter(c => c.state === "primary");
-  const defaultChoice = candidates.length === 1 ? candidates[0] : primaries.length === 1 ? primaries[0] : null;
+  const defaultChoice = candidates.find(c => c.id === row.dataset.default);
   const system = row.dataset.system;
   if (!candidates.some(c => c.id === picks.get(system))) picks.delete(system);
   if (candidates.length > 1) {
@@ -37,38 +36,35 @@ const rows = Array.from(matrix.tBodies[0].rows, row => {
     label.append(select);
     choices.append(label);
   }
-  const pending = document.createElement("small");
-  pending.textContent = "Choose in preferences";
-  pending.hidden = true;
-  row.cells[0].append(pending);
-  return {system, candidates, defaultChoice, pending};
+  return {system, candidates, defaultChoice};
 });
 const nameColumns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
 const statusKeys = new Map(Array.from(document.querySelectorAll(".assignment-key li"), item => [item.dataset.key, item]));
 
+function chosenState(state) {
+  if (["primary", "secondary", "equivalent"].includes(state)) return "selected";
+  return state === "trial_option" ? "first_try" : state;
+}
+
 function draw() {
   const single = placement.value === "single";
   const selected = new Map();
-  let unresolved = 0;
   let hasSelection = false;
   choices.hidden = !single;
-  for (const {system, candidates, defaultChoice, pending} of rows) {
+  for (const {system, candidates, defaultChoice} of rows) {
     const chosen = picks.get(system) || defaultChoice?.id;
     selected.set(system, chosen);
-    pending.hidden = !(single && candidates.length > 1 && !chosen);
-    if (!pending.hidden) unresolved++;
     for (const c of candidates) {
       c.cell.textContent = !single ? c.label : c.id !== chosen ? "" :
-        (picks.has(system) && c.state !== "conditional" ? "Selected" : c.label);
+        (picks.has(system) ? document.getElementById("key-" + chosenState(c.state)).textContent : c.label);
     }
   }
-  document.getElementById("ties").textContent = unresolved ? " · " + unresolved + " awaiting a choice" : "";
   for (const column of nameColumns) {
     for (const item of column.querySelectorAll("li")) {
       item.hidden = single && selected.get(item.dataset.system) !== column.dataset.device;
-      const explicit = single && picks.get(item.dataset.system) === column.dataset.device && item.dataset.state !== "conditional";
-      const state = explicit ? "selected" : item.dataset.state;
-      hasSelection ||= explicit;
+      const explicit = single && picks.get(item.dataset.system) === column.dataset.device;
+      const state = explicit ? chosenState(item.dataset.state) : item.dataset.state;
+      hasSelection ||= state === "selected";
       const legend = statusKeys.get(state);
       const mark = item.querySelector(".assignment-mark");
       mark.textContent = legend.querySelector(".assignment-mark").textContent;

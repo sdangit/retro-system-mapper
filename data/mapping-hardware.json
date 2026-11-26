@@ -1703,6 +1703,7 @@
       {
         "device": "rg477v",
         "proposed_state": "conditional",
+        "trial_blocker": "Confirm CD support in the Android build. The handheld CD route documented in the research uses BigPEmu on SteamOS.",
         "rationale": "Test a supported disc on RG477V, including keypad actions, CD loading and game speed."
       }
     ]

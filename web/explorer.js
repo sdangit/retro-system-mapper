@@ -216,7 +216,7 @@ function render(){
   if (researchLink) researchLink.hash = s.id;
   $("device-name").textContent=d.name;$("device-os").textContent=d.os+(d.frontend?" · "+d.frontend:"");
   $("mode").textContent=s.name+(s.mode && variants.length === 1?" · "+s.mode.mode:"");
-  const candidateLabels={primary:"Primary",secondary:"Overlap",conditional:"Conditional",unranked:"Candidate · primary open",equivalent:"Equal fit",test_lead:"To test"};
+  const candidateLabels={primary:"Primary",secondary:"Overlap",conditional:"Conditional",unranked:"Candidate · primary open",equivalent:"Equal fit",test_lead:"To test",first_try:"Try first",trial_option:"Alternate trial"};
   $("status").textContent=gateLabels[r.gate];
   if(!excluded && candidateLabels[assignment?.proposed_state]){
     $("status").textContent=candidateLabels[assignment.proposed_state];

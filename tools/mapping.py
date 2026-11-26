@@ -4,6 +4,7 @@ import json
 
 from .catalog import read_json
 from .policy import display_gate
+from .recommendations import choose_default
 from .handheld_evidence import attach_evidence, recommendation_review
 
 REFERENCE_KINDS = {"collection", "emulator_set", "distribution"}
@@ -85,6 +86,12 @@ def mapping_review(*, apply_research=True):
         else:
             outcome = "open"
         row["outcome"] = outcome
+    if apply_research:
+        modes = defaultdict(list)
+        for mode in read_json("display-modes.json"):
+            modes[mode["entity"]].append(mode)
+        for row, entity in zip(results, catalog):
+            choose_default(row, entity, modes[entity["id"]], owned_by_id)
     if decisions:
         raise ValueError(f"Assignment reviews without a matching proposal: {sorted(decisions)}")
     report["outcomes"] = dict(Counter(row["outcome"] for row in results))

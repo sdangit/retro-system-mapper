@@ -25,7 +25,7 @@ Stock Linux describes the installed firmware choice. Its frontend, folder conven
 2. Check physical displays. DS, DSi, 3DS and, by collection policy, Wii U require two physical screens even when an individual title has a workaround. Apply the same gate to dual-screen Game & Watch and dual-display arcade games at title level. Single-screen Game & Watch titles remain candidates. Virtual Boy needs a stereoscopic assessment. Two eye views serve a different purpose from two independent playfields.
 3. Confirm a viable runtime on the installed OS, CPU architecture and firmware. Check essential inputs, BIOS and other dependencies. A generic launch route without model-level corroboration can be recorded as a test lead. A failed hard gate always overrides any score.
 4. Rank eligible destinations by corrected geometry, usable image size, controls, consistent emulation, integer scaling and collection specialization. Form factor and ergonomic preference can break ties. Keep component explanations visible. Fixed score weights await comparison against actual play.
-5. Choose at most one primary for an original system and configuration. Mark equally suitable, demonstrated devices as equal fits. Leave a strict assignment open until a system-relevant test or explicit owner preference distinguishes them. Record the reason with the assignment. Allow multiple secondary homes and title-specific exceptions. The two-screen gate still applies to overrides. Deployment requires validated gates.
+5. Choose at most one primary for an original system and configuration. Mark equally suitable, demonstrated devices as equal fits. In single-device view use inventory order for a remaining tie and allow an owner override. Record the reason with the assignment. Allow multiple secondary homes and title-specific exceptions. The two-screen gate still applies to overrides. Deployment requires validated gates.
 
 When the owner enters their handhelds, the planned setup flow should identify shared characteristics and offer a reusable tie-breaker. The owner can rank the devices directly without giving a reason, state a preference for a group of systems, or leave the choice open. A preference scoped to a system or group takes precedence over the general order among eligible devices. Show which preference decided the assignment and let the owner revise it once for all affected systems.
 
@@ -34,8 +34,9 @@ For example, an owner might favor the RG477V for older 4:3 systems and reserve t
 | State | Meaning for a future manifest |
 | --- | --- |
 | Primary | Preferred home. Include in the proposed default plan after resolving gates. |
-| Equal fit | Multiple devices have demonstrated this system and fit the evaluated criteria equally. In strict mode the owner chooses one. |
+| Equal fit | Multiple devices have demonstrated this system and fit the evaluated criteria equally. In strict mode the owner can override the automatic choice. |
 | Candidate | A proposed placement awaiting review. |
+| Try first / Alternate trial | A starting device for validation. The evidence, game conditions and any required checks remain visible in the review. |
 | To test | A lead to pursue, visible in the matrix and evidence view. It does not participate in single-device selection. |
 | Secondary | Additional home alongside a current primary or two equal-fit choices. A fallback or reservation alone does not establish a handheld overlap. Include only when overlap is enabled. |
 | Conditional | Name the condition, such as a per-game key map or attached peripheral. Require opt-in and satisfaction of that condition. |

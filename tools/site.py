@@ -12,8 +12,8 @@ from .review_page import OUTCOMES, discovery_page, review_page
 
 STATE_LABELS = {"primary": "Primary", "secondary": "Overlap", "conditional": "Conditional",
                 "unranked": "Candidate", "reserved": "Reserved", "excluded": "Excluded",
-                "selected": "Selected", "equivalent": "Equal fit", "test_lead": "To test"}
-MARKS = {"primary": "★", "secondary": "◎", "conditional": "△", "equivalent": "=", "unranked": "◇", "selected": "✓"}
+                "first_try": "Try first", "trial_option": "Alternate trial", "selected": "Selected", "equivalent": "Equal fit", "test_lead": "To test"}
+MARKS = {"primary": "★", "secondary": "◎", "conditional": "△", "equivalent": "=", "unranked": "?", "first_try": "▷", "trial_option": "◇", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_board": "Arcade boards"}
@@ -33,6 +33,7 @@ def overview(report=None):
     headers = "".join(f'<th scope="col" data-device="{escape(d["id"])}">{escape(d["name"])}</th>'
                       for d in devices)
     rows = []
+    other_destinations = {}
     groups = set()
     shown_states = set()
     for key in sorted(systems, key=lambda k: system_name(k).casefold()):
@@ -40,6 +41,7 @@ def overview(report=None):
         kind = reviews[key]["kind"]
         groups.add(kind)
         cell_data = f'data-system="{escape(key)}" data-kind="{escape(kind)}"'
+        default = reviews[key]["default_destination"]
         cells = []
         for device in columns:
             assignment = systems[key].get(device)
@@ -51,24 +53,29 @@ def overview(report=None):
                 continue
             state = assignment["proposed_state"]
             reason = assignment.get("review_reason", assignment["rationale"])
+            if state == "first_try":
+                reason = default["reason"] + " " + reason
             cells.append(f'<td data-state="{escape(state)}" title="{escape(reason)}">'
                          f'{STATE_LABELS[state]}</td>')
             if state not in MARKS:
                 continue
             shown_states.add(state)
             href = f'review.html#{escape(key)}'
-            if state != "conditional":
+            if state not in ("conditional", "first_try", "trial_option"):
                 query = urlencode({"device": device, "system": key})
                 href = f'display.html?{escape(query)}#system-{escape(key)}'
             columns[device].append(
                 f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
                 f'title="{STATE_LABELS[state]}">{MARKS[state]}</span>'
-                f'<a href="{href}" aria-describedby="key-{state}">{name}</a></li>')
+                f'<a href="{href}" aria-describedby="key-{state}" title="{escape(reason)}">{name}</a></li>')
         row_label = f'<a href="review.html#{escape(key)}">{name}</a>'
         outcome = reviews[key]["outcome"]
         if outcome != "owned_candidate":
+            other_destinations.setdefault(outcome, []).append(
+                f'<li {cell_data}><a href="review.html#{escape(key)}">{name}</a></li>')
             row_label += f'<small>{OUTCOMES[outcome]}</small>'
-        rows.append(f'<tr {cell_data}><th scope="row">{row_label}</th>{"".join(cells)}</tr>')
+        first = escape(default.get("first", ""))
+        rows.append(f'<tr {cell_data} data-default="{first}"><th scope="row">{row_label}</th>{"".join(cells)}</tr>')
 
     names = "".join(f'<td data-device="{escape(device)}"><ul>{"".join(items)}</ul></td>'
                     for device, items in columns.items())
@@ -83,14 +90,19 @@ def overview(report=None):
                       for group in sorted(groups))
     group_styles = "\n".join(
         f'body:has(#group option[value="{kind}"]:checked) :is(.table-views,#choices) [data-kind]:not([data-kind="{kind}"]){{display:none}}'
+        f'body:has(#group option[value="{kind}"]:checked) .outside:not(:has(li[data-kind="{kind}"])){{display:none}}'
         for kind in sorted(groups)
     )
+    other = "".join(f'<details class="outside"><summary>{OUTCOMES[outcome]} '
+                    f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
+                    for outcome, items in sorted(other_destinations.items()))
     return (page_template("overview.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
             .replace("/* GROUP_FILTERS */", group_styles)
             .replace("<!-- DEVICES -->", headers)
             .replace("<!-- NAMES -->", names)
+            .replace("<!-- OUTSIDE -->", other)
             .replace("<!-- ASSIGNMENT_KEY -->", "".join(legend))
             .replace("<!-- MATRIX -->", "".join(rows))
             .replace("<!-- GROUPS -->", options))

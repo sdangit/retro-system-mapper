@@ -67,9 +67,14 @@ def review_page(report):
         proposals = []
         for p in r["proposals"]:
             target = escape(devices[p["device"]])
-            labels = {"secondary": "Overlap", "unranked": "Candidate", "equivalent": "Equal fit", "test_lead": "To test"}
+            labels = {"secondary": "Overlap", "unranked": "Candidate", "equivalent": "Equal fit", "test_lead": "To test",
+                      "first_try": "Try first", "trial_option": "Alternate trial"}
             state = labels.get(p["proposed_state"], p["proposed_state"].capitalize())
             reason = p.get("review_reason", p["rationale"])
+            if p.get("reviewed_state") == "test_lead" and p["rationale"] != reason:
+                reason += " " + p["rationale"]
+            if p.get("trial_blocker"):
+                reason += " " + p["trial_blocker"]
             citations = []
             for ref in p.get("review_sources", []):
                 source = report["handheld_sources"][ref]
@@ -92,6 +97,21 @@ def review_page(report):
             profiles.append(f'<details><summary>{PROFILES[profile]}</summary><ul>{"".join(rows)}</ul></details>')
         section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
                    f'<p>{OUTCOMES[r["outcome"]]}</p>']
+        default = r.get("default_destination", {})
+        if default.get("first"):
+            name_first = escape(devices[default["first"]])
+            section.append(f'<p><strong>Automatic first choice · {name_first}</strong><br/>{escape(default["reason"])}</p>')
+        comparisons = default.get("display_comparison", [])
+        if comparisons:
+            fits = []
+            for mode in comparisons:
+                cells = ", ".join(f'{escape(devices[d])} {aspect:g}% / {whole:g}%'
+                                  for d, (aspect, whole) in mode["coverage"].items())
+                fits.append(f'<li>{escape(mode["mode"])} · {cells}</li>')
+            section.append('<details><summary>Picture fit used for placement</summary>'
+                           '<p>Each pair shows the percentage of the panel used by the active picture '
+                           'with proportional scaling and with whole pixels or whole scanlines.</p><ul>'
+                           + "".join(fits) + '</ul></details>')
         if proposals:
             section.append('<h3>Destination review</h3><ul>' + "".join(proposals) + '</ul>')
         if "handheld_research" in r:

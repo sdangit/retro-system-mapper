@@ -1013,6 +1013,7 @@
       {
         "device": "rg477v",
         "proposed_state": "conditional",
+        "trial_blocker": "Confirm a publicly obtainable Mu build and the target Palm model. The Android launcher label and its core command disagree.",
         "rationale": "Test the Mu core, stylus coordinates and device buttons on a compatible Palm application."
       }
     ]

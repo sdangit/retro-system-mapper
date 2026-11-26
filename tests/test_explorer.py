@@ -148,7 +148,7 @@ class ExplorerTests(unittest.TestCase):
                 legend = main.find(f'.//li[@data-key="{state}"]')
                 self.assertEqual(item.findtext("span"), legend.findtext("span"))
                 link = item.find("a").get("href")
-                if key in self.systems and state != "conditional":
+                if key in self.systems and state not in ("conditional", "first_try", "trial_option"):
                     self.assertIn("device=" + device + "&system=" + key, link)
                 else:
                     self.assertEqual(link, "review.html#" + key)
