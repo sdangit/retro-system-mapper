@@ -58,5 +58,11 @@
     "url": "https://cdn.shopify.com/s/files/1/0321/7516/1479/files/4_36c914da-b58f-426c-8054-52c25f129c5b.jpg?v=1782382557",
     "description": "Retroid product gallery, panel dimensions and control layout.",
     "accessed": "2026-11-25"
+  },
+  {
+    "id": "snesdev-ppu",
+    "url": "https://snes.nesdev.org/wiki/PPU_registers",
+    "description": "Low-resolution 256-pixel output and 224/239-line modes. See NESdev overscan for shared NTSC low-resolution pixel timing.",
+    "accessed": "2026-11-25"
   }
 ]

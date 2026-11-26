@@ -5,7 +5,8 @@
     "name": "Nintendo Entertainment System / Family Computer",
     "evidence": [
       "esde-linux#nes"
-    ]
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.fds",
@@ -22,7 +23,8 @@
     "name": "Super Nintendo / Super Famicom",
     "evidence": [
       "esde-linux#snes"
-    ]
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.satellaview",
@@ -508,6 +510,1022 @@
     "name": "Wenquxing electronic dictionaries",
     "evidence": [
       "core-wqxemu"
+    ]
+  },
+  {
+    "id": "platform.3do",
+    "kind": "console",
+    "name": "3DO Interactive Multiplayer",
+    "evidence": [
+      "esde-linux#3do"
+    ]
+  },
+  {
+    "id": "emerson.arcadia-2001",
+    "kind": "console",
+    "name": "Emerson Arcadia 2001",
+    "evidence": [
+      "esde-linux#arcadia"
+    ]
+  },
+  {
+    "id": "bally.astrocade",
+    "kind": "console",
+    "name": "Bally Astrocade",
+    "evidence": [
+      "esde-linux#astrocde"
+    ]
+  },
+  {
+    "id": "atari.2600",
+    "kind": "console",
+    "name": "Atari 2600",
+    "evidence": [
+      "esde-linux#atari2600"
+    ]
+  },
+  {
+    "id": "atari.5200",
+    "kind": "console",
+    "name": "Atari 5200",
+    "evidence": [
+      "esde-linux#atari5200"
+    ]
+  },
+  {
+    "id": "atari.7800",
+    "kind": "console",
+    "name": "Atari 7800 ProSystem",
+    "evidence": [
+      "esde-linux#atari7800"
+    ]
+  },
+  {
+    "id": "atari.jaguar",
+    "kind": "console",
+    "name": "Atari Jaguar",
+    "evidence": [
+      "esde-linux#atarijaguar"
+    ]
+  },
+  {
+    "id": "philips.cd-i",
+    "kind": "console",
+    "name": "Philips CD-i",
+    "evidence": [
+      "esde-linux#cdimono1"
+    ]
+  },
+  {
+    "id": "commodore.cdtv",
+    "kind": "console",
+    "name": "Commodore CDTV",
+    "evidence": [
+      "esde-linux#cdtv"
+    ]
+  },
+  {
+    "id": "fairchild.channel-f",
+    "kind": "console",
+    "name": "Fairchild Channel F",
+    "evidence": [
+      "esde-linux#channelf"
+    ]
+  },
+  {
+    "id": "coleco.colecovision",
+    "kind": "console",
+    "name": "Coleco ColecoVision",
+    "evidence": [
+      "esde-linux#colecovision"
+    ]
+  },
+  {
+    "id": "vtech.creativision",
+    "kind": "console",
+    "name": "VTech CreatiVision",
+    "evidence": [
+      "esde-linux#crvision"
+    ]
+  },
+  {
+    "id": "amstrad.gx4000",
+    "kind": "console",
+    "name": "Amstrad GX4000",
+    "evidence": [
+      "esde-linux#gx4000"
+    ]
+  },
+  {
+    "id": "mattel.intellivision",
+    "kind": "console",
+    "name": "Mattel Electronics Intellivision",
+    "evidence": [
+      "esde-linux#intellivision"
+    ]
+  },
+  {
+    "id": "sega.master-system",
+    "kind": "console",
+    "name": "Sega Master System",
+    "evidence": [
+      "esde-linux#mastersystem",
+      "esde-linux#mark3"
+    ]
+  },
+  {
+    "id": "tsukuda.multivision",
+    "kind": "console",
+    "name": "Othello Multivision",
+    "evidence": [
+      "esde-linux#multivision"
+    ]
+  },
+  {
+    "id": "snk.neo-geo-cd",
+    "kind": "console",
+    "name": "SNK Neo Geo CD",
+    "evidence": [
+      "esde-linux#neogeocd",
+      "esde-linux#neogeocdjp"
+    ]
+  },
+  {
+    "id": "magnavox.odyssey2",
+    "kind": "console",
+    "name": "Magnavox Odyssey 2",
+    "evidence": [
+      "esde-linux#odyssey2",
+      "esde-linux#videopac"
+    ]
+  },
+  {
+    "id": "nec.pc-fx",
+    "kind": "console",
+    "name": "NEC PC-FX",
+    "evidence": [
+      "esde-linux#pcfx"
+    ]
+  },
+  {
+    "id": "sony.ps3",
+    "kind": "console",
+    "name": "Sony PlayStation 3",
+    "evidence": [
+      "esde-linux#ps3"
+    ]
+  },
+  {
+    "id": "sony.ps4",
+    "kind": "console",
+    "name": "Sony PlayStation 4",
+    "evidence": [
+      "esde-linux#ps4"
+    ]
+  },
+  {
+    "id": "casio.pv1000",
+    "kind": "console",
+    "name": "Casio PV-1000",
+    "evidence": [
+      "esde-linux#pv1000"
+    ]
+  },
+  {
+    "id": "sega.sg-1000",
+    "kind": "console",
+    "name": "Sega SG-1000",
+    "evidence": [
+      "esde-linux#sg-1000"
+    ]
+  },
+  {
+    "id": "funtech.super-acan",
+    "kind": "console",
+    "name": "Funtech Super A'Can",
+    "evidence": [
+      "esde-linux#supracan"
+    ]
+  },
+  {
+    "id": "nintendo.switch",
+    "kind": "console",
+    "name": "Nintendo Switch",
+    "evidence": [
+      "esde-linux#switch"
+    ]
+  },
+  {
+    "id": "uzebox.uzebox",
+    "kind": "console",
+    "name": "Uzebox Open Source Console",
+    "evidence": [
+      "esde-linux#uzebox"
+    ]
+  },
+  {
+    "id": "gce.vectrex",
+    "kind": "console",
+    "name": "GCE Vectrex",
+    "evidence": [
+      "esde-linux#vectrex"
+    ]
+  },
+  {
+    "id": "vtech.vsmile",
+    "kind": "console",
+    "name": "VTech V.Smile",
+    "evidence": [
+      "esde-linux#vsmile"
+    ]
+  },
+  {
+    "id": "microsoft.xbox",
+    "kind": "console",
+    "name": "Microsoft Xbox",
+    "evidence": [
+      "esde-linux#xbox"
+    ]
+  },
+  {
+    "id": "microsoft.xbox-360",
+    "kind": "console",
+    "name": "Microsoft Xbox 360",
+    "evidence": [
+      "esde-linux#xbox360"
+    ]
+  },
+  {
+    "id": "microsoft.xbox-one",
+    "kind": "console",
+    "name": "Microsoft Xbox One",
+    "evidence": [
+      "esde-linux#xboxone"
+    ]
+  },
+  {
+    "id": "atari.lynx",
+    "kind": "handheld",
+    "name": "Atari Lynx",
+    "evidence": [
+      "esde-linux#atarilynx"
+    ]
+  },
+  {
+    "id": "bitcorp.gamate",
+    "kind": "handheld",
+    "name": "Bit Corporation Gamate",
+    "evidence": [
+      "esde-linux#gamate"
+    ]
+  },
+  {
+    "id": "tiger.game-com",
+    "kind": "handheld",
+    "name": "Tiger Electronics Game.com",
+    "evidence": [
+      "esde-linux#gamecom"
+    ]
+  },
+  {
+    "id": "hartung.game-master",
+    "kind": "handheld",
+    "name": "Hartung Game Master",
+    "evidence": [
+      "esde-linux#gmaster"
+    ]
+  },
+  {
+    "id": "creatronic.mega-duck",
+    "kind": "handheld",
+    "name": "Creatronic Mega Duck",
+    "evidence": [
+      "esde-linux#megaduck"
+    ]
+  },
+  {
+    "id": "snk.pocket",
+    "kind": "handheld",
+    "name": "SNK Neo Geo Pocket",
+    "evidence": [
+      "esde-linux#ngp"
+    ]
+  },
+  {
+    "id": "sony.vita",
+    "kind": "handheld",
+    "name": "Sony PlayStation Vita",
+    "evidence": [
+      "esde-linux#psvita"
+    ]
+  },
+  {
+    "id": "bandai.wonderswan-color",
+    "kind": "handheld",
+    "name": "Bandai WonderSwan Color",
+    "evidence": [
+      "esde-linux#wonderswancolor"
+    ]
+  },
+  {
+    "id": "coleco.adam",
+    "kind": "computer",
+    "name": "Coleco Adam",
+    "evidence": [
+      "esde-linux#adam"
+    ]
+  },
+  {
+    "id": "commodore.amiga-600",
+    "kind": "computer",
+    "name": "Commodore Amiga 600",
+    "evidence": [
+      "esde-linux#amiga600"
+    ]
+  },
+  {
+    "id": "amstrad.cpc",
+    "kind": "computer",
+    "name": "Amstrad CPC",
+    "evidence": [
+      "esde-linux#amstradcpc"
+    ]
+  },
+  {
+    "id": "apple.ii",
+    "kind": "computer",
+    "name": "Apple II",
+    "evidence": [
+      "esde-linux#apple2"
+    ]
+  },
+  {
+    "id": "apple.iigs",
+    "kind": "computer",
+    "name": "Apple IIGS",
+    "evidence": [
+      "esde-linux#apple2gs"
+    ]
+  },
+  {
+    "id": "acorn.archimedes",
+    "kind": "computer",
+    "name": "Acorn Archimedes",
+    "evidence": [
+      "esde-linux#archimedes"
+    ]
+  },
+  {
+    "id": "atari.800",
+    "kind": "computer",
+    "name": "Atari 800",
+    "evidence": [
+      "esde-linux#atari800"
+    ]
+  },
+  {
+    "id": "atari.st",
+    "kind": "computer",
+    "name": "Atari ST",
+    "evidence": [
+      "esde-linux#atarist"
+    ]
+  },
+  {
+    "id": "atari.xe",
+    "kind": "computer",
+    "name": "Atari XE",
+    "evidence": [
+      "esde-linux#atarixe"
+    ]
+  },
+  {
+    "id": "acorn.bbc-micro",
+    "kind": "computer",
+    "name": "Acorn Computers BBC Micro",
+    "evidence": [
+      "esde-linux#bbcmicro"
+    ]
+  },
+  {
+    "id": "tandy.color-computer",
+    "kind": "computer",
+    "name": "Tandy Color Computer",
+    "evidence": [
+      "esde-linux#coco"
+    ]
+  },
+  {
+    "id": "dragon-data.dragon-32",
+    "kind": "computer",
+    "name": "Dragon Data Dragon 32",
+    "evidence": [
+      "esde-linux#dragon32"
+    ]
+  },
+  {
+    "id": "acorn.electron",
+    "kind": "computer",
+    "name": "Acorn Electron",
+    "evidence": [
+      "esde-linux#electron"
+    ]
+  },
+  {
+    "id": "fujitsu.fm7",
+    "kind": "computer",
+    "name": "Fujitsu FM-7",
+    "evidence": [
+      "esde-linux#fm7"
+    ]
+  },
+  {
+    "id": "fujitsu.fm-towns",
+    "kind": "computer",
+    "name": "Fujitsu FM Towns",
+    "evidence": [
+      "esde-linux#fmtowns"
+    ]
+  },
+  {
+    "id": "msx.msx1",
+    "kind": "computer",
+    "name": "MSX1",
+    "evidence": [
+      "esde-linux#msx1"
+    ]
+  },
+  {
+    "id": "msx.msx2",
+    "kind": "computer",
+    "name": "MSX2",
+    "evidence": [
+      "esde-linux#msx2"
+    ]
+  },
+  {
+    "id": "msx.turbo-r",
+    "kind": "computer",
+    "name": "MSX Turbo R",
+    "evidence": [
+      "esde-linux#msxturbor"
+    ]
+  },
+  {
+    "id": "nec.pc-8800",
+    "kind": "computer",
+    "name": "NEC PC-8800 Series",
+    "evidence": [
+      "esde-linux#pc88"
+    ]
+  },
+  {
+    "id": "nec.pc-9800",
+    "kind": "computer",
+    "name": "NEC PC-9800 Series",
+    "evidence": [
+      "esde-linux#pc98"
+    ]
+  },
+  {
+    "id": "commodore.plus4",
+    "kind": "computer",
+    "name": "Commodore Plus/4",
+    "evidence": [
+      "esde-linux#plus4"
+    ]
+  },
+  {
+    "id": "mgt.sam-coupe",
+    "kind": "computer",
+    "name": "MGT SAM Coupé",
+    "evidence": [
+      "esde-linux#samcoupe"
+    ]
+  },
+  {
+    "id": "thomson.to8",
+    "kind": "computer",
+    "name": "Thomson TO8",
+    "evidence": [
+      "esde-linux#to8"
+    ]
+  },
+  {
+    "id": "commodore.vic20",
+    "kind": "computer",
+    "name": "Commodore VIC-20",
+    "evidence": [
+      "esde-linux#vic20"
+    ]
+  },
+  {
+    "id": "sharp.x1",
+    "kind": "computer",
+    "name": "Sharp X1",
+    "evidence": [
+      "esde-linux#x1"
+    ]
+  },
+  {
+    "id": "sharp.x68000",
+    "kind": "computer",
+    "name": "Sharp X68000",
+    "evidence": [
+      "esde-linux#x68000"
+    ]
+  },
+  {
+    "id": "sinclair.zx81",
+    "kind": "computer",
+    "name": "Sinclair ZX81",
+    "evidence": [
+      "esde-linux#zx81"
+    ]
+  },
+  {
+    "id": "sinclair.zx-spectrum-next",
+    "kind": "computer",
+    "name": "Sinclair ZX Spectrum Next",
+    "evidence": [
+      "esde-linux#zxnext"
+    ]
+  },
+  {
+    "id": "sammy.atomiswave",
+    "kind": "arcade_board",
+    "name": "Sammy Corporation Atomiswave",
+    "evidence": [
+      "esde-linux#atomiswave"
+    ]
+  },
+  {
+    "id": "capcom.cps3",
+    "kind": "arcade_board",
+    "name": "Capcom Play System III",
+    "evidence": [
+      "esde-linux#cps3"
+    ]
+  },
+  {
+    "id": "sega.model2",
+    "kind": "arcade_board",
+    "name": "Sega Model 2",
+    "evidence": [
+      "esde-linux#model2"
+    ]
+  },
+  {
+    "id": "sega.model3",
+    "kind": "arcade_board",
+    "name": "Sega Model 3",
+    "evidence": [
+      "esde-linux#model3"
+    ]
+  },
+  {
+    "id": "sega.naomi2",
+    "kind": "arcade_board",
+    "name": "Sega NAOMI 2",
+    "evidence": [
+      "esde-linux#naomi2"
+    ]
+  },
+  {
+    "id": "sega.st-v",
+    "kind": "arcade_board",
+    "name": "Sega Titan Video Game System",
+    "evidence": [
+      "esde-linux#stv"
+    ]
+  },
+  {
+    "id": "arcade.triforce",
+    "kind": "arcade_board",
+    "name": "Namco-Sega-Nintendo Triforce",
+    "evidence": [
+      "esde-linux#triforce"
+    ]
+  },
+  {
+    "id": "taito.type-x",
+    "kind": "arcade_board",
+    "name": "Taito Type X",
+    "evidence": [
+      "esde-linux#type-x"
+    ]
+  },
+  {
+    "id": "engine.ags",
+    "kind": "engine",
+    "name": "Adventure Game Studio Game Engine",
+    "evidence": [
+      "esde-linux#ags"
+    ]
+  },
+  {
+    "id": "engine.chailove",
+    "kind": "engine",
+    "name": "ChaiLove Game Engine",
+    "evidence": [
+      "esde-linux#chailove"
+    ]
+  },
+  {
+    "id": "engine.future-pinball",
+    "kind": "engine",
+    "name": "Future Pinball",
+    "evidence": [
+      "esde-linux#fpinball"
+    ]
+  },
+  {
+    "id": "engine.lutro",
+    "kind": "engine",
+    "name": "Lutro Game Engine",
+    "evidence": [
+      "esde-linux#lutro"
+    ]
+  },
+  {
+    "id": "engine.mugen",
+    "kind": "engine",
+    "name": "M.U.G.E.N Game Engine",
+    "evidence": [
+      "esde-linux#mugen"
+    ]
+  },
+  {
+    "id": "engine.openbor",
+    "kind": "engine",
+    "name": "OpenBOR Game Engine",
+    "evidence": [
+      "esde-linux#openbor"
+    ]
+  },
+  {
+    "id": "engine.solarus",
+    "kind": "engine",
+    "name": "Solarus Game Engine",
+    "evidence": [
+      "esde-linux#solarus"
+    ]
+  },
+  {
+    "id": "engine.visual-pinball",
+    "kind": "engine",
+    "name": "Visual Pinball",
+    "evidence": [
+      "esde-linux#vpinball"
+    ]
+  },
+  {
+    "id": "collection.android-apps",
+    "kind": "collection",
+    "name": "Android Apps",
+    "evidence": [
+      "esde-linux#androidapps"
+    ]
+  },
+  {
+    "id": "collection.android-games",
+    "kind": "collection",
+    "name": "Android Games",
+    "evidence": [
+      "esde-linux#androidgames"
+    ]
+  },
+  {
+    "id": "collection.console-arcade",
+    "kind": "collection",
+    "name": "Console Arcade Systems",
+    "evidence": [
+      "esde-linux#consolearcade"
+    ]
+  },
+  {
+    "id": "collection.desktop-apps",
+    "kind": "collection",
+    "name": "Desktop Applications",
+    "evidence": [
+      "esde-linux#desktop"
+    ]
+  },
+  {
+    "id": "collection.emulators",
+    "kind": "collection",
+    "name": "Emulators",
+    "evidence": [
+      "esde-linux#emulators"
+    ]
+  },
+  {
+    "id": "collection.laserdisc-games",
+    "kind": "collection",
+    "name": "LaserDisc Games",
+    "evidence": [
+      "esde-linux#laserdisc"
+    ]
+  },
+  {
+    "id": "collection.lcd-games",
+    "kind": "collection",
+    "name": "LCD Handheld Games",
+    "evidence": [
+      "esde-linux#lcdgames"
+    ]
+  },
+  {
+    "id": "collection.pc-arcade",
+    "kind": "collection",
+    "name": "PC Arcade Systems",
+    "evidence": [
+      "esde-linux#pcarcade"
+    ]
+  },
+  {
+    "id": "runtime.android",
+    "kind": "runtime",
+    "name": "Google Android",
+    "evidence": [
+      "esde-linux#android"
+    ]
+  },
+  {
+    "id": "runtime.flash",
+    "kind": "runtime",
+    "name": "Adobe Flash",
+    "evidence": [
+      "esde-linux#flash"
+    ]
+  },
+  {
+    "id": "runtime.palm-os",
+    "kind": "runtime",
+    "name": "Palm OS",
+    "evidence": [
+      "esde-linux#palm"
+    ]
+  },
+  {
+    "id": "runtime.symbian",
+    "kind": "runtime",
+    "name": "Symbian",
+    "evidence": [
+      "esde-linux#symbian"
+    ]
+  },
+  {
+    "id": "runtime.windows",
+    "kind": "runtime",
+    "name": "Microsoft Windows",
+    "evidence": [
+      "esde-linux#windows"
+    ]
+  },
+  {
+    "id": "runtime.windows-3x",
+    "kind": "runtime",
+    "name": "Microsoft Windows 3.x",
+    "evidence": [
+      "esde-linux#windows3x"
+    ]
+  },
+  {
+    "id": "runtime.windows-9x",
+    "kind": "runtime",
+    "name": "Microsoft Windows 9x",
+    "evidence": [
+      "esde-linux#windows9x"
+    ]
+  },
+  {
+    "id": "runtime.z-machine",
+    "kind": "runtime",
+    "name": "Infocom Z-machine",
+    "evidence": [
+      "esde-linux#zmachine"
+    ]
+  },
+  {
+    "id": "fantasy.lowres-nx",
+    "kind": "fantasy_console",
+    "name": "LowRes NX Fantasy Console",
+    "evidence": [
+      "esde-linux#lowresnx"
+    ]
+  },
+  {
+    "id": "fantasy.vircon32",
+    "kind": "fantasy_console",
+    "name": "Vircon32 Virtual Console",
+    "evidence": [
+      "esde-linux#vircon32"
+    ]
+  },
+  {
+    "id": "fantasy.wasm4",
+    "kind": "fantasy_console",
+    "name": "WASM-4 Fantasy Console",
+    "evidence": [
+      "esde-linux#wasm4"
+    ]
+  },
+  {
+    "id": "set.daphne",
+    "kind": "emulator_set",
+    "name": "Daphne Arcade LaserDisc Emulator",
+    "evidence": [
+      "esde-linux#daphne"
+    ]
+  },
+  {
+    "id": "set.advancemame",
+    "kind": "emulator_set",
+    "name": "AdvanceMAME",
+    "evidence": [
+      "esde-linux#mame-advmame"
+    ]
+  },
+  {
+    "id": "set.mess",
+    "kind": "emulator_set",
+    "name": "Multi Emulator Super System",
+    "evidence": [
+      "esde-linux#mess"
+    ]
+  },
+  {
+    "id": "service.epic",
+    "kind": "distribution",
+    "name": "Epic Games Store",
+    "evidence": [
+      "esde-linux#epic"
+    ]
+  },
+  {
+    "id": "atari.jaguar-cd",
+    "kind": "expansion",
+    "name": "Atari Jaguar CD",
+    "evidence": [
+      "esde-linux#atarijaguarcd"
+    ],
+    "requires_base": "atari.jaguar"
+  },
+  {
+    "id": "nec.pc-engine-cd",
+    "kind": "expansion",
+    "name": "NEC PC Engine CD",
+    "evidence": [
+      "esde-linux#pcenginecd",
+      "esde-linux#tg-cd"
+    ],
+    "requires_base": "nec.pc-engine"
+  },
+  {
+    "id": "bandai.sufami-turbo",
+    "kind": "expansion",
+    "name": "Bandai SuFami Turbo",
+    "evidence": [
+      "esde-linux#sufami"
+    ],
+    "requires_base": "nintendo.snes"
+  },
+  {
+    "id": "sega.naomi-gd",
+    "kind": "expansion",
+    "name": "Sega NAOMI GD-ROM",
+    "evidence": [
+      "esde-linux#naomigd"
+    ],
+    "requires_base": "sega.naomi"
+  },
+  {
+    "id": "commodore.pet",
+    "kind": "computer",
+    "name": "Commodore PET",
+    "evidence": [
+      "batocera#pet"
+    ]
+  },
+  {
+    "id": "commodore.c128",
+    "kind": "computer",
+    "name": "Commodore 128",
+    "evidence": [
+      "batocera#c128"
+    ]
+  },
+  {
+    "id": "acorn.atom",
+    "kind": "computer",
+    "name": "Atom",
+    "evidence": [
+      "batocera#atom"
+    ]
+  },
+  {
+    "id": "gamepark.gp32",
+    "kind": "handheld",
+    "name": "GP32",
+    "evidence": [
+      "batocera#gp32"
+    ]
+  },
+  {
+    "id": "philips.videopac-plus",
+    "kind": "console",
+    "name": "Videopac+ G7400",
+    "evidence": [
+      "batocera#videopacplus"
+    ]
+  },
+  {
+    "id": "casio.loopy",
+    "kind": "console",
+    "name": "Casio Loopy",
+    "evidence": [
+      "batocera#loopy"
+    ]
+  },
+  {
+    "id": "sega.model1",
+    "kind": "arcade_board",
+    "name": "Model 1",
+    "evidence": [
+      "batocera#model1"
+    ]
+  },
+  {
+    "id": "cave.cv1000",
+    "kind": "arcade_board",
+    "name": "Cave CV1000",
+    "evidence": [
+      "batocera#cave3rd"
+    ]
+  },
+  {
+    "id": "sega.chihiro",
+    "kind": "arcade_board",
+    "name": "Sega Chihiro",
+    "evidence": [
+      "batocera#chihiro"
+    ]
+  },
+  {
+    "id": "sega.hikaru",
+    "kind": "arcade_board",
+    "name": "Hikaru",
+    "evidence": [
+      "batocera#hikaru"
+    ]
+  },
+  {
+    "id": "msx.msx2-plus",
+    "kind": "computer",
+    "name": "MSX2+",
+    "evidence": [
+      "batocera#msx2+"
+    ]
+  },
+  {
+    "id": "oric.atmos",
+    "kind": "computer",
+    "name": "Oric Atmos",
+    "evidence": [
+      "batocera#oricatmos"
+    ]
+  },
+  {
+    "id": "sega.pico",
+    "kind": "console",
+    "name": "Sega Pico",
+    "evidence": [
+      "batocera#pico"
+    ]
+  },
+  {
+    "id": "sega.system-sp",
+    "kind": "arcade_board",
+    "name": "Sega System SP",
+    "evidence": [
+      "batocera#systemsp"
+    ]
+  },
+  {
+    "id": "commodore.amiga-family",
+    "kind": "computer_family",
+    "name": "Commodore Amiga family",
+    "evidence": [
+      "esde-linux#amiga"
+    ]
+  },
+  {
+    "id": "apple.macintosh-family",
+    "kind": "computer_family",
+    "name": "Apple Macintosh family",
+    "evidence": [
+      "esde-linux#macintosh"
     ]
   }
 ]

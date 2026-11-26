@@ -64,5 +64,1077 @@
     "targets": [
       "capcom.cps1"
     ]
+  },
+  {
+    "source": "batocera",
+    "key": "3do",
+    "relation": "platform_definition",
+    "targets": [
+      "platform.3do"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "adam",
+    "relation": "platform_definition",
+    "targets": [
+      "coleco.adam"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "amigacd32",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.cd32"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "amstradcpc",
+    "relation": "platform_definition",
+    "targets": [
+      "amstrad.cpc"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "apple2",
+    "relation": "platform_definition",
+    "targets": [
+      "apple.ii"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "apple2gs",
+    "relation": "platform_definition",
+    "targets": [
+      "apple.iigs"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "arcadia",
+    "relation": "platform_definition",
+    "targets": [
+      "emerson.arcadia-2001"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "archimedes",
+    "relation": "platform_definition",
+    "targets": [
+      "acorn.archimedes"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "arduboy",
+    "relation": "platform_definition",
+    "targets": [
+      "arduboy.arduboy"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atari2600",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.2600"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atari5200",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.5200"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atari7800",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.7800"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atari800",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.800"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atarist",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.st"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atomiswave",
+    "relation": "platform_definition",
+    "targets": [
+      "sammy.atomiswave"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "bbcmicro",
+    "relation": "platform_definition",
+    "targets": [
+      "acorn.bbc-micro"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "c20",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.vic20"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "c64",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.c64"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "cassettevision",
+    "relation": "platform_definition",
+    "targets": [
+      "epoch.cassette-vision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "channelf",
+    "relation": "platform_definition",
+    "targets": [
+      "fairchild.channel-f"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "coco",
+    "relation": "platform_definition",
+    "targets": [
+      "tandy.color-computer"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "colecovision",
+    "relation": "platform_definition",
+    "targets": [
+      "coleco.colecovision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "crvision",
+    "relation": "platform_definition",
+    "targets": [
+      "vtech.creativision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "daphne",
+    "relation": "platform_definition",
+    "targets": [
+      "set.daphne"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "dos",
+    "relation": "platform_definition",
+    "targets": [
+      "runtime.dos"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "dreamcast",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.dreamcast"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "easyrpg",
+    "relation": "platform_definition",
+    "targets": [
+      "engine.easyrpg"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "electron",
+    "relation": "platform_definition",
+    "targets": [
+      "acorn.electron"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "fbneo",
+    "relation": "platform_definition",
+    "targets": [
+      "set.fbneo"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "fds",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.fds"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "flash",
+    "relation": "platform_definition",
+    "targets": [
+      "runtime.flash"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "fm7",
+    "relation": "platform_definition",
+    "targets": [
+      "fujitsu.fm7"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "fmtowns",
+    "relation": "platform_definition",
+    "targets": [
+      "fujitsu.fm-towns"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gamate",
+    "relation": "platform_definition",
+    "targets": [
+      "bitcorp.gamate"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gameandwatch",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.game-and-watch"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gamecom",
+    "relation": "platform_definition",
+    "targets": [
+      "tiger.game-com"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gamegear",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.game-gear"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gb",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.game-boy"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gbc",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.game-boy-color"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gmaster",
+    "relation": "platform_definition",
+    "targets": [
+      "hartung.game-master"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gx4000",
+    "relation": "platform_definition",
+    "targets": [
+      "amstrad.gx4000"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "intellivision",
+    "relation": "platform_definition",
+    "targets": [
+      "mattel.intellivision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "j2me",
+    "relation": "platform_definition",
+    "targets": [
+      "runtime.java-me"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "lcdgames",
+    "relation": "platform_definition",
+    "targets": [
+      "collection.lcd-games"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "lowresnx",
+    "relation": "platform_definition",
+    "targets": [
+      "fantasy.lowres-nx"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "lutro",
+    "relation": "platform_definition",
+    "targets": [
+      "engine.lutro"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "lynx",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.lynx"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "mame",
+    "relation": "platform_definition",
+    "targets": [
+      "set.mame"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "mastersystem",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.master-system"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "megacd",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.mega-cd"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "megadrive",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.mega-drive"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "megaduck",
+    "relation": "platform_definition",
+    "targets": [
+      "creatronic.mega-duck"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "model2",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.model2"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "model3",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.model3"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "msx1",
+    "relation": "platform_definition",
+    "targets": [
+      "msx.msx1"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "msx2",
+    "relation": "platform_definition",
+    "targets": [
+      "msx.msx2"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "msxturbor",
+    "relation": "platform_definition",
+    "targets": [
+      "msx.turbo-r"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "mugen",
+    "relation": "platform_definition",
+    "targets": [
+      "engine.mugen"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "multivision",
+    "relation": "platform_definition",
+    "targets": [
+      "tsukuda.multivision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "n64",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.n64"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "n64dd",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.64dd"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "naomi",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.naomi"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "ngp",
+    "relation": "platform_definition",
+    "targets": [
+      "snk.pocket"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pc88",
+    "relation": "platform_definition",
+    "targets": [
+      "nec.pc-8800"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pc98",
+    "relation": "platform_definition",
+    "targets": [
+      "nec.pc-9800"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pcengine",
+    "relation": "platform_definition",
+    "targets": [
+      "nec.pc-engine"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pcenginecd",
+    "relation": "platform_definition",
+    "targets": [
+      "nec.pc-engine-cd"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pcfx",
+    "relation": "platform_definition",
+    "targets": [
+      "nec.pc-fx"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pico8",
+    "relation": "platform_definition",
+    "targets": [
+      "fantasy.pico-8"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pokemini",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.pokemon-mini"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "ports",
+    "relation": "platform_definition",
+    "targets": [
+      "collection.ports"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "ps2",
+    "relation": "platform_definition",
+    "targets": [
+      "sony.ps2"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "ps3",
+    "relation": "platform_definition",
+    "targets": [
+      "sony.ps3"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "ps4",
+    "relation": "platform_definition",
+    "targets": [
+      "sony.ps4"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "psp",
+    "relation": "platform_definition",
+    "targets": [
+      "sony.psp"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "psvita",
+    "relation": "platform_definition",
+    "targets": [
+      "sony.vita"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "psx",
+    "relation": "platform_definition",
+    "targets": [
+      "sony.playstation"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pv1000",
+    "relation": "platform_definition",
+    "targets": [
+      "casio.pv1000"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "samcoupe",
+    "relation": "platform_definition",
+    "targets": [
+      "mgt.sam-coupe"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "satellaview",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.satellaview"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "saturn",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.saturn"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "scummvm",
+    "relation": "platform_definition",
+    "targets": [
+      "engine.scummvm"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "scv",
+    "relation": "platform_definition",
+    "targets": [
+      "epoch.super-cassette-vision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "sega32x",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.32x"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "sgb",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.super-game-boy"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "snes",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.snes"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "solarus",
+    "relation": "platform_definition",
+    "targets": [
+      "engine.solarus"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "steam",
+    "relation": "platform_definition",
+    "targets": [
+      "service.steam"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "sufami",
+    "relation": "platform_definition",
+    "targets": [
+      "bandai.sufami-turbo"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "supergrafx",
+    "relation": "platform_definition",
+    "targets": [
+      "nec.supergrafx"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "supervision",
+    "relation": "platform_definition",
+    "targets": [
+      "watara.supervision"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "supracan",
+    "relation": "platform_definition",
+    "targets": [
+      "funtech.super-acan"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "tic80",
+    "relation": "platform_definition",
+    "targets": [
+      "fantasy.tic-80"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "triforce",
+    "relation": "platform_definition",
+    "targets": [
+      "arcade.triforce"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "uzebox",
+    "relation": "platform_definition",
+    "targets": [
+      "uzebox.uzebox"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "vectrex",
+    "relation": "platform_definition",
+    "targets": [
+      "gce.vectrex"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "vircon32",
+    "relation": "platform_definition",
+    "targets": [
+      "fantasy.vircon32"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "virtualboy",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.virtual-boy"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "vsmile",
+    "relation": "platform_definition",
+    "targets": [
+      "vtech.vsmile"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "wasm4",
+    "relation": "platform_definition",
+    "targets": [
+      "fantasy.wasm4"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "wii",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.wii"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "wiiu",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.wii-u"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "windows",
+    "relation": "platform_definition",
+    "targets": [
+      "runtime.windows"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "wswan",
+    "relation": "platform_definition",
+    "targets": [
+      "bandai.wonderswan"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "x1",
+    "relation": "platform_definition",
+    "targets": [
+      "sharp.x1"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "x68000",
+    "relation": "platform_definition",
+    "targets": [
+      "sharp.x68000"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "xbox",
+    "relation": "platform_definition",
+    "targets": [
+      "microsoft.xbox"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "xbox360",
+    "relation": "platform_definition",
+    "targets": [
+      "microsoft.xbox-360"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "zx81",
+    "relation": "platform_definition",
+    "targets": [
+      "sinclair.zx81"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "zxspectrum",
+    "relation": "platform_definition",
+    "targets": [
+      "sinclair.zx-spectrum"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "3ds",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.3ds"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "amigacdtv",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.cdtv"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "astrocade",
+    "relation": "platform_definition",
+    "targets": [
+      "bally.astrocade"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "cdi",
+    "relation": "platform_definition",
+    "targets": [
+      "philips.cd-i"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "cplus4",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.plus4"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gamecube",
+    "relation": "platform_definition",
+    "targets": [
+      "nintendo.gamecube"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "jaguar",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.jaguar"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "jaguarcd",
+    "relation": "platform_definition",
+    "targets": [
+      "atari.jaguar-cd"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "sg1000",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.sg-1000"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "wswanc",
+    "relation": "platform_definition",
+    "targets": [
+      "bandai.wonderswan-color"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pet",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.pet"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "c128",
+    "relation": "platform_definition",
+    "targets": [
+      "commodore.c128"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "atom",
+    "relation": "platform_definition",
+    "targets": [
+      "acorn.atom"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "gp32",
+    "relation": "platform_definition",
+    "targets": [
+      "gamepark.gp32"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "videopacplus",
+    "relation": "platform_definition",
+    "targets": [
+      "philips.videopac-plus"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "loopy",
+    "relation": "platform_definition",
+    "targets": [
+      "casio.loopy"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "model1",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.model1"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "cave3rd",
+    "relation": "platform_definition",
+    "targets": [
+      "cave.cv1000"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "chihiro",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.chihiro"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "hikaru",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.hikaru"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "msx2+",
+    "relation": "platform_definition",
+    "targets": [
+      "msx.msx2-plus"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "oricatmos",
+    "relation": "platform_definition",
+    "targets": [
+      "oric.atmos"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "pico",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.pico"
+    ]
+  },
+  {
+    "source": "batocera",
+    "key": "systemsp",
+    "relation": "platform_definition",
+    "targets": [
+      "sega.system-sp"
+    ]
   }
 ]

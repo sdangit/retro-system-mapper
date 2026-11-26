@@ -672,32 +672,32 @@
   "profiles": {
     "esde-android": {
       "ambiguous": 1,
-      "pending": 130,
-      "resolved": 64,
+      "pending": 14,
+      "resolved": 180,
       "total": 195
     },
     "esde-linux": {
       "ambiguous": 1,
-      "pending": 130,
-      "resolved": 64,
+      "pending": 14,
+      "resolved": 180,
       "total": 195
     },
     "esde-linuxarm": {
       "ambiguous": 1,
-      "pending": 130,
-      "resolved": 64,
+      "pending": 14,
+      "resolved": 180,
       "total": 195
     },
     "esde-macos": {
       "ambiguous": 1,
-      "pending": 130,
-      "resolved": 64,
+      "pending": 14,
+      "resolved": 180,
       "total": 195
     },
     "esde-windows": {
       "ambiguous": 1,
-      "pending": 130,
-      "resolved": 64,
+      "pending": 14,
+      "resolved": 180,
       "total": 195
     }
   },
@@ -710,259 +710,7 @@
     "folder": "%ROOT%/gba"
   },
   "review_queue": {
-    "3do": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "adam": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "ags": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "amiga": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "amiga600": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "amstradcpc": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "android": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "androidapps": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "androidgames": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "apple2": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "apple2gs": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "arcadia": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "archimedes": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "astrocde": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atari2600": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atari5200": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atari7800": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atari800": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atarijaguar": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atarijaguarcd": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atarilynx": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atarist": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atarixe": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "atomiswave": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "bbcmicro": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "cdimono1": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "cdtv": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "chailove": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "channelf": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "coco": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "colecovision": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "consolearcade": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "cps": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "cps3": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "crvision": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "daphne": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "desktop": [
       "esde-android",
       "esde-linux",
       "esde-linuxarm",
@@ -976,97 +724,6 @@
       "esde-macos",
       "esde-windows"
     ],
-    "dragon32": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "electron": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "emulators": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "epic": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "flash": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "fm7": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "fmtowns": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "fpinball": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "gamate": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "gamecom": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "gmaster": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "gx4000": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "intellivision": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "kodi": [
       "esde-android",
       "esde-linux",
@@ -1074,91 +731,7 @@
       "esde-macos",
       "esde-windows"
     ],
-    "laserdisc": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "lcdgames": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "lowresnx": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "lutris": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "lutro": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "macintosh": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "mame-advmame": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "mark3": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "mastersystem": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "megaduck": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "mess": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "model2": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "model3": [
       "esde-android",
       "esde-linux",
       "esde-linuxarm",
@@ -1179,91 +752,7 @@
       "esde-macos",
       "esde-windows"
     ],
-    "msx1": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "msx2": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "msxturbor": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "mugen": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "multivision": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "naomi2": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "naomigd": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "neogeo": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "neogeocd": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "neogeocdjp": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "ngp": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "odyssey2": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "openbor": [
       "esde-android",
       "esde-linux",
       "esde-linuxarm",
@@ -1277,84 +766,7 @@
       "esde-macos",
       "esde-windows"
     ],
-    "palm": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "pc": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "pc88": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "pc98": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "pcarcade": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "pcenginecd": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "pcfx": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "plus4": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "ps3": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "ps4": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "psvita": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "pv1000": [
       "esde-android",
       "esde-linux",
       "esde-linuxarm",
@@ -1368,63 +780,7 @@
       "esde-macos",
       "esde-windows"
     ],
-    "samcoupe": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "sg-1000": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "solarus": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "spectravideo": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "stv": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "sufami": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "supracan": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "switch": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "symbian": [
       "esde-android",
       "esde-linux",
       "esde-linuxarm",
@@ -1438,13 +794,6 @@
       "esde-macos",
       "esde-windows"
     ],
-    "tg-cd": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "ti99": [
       "esde-android",
       "esde-linux",
@@ -1452,168 +801,7 @@
       "esde-macos",
       "esde-windows"
     ],
-    "to8": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "triforce": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
     "trs-80": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "type-x": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "uzebox": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "vectrex": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "vic20": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "videopac": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "vircon32": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "vpinball": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "vsmile": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "wasm4": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "windows": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "windows3x": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "windows9x": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "wonderswancolor": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "x1": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "x68000": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "xbox": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "xbox360": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "xboxone": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "zmachine": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "zx81": [
-      "esde-android",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-windows"
-    ],
-    "zxnext": [
       "esde-android",
       "esde-linux",
       "esde-linuxarm",

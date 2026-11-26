@@ -24,7 +24,8 @@
           "engine",
           "collection",
           "emulator_set",
-          "distribution"
+          "distribution",
+          "computer_family"
         ]
       },
       "name": {

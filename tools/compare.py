@@ -1,9 +1,10 @@
-"""Compare GBA and Nintendo DS across the owner's handhelds using committed evidence."""
+"""Compare original systems and selected arcade games across the owner's handhelds using committed evidence."""
 from argparse import ArgumentParser
 from fractions import Fraction
 
 from .catalog import read_json
 from .policy import display_gate
+from .presentation import compare_arcade, compare_crt
 
 
 def integer_fit(active_px, par, panel_px):
@@ -21,9 +22,14 @@ def integer_fit(active_px, par, panel_px):
 
 
 def compare(entity_id):
+    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    if entity_id.startswith("mame:"):
+        machines = read_json("imports/baseline.json")["mame-machines"]["machines"]
+        return compare_arcade(entity_id.split(":", 1)[1], devices, machines)
     entity = next(row for row in read_json("catalog.json") if row["id"] == entity_id)
     mode = next((m for m in read_json("display-modes.json") if m["entity"] == entity_id), None)
-    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    if mode and "reference_height_lines" in mode:
+        return compare_crt(entity, mode, devices)
     observations = [r for r in read_json("compatibility.json") if r["entity"] == entity_id]
     lines = [f"## {entity['name']} on owned handhelds", "",
              "| Handheld | Physical screens | Integer fit · image · panel area | Upstream routes |",
@@ -63,6 +69,9 @@ def compare(entity_id):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("system", choices=["gba", "ds"])
+    systems = {"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds", "nes": "nintendo.nes", "snes": "nintendo.snes"}
+    for machine in read_json("imports/baseline.json")["mame-machines"]["machines"]:
+        systems[machine["key"]] = "mame:" + machine["key"]
+    parser.add_argument("system", choices=systems)
     system = parser.parse_args().system
-    print(compare({"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds"}[system]))
+    print(compare(systems[system]))

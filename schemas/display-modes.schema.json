@@ -76,6 +76,10 @@
         },
         "minItems": 1,
         "uniqueItems": true
+      },
+      "reference_height_lines": {
+        "type": "integer",
+        "minimum": 1
       }
     },
     "required": [

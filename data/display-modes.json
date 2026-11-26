@@ -55,6 +55,38 @@
     "overscan": "CRT-dependent; side borders in the reference frame, visible crop varies",
     "evidence": [
       "nesdev-overscan"
+    ],
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nintendo.snes",
+    "mode": "NTSC low-resolution 224-line picture",
+    "region": "NTSC",
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      8,
+      7
+    ],
+    "active_dar": [
+      64,
+      49
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "reference_height_lines": 240,
+    "overscan": "Model uses the 240-line reference aperture; actual CRT crop varies by set and game.",
+    "evidence": [
+      "snesdev-ppu",
+      "nesdev-overscan"
     ]
   }
 ]

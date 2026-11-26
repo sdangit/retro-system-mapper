@@ -8,9 +8,9 @@ The Game Boy Advance is a useful first example. Its 240 × 160 LCD image fits th
 
 | File | Contents |
 | --- | --- |
-| [Canonical catalog](data/catalog.json) and [aliases](data/aliases.json) | 62 reviewed identities spanning hardware, engines, runtimes, sets, services and collections. A source key can resolve to several candidates. |
+| [Canonical catalog](data/catalog.json) and [aliases](data/aliases.json) | 188 reviewed identities spanning hardware, engines, runtimes, sets, services and collections. A source key can resolve to several candidates. |
 | [Devices](data/devices.json) and [candidate assignments](data/assignment-candidates.json) | Six owned devices, three prospective hardware profiles, one computer fallback and provisional roles. |
-| [Display modes](data/display-modes.json) | Two sourced examples with separate active image, PAR and intended display geometry. |
+| [Display modes](data/display-modes.json) | GBA, NTSC NES and low-resolution NTSC SNES examples with separate active image, PAR and intended display geometry. |
 | [Compatibility](data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |
 | [Source lock](data/sources.lock.json), [references](data/references.json) and [reviewed source relationships](data/source-links.json) | Source revisions, content digests, field evidence and typed links across projects. |
 | [Import baseline](data/imports/baseline.json) | Per-profile coverage, unresolved keys, core metadata and firmware references, sample arcade games and a Pokémon mini software list. |
@@ -29,7 +29,7 @@ The GBA report shows the largest exact integer image on each full panel, the per
 
 ## How to inspect or reproduce the data
 
-The committed JSON files are usable offline. From the repository root, use Python 3.9 or newer. Only the test suite needs the development dependency.
+The committed JSON files are usable offline. From the repository root, use Python 3.9 or newer. The test suite and Batocera importer use the packages in requirements-dev.txt.
 
 ```sh
 python3 -m venv .venv
@@ -46,7 +46,7 @@ python3 tools/catalog.py report
 python3 tools/catalog.py records > .cache/frontend-records.json
 ```
 
-`fetch` fills the ignored cache with pinned metadata and generates XML from MAME's own machine definitions. `report` prints the compact import. `records` also shows each OS-specific path, extension list and launch template. The tool treats these templates as data. No command here scans a game library, deploys files or downloads game or BIOS images.
+`fetch` fills the ignored cache with pinned metadata and generates XML from MAME's own machine definitions. `report` prints the compact import. `records` also shows each OS-specific path, extension list and launch template. The tool treats these templates as data. Source-import commands operate on upstream metadata.
 
 ## Project guide
 
@@ -56,4 +56,21 @@ python3 tools/catalog.py records > .cache/frontend-records.json
 - [Research ledger](docs/research.md) records what the sources actually establish, open hardware questions and the next import passes.
 - [Discovery backlog](docs/discovery-backlog.md) preserves the breadth of the earlier conversation, including unverified systems and ecosystem names.
 
-The working implementation covers catalog import, reconciliation, evidence validation and the physical-screen gate. The full ranking engine, personal library scanner, deployment planner and web interface are planned.
+The project includes a read-only staging inventory, a GBA deployment preview and the catalog, geometry and screen checks above. Full matching, dependency resolution, device writes and a general web interface are future milestones.
+
+## CRT, arcade and staging tools
+
+Run comparisons with `python3 -m tools.compare nes`, `snes`, `pacman`, `sf2` or `punchout` as the final argument. NES and SNES use the documented NTSC modes. Arcade results use each machine's display count, rotation and original controls. Review all 261 Batocera source definitions with `.venv/bin/python -m tools.crosswalk --check`. Only explicit links in the source register count as reviewed.
+
+From the repository root, substitute the paths to your own folders. These tools print their results and keep the library read-only.
+
+```sh
+python3 -m tools.inventory /path/to/ROMs > .cache/inventory.json
+python3 -m tools.staging_report .cache/inventory.json > .cache/inventory.html
+python3 -m tools.gba_preview /path/to/ROMs/gba > .cache/gba-preview.json
+python3 -m tools.gba_preview /path/to/ROMs/gba --target-gba-directory /path/to/card/GBA
+```
+
+Inventory uses the pinned macOS ES-DE profile from the source cache. Local systeminfo.txt can supply the folder's identity and extension list. The scanner reports untested folders under __UNUSED separately and checks local M3U/CUE references. It counts matching files independently of title identity, playability and archive contents. Two folders sharing a canonical ID keep separate counts. The HTML report and private filenames belong outside version control.
+
+The RG SP preview covers native .gba files and records source sizes and relative paths. With an explicit destination it distinguishes new paths, matching content and conflicts. Identical-size existing files get SHA-256 comparisons. It accounts for case-insensitive destination names and avoids traversing symlinks. The preview does not change files and makes no claim about installed firmware, save compatibility or gameplay.

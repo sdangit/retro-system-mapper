@@ -1,0 +1,2122 @@
+[
+  {
+    "key": "3do",
+    "name": "3DO Interactive Multiplayer",
+    "upstream_kind": "console",
+    "targets": [
+      "platform.3do"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "3ds",
+    "name": "3DS",
+    "upstream_kind": "portable",
+    "targets": [
+      "nintendo.3ds"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "abuse",
+    "name": "Abuse",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "adam",
+    "name": "ADAM",
+    "upstream_kind": "computer",
+    "targets": [
+      "coleco.adam"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "advision",
+    "name": "Adventure Vision",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "amiga1200",
+    "name": "Amiga AGA",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": [
+      "commodore.amiga-1200"
+    ]
+  },
+  {
+    "key": "amiga500",
+    "name": "Amiga OCS/ECS",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "amigacd32",
+    "name": "Amiga CD32",
+    "upstream_kind": "console",
+    "targets": [
+      "commodore.cd32"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "amigacdtv",
+    "name": "Amiga CDTV",
+    "upstream_kind": "console",
+    "targets": [
+      "commodore.cdtv"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "amstradcpc",
+    "name": "Amstrad CPC",
+    "upstream_kind": "computer",
+    "targets": [
+      "amstrad.cpc"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "apfm1000",
+    "name": "M-1000",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "apple2",
+    "name": "Apple II",
+    "upstream_kind": "computer",
+    "targets": [
+      "apple.ii"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "apple2gs",
+    "name": "Apple IIGS",
+    "upstream_kind": "computer",
+    "targets": [
+      "apple.iigs"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "arcadia",
+    "name": "Arcadia 2001",
+    "upstream_kind": "console",
+    "targets": [
+      "emerson.arcadia-2001"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "archimedes",
+    "name": "Archimedes",
+    "upstream_kind": "computer",
+    "targets": [
+      "acorn.archimedes"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "arduboy",
+    "name": "Arduboy",
+    "upstream_kind": "portable",
+    "targets": [
+      "arduboy.arduboy"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "astrocade",
+    "name": "Astrocade",
+    "upstream_kind": "console",
+    "targets": [
+      "bally.astrocade"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atari2600",
+    "name": "Atari 2600",
+    "upstream_kind": "console",
+    "targets": [
+      "atari.2600"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atari5200",
+    "name": "Atari 5200",
+    "upstream_kind": "console",
+    "targets": [
+      "atari.5200"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atari7800",
+    "name": "Atari 7800",
+    "upstream_kind": "console",
+    "targets": [
+      "atari.7800"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atari800",
+    "name": "Atari 800",
+    "upstream_kind": "computer",
+    "targets": [
+      "atari.800"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atarist",
+    "name": "Atari ST",
+    "upstream_kind": "computer",
+    "targets": [
+      "atari.st"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atom",
+    "name": "Atom",
+    "upstream_kind": "computer",
+    "targets": [
+      "acorn.atom"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "atomiswave",
+    "name": "Atomiswave",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sammy.atomiswave"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "bbcmicro",
+    "name": "BBC Micro",
+    "upstream_kind": "computer",
+    "targets": [
+      "acorn.bbc-micro"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "beena",
+    "name": "Advanced Pico Beena",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "bennugd",
+    "name": "Bennu Game Development",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "bk",
+    "name": "Elektronika BK",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "bstone",
+    "name": "Blake Stone",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "c128",
+    "name": "Commodore 128",
+    "upstream_kind": "computer",
+    "targets": [
+      "commodore.c128"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "c20",
+    "name": "Commodore VIC-20",
+    "upstream_kind": "computer",
+    "targets": [
+      "commodore.vic20"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "c64",
+    "name": "Commodore 64",
+    "upstream_kind": "computer",
+    "targets": [
+      "commodore.c64"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "camplynx",
+    "name": "Camputers Lynx",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cannonball",
+    "name": "Cannonball",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cassettevision",
+    "name": "Cassette Vision",
+    "upstream_kind": "console",
+    "targets": [
+      "epoch.cassette-vision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "catacomb",
+    "name": "CatacombGL",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cave3rd",
+    "name": "Cave CV1000",
+    "upstream_kind": "arcade",
+    "targets": [
+      "cave.cv1000"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "cavestory",
+    "name": "Cave Story",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cdi",
+    "name": "CD-i",
+    "upstream_kind": "console",
+    "targets": [
+      "philips.cd-i"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "cdogs",
+    "name": "C-Dogs SDL",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cgenie",
+    "name": "Colour Genie",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cgenius",
+    "name": "Commander Genius",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "channelf",
+    "name": "Channel-F",
+    "upstream_kind": "console",
+    "targets": [
+      "fairchild.channel-f"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "chihiro",
+    "name": "Sega Chihiro",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.chihiro"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "coco",
+    "name": "Color Computer",
+    "upstream_kind": "computer",
+    "targets": [
+      "tandy.color-computer"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "colecovision",
+    "name": "ColecoVision",
+    "upstream_kind": "console",
+    "targets": [
+      "coleco.colecovision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "commanderx16",
+    "name": "Commander X16",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "corsixth",
+    "name": "CorsixTH",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "cplus4",
+    "name": "Commodore Plus4",
+    "upstream_kind": "computer",
+    "targets": [
+      "commodore.plus4"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "crvision",
+    "name": "CreatiVision",
+    "upstream_kind": "console",
+    "targets": [
+      "vtech.creativision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "ctvboy",
+    "name": "Compact Vision TV Boy",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "daphne",
+    "name": "Daphne",
+    "upstream_kind": "arcade",
+    "targets": [
+      "set.daphne"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "devilutionx",
+    "name": "Diablo",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "dice",
+    "name": "DICE",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "doom3",
+    "name": "Doom 3",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "dos",
+    "name": "Dos (x86)",
+    "upstream_kind": "computer",
+    "targets": [
+      "runtime.dos"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "dragon64",
+    "name": "Dragon 64",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "dreamcast",
+    "name": "Dreamcast",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.dreamcast"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "dxx-rebirth",
+    "name": "DXX Rebirth",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "easyrpg",
+    "name": "EasyRPG",
+    "upstream_kind": "port",
+    "targets": [
+      "engine.easyrpg"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "ecwolf",
+    "name": "ECWolf",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "eduke32",
+    "name": "EDuke32",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "electron",
+    "name": "Electron",
+    "upstream_kind": "computer",
+    "targets": [
+      "acorn.electron"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "enterprise",
+    "name": "Enterprise",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "etlegacy",
+    "name": "Wolfenstein - Enemy Territory",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "fallout1-ce",
+    "name": "Fallout Community Edition",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "fallout2-ce",
+    "name": "Fallout 2 Community Edition",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "fbneo",
+    "name": "Final Burn Neo",
+    "upstream_kind": "arcade",
+    "targets": [
+      "set.fbneo"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "fds",
+    "name": "Family Computer Disk System",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.fds"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "flash",
+    "name": "Flash Player",
+    "upstream_kind": "port",
+    "targets": [
+      "runtime.flash"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "flatpak",
+    "name": "Applications",
+    "upstream_kind": null,
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "fm7",
+    "name": "FM-7",
+    "upstream_kind": "computer",
+    "targets": [
+      "fujitsu.fm7"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "fmtowns",
+    "name": "FM-TOWNS",
+    "upstream_kind": "computer",
+    "targets": [
+      "fujitsu.fm-towns"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "fury",
+    "name": "Ion Fury",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gaelco",
+    "name": "Gaelco",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gamate",
+    "name": "Gamate",
+    "upstream_kind": "portable",
+    "targets": [
+      "bitcorp.gamate"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gameandwatch",
+    "name": "Game and Watch",
+    "upstream_kind": "portable",
+    "targets": [
+      "nintendo.game-and-watch"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gamecom",
+    "name": "Game.com",
+    "upstream_kind": "portable",
+    "targets": [
+      "tiger.game-com"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gamecube",
+    "name": "GameCube",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.gamecube"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gamegear",
+    "name": "Game Gear",
+    "upstream_kind": "portable",
+    "targets": [
+      "sega.game-gear"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gamepock",
+    "name": "Game Pocket Computer",
+    "upstream_kind": "portable",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gametank",
+    "name": "GameTank",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gb",
+    "name": "Game Boy",
+    "upstream_kind": "portable",
+    "targets": [
+      "nintendo.game-boy"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gb2players",
+    "name": "Game Boy (2 players)",
+    "upstream_kind": "portable",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gba",
+    "name": "Game Boy Advance",
+    "upstream_kind": "portable",
+    "targets": [
+      "nintendo.game-boy-advance"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gbc",
+    "name": "Game Boy Color",
+    "upstream_kind": "portable",
+    "targets": [
+      "nintendo.game-boy-color"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gbc2players",
+    "name": "Game Boy Color (2 players)",
+    "upstream_kind": "portable",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gmaster",
+    "name": "Game Master",
+    "upstream_kind": "portable",
+    "targets": [
+      "hartung.game-master"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gong",
+    "name": "Pong",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "gp32",
+    "name": "GP32",
+    "upstream_kind": "portable",
+    "targets": [
+      "gamepark.gp32"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "gx4000",
+    "name": "GX4000",
+    "upstream_kind": "console",
+    "targets": [
+      "amstrad.gx4000"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "halflife",
+    "name": "Half-Life 1",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "hcl",
+    "name": "Hydra Castle Labyrinth",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "hikaru",
+    "name": "Hikaru",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.hikaru"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "hurrican",
+    "name": "Hurrican",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "ikemen",
+    "name": "IKEMEN",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "imageviewer",
+    "name": "Screenshots",
+    "upstream_kind": "system",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "intellivision",
+    "name": "Mattel Intellivision",
+    "upstream_kind": "console",
+    "targets": [
+      "mattel.intellivision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "j2me",
+    "name": "Java 2 MicroEdition",
+    "upstream_kind": "portable",
+    "targets": [
+      "runtime.java-me"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "jaguar",
+    "name": "Jaguar",
+    "upstream_kind": "console",
+    "targets": [
+      "atari.jaguar"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "jaguarcd",
+    "name": "Jaguar CD",
+    "upstream_kind": "console",
+    "targets": [
+      "atari.jaguar-cd"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "jazz2",
+    "name": "Jazz Jackrabbit 2",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "jkdf2",
+    "name": "Jedi Knight - Dark Forces 2",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "jknight",
+    "name": "Star Wars - Jedi Academy",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "laser310",
+    "name": "Laser 310",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "lcdgames",
+    "name": "LCD Games",
+    "upstream_kind": "portable",
+    "targets": [
+      "collection.lcd-games"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "library",
+    "name": "Library",
+    "upstream_kind": "system",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "lindbergh",
+    "name": "Sega Lindbergh",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "loopy",
+    "name": "Casio Loopy",
+    "upstream_kind": "console",
+    "targets": [
+      "casio.loopy"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "lowresnx",
+    "name": "Lowres NX",
+    "upstream_kind": "console",
+    "targets": [
+      "fantasy.lowres-nx"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "lutro",
+    "name": "Lutro",
+    "upstream_kind": "port",
+    "targets": [
+      "engine.lutro"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "lynx",
+    "name": "Atari Lynx",
+    "upstream_kind": "portable",
+    "targets": [
+      "atari.lynx"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "macintosh",
+    "name": "Macintosh",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": [
+      "apple.macintosh-family"
+    ]
+  },
+  {
+    "key": "mame",
+    "name": "Mame",
+    "upstream_kind": "arcade",
+    "targets": [
+      "set.mame"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "mastersystem",
+    "name": "Master System",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.master-system"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "mc10",
+    "name": "MC-10",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "megacd",
+    "name": "Mega CD",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.mega-cd"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "megadrive",
+    "name": "Mega Drive",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.mega-drive"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "megadrive-msu",
+    "name": "MSU-MD",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "megaduck",
+    "name": "Mega Duck / Cougar Boy",
+    "upstream_kind": "portable",
+    "targets": [
+      "creatronic.mega-duck"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "model1",
+    "name": "Model 1",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.model1"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "model2",
+    "name": "Model 2",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.model2"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "model3",
+    "name": "Model 3",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.model3"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "mohaa",
+    "name": "Medal Of Honor - Allied Assault",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "moonlight",
+    "name": "Moonlight",
+    "upstream_kind": "system",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "mrboom",
+    "name": "MrBoom",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "msx1",
+    "name": "MSX1",
+    "upstream_kind": "computer",
+    "targets": [
+      "msx.msx1"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "msx2",
+    "name": "MSX2",
+    "upstream_kind": "computer",
+    "targets": [
+      "msx.msx2"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "msx2+",
+    "name": "MSX2+",
+    "upstream_kind": "computer",
+    "targets": [
+      "msx.msx2-plus"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "msxturbor",
+    "name": "MSX Turbo-R",
+    "upstream_kind": "computer",
+    "targets": [
+      "msx.turbo-r"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "mugen",
+    "name": "MUGEN",
+    "upstream_kind": "port",
+    "targets": [
+      "engine.mugen"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "multivision",
+    "name": "Othello Multivision",
+    "upstream_kind": "console",
+    "targets": [
+      "tsukuda.multivision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "mz2000",
+    "name": "Sharp MZ-2000",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "mz2500",
+    "name": "Sharp MZ-2500",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "mz700",
+    "name": "Sharp MZ-700",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "mz800",
+    "name": "Sharp MZ-800",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "mz80k",
+    "name": "Sharp MZ-80K",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "n64",
+    "name": "Nintendo 64",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.n64"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "n64dd",
+    "name": "Nintendo 64 Disk Drive",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.64dd"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "namco22",
+    "name": "Namco System 22",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "namco2x6",
+    "name": "Namco System 246/256",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "namco3xx",
+    "name": "Namco 3xx",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "naomi",
+    "name": "Naomi",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.naomi"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "naomi2",
+    "name": "Naomi 2",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": [
+      "sega.naomi2"
+    ]
+  },
+  {
+    "key": "nds",
+    "name": "Nintendo DS",
+    "upstream_kind": "portable",
+    "targets": [],
+    "suggestions": [
+      "nintendo.ds",
+      "nintendo.dsi"
+    ]
+  },
+  {
+    "key": "neogeo",
+    "name": "Neo-Geo",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "neogeocd",
+    "name": "Neo-Geo CD",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": [
+      "snk.neo-geo-cd"
+    ]
+  },
+  {
+    "key": "nes",
+    "name": "Nintendo Entertainment System",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": [
+      "nintendo.nes"
+    ]
+  },
+  {
+    "key": "ngage",
+    "name": "N-Gage",
+    "upstream_kind": "portable",
+    "targets": [],
+    "suggestions": [
+      "nokia.n-gage"
+    ]
+  },
+  {
+    "key": "ngp",
+    "name": "Neo-Geo Pocket",
+    "upstream_kind": "portable",
+    "targets": [
+      "snk.pocket"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "ngpc",
+    "name": "Neo-Geo Pocket Color",
+    "upstream_kind": "portable",
+    "targets": [],
+    "suggestions": [
+      "snk.pocket-color"
+    ]
+  },
+  {
+    "key": "odcommander",
+    "name": "OD-Commander",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "odyssey2",
+    "name": "Odyssey2",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": [
+      "magnavox.odyssey2"
+    ]
+  },
+  {
+    "key": "openbor",
+    "name": "OpenBOR",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": [
+      "engine.openbor"
+    ]
+  },
+  {
+    "key": "opengoal",
+    "name": "OpenGOAL",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "openjazz",
+    "name": "Jazz Jackrabbit",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "oricatmos",
+    "name": "Oric Atmos",
+    "upstream_kind": "computer",
+    "targets": [
+      "oric.atmos"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pc60",
+    "name": "PC-6000",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "pc80",
+    "name": "PC-8001",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "pc88",
+    "name": "PC-8800",
+    "upstream_kind": "computer",
+    "targets": [
+      "nec.pc-8800"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pc98",
+    "name": "PC-9800",
+    "upstream_kind": "computer",
+    "targets": [
+      "nec.pc-9800"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pcengine",
+    "name": "PC Engine",
+    "upstream_kind": "console",
+    "targets": [
+      "nec.pc-engine"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pcenginecd",
+    "name": "PC Engine CD",
+    "upstream_kind": "console",
+    "targets": [
+      "nec.pc-engine-cd"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pcfx",
+    "name": "PC-FX",
+    "upstream_kind": "console",
+    "targets": [
+      "nec.pc-fx"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pcw",
+    "name": "Amstrad PCW",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "pdp1",
+    "name": "PDP-1",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "pet",
+    "name": "Commodore PET",
+    "upstream_kind": "computer",
+    "targets": [
+      "commodore.pet"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pico",
+    "name": "Sega Pico",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.pico"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pico8",
+    "name": "Pico-8",
+    "upstream_kind": "console",
+    "targets": [
+      "fantasy.pico-8"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pokemini",
+    "name": "Pokemon Mini",
+    "upstream_kind": "portable",
+    "targets": [
+      "nintendo.pokemon-mini"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "ports",
+    "name": "Ports",
+    "upstream_kind": "port",
+    "targets": [
+      "collection.ports"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "prboom",
+    "name": "PrBoom",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "ps2",
+    "name": "PlayStation 2",
+    "upstream_kind": "console",
+    "targets": [
+      "sony.ps2"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "ps3",
+    "name": "PlayStation 3",
+    "upstream_kind": "console",
+    "targets": [
+      "sony.ps3"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "ps4",
+    "name": "PlayStation 4",
+    "upstream_kind": "console",
+    "targets": [
+      "sony.ps4"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "psp",
+    "name": "PlayStation Portable",
+    "upstream_kind": "portable",
+    "targets": [
+      "sony.psp"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "psvita",
+    "name": "PlayStation Vita",
+    "upstream_kind": "portable",
+    "targets": [
+      "sony.vita"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "psx",
+    "name": "PlayStation",
+    "upstream_kind": "console",
+    "targets": [
+      "sony.playstation"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pv1000",
+    "name": "PV-1000",
+    "upstream_kind": "console",
+    "targets": [
+      "casio.pv1000"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "pv2000",
+    "name": "PV-2000",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "pygame",
+    "name": "Pygame",
+    "upstream_kind": "library",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "pyxel",
+    "name": "pyxel",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "quake",
+    "name": "Quake",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "quake2",
+    "name": "Quake II",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "quake3",
+    "name": "Quake III",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "raze",
+    "name": "Raze",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "recordings",
+    "name": "Recordings",
+    "upstream_kind": "system",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "reminiscence",
+    "name": "REminiscence",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "rott",
+    "name": "Rise of the Triad",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "rtcw",
+    "name": "Return To Castle Wolfenstein",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "rx78",
+    "name": "RX-78",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "samcoupe",
+    "name": "SAM Coupé",
+    "upstream_kind": "computer",
+    "targets": [
+      "mgt.sam-coupe"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "satellaview",
+    "name": "Satellaview",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.satellaview"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "saturn",
+    "name": "Saturn",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.saturn"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sc3000",
+    "name": "SC-3000",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "scummvm",
+    "name": "ScummVM",
+    "upstream_kind": "computer",
+    "targets": [
+      "engine.scummvm"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "scv",
+    "name": "Super Cassette Vision",
+    "upstream_kind": "console",
+    "targets": [
+      "epoch.super-cassette-vision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sdlpop",
+    "name": "SdlPop",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "sega32x",
+    "name": "32x",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.32x"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "segaai",
+    "name": "Sega AI Computer",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "sg1000",
+    "name": "SG-1000",
+    "upstream_kind": "console",
+    "targets": [
+      "sega.sg-1000"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sgb",
+    "name": "Super Game Boy",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.super-game-boy"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sgb-msu1",
+    "name": "Super Game Boy MSU1",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "singe",
+    "name": "Singe",
+    "upstream_kind": "arcade",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "snes",
+    "name": "Super Nintendo Entertainment System",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.snes"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "snes-msu1",
+    "name": "Super Disc System (MSU1)",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "socrates",
+    "name": "Socrates",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "solarus",
+    "name": "Solarus",
+    "upstream_kind": "port",
+    "targets": [
+      "engine.solarus"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sonic-mania",
+    "name": "Sonic Mania",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "sonic3-air",
+    "name": "Sonic 3 A.I.R.",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "sonicretro",
+    "name": "Sonic Retro Engine",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "spectravideo",
+    "name": "Spectravideo SV-328",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "steam",
+    "name": "Steam",
+    "upstream_kind": null,
+    "targets": [
+      "service.steam"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sufami",
+    "name": "SuFami Turbo",
+    "upstream_kind": "console",
+    "targets": [
+      "bandai.sufami-turbo"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "superbroswar",
+    "name": "Super Mario War",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "supergrafx",
+    "name": "Supergrafx",
+    "upstream_kind": "console",
+    "targets": [
+      "nec.supergrafx"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "supervision",
+    "name": "Supervision",
+    "upstream_kind": "portable",
+    "targets": [
+      "watara.supervision"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "supracan",
+    "name": "Super A'Can",
+    "upstream_kind": "console",
+    "targets": [
+      "funtech.super-acan"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "sv8000",
+    "name": "Super Vision 8000",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "systemsp",
+    "name": "Sega System SP",
+    "upstream_kind": "arcade",
+    "targets": [
+      "sega.system-sp"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "theforceengine",
+    "name": "The Force Engine",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "thextech",
+    "name": "TheXTech",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "thomson",
+    "name": "Thomson - MO/TO (Theodore)",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "ti99",
+    "name": "TI-99",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "tic80",
+    "name": "TIC-80",
+    "upstream_kind": "console",
+    "targets": [
+      "fantasy.tic-80"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "traider",
+    "name": "Tomb Raider I, II & III",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "triforce",
+    "name": "Triforce",
+    "upstream_kind": "arcade",
+    "targets": [
+      "arcade.triforce"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "trs80",
+    "name": "TRS-80",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "tutor",
+    "name": "Tutor",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "tvc",
+    "name": "Videoton TVC",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "tvgames",
+    "name": "Plug and Play TV Games",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "tyrian",
+    "name": "Tyrian",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "uqm",
+    "name": "Ur-Quan Masters",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "uzdoom",
+    "name": "UZDoom",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "uzebox",
+    "name": "Uzebox",
+    "upstream_kind": "console",
+    "targets": [
+      "uzebox.uzebox"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "vc4000",
+    "name": "VC 4000",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "vectrex",
+    "name": "Vectrex",
+    "upstream_kind": "console",
+    "targets": [
+      "gce.vectrex"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "vemulator",
+    "name": "Dreamcast VMU",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "vgmplay",
+    "name": "Video Game Music Player",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "videopacplus",
+    "name": "Videopac+ G7400",
+    "upstream_kind": "console",
+    "targets": [
+      "philips.videopac-plus"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "vircon32",
+    "name": "vircon32",
+    "upstream_kind": "console",
+    "targets": [
+      "fantasy.vircon32"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "virtualboy",
+    "name": "Virtual Boy",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.virtual-boy"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "vis",
+    "name": "Tandy Video Information System",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "vpinball",
+    "name": "Visual Pinball X",
+    "upstream_kind": "pinball",
+    "targets": [],
+    "suggestions": [
+      "engine.visual-pinball"
+    ]
+  },
+  {
+    "key": "vsmile",
+    "name": "V.Smile",
+    "upstream_kind": "console",
+    "targets": [
+      "vtech.vsmile"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "wasm4",
+    "name": "wasm4",
+    "upstream_kind": "console",
+    "targets": [
+      "fantasy.wasm4"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "wii",
+    "name": "Wii",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.wii"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "wiiu",
+    "name": "Wii U",
+    "upstream_kind": "console",
+    "targets": [
+      "nintendo.wii-u"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "windows",
+    "name": "Windows",
+    "upstream_kind": "computer",
+    "targets": [
+      "runtime.windows"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "windows_installers",
+    "name": "Install a new Windows game",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "wswan",
+    "name": "WonderSwan",
+    "upstream_kind": "portable",
+    "targets": [
+      "bandai.wonderswan"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "wswanc",
+    "name": "WonderSwan Color",
+    "upstream_kind": "portable",
+    "targets": [
+      "bandai.wonderswan-color"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "x1",
+    "name": "Sharp X1",
+    "upstream_kind": "computer",
+    "targets": [
+      "sharp.x1"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "x68000",
+    "name": "Sharp X68000",
+    "upstream_kind": "computer",
+    "targets": [
+      "sharp.x68000"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "xbox",
+    "name": "Xbox",
+    "upstream_kind": "console",
+    "targets": [
+      "microsoft.xbox"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "xbox360",
+    "name": "Xbox 360",
+    "upstream_kind": "console",
+    "targets": [
+      "microsoft.xbox-360"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "xegs",
+    "name": "Atari XE Game System",
+    "upstream_kind": "computer",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "xrick",
+    "name": "xrick",
+    "upstream_kind": "port",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "zc210",
+    "name": "Zelda Classic",
+    "upstream_kind": "console",
+    "targets": [],
+    "suggestions": []
+  },
+  {
+    "key": "zx81",
+    "name": "ZX81",
+    "upstream_kind": "computer",
+    "targets": [
+      "sinclair.zx81"
+    ],
+    "suggestions": []
+  },
+  {
+    "key": "zxspectrum",
+    "name": "ZX Spectrum",
+    "upstream_kind": "computer",
+    "targets": [
+      "sinclair.zx-spectrum"
+    ],
+    "suggestions": []
+  }
+]
