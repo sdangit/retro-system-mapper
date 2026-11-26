@@ -154,5 +154,17 @@
     "url": "https://www.lexaloffle.com/dl/docs/pico-8_manual.html",
     "description": "Lexaloffle PICO-8 manual v0.2.7, specifications and graphics API for the 128 × 128 virtual display.",
     "accessed": "2026-11-25"
+  },
+  {
+    "id": "anbernic-sp-formats",
+    "url": "https://win.anbernic.com/product/749.html",
+    "description": "Anbernic RG SP specifications and manufacturer-listed game formats on Linux. Firmware build and on-device behavior remain unverified.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "anbernic-cube-formats",
+    "url": "https://win.anbernic.com/product/486.html",
+    "description": "Anbernic RG CubeXX specifications and manufacturer-listed game formats on Linux. Firmware build and on-device behavior remain unverified.",
+    "accessed": "2026-11-25"
   }
 ]

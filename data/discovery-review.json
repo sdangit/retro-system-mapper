@@ -1,0 +1,705 @@
+{
+  "canonical": {
+    "arcade/Capcom CPS1": "capcom.cps1",
+    "arcade/Capcom CPS2": "capcom.cps2",
+    "arcade/Capcom CPS3": "capcom.cps3",
+    "arcade/Nintendo / Namco / Sega Triforce": "arcade.triforce",
+    "batocera/macintosh": "apple.macintosh-family",
+    "batocera/nds": "nintendo.ds",
+    "batocera/neogeocd": "snk.neo-geo-cd",
+    "computer/Apple Apple II": "apple.ii",
+    "computer/Atari 800": "atari.800",
+    "computer/Commodore C128": "commodore.c128",
+    "computer/Commodore C64": "commodore.c64",
+    "computer/IBM PC compatibles DOS": "runtime.dos",
+    "computer/IBM PC compatibles Windows 3.x": "runtime.windows-3x",
+    "computer/IBM PC compatibles Windows 9x": "runtime.windows-9x",
+    "computer/MSX standard MSX turbo R": "msx.turbo-r",
+    "computer/MSX standard MSX1": "msx.msx1",
+    "computer/MSX standard MSX2": "msx.msx2",
+    "computer/MSX standard MSX2+": "msx.msx2-plus",
+    "computer/Miles Gordon Technology SAM Coupé": "mgt.sam-coupe",
+    "console/Bandai SuFami Turbo": "bandai.sufami-turbo",
+    "console/Commodore Amiga CD32": "commodore.cd32",
+    "console/Mattel Intellivision": "mattel.intellivision",
+    "console/NEC CD-ROM²": "nec.pc-engine-cd",
+    "console/NEC PC Engine / TurboGrafx-16": "nec.pc-engine",
+    "console/NEC SuperGrafx": "nec.supergrafx",
+    "console/Nintendo Famicom Disk System": "nintendo.fds",
+    "console/Nintendo NES / Famicom": "nintendo.nes",
+    "console/Nintendo Nintendo 64": "nintendo.n64",
+    "console/Nintendo SNES / Super Famicom": "nintendo.snes",
+    "console/Other Uzebox": "uzebox.uzebox",
+    "console/Other Vircon32": "fantasy.vircon32",
+    "console/Panasonic / 3DO 3DO Interactive Multiplayer": "platform.3do",
+    "console/Philips Videopac G7000": "magnavox.odyssey2",
+    "console/Philips Videopac+ G7400": "philips.videopac-plus",
+    "console/Sega Genesis / Mega Drive": "sega.mega-drive",
+    "console/Sega Master System / Mark III": "sega.master-system",
+    "console/Sega Sega CD": "sega.mega-cd",
+    "console/Sony PlayStation 2": "sony.ps2",
+    "engine/Adventure / action Solarus": "engine.solarus",
+    "engine/Adventure games Adventure Game Studio": "engine.ags",
+    "engine/Adventure games ScummVM": "engine.scummvm",
+    "engine/Fighting engines MUGEN": "engine.mugen",
+    "engine/Fighting engines OpenBOR": "engine.openbor",
+    "engine/Interactive fiction Z-machine": "runtime.z-machine",
+    "engine/Laserdisc DAPHNE": "set.daphne",
+    "engine/Pinball Future Pinball": "engine.future-pinball",
+    "engine/Pinball Visual Pinball": "engine.visual-pinball",
+    "engine/RPG engines EasyRPG": "engine.easyrpg",
+    "handheld/Aquaplus P/ECE": "aquaplus.piece",
+    "handheld/Bit Corp Gamate": "bitcorp.gamate",
+    "handheld/Mega Duck / Cougar Boy": "creatronic.mega-duck",
+    "handheld/SNK Neo Geo Pocket": "snk.pocket",
+    "handheld/SNK Neo Geo Pocket Color": "snk.pocket-color",
+    "handheld/Sony PS Vita": "sony.vita",
+    "handheld/Sony PSP": "sony.psp",
+    "mobile/Android": "runtime.android",
+    "mobile/Java ME / J2ME": "runtime.java-me",
+    "mobile/Symbian": "runtime.symbian",
+    "virtual/LowRes NX": "fantasy.lowres-nx",
+    "virtual/Lutro": "engine.lutro",
+    "virtual/Uzebox": "uzebox.uzebox",
+    "virtual/Vircon32": "fantasy.vircon32",
+    "virtual/WASM-4": "fantasy.wasm4"
+  },
+  "decisions": {
+    "batocera/amiga500": [
+      "computer",
+      "Upstream groups OCS and ECS. This can include several models; a single A500 or A600 assignment is too narrow.",
+      [
+        "commodore.amiga-family",
+        "commodore.amiga-600"
+      ]
+    ],
+    "batocera/apfm1000": [
+      "console",
+      "Source labels this M-1000; confirm machine and cartridge relationship to the MP-1000 lead before merging names.",
+      []
+    ],
+    "batocera/bennugd": [
+      "engine",
+      "Game-development runtime; check the bytecode/runtime version and host support.",
+      []
+    ],
+    "batocera/dice": [
+      "dedicated",
+      "Discrete-logic emulator; choose an individual game's display, controls and build.",
+      []
+    ],
+    "batocera/flatpak": [
+      "utility",
+      "Packaging format and application view; inspect the actual application.",
+      []
+    ],
+    "batocera/gb2players": [
+      "module",
+      "Two-player linked Game Boy presentation is a separate layout and input setup.",
+      [
+        "nintendo.game-boy"
+      ]
+    ],
+    "batocera/gbc2players": [
+      "module",
+      "Two-player linked Game Boy Color presentation needs a separate layout and controls.",
+      [
+        "nintendo.game-boy-color"
+      ]
+    ],
+    "batocera/gong": [
+      "engine",
+      "Batocera's Pong definition describes a standalone libretro game in its ports group. Keep this separate from a physical Pong console.",
+      []
+    ],
+    "batocera/megadrive-msu": [
+      "module",
+      "Verify MSU-MD support and audio dependencies on the chosen Mega Drive emulator.",
+      [
+        "sega.mega-drive"
+      ]
+    ],
+    "batocera/neogeo": [
+      "arcade",
+      "The key alone does not establish AES versus MVS operation. Identify BIOS, software and control mode first.",
+      []
+    ],
+    "batocera/odcommander": [
+      "utility",
+      "File manager entry, rather than a source console or computer.",
+      []
+    ],
+    "batocera/pygame": [
+      "engine",
+      "Check the application's Python version, modules, input and OS build.",
+      []
+    ],
+    "batocera/sgb-msu1": [
+      "module",
+      "Verify both Super Game Boy support and the MSU1 audio path.",
+      [
+        "nintendo.super-game-boy",
+        "nintendo.snes"
+      ]
+    ],
+    "batocera/singe": [
+      "engine",
+      "Laserdisc game engine; verify title, video data and input setup.",
+      []
+    ],
+    "batocera/snes-msu1": [
+      "module",
+      "Verify MSU1 support, data pack and audio path in the chosen SNES core.",
+      [
+        "nintendo.snes"
+      ]
+    ],
+    "batocera/thomson": [
+      "computer",
+      "The Theodore folder spans the Thomson MO/TO families; choose a model and ROM set.",
+      [
+        "thomson.to8"
+      ]
+    ],
+    "batocera/vgmplay": [
+      "utility",
+      "Music player; this source category contains audio playback.",
+      []
+    ],
+    "batocera/windows_installers": [
+      "utility",
+      "Setup workflow for software whose Windows requirements must be resolved independently.",
+      [
+        "runtime.windows"
+      ]
+    ],
+    "batocera/xegs": [
+      "computer",
+      "Batocera identifies the XE Game System and its xegs BIOS. The canonical Atari XE entry is broader. Verify XEGS machine mode and keyboard requirements.",
+      [
+        "atari.xe"
+      ]
+    ],
+    "batocera/zc210": [
+      "engine",
+      "Zelda Classic runtime; identify the quest format and version.",
+      []
+    ],
+    "computer/Apple Macintosh 68K": [
+      "computer",
+      "Pin CPU, system software and required input within the Macintosh family.",
+      [
+        "apple.macintosh-family"
+      ]
+    ],
+    "computer/Apple Macintosh PowerPC": [
+      "computer",
+      "PowerPC system software and emulator choice need a machine-specific check.",
+      [
+        "apple.macintosh-family"
+      ]
+    ],
+    "computer/Atari XE": [
+      "computer",
+      "This broad family is wider than an individual XE Game System setup.",
+      [
+        "atari.xe"
+      ]
+    ],
+    "computer/Atari XL": [
+      "computer",
+      "XL-family software may depend on machine model, memory and OS; Atari 800 is only a nearby record.",
+      [
+        "atari.800"
+      ]
+    ],
+    "computer/Commodore Amiga AGA": [
+      "computer",
+      "AGA is a chipset group. Select the model and Kickstart before using the A1200 record.",
+      [
+        "commodore.amiga-family",
+        "commodore.amiga-1200"
+      ]
+    ],
+    "computer/Commodore Amiga ECS": [
+      "computer",
+      "An ECS chipset family spans multiple Amiga models. Resolve ROM, memory, disk and input needs.",
+      [
+        "commodore.amiga-family"
+      ]
+    ],
+    "computer/Commodore Amiga OCS": [
+      "computer",
+      "An OCS chipset family spans multiple Amiga models. Resolve ROM, memory, disk and input needs.",
+      [
+        "commodore.amiga-family"
+      ]
+    ],
+    "computer/Daewoo MSX variants": [
+      "computer",
+      "Several generations of MSX exist. Select a model before using the related hardware records.",
+      [
+        "msx.msx1",
+        "msx.msx2",
+        "msx.msx2-plus"
+      ]
+    ],
+    "computer/General computers CHIP-8-capable computers": [
+      "virtual",
+      "Identify the specific interpreter and opcode/display behavior.",
+      []
+    ],
+    "computer/General computers CP/M systems": [
+      "computer",
+      "Resolve the original hardware and disk format for the CP/M software.",
+      []
+    ],
+    "computer/IBM PC compatibles Windows NT-era games": [
+      "computer",
+      "Identify the actual Windows and graphics requirements from the software.",
+      [
+        "runtime.windows"
+      ]
+    ],
+    "computer/NEC PC-8801": [
+      "computer",
+      "This model is narrower than the catalog's PC-8800 series. Verify machine mode and disk media.",
+      [
+        "nec.pc-8800"
+      ]
+    ],
+    "computer/NEC PC-9801": [
+      "computer",
+      "This model is narrower than the catalog's PC-9800 series. Verify machine mode and disk media.",
+      [
+        "nec.pc-9800"
+      ]
+    ],
+    "computer/Yamaha MSX-compatible computers": [
+      "computer",
+      "Check the model and specialized sound hardware before choosing an MSX configuration.",
+      [
+        "msx.msx1",
+        "msx.msx2"
+      ]
+    ],
+    "computer/Zilog Z80-based homebrew computers": [
+      "computer",
+      "A CPU family has many incompatible machines. Identify the board, firmware and input first.",
+      []
+    ],
+    "console/APF Imagination Machine": [
+      "module",
+      "Resolve the expansion/base configuration and software interface before using a console profile.",
+      []
+    ],
+    "console/Coleco Super Game Module": [
+      "module",
+      "An expansion of ColecoVision; the base-system assignment does not establish module support.",
+      [
+        "coleco.colecovision"
+      ]
+    ],
+    "console/Magnavox Odyssey": [
+      "dedicated",
+      "Original Odyssey uses physical overlays and accessories. Identify the game setup before mapping it.",
+      []
+    ],
+    "console/Microsoft Xbox Series": [
+      "recent",
+      "Generation-level lead covering more than one model; confirm a compatible execution path.",
+      []
+    ],
+    "console/NEC Super CD-ROM²": [
+      "module",
+      "Verify the specific System Card or integrated interface and disc requirements within the CD family.",
+      [
+        "nec.pc-engine-cd"
+      ]
+    ],
+    "console/Nintendo Switch 2": [
+      "recent",
+      "A Switch entry alone does not establish support for the successor.",
+      [
+        "nintendo.switch"
+      ]
+    ],
+    "console/Other Pong-family consoles": [
+      "dedicated",
+      "Device family with divergent controllers and games. Identify an individual unit.",
+      []
+    ],
+    "console/Sega Sega CD 32X": [
+      "module",
+      "Match the combined CD and 32X configuration before routing hybrid software.",
+      [
+        "sega.mega-cd",
+        "sega.32x"
+      ]
+    ],
+    "console/Sony PlayStation 5": [
+      "recent",
+      "Verify local execution and runtime maturity before making a handheld proposal.",
+      []
+    ],
+    "console/Tomy Pyūta Jr. / Tutor console variants": [
+      "module",
+      "Separate the console derivative from the Tutor computer and confirm its media format.",
+      []
+    ],
+    "engine/Adventure games ResidualVM (now incorporated into ScummVM)": [
+      "engine",
+      "Historical interpreter; verify the particular game-data engine in the installed ScummVM build.",
+      [
+        "engine.scummvm"
+      ]
+    ],
+    "engine/Port distribution PortMaster": [
+      "collection",
+      "A distribution ecosystem. Resolve the port, ABI, data dependencies and handheld support individually.",
+      [
+        "collection.ports"
+      ]
+    ],
+    "engine/Quake family related engine ports": [
+      "engine",
+      "This is a category without an executable or data specification. Identify one port and version.",
+      []
+    ],
+    "esde/cps": [
+      "arcade",
+      "Several CPS generations appear in the launch choices; identify board and machine shortname.",
+      [
+        "capcom.cps1",
+        "capcom.cps2",
+        "capcom.cps3"
+      ]
+    ],
+    "esde/doom": [
+      "engine",
+      "Folder includes multiple source ports and data generations; identify IWAD, mod and required engine.",
+      []
+    ],
+    "esde/kodi": [
+      "utility",
+      "Media-center launcher, with no original system library of its own.",
+      []
+    ],
+    "esde/lutris": [
+      "utility",
+      "Launcher for separately identified games and runners.",
+      []
+    ],
+    "esde/moto": [
+      "computer",
+      "Thomson MO/TO umbrella. A TO8 record alone does not cover every machine.",
+      [
+        "thomson.to8"
+      ]
+    ],
+    "esde/msx": [
+      "computer",
+      "Generic MSX folder. Identify machine generation from the software and firmware.",
+      [
+        "msx.msx1",
+        "msx.msx2",
+        "msx.msx2-plus",
+        "msx.turbo-r"
+      ]
+    ],
+    "esde/nds": [
+      "dual",
+      "Both possible canonical systems require two independent physical screens. Retain that constraint while resolving DS versus DSi.",
+      [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    ],
+    "esde/neogeo": [
+      "arcade",
+      "MVS versus AES mode and ROM/BIOS set require resolution at release level.",
+      []
+    ],
+    "esde/oric": [
+      "computer",
+      "Generic Oric family. Confirm the model rather than treating the folder as Atmos.",
+      [
+        "oric.atmos"
+      ]
+    ],
+    "esde/pc": [
+      "computer",
+      "IBM PC family describes many hardware and software configurations. Identify DOS or actual OS requirements.",
+      [
+        "runtime.dos",
+        "runtime.windows"
+      ]
+    ],
+    "esde/quake": [
+      "engine",
+      "Launch choices span distinct Quake engines. Read game-data requirements before choosing a build.",
+      []
+    ],
+    "esde/spectravideo": [
+      "computer",
+      "The folder names a manufacturer/family; match the machine and media.",
+      []
+    ],
+    "esde/tanodragon": [
+      "computer",
+      "Specific Tano/Dragon model and ROM must be identified before accepting Dragon 32 media or settings.",
+      [
+        "dragon-data.dragon-32"
+      ]
+    ],
+    "esde/ti99": [
+      "computer",
+      "TI-99 is a family; distinguish the original 4 and 4A and check peripherals.",
+      []
+    ],
+    "esde/trs-80": [
+      "computer",
+      "TRS-80 family disk and tape programs may require specific models and RAM.",
+      []
+    ],
+    "handheld/Arduboy FX": [
+      "module",
+      "External flash support can change the compatible library. Check FX support of the chosen core.",
+      [
+        "arduboy.arduboy"
+      ]
+    ],
+    "handheld/Bandai SwanCrystal": [
+      "handheld",
+      "A WonderSwan Color-family hardware revision; verify original LCD presentation before combining display profiles.",
+      [
+        "bandai.wonderswan-color"
+      ]
+    ],
+    "handheld/Entex Select-A-Game": [
+      "dedicated",
+      "Verify the interchangeable game, artwork and display definition.",
+      []
+    ],
+    "handheld/Nintendo e-Reader": [
+      "module",
+      "Identify the host GBA, card format and supported scanner emulation.",
+      [
+        "nintendo.game-boy-advance"
+      ]
+    ],
+    "handheld/Sega Nomad": [
+      "console",
+      "Nomad is a portable Mega Drive variant. Compare its original panel separately if handheld fidelity matters.",
+      [
+        "sega.mega-drive"
+      ]
+    ],
+    "handheld/Sega VMU": [
+      "handheld",
+      "Separate standalone minigames from Dreamcast memory-card or second-screen use.",
+      [
+        "sega.dreamcast"
+      ]
+    ],
+    "handheld/Tamagotchi": [
+      "dedicated",
+      "Identify model, region, shell generation, display and timing needs.",
+      []
+    ],
+    "handheld/Tiger LCD handhelds": [
+      "dedicated",
+      "Different releases have different LCD artwork and physical controls.",
+      []
+    ],
+    "handheld/Tiger R-Zone": [
+      "dedicated",
+      "Inspect the game-specific display overlay and controls on the selected model.",
+      []
+    ],
+    "mobile/Plug-and-play TV games": [
+      "dedicated",
+      "Check the product-specific hardware and controls before assigning a handheld.",
+      []
+    ],
+    "mobile/VTech educational handhelds": [
+      "dedicated",
+      "A manufacturer-wide label spans units with different controls and screens.",
+      []
+    ],
+    "virtual/Octo": [
+      "utility",
+      "A development environment; map the compiled program under its required CHIP-8 dialect.",
+      []
+    ]
+  },
+  "esde_labels": {
+    "cps": [
+      "Capcom Play System",
+      "arcade"
+    ],
+    "doom": [
+      "Doom",
+      "engine"
+    ],
+    "kodi": [
+      "Kodi Home Theatre Software",
+      "utility"
+    ],
+    "lutris": [
+      "Lutris Open Gaming Platform",
+      "utility"
+    ],
+    "moto": [
+      "Thomson MO/TO Series",
+      "computer"
+    ],
+    "msx": [
+      "MSX",
+      "computer"
+    ],
+    "neogeo": [
+      "SNK Neo Geo",
+      "arcade"
+    ],
+    "oric": [
+      "Tangerine Computer Systems Oric",
+      "computer"
+    ],
+    "pc": [
+      "IBM PC",
+      "computer"
+    ],
+    "quake": [
+      "Quake",
+      "engine"
+    ],
+    "spectravideo": [
+      "Spectravideo",
+      "computer"
+    ],
+    "tanodragon": [
+      "Tano Dragon",
+      "computer"
+    ],
+    "ti99": [
+      "Texas Instruments TI-99",
+      "computer"
+    ],
+    "trs-80": [
+      "Tandy TRS-80",
+      "computer"
+    ]
+  },
+  "machines": {
+    "batocera/apfm1000": "apfm1000",
+    "batocera/ctvboy": "ctvboy",
+    "batocera/gamepock": "gamepock",
+    "batocera/pdp1": "pdp1",
+    "batocera/pv2000": "pv2000",
+    "batocera/sc3000": "sc3000",
+    "batocera/socrates": "socrates",
+    "batocera/xegs": "xegs",
+    "computer/Acorn Risc PC": "rpc600",
+    "computer/Apple Apple I": "apple1",
+    "computer/Apple Apple III": "apple3",
+    "computer/Atari 400": "a400",
+    "computer/Atari Falcon": "falcon30",
+    "computer/Commodore C16": "c16",
+    "computer/Compukit UK101": "uk101",
+    "computer/Dragon Data Dragon 64": "dragon64",
+    "computer/EACA Colour Genie": "cgenie",
+    "computer/Elektronika BK series": "bk0010",
+    "computer/Enterprise Enterprise 128": "ep128",
+    "computer/Enterprise Enterprise 64": "ep64",
+    "computer/Jupiter Cantab Jupiter Ace": "jupace",
+    "computer/Mattel Aquarius": "aquarius",
+    "computer/Memotech MTX": "mtx512",
+    "computer/MicroBee MicroBee series": "mbee",
+    "computer/NEC PC-6001": "pc6001",
+    "computer/NEC PC-6601": "pc6601",
+    "computer/NEC PC-8001": "pc8001",
+    "computer/Oric Oric-1": "oric1",
+    "computer/Panasonic JR-100": "jr100",
+    "computer/Panasonic JR-200": "jr200",
+    "computer/Philips P2000T": "p2000t",
+    "computer/Philips VG5000": "vg5k",
+    "computer/Research Machines RM 380Z": "rm380z",
+    "computer/Research Machines RM 480Z": "rm480z",
+    "computer/Sharp MZ-2500": "mz2500",
+    "computer/Sharp MZ-700": "mz700",
+    "computer/Sharp MZ-800": "mz800",
+    "computer/Sord M5": "m5",
+    "computer/Spectravideo SVI-318": "svi318",
+    "computer/Spectravideo SVI-328": "svi328",
+    "computer/Tandy MC-10": "mc10",
+    "computer/Tandy TRS-80 Model 4": "trs80m4",
+    "computer/Tandy TRS-80 Model I": "trs80",
+    "computer/Tandy TRS-80 Model III": "trs80m3",
+    "computer/Texas Instruments TI-99/4": "ti99_4",
+    "computer/Texas Instruments TI-99/4A": "ti99_4a",
+    "computer/Thomson MO5": "mo5",
+    "computer/Thomson MO6": "mo6",
+    "computer/Thomson TO7": "to7",
+    "computer/Thomson TO9": "to9",
+    "computer/VTech Laser 200": "laser200",
+    "computer/VTech Laser 310": "laser310",
+    "computer/VTech Laser 500": "laser500",
+    "computer/Yugoslav computers Orao": "orao",
+    "console/APF Imagination Machine": "apfimag",
+    "console/Bandai Super Vision 8000": "sv8000",
+    "console/Interton VC 4000": "vc4000",
+    "console/Magnavox Odyssey": "odyssey",
+    "console/RCA Studio II": "studio2",
+    "console/Sega Advanced Pico Beena": "beena",
+    "handheld/Benesse Pocket Challenge V2": "pockchv2",
+    "handheld/Entex Adventure Vision": "advision",
+    "handheld/GamePark GP2X": "gp2x",
+    "handheld/Milton Bradley Microvision": "microvsn",
+    "handheld/Sega VMU": "svmu"
+  },
+  "source_equivalents": {
+    "batocera/advision": "handheld/Entex Adventure Vision",
+    "batocera/amiga1200": "computer/Commodore Amiga AGA",
+    "batocera/beena": "console/Sega Advanced Pico Beena",
+    "batocera/bk": "computer/Elektronika BK series",
+    "batocera/camplynx": "computer/Camputers Lynx",
+    "batocera/cannonball": "engine/Racing CannonBall",
+    "batocera/cgenie": "computer/EACA Colour Genie",
+    "batocera/cgenius": "engine/Platformers Commander Genius",
+    "batocera/corsixth": "engine/Strategy / simulation CorsixTH",
+    "batocera/devilutionx": "engine/RPG engines DevilutionX",
+    "batocera/dragon64": "computer/Dragon Data Dragon 64",
+    "batocera/ecwolf": "engine/Other ECWolf",
+    "batocera/laser310": "computer/VTech Laser 310",
+    "batocera/lindbergh": "arcade/Sega Lindbergh",
+    "batocera/mc10": "computer/Tandy MC-10",
+    "batocera/mz2500": "computer/Sharp MZ-2500",
+    "batocera/mz700": "computer/Sharp MZ-700",
+    "batocera/mz800": "computer/Sharp MZ-800",
+    "batocera/namco22": "arcade/Namco System 22",
+    "batocera/naomi2": "arcade/Sega NAOMI 2",
+    "batocera/nes": "console/Nintendo NES / Famicom",
+    "batocera/ngage": "mobile/Nokia N-Gage",
+    "batocera/ngpc": "handheld/SNK Neo Geo Pocket Color",
+    "batocera/odyssey2": "console/Magnavox Odyssey²",
+    "batocera/openbor": "engine/Fighting engines OpenBOR",
+    "batocera/pc80": "computer/NEC PC-8001",
+    "batocera/pcw": "computer/Amstrad PCW",
+    "batocera/prboom": "engine/Doom family PrBoom",
+    "batocera/pyxel": "virtual/Pyxel",
+    "batocera/quake": "engine/Quake family Quake",
+    "batocera/quake2": "engine/Quake family Quake II",
+    "batocera/quake3": "engine/Quake family Quake III",
+    "batocera/reminiscence": "engine/Platformers REminiscence",
+    "batocera/sdlpop": "engine/Platformers SDLPoP",
+    "batocera/spectravideo": "computer/Spectravideo SVI-328",
+    "batocera/sv8000": "console/Bandai Super Vision 8000",
+    "batocera/tutor": "computer/Tomy Pyūta / Tutor",
+    "batocera/tvgames": "mobile/Plug-and-play TV games",
+    "batocera/vc4000": "console/Interton VC 4000",
+    "batocera/vemulator": "handheld/Sega VMU",
+    "batocera/vpinball": "engine/Pinball Visual Pinball",
+    "batocera/xrick": "engine/Platformers XRick"
+  }
+}

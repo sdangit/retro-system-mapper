@@ -1,0 +1,2788 @@
+{
+  "scope": "Review of the five locked platform metadata sources. Test destinations are provisional. Emulator installation and performance on the owner's devices remain unverified.",
+  "sources": {
+    "mister": {
+      "revision": "4c08635a0a47e9e3c1ed57affc973657a5f4d2c7",
+      "sha256": "1610c2634c61b7f2c46566927e11a3fc92747e7e5f7bbb3a707271e5070c867d",
+      "path": "README.md"
+    },
+    "emudeck-nintendo": {
+      "revision": "e24050bb9e7aeaabd2efb3fc3516b5a54af81b00",
+      "sha256": "084b930169f5d26f8baeacf90cc1be54c31e3c673e1e15b6938fc6f1b0acafbe",
+      "path": "docs/tables/nintendo-cheat-sheet.csv"
+    },
+    "recalbox-gba": {
+      "revision": "158c2417a38a779c2f08f11b8351e2391eb78807",
+      "sha256": "07eec84710654241e86de67695c15cf6a16f670c92f1931f8330dcace53e44ce",
+      "path": "package/recalbox-romfs2/systems/gba/system.ini"
+    },
+    "database-arduboy": {
+      "revision": "f89f09cbe13f9f7863ecf20d0ebf2c5ce53be029",
+      "sha256": "3f7fe49d37ca5669be97793c800f280c5e08c7beff71375ed88f730966c843a8",
+      "path": "dat/Arduboy Inc - Arduboy.dat"
+    },
+    "software-pokemini": {
+      "revision": "f34f02505e32c1993c6a782b6814232cbfc74e36",
+      "sha256": "40677b94d6703f9e31e039f521b742b6a40f114c344142f20845b579f9db6dad",
+      "path": "hash/pokemini.xml"
+    }
+  },
+  "mister": {
+    "tag_count": 562,
+    "outcomes": {
+      "board_release_required": 35,
+      "canonical_referral": 94,
+      "computer_trial": 72,
+      "console_trial": 6,
+      "content_or_unresolved_machine_selector": 191,
+      "display_and_controls_required": 8,
+      "identity_required": 11,
+      "metadata_or_utility": 120,
+      "related_only": 24,
+      "runtime_trial": 1
+    },
+    "platform_leads": [
+      {
+        "ordinal": 1,
+        "tag": "3b1",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 2,
+        "tag": "3do",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "platform.3do"
+        ]
+      },
+      {
+        "ordinal": 3,
+        "tag": "acornatom",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "acorn.atom"
+        ]
+      },
+      {
+        "ordinal": 4,
+        "tag": "acornelectron",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "acorn.electron"
+        ]
+      },
+      {
+        "ordinal": 5,
+        "tag": "adam",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "coleco.adam"
+        ]
+      },
+      {
+        "ordinal": 7,
+        "tag": "adventurevision",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 8,
+        "tag": "alicemc10",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 10,
+        "tag": "altair8800",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 12,
+        "tag": "amiga",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "commodore.amiga-family"
+        ]
+      },
+      {
+        "ordinal": 13,
+        "tag": "amstrad",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "amstrad.cpc"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 14,
+        "tag": "amstrad-pcw",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 15,
+        "tag": "amstradpcw",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 16,
+        "tag": "ao486",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 17,
+        "tag": "apogee",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 18,
+        "tag": "apple-i",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 19,
+        "tag": "apple-ii",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "apple.ii"
+        ]
+      },
+      {
+        "ordinal": 20,
+        "tag": "apple-iigs",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "apple.iigs"
+        ]
+      },
+      {
+        "ordinal": 21,
+        "tag": "apple-iii",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 22,
+        "tag": "apple-lisa",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 23,
+        "tag": "aquarius",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 27,
+        "tag": "arcade-aleck64",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 35,
+        "tag": "arcade-atarisys1",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 36,
+        "tag": "arcade-atarisys2",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 60,
+        "tag": "arcade-cave",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 61,
+        "tag": "arcade-cavebanpresto",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 80,
+        "tag": "arcade-deco156simple",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 81,
+        "tag": "arcade-deco16",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 82,
+        "tag": "arcade-decocassette",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 95,
+        "tag": "arcade-exidy2",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 101,
+        "tag": "arcade-fuuki",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 113,
+        "tag": "arcade-igspgm",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 116,
+        "tag": "arcade-iremm107",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 117,
+        "tag": "arcade-iremm62",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 118,
+        "tag": "arcade-iremm72",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 119,
+        "tag": "arcade-iremm90",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 120,
+        "tag": "arcade-iremm92",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 129,
+        "tag": "arcade-kyugo",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 133,
+        "tag": "arcade-leland",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 138,
+        "tag": "arcade-mcr1",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 139,
+        "tag": "arcade-mcr2",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 140,
+        "tag": "arcade-mcr3",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 141,
+        "tag": "arcade-mcr3mono",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 142,
+        "tag": "arcade-mcr3scroll",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 143,
+        "tag": "arcade-megasys1_amd",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 168,
+        "tag": "arcade-psikyo",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 169,
+        "tag": "arcade-psikyosh2",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 184,
+        "tag": "arcade-s32",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 190,
+        "tag": "arcade-segag80v",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 191,
+        "tag": "arcade-segasys1",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 194,
+        "tag": "arcade-segaxboard",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 202,
+        "tag": "arcade-snk6502",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 204,
+        "tag": "arcade-snk_triplez80",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 212,
+        "tag": "arcade-st-v",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.st-v"
+        ]
+      },
+      {
+        "ordinal": 219,
+        "tag": "arcade-taitoasuka",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 220,
+        "tag": "arcade-taitof2",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 221,
+        "tag": "arcade-taitosj",
+        "outcome": "board_release_required",
+        "next_check": "Identify the supported cabinet and emulator set, then check monitors, rotation and controls before assigning a target."
+      },
+      {
+        "ordinal": 250,
+        "tag": "arcadia",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "emerson.arcadia-2001"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 251,
+        "tag": "archie",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "acorn.archimedes"
+        ]
+      },
+      {
+        "ordinal": 252,
+        "tag": "arduboy",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "arduboy.arduboy"
+        ]
+      },
+      {
+        "ordinal": 253,
+        "tag": "astrocade",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "bally.astrocade"
+        ]
+      },
+      {
+        "ordinal": 254,
+        "tag": "atari2600",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.2600"
+        ]
+      },
+      {
+        "ordinal": 255,
+        "tag": "atari5200",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.5200"
+        ]
+      },
+      {
+        "ordinal": 256,
+        "tag": "atari7800",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.7800"
+        ]
+      },
+      {
+        "ordinal": 257,
+        "tag": "atari800",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.800"
+        ]
+      },
+      {
+        "ordinal": 258,
+        "tag": "atarilynx",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.lynx"
+        ]
+      },
+      {
+        "ordinal": 259,
+        "tag": "atarilynx2p",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "atari.lynx"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 260,
+        "tag": "atarist",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.st"
+        ]
+      },
+      {
+        "ordinal": 261,
+        "tag": "avision",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 262,
+        "tag": "ay-3-8500",
+        "outcome": "console_trial",
+        "test_destinations": [
+          "rg477v",
+          "pocket-nova"
+        ],
+        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+      },
+      {
+        "ordinal": 263,
+        "tag": "basicmasterjr",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 264,
+        "tag": "basicmasterl3",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 265,
+        "tag": "bbcbridgecompanion",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 266,
+        "tag": "bbcmicro",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "acorn.bbc-micro"
+        ]
+      },
+      {
+        "ordinal": 268,
+        "tag": "bk0011m",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 269,
+        "tag": "c128",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "commodore.c128"
+        ]
+      },
+      {
+        "ordinal": 270,
+        "tag": "c16",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 271,
+        "tag": "c64",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "commodore.c64"
+        ]
+      },
+      {
+        "ordinal": 273,
+        "tag": "casio_pv-1000",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "casio.pv1000"
+        ]
+      },
+      {
+        "ordinal": 274,
+        "tag": "casio_pv-2000",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 275,
+        "tag": "cbm-ii",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 276,
+        "tag": "cd-i",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "philips.cd-i"
+        ]
+      },
+      {
+        "ordinal": 277,
+        "tag": "cdi",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "philips.cd-i"
+        ]
+      },
+      {
+        "ordinal": 278,
+        "tag": "channelf",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "fairchild.channel-f"
+        ]
+      },
+      {
+        "ordinal": 281,
+        "tag": "chip8",
+        "outcome": "runtime_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the program's CHIP-8 dialect, keypad layout and quirks before testing a runtime."
+      },
+      {
+        "ordinal": 282,
+        "tag": "coco2",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "tandy.color-computer"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 283,
+        "tag": "coco3",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "tandy.color-computer"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 284,
+        "tag": "coleco",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "coleco.colecovision"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 285,
+        "tag": "colecoadam",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "coleco.adam"
+        ]
+      },
+      {
+        "ordinal": 286,
+        "tag": "colecovision",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "coleco.colecovision"
+        ]
+      },
+      {
+        "ordinal": 312,
+        "tag": "cray-xmp",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 313,
+        "tag": "creativision",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "vtech.creativision"
+        ]
+      },
+      {
+        "ordinal": 322,
+        "tag": "edsac",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 323,
+        "tag": "eg2000",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 324,
+        "tag": "enterprise",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 325,
+        "tag": "epochgalaxyii",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 328,
+        "tag": "famicom",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.nes"
+        ]
+      },
+      {
+        "ordinal": 335,
+        "tag": "fm-7",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "fujitsu.fm7"
+        ]
+      },
+      {
+        "ordinal": 337,
+        "tag": "galaksija",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 338,
+        "tag": "gamate",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "bitcorp.gamate"
+        ]
+      },
+      {
+        "ordinal": 339,
+        "tag": "gameandwatch",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-and-watch"
+        ]
+      },
+      {
+        "ordinal": 340,
+        "tag": "gameboy",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-boy"
+        ]
+      },
+      {
+        "ordinal": 341,
+        "tag": "gameboy2p",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "nintendo.game-boy"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 342,
+        "tag": "gameboyadvance",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-boy-advance"
+        ]
+      },
+      {
+        "ordinal": 343,
+        "tag": "gameboycolor",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-boy-color"
+        ]
+      },
+      {
+        "ordinal": 344,
+        "tag": "gamecom",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "tiger.game-com"
+        ]
+      },
+      {
+        "ordinal": 346,
+        "tag": "gamegear",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.game-gear"
+        ]
+      },
+      {
+        "ordinal": 347,
+        "tag": "gamegear2p",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "sega.game-gear"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 348,
+        "tag": "gameking",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 349,
+        "tag": "gamenwatch",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-and-watch"
+        ]
+      },
+      {
+        "ordinal": 353,
+        "tag": "gb",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-boy"
+        ]
+      },
+      {
+        "ordinal": 354,
+        "tag": "gba",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-boy-advance"
+        ]
+      },
+      {
+        "ordinal": 355,
+        "tag": "gba2p",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "nintendo.game-boy-advance"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 356,
+        "tag": "gbc",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-boy-color"
+        ]
+      },
+      {
+        "ordinal": 357,
+        "tag": "gbmidi",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 360,
+        "tag": "genesis",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.mega-drive"
+        ]
+      },
+      {
+        "ordinal": 361,
+        "tag": "genmidi",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 362,
+        "tag": "gnw",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.game-and-watch"
+        ]
+      },
+      {
+        "ordinal": 365,
+        "tag": "homelab",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 368,
+        "tag": "intellivision",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "mattel.intellivision"
+        ]
+      },
+      {
+        "ordinal": 369,
+        "tag": "interact",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 370,
+        "tag": "iq151",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 371,
+        "tag": "jaguar",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "atari.jaguar"
+        ]
+      },
+      {
+        "ordinal": 372,
+        "tag": "jr100",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 373,
+        "tag": "jupiter",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 374,
+        "tag": "laser",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 375,
+        "tag": "laser310",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 376,
+        "tag": "laser500",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 380,
+        "tag": "loopy",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "casio.loopy"
+        ]
+      },
+      {
+        "ordinal": 381,
+        "tag": "lynx48",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 382,
+        "tag": "maciici",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "apple.macintosh-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 383,
+        "tag": "maciicx",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "apple.macintosh-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 384,
+        "tag": "maclc",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "apple.macintosh-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 385,
+        "tag": "macplus",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "apple.macintosh-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 386,
+        "tag": "macquadra800",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "apple.macintosh-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 387,
+        "tag": "macse30",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "apple.macintosh-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 389,
+        "tag": "marty",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "fujitsu.fm-towns"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 390,
+        "tag": "mastersystem",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.master-system"
+        ]
+      },
+      {
+        "ordinal": 391,
+        "tag": "megacd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.mega-cd"
+        ]
+      },
+      {
+        "ordinal": 392,
+        "tag": "megadrive",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.mega-drive"
+        ]
+      },
+      {
+        "ordinal": 393,
+        "tag": "megadrive-core",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "sega.mega-drive"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 394,
+        "tag": "megaduck",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "creatronic.mega-duck"
+        ]
+      },
+      {
+        "ordinal": 407,
+        "tag": "minimig",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "commodore.amiga-family"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 411,
+        "tag": "msx",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "msx.msx1",
+          "msx.msx2",
+          "msx.msx2-plus",
+          "msx.turbo-r"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 412,
+        "tag": "msx1",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "msx.msx1"
+        ]
+      },
+      {
+        "ordinal": 413,
+        "tag": "mtx512",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 414,
+        "tag": "multicomp",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 415,
+        "tag": "myvision",
+        "outcome": "console_trial",
+        "test_destinations": [
+          "rg477v",
+          "pocket-nova"
+        ],
+        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+      },
+      {
+        "ordinal": 416,
+        "tag": "n64",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.n64"
+        ]
+      },
+      {
+        "ordinal": 417,
+        "tag": "neogeo",
+        "outcome": "identity_required",
+        "next_check": "Resolve the cartridge arcade or home environment and its control requirements. The distribution separately lists a Neo Geo CD filter."
+      },
+      {
+        "ordinal": 418,
+        "tag": "neogeo-cd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "snk.neo-geo-cd"
+        ]
+      },
+      {
+        "ordinal": 419,
+        "tag": "neon",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 420,
+        "tag": "nes",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.nes"
+        ]
+      },
+      {
+        "ordinal": 421,
+        "tag": "next",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 422,
+        "tag": "next-color",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 423,
+        "tag": "ngpc",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "snk.pocket-color"
+        ]
+      },
+      {
+        "ordinal": 427,
+        "tag": "odyssey2",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "magnavox.odyssey2"
+        ]
+      },
+      {
+        "ordinal": 429,
+        "tag": "ondra_spo186",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 430,
+        "tag": "orao",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 431,
+        "tag": "oric",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "oric.atmos"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 436,
+        "tag": "pasopia7",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 437,
+        "tag": "pc6001",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 438,
+        "tag": "pc8001",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 439,
+        "tag": "pc88",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-8800"
+        ]
+      },
+      {
+        "ordinal": 440,
+        "tag": "pc8801",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "nec.pc-8800"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 441,
+        "tag": "pcengine",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine"
+        ]
+      },
+      {
+        "ordinal": 442,
+        "tag": "pcenginecd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine-cd"
+        ]
+      },
+      {
+        "ordinal": 443,
+        "tag": "pcjr",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 444,
+        "tag": "pcxt",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 445,
+        "tag": "pcxt-ega",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 446,
+        "tag": "pdp1",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 447,
+        "tag": "pet2001",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "commodore.pet"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 448,
+        "tag": "pmd85",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 449,
+        "tag": "pocketchallengev2",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 450,
+        "tag": "pocketstation",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sony.pocketstation"
+        ]
+      },
+      {
+        "ordinal": 451,
+        "tag": "pokemonmini",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.pokemon-mini"
+        ]
+      },
+      {
+        "ordinal": 454,
+        "tag": "psx",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sony.playstation"
+        ]
+      },
+      {
+        "ordinal": 456,
+        "tag": "ql",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 459,
+        "tag": "rx78",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 460,
+        "tag": "s32x",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.32x"
+        ]
+      },
+      {
+        "ordinal": 462,
+        "tag": "samcoupe",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "mgt.sam-coupe"
+        ]
+      },
+      {
+        "ordinal": 463,
+        "tag": "saturn",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.saturn"
+        ]
+      },
+      {
+        "ordinal": 482,
+        "tag": "scv",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "epoch.super-cassette-vision"
+        ]
+      },
+      {
+        "ordinal": 483,
+        "tag": "segacd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.mega-cd"
+        ]
+      },
+      {
+        "ordinal": 484,
+        "tag": "segamark3",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "sega.master-system"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 486,
+        "tag": "sgb",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.super-game-boy"
+        ]
+      },
+      {
+        "ordinal": 487,
+        "tag": "sgiindy",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 489,
+        "tag": "sharpmz",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 490,
+        "tag": "sharpmz2500",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 491,
+        "tag": "sharpx1",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sharp.x1"
+        ]
+      },
+      {
+        "ordinal": 494,
+        "tag": "sms",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sega.master-system"
+        ]
+      },
+      {
+        "ordinal": 495,
+        "tag": "snes",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.snes"
+        ]
+      },
+      {
+        "ordinal": 496,
+        "tag": "sonysmc777",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 497,
+        "tag": "sordm5",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 498,
+        "tag": "specialist",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 499,
+        "tag": "spectrum",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sinclair.zx-spectrum"
+        ]
+      },
+      {
+        "ordinal": 500,
+        "tag": "spmx",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 501,
+        "tag": "studio-ii",
+        "outcome": "console_trial",
+        "test_destinations": [
+          "rg477v",
+          "pocket-nova"
+        ],
+        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+      },
+      {
+        "ordinal": 502,
+        "tag": "sufami",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "bandai.sufami-turbo"
+        ]
+      },
+      {
+        "ordinal": 503,
+        "tag": "sun-2",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 504,
+        "tag": "sun-3",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 505,
+        "tag": "sunsparcstation",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 506,
+        "tag": "sunsparcstation2055mhz",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 507,
+        "tag": "sunsparcstation2060mhz",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 508,
+        "tag": "sunsparcstation20_55mhz",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 509,
+        "tag": "sunsparcstation20_60mhz",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 510,
+        "tag": "super_vision_8000",
+        "outcome": "console_trial",
+        "test_destinations": [
+          "rg477v",
+          "pocket-nova"
+        ],
+        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+      },
+      {
+        "ordinal": 511,
+        "tag": "superacan",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "funtech.super-acan"
+        ]
+      },
+      {
+        "ordinal": 512,
+        "tag": "superfamicom",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.snes"
+        ]
+      },
+      {
+        "ordinal": 513,
+        "tag": "supergameboy",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.super-game-boy"
+        ]
+      },
+      {
+        "ordinal": 514,
+        "tag": "supernes",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.snes"
+        ]
+      },
+      {
+        "ordinal": 515,
+        "tag": "supernintendo",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.snes"
+        ]
+      },
+      {
+        "ordinal": 516,
+        "tag": "supervision",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "watara.supervision"
+        ]
+      },
+      {
+        "ordinal": 517,
+        "tag": "supervision8000",
+        "outcome": "console_trial",
+        "test_destinations": [
+          "rg477v",
+          "pocket-nova"
+        ],
+        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+      },
+      {
+        "ordinal": 518,
+        "tag": "svi328",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 519,
+        "tag": "tamagotchi",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 520,
+        "tag": "tandy1000",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 521,
+        "tag": "tatungeinstein",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 522,
+        "tag": "tgfx16",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine"
+        ]
+      },
+      {
+        "ordinal": 523,
+        "tag": "tgfx16-cd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine-cd"
+        ]
+      },
+      {
+        "ordinal": 524,
+        "tag": "tgfx16cd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine-cd"
+        ]
+      },
+      {
+        "ordinal": 525,
+        "tag": "ti-99_4a",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 526,
+        "tag": "ti994a",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 528,
+        "tag": "tk2000",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 529,
+        "tag": "tomyscramble",
+        "outcome": "display_and_controls_required",
+        "next_check": "Identify the exact unit, physical screen count, display technology and required inputs before choosing a handheld."
+      },
+      {
+        "ordinal": 530,
+        "tag": "tomytutor",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 531,
+        "tag": "trs-80",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 532,
+        "tag": "tsconf",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 533,
+        "tag": "turbografx",
+        "outcome": "related_only",
+        "canonical_ids": [
+          "nec.pc-engine"
+        ],
+        "next_check": "Check the tagged core, model or configuration against these related canonical systems before assigning it."
+      },
+      {
+        "ordinal": 534,
+        "tag": "turbografx16",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine"
+        ]
+      },
+      {
+        "ordinal": 535,
+        "tag": "turbografx16cd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine-cd"
+        ]
+      },
+      {
+        "ordinal": 536,
+        "tag": "turbografxcd",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nec.pc-engine-cd"
+        ]
+      },
+      {
+        "ordinal": 537,
+        "tag": "uk101",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 538,
+        "tag": "uknc",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 544,
+        "tag": "vc4000",
+        "outcome": "console_trial",
+        "test_destinations": [
+          "rg477v",
+          "pocket-nova"
+        ],
+        "next_check": "Identify the original video and controller interface, then a compatible Android emulator. The FPGA tag supplies no Android route."
+      },
+      {
+        "ordinal": 545,
+        "tag": "vector-06c",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 546,
+        "tag": "vector06",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 547,
+        "tag": "vector06c",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 548,
+        "tag": "vectrex",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "gce.vectrex"
+        ]
+      },
+      {
+        "ordinal": 549,
+        "tag": "vg5000",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 550,
+        "tag": "vic20",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "commodore.vic20"
+        ]
+      },
+      {
+        "ordinal": 551,
+        "tag": "videobrain",
+        "outcome": "computer_trial",
+        "test_destinations": [
+          "computer"
+        ],
+        "next_check": "Identify the machine model and a host emulator. Verify keyboard, media and video before any joystick-only handheld trial."
+      },
+      {
+        "ordinal": 552,
+        "tag": "virtualboy",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "nintendo.virtual-boy"
+        ]
+      },
+      {
+        "ordinal": 553,
+        "tag": "vt52",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 555,
+        "tag": "wonderswan",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "bandai.wonderswan"
+        ]
+      },
+      {
+        "ordinal": 556,
+        "tag": "wonderswancolor",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "bandai.wonderswan-color"
+        ]
+      },
+      {
+        "ordinal": 557,
+        "tag": "x68000",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sharp.x68000"
+        ]
+      },
+      {
+        "ordinal": 558,
+        "tag": "yctxt",
+        "outcome": "identity_required",
+        "next_check": "Inspect the tagged files and upstream core. The filter name alone does not resolve hardware, peripheral, software or utility identity."
+      },
+      {
+        "ordinal": 559,
+        "tag": "zx-spectrum",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sinclair.zx-spectrum"
+        ]
+      },
+      {
+        "ordinal": 560,
+        "tag": "zx81",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sinclair.zx81"
+        ]
+      },
+      {
+        "ordinal": 561,
+        "tag": "zxnext",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sinclair.zx-spectrum-next"
+        ]
+      },
+      {
+        "ordinal": 562,
+        "tag": "zxspectrum",
+        "outcome": "canonical_referral",
+        "canonical_ids": [
+          "sinclair.zx-spectrum"
+        ]
+      }
+    ],
+    "omitted_tag_ordinals": {
+      "metadata_or_utility": [
+        6,
+        9,
+        11,
+        24,
+        69,
+        131,
+        178,
+        249,
+        267,
+        272,
+        279,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        314,
+        315,
+        316,
+        318,
+        319,
+        320,
+        321,
+        326,
+        327,
+        329,
+        330,
+        331,
+        332,
+        336,
+        345,
+        351,
+        352,
+        358,
+        359,
+        363,
+        364,
+        366,
+        367,
+        377,
+        378,
+        379,
+        388,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        408,
+        409,
+        410,
+        424,
+        425,
+        426,
+        428,
+        432,
+        433,
+        434,
+        435,
+        452,
+        453,
+        455,
+        457,
+        458,
+        461,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        485,
+        488,
+        492,
+        527,
+        539,
+        540,
+        541,
+        542,
+        543,
+        554
+      ],
+      "content_or_unresolved_machine_selector": [
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        96,
+        97,
+        98,
+        99,
+        100,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        114,
+        115,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        130,
+        132,
+        134,
+        135,
+        136,
+        137,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        179,
+        180,
+        181,
+        182,
+        183,
+        185,
+        186,
+        187,
+        188,
+        189,
+        192,
+        193,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        280,
+        317,
+        333,
+        334,
+        350,
+        493
+      ]
+    },
+    "omitted_tag_review": {
+      "metadata_or_utility": "These controls, filters, grouped downloads and system utilities describe the distribution and do not create a platform assignment.",
+      "content_or_unresolved_machine_selector": "Resolve the selector to its board and cabinet, or original platform for individual software. Check displays and inputs on that machine before identifying a handheld."
+    },
+    "ordinal_scope": "One-based positions in the pinned README's download-filter List. Content selectors and non-platform metadata are counted without listing titles."
+  },
+  "emudeck_nintendo": [
+    {
+      "data_row": 1,
+      "label": "Nintendo 3DS",
+      "folders": [
+        "3ds",
+        "n3ds"
+      ],
+      "launcher": "RetroArch Citra",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.3ds"
+      ]
+    },
+    {
+      "data_row": 2,
+      "label": "Nintendo 3DS (Standalone)",
+      "folders": [
+        "3ds",
+        "n3ds"
+      ],
+      "launcher": "Citra (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.3ds"
+      ]
+    },
+    {
+      "data_row": 3,
+      "label": "Nintendo 64 (Standalone)",
+      "folders": [
+        "n64"
+      ],
+      "launcher": "Rosalie's Mupen GUI (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.n64"
+      ]
+    },
+    {
+      "data_row": 4,
+      "label": "Nintendo 64DD (Standalone)",
+      "folders": [
+        "n64",
+        "n64dd"
+      ],
+      "launcher": "Rosalie's Mupen GUI (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.64dd"
+      ]
+    },
+    {
+      "data_row": 5,
+      "label": "Nintendo 64",
+      "folders": [
+        "n64"
+      ],
+      "launcher": "RetroArch Mupen64plus-Next",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.n64"
+      ]
+    },
+    {
+      "data_row": 6,
+      "label": "Nintendo DS (Standalone)",
+      "folders": [
+        "nds"
+      ],
+      "launcher": "melonDS (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.ds"
+      ]
+    },
+    {
+      "data_row": 7,
+      "label": "Nintendo DSiWare (Standalone)",
+      "folders": [
+        "nds"
+      ],
+      "launcher": "melonDS (Standalone)",
+      "outcome": "related_configuration",
+      "canonical_ids": [
+        "nintendo.dsi"
+      ],
+      "next_check": "Use this configuration for its software or presentation variant and retain the canonical device's requirements."
+    },
+    {
+      "data_row": 8,
+      "label": "Nintendo DS",
+      "folders": [
+        "nds"
+      ],
+      "launcher": "RetroArch melonDS (Legacy Core)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.ds"
+      ]
+    },
+    {
+      "data_row": 9,
+      "label": "Nintendo DS",
+      "folders": [
+        "nds"
+      ],
+      "launcher": "RetroArch melonDS DS",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.ds"
+      ]
+    },
+    {
+      "data_row": 10,
+      "label": "Nintendo Game Boy (Standalone)",
+      "folders": [
+        "gb"
+      ],
+      "launcher": "mGBA (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy"
+      ]
+    },
+    {
+      "data_row": 11,
+      "label": "Nintendo Game Boy",
+      "folders": [
+        "gb"
+      ],
+      "launcher": "RetroArch SameBoy",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy"
+      ]
+    },
+    {
+      "data_row": 12,
+      "label": "Nintendo Game Boy",
+      "folders": [
+        "gb"
+      ],
+      "launcher": "RetroArch Gambatte",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy"
+      ]
+    },
+    {
+      "data_row": 13,
+      "label": "Nintendo Game Boy Advance (Standalone)",
+      "folders": [
+        "gba"
+      ],
+      "launcher": "mGBA (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy-advance"
+      ]
+    },
+    {
+      "data_row": 14,
+      "label": "Nintendo Game Boy Advance",
+      "folders": [
+        "gba"
+      ],
+      "launcher": "RetroArch mGBA",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy-advance"
+      ]
+    },
+    {
+      "data_row": 15,
+      "label": "Nintendo Game Boy Color (Standalone)",
+      "folders": [
+        "gbc"
+      ],
+      "launcher": "mGBA (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy-color"
+      ]
+    },
+    {
+      "data_row": 16,
+      "label": "Nintendo Game Boy Color",
+      "folders": [
+        "gbc"
+      ],
+      "launcher": "RetroArch SameBoy",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy-color"
+      ]
+    },
+    {
+      "data_row": 17,
+      "label": "Nintendo Game Boy Color",
+      "folders": [
+        "gbc"
+      ],
+      "launcher": "RetroArch Gambatte",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.game-boy-color"
+      ]
+    },
+    {
+      "data_row": 18,
+      "label": "Nintendo GameCube (Standalone)",
+      "folders": [
+        "gc",
+        "gamecube"
+      ],
+      "launcher": "Dolphin (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.gamecube"
+      ]
+    },
+    {
+      "data_row": 19,
+      "label": "Nintendo NES / Famicom",
+      "folders": [
+        "nes",
+        "famicom"
+      ],
+      "launcher": "RetroArch Mesen",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.nes"
+      ]
+    },
+    {
+      "data_row": 20,
+      "label": "Nintendo NES / Famicom",
+      "folders": [
+        "nes",
+        "famicom"
+      ],
+      "launcher": "RetroArch Nestopia",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.nes"
+      ]
+    },
+    {
+      "data_row": 21,
+      "label": "Super Nintendo",
+      "folders": [
+        "snes",
+        "snesna"
+      ],
+      "launcher": "RetroArch Snes9x",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.snes"
+      ]
+    },
+    {
+      "data_row": 22,
+      "label": "Super Nintendo Widescreen",
+      "folders": [
+        "sneshd"
+      ],
+      "launcher": "RetroArch bsnes hd beta",
+      "outcome": "related_configuration",
+      "canonical_ids": [
+        "nintendo.snes"
+      ],
+      "next_check": "Use this configuration for its software or presentation variant and retain the canonical device's requirements."
+    },
+    {
+      "data_row": 23,
+      "label": "Nintendo PrimeHack (Standalone)",
+      "folders": [
+        "primehacks"
+      ],
+      "launcher": "PrimeHack (Metroid Prime) (Standalone)",
+      "outcome": "specialized_emulator",
+      "related_ids": [
+        "nintendo.gamecube",
+        "nintendo.wii"
+      ],
+      "next_check": "Identify the original release and supported controls. The specialized launcher is not a separate console."
+    },
+    {
+      "data_row": 24,
+      "label": "Nintendo Switch (Standalone)",
+      "folders": [
+        "switch"
+      ],
+      "launcher": "Ryujinx (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.switch"
+      ]
+    },
+    {
+      "data_row": 25,
+      "label": "Nintendo Switch (Standalone)",
+      "folders": [
+        "switch"
+      ],
+      "launcher": "Yuzu (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.switch"
+      ]
+    },
+    {
+      "data_row": 26,
+      "label": "Nintendo Virtual Boy",
+      "folders": [
+        "virtualboy"
+      ],
+      "launcher": "RetroArch Beetle VB",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.virtual-boy"
+      ]
+    },
+    {
+      "data_row": 27,
+      "label": "Nintendo Wii (Standalone)",
+      "folders": [
+        "wii"
+      ],
+      "launcher": "Dolphin (Standalone)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.wii"
+      ]
+    },
+    {
+      "data_row": 28,
+      "label": "Nintendo Wii U (Standalone) (Native)",
+      "folders": [
+        "wiiu/roms"
+      ],
+      "launcher": "Cemu (Standalone) (Native)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.wii-u"
+      ]
+    },
+    {
+      "data_row": 29,
+      "label": "Nintendo Wii U (Standalone) (Proton)",
+      "folders": [
+        "wiiu/roms"
+      ],
+      "launcher": "Cemu (Standalone) (Proton)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.wii-u"
+      ]
+    },
+    {
+      "data_row": 30,
+      "label": "Nintendo Wii U (Standalone) (Windows)",
+      "folders": [
+        "wiiu:material-information-outline:{ title=\"Place your games here. Do not install your games through Cemu\" }"
+      ],
+      "launcher": "Cemu (Standalone) (Windows)",
+      "outcome": "canonical_referral",
+      "canonical_ids": [
+        "nintendo.wii-u"
+      ]
+    }
+  ],
+  "other_platform_records": [
+    {
+      "source": "recalbox-gba",
+      "system": "gba",
+      "canonical_ids": [
+        "nintendo.game-boy-advance"
+      ],
+      "cores": [
+        "mgba",
+        "gpsp",
+        "meteor"
+      ],
+      "scope": "Recalbox default system profile. Distribution or board settings may override it."
+    },
+    {
+      "source": "database-arduboy",
+      "index": "Arduboy Inc - Arduboy",
+      "canonical_ids": [
+        "arduboy.arduboy"
+      ],
+      "scope": "Software index for an Arduboy family. Verify cartridge model and FX requirements individually."
+    },
+    {
+      "source": "software-pokemini",
+      "software_list": "pokemini",
+      "interfaces": [
+        "pokemini_cart"
+      ],
+      "canonical_ids": [
+        "nintendo.pokemon-mini"
+      ],
+      "scope": "MAME software-list host referral. Driver coverage and target builds require separate evidence."
+    }
+  ]
+}

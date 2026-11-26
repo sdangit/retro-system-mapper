@@ -1,0 +1,1307 @@
+[
+  {
+    "entity": "acorn.archimedes",
+    "assessment": "The launcher lists individual machines such as A3000 and A440/1. Match the machine and its firmware to the disk before testing controls.",
+    "evidence": [
+      "esde-linux#archimedes",
+      "esde-macos#archimedes",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME [Model A440/1] (Standalone). Verify the selected machine and its mouse button mapping on a computer with a physical pointer."
+      }
+    ]
+  },
+  {
+    "entity": "acorn.atom",
+    "assessment": "Batocera documents Atom firmware, a software-list floppy workflow and typed commands on disk startup. Check local firmware and media type.",
+    "evidence": [
+      "batocera#atom",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "A keyboard supports the documented Atom loader. Validate the floppy path and the selected MAME build."
+      }
+    ]
+  },
+  {
+    "entity": "acorn.bbc-micro",
+    "assessment": "Check BBC model and disk filing system. Multiple keyboard controls or multi-key chords can exceed a comfortable handheld mapping.",
+    "evidence": [
+      "esde-linux#bbcmicro",
+      "esde-macos#bbcmicro",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME (Standalone). Use a physical keyboard for the selected game's key layout, especially simultaneous keys."
+      }
+    ]
+  },
+  {
+    "entity": "acorn.electron",
+    "assessment": "Separate the tape and diskette loaders. A game may start with a mapped key yet still need other keyboard combinations during play.",
+    "evidence": [
+      "esde-linux#electron",
+      "esde-macos#electron",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME [Tape] (Standalone). Use the physical keyboard for Electron software until a small repeatable key map has been demonstrated."
+      }
+    ]
+  },
+  {
+    "entity": "amstrad.cpc",
+    "assessment": "Choose the CPC model and tape or disk boot path. Separate joystick play from software that needs typed commands during play.",
+    "evidence": [
+      "esde-linux#amstradcpc",
+      "esde-macos#amstradcpc",
+      "esde-android#amstradcpc",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Caprice32. Use a keyboard for BASIC loaders, commands and adventures."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists Caprice32. Try a joystick game with a small set of stable startup keys on the six-button layout."
+      }
+    ]
+  },
+  {
+    "entity": "apple.ii",
+    "assessment": "Check the Apple II model, disk boot order and whether the program requires a keyboard, paddles or a joystick.",
+    "evidence": [
+      "esde-linux#apple2",
+      "esde-macos#apple2",
+      "esde-android#apple2",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists AppleWin. Use a keyboard and verify the required analogue input device for each game."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists AppleWin. Try joystick-controlled software only after calibrating the emulated axes against a Nova stick."
+      }
+    ]
+  },
+  {
+    "entity": "apple.iigs",
+    "assessment": "Check the IIGS firmware and disk image, then test pointer, keyboard and joystick requirements for the selected program.",
+    "evidence": [
+      "esde-linux#apple2gs",
+      "esde-macos#apple2gs",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME - Current. A physical pointer and keyboard can cover the graphical desktop and text entry."
+      }
+    ]
+  },
+  {
+    "entity": "apple.macintosh-family",
+    "assessment": "The frontend includes model-specific Mac SE and Mac Plus boot routes. Identify CPU family, system software and boot disk before selecting an emulator.",
+    "evidence": [
+      "esde-linux#macintosh",
+      "esde-macos#macintosh",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME Mac SE Bootable (Standalone). Test the specific Macintosh model with a real pointer, keyboard and matching startup disk."
+      }
+    ]
+  },
+  {
+    "entity": "atari.800",
+    "assessment": "Check machine type, memory and OS firmware. Joystick-driven games may still need console keys such as Option and Start to boot.",
+    "evidence": [
+      "esde-linux#atari800",
+      "esde-macos#atari800",
+      "esde-android#atari800",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Atari800. Use a keyboard for software that expects typing or frequent console-key combinations."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists Atari800. Test a digital joystick game with fire and the required console keys mapped to spare buttons."
+      }
+    ]
+  },
+  {
+    "entity": "atari.st",
+    "assessment": "Choose the ST memory configuration and compatible TOS. Identify whether the game uses a joystick or sustained mouse control.",
+    "evidence": [
+      "esde-linux#atarist",
+      "esde-macos#atarist",
+      "esde-android#atarist",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Hatari. The keyboard and pointer suit mouse-driven GEM programs and keyboard shortcuts."
+      },
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists Hatari. Test a joystick-led game and calibrate touch-to-mouse for its menus."
+      }
+    ]
+  },
+  {
+    "entity": "atari.xe",
+    "assessment": "Select the XE model and memory size inside Atari800. The system key alone cannot distinguish joystick titles from keyboard programs.",
+    "evidence": [
+      "esde-linux#atarixe",
+      "esde-macos#atarixe",
+      "esde-android#atarixe",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Atari800. Use the keyboard for XE software which needs text entry or regular console-key access."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists Atari800. Try an XE joystick game after binding and exercising its console keys."
+      }
+    ]
+  },
+  {
+    "entity": "coleco.adam",
+    "assessment": "Distinguish cartridge, digital data pack and disk media before choosing a launch route. SmartKey and keyboard-driven software needs input beyond a basic pad.",
+    "evidence": [
+      "esde-linux#adam",
+      "esde-macos#adam",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME [Diskette] (Standalone). Fit a full keyboard and map the SmartKeys before evaluating disk or tape software."
+      }
+    ]
+  },
+  {
+    "entity": "collection.android-apps",
+    "assessment": "Identify the package and Android requirements for each app. This frontend folder can hold utilities as well as playable software.",
+    "evidence": [
+      "esde-linux#androidapps"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.android-games",
+    "assessment": "Resolve the Android package, version and input model per title before evaluating the owned Android devices.",
+    "evidence": [
+      "esde-linux#androidgames"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.arcade",
+    "assessment": "Resolve each member to its cabinet or board and ROM set. Rotation, screen count, controls and parent dependencies belong to the individual machine.",
+    "evidence": [
+      "esde-linux#arcade"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.console-arcade",
+    "assessment": "Identify the board or console-derived arcade hardware. Cabinet wiring, input and ROM dependencies can differ from the home console.",
+    "evidence": [
+      "esde-linux#consolearcade"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.desktop-apps",
+    "assessment": "Identify the executable and supported desktop OS. This application folder also contains non-game software.",
+    "evidence": [
+      "esde-linux#desktop"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.emulators",
+    "assessment": "Identify the emulator, supported machine and game media before evaluating any original system.",
+    "evidence": [
+      "esde-linux#emulators"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.laserdisc-games",
+    "assessment": "Resolve the laserdisc title and emulator version, and check its media, frame indexing and controls.",
+    "evidence": [
+      "esde-linux#laserdisc"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.lcd-games",
+    "assessment": "Identify the dedicated unit, artwork, display count and button layout before applying the screen gate.",
+    "evidence": [
+      "esde-linux#lcdgames"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.pc-arcade",
+    "assessment": "Resolve the PC-based arcade board, OS and cabinet controls per machine before considering a target.",
+    "evidence": [
+      "esde-linux#pcarcade"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "collection.ports",
+    "assessment": "Identify the original game, port project and target OS for each member. Port assets, architecture and controls can differ across devices.",
+    "evidence": [
+      "esde-linux#ports"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commodore.amiga-1200",
+    "assessment": "Select the A1200 configuration and the matching Kickstart for AGA software. A mouse-driven Workbench session and a joystick-only game need different inputs.",
+    "evidence": [
+      "esde-linux#amiga1200",
+      "esde-macos#amiga1200",
+      "esde-android#amiga1200",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists PUAE. Mouse, typed commands and disk changes are easier to test with a physical keyboard and pointer."
+      },
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists PUAE. Try joystick-led software after testing the touch-to-mouse mapping for menus."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.amiga-600",
+    "assessment": "Boot the A600 configuration with a compatible Kickstart and verify game disk changes. Test keyboard interrupts as well as the joystick.",
+    "evidence": [
+      "esde-linux#amiga600",
+      "esde-macos#amiga600",
+      "esde-android#amiga600",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists PUAE. Use the physical keyboard and mouse for Workbench and text-heavy software."
+      },
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists PUAE. Test touch-to-mouse and a mapped joystick on a single-drive A600 title."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.amiga-family",
+    "assessment": "Resolve the software to an Amiga model, chipset and Kickstart before choosing its emulation profile. The family alias also covers software that needs a pointer.",
+    "evidence": [
+      "esde-linux#amiga",
+      "esde-macos#amiga",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists PUAE. Use keyboard and mouse for identification and boot testing, then assign a specific model when known."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.c128",
+    "assessment": "Batocera defines C128 separately while grouping it with the C64 platform. ES-DE also exposes VICE x128 through its C64 folder. Confirm the program runs in the intended machine mode.",
+    "evidence": [
+      "batocera#c128",
+      "esde-macos#c64",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Test native C128 mode, keyboard and the program’s chosen video output in VICE x128."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.c64",
+    "assessment": "VICE x64sc is listed on desktop and Android. Retain the G350 proposal for joystick-led play and the computer for typing. Confirm the G350 firmware and its VICE build before installation.",
+    "evidence": [
+      "esde-linux#c64",
+      "c64-users-guide",
+      "esde-android#c64",
+      "esde-macos#c64",
+      "owner",
+      "g350-dts"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commodore.pet",
+    "assessment": "Batocera identifies the PET as a computer. Check the required PET model, keyboard layout and display mode before choosing an emulator.",
+    "evidence": [
+      "batocera#pet",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Investigate a PET build on the computer and verify the original text and keyboard layout."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.plus4",
+    "assessment": "Use the Plus/4 machine and memory configuration. Separate joystick programs from BASIC and software needing regular keys.",
+    "evidence": [
+      "esde-linux#plus4",
+      "esde-macos#plus4",
+      "esde-android#plus4",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists VICE xplus4. Use a keyboard for BASIC entry, loaders and sustained typing."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists VICE xplus4. Test a joystick-only program with a few spare buttons for required Plus/4 keys."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.vic20",
+    "assessment": "Match the VIC-20 memory expansion to the program before testing its joystick and key map.",
+    "evidence": [
+      "esde-linux#vic20",
+      "esde-macos#vic20",
+      "esde-android#vic20",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists VICE xvic. Use the keyboard for loaders and software with frequent typing."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists VICE xvic. Try a joystick title only after confirming its expansion setting and startup keys."
+      }
+    ]
+  },
+  {
+    "entity": "dragon-data.dragon-32",
+    "assessment": "Check Dragon 32 tape-loading commands and distinguish cartridge games. Test the original joystick axes rather than assuming digital movement.",
+    "evidence": [
+      "esde-linux#dragon32",
+      "esde-macos#dragon32",
+      "esde-android#dragon32",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME Dragon 32 [Tape] (Standalone). Use a physical keyboard for tape boot and programs with regular typing."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists MAME4droid Current Dragon 32 [Tape] (Standalone). Try a cartridge game only after confirming the correct Dragon joystick range and fire binding."
+      }
+    ]
+  },
+  {
+    "entity": "engine.ags",
+    "assessment": "The Android AGS definition is a placeholder and the Mac entry executes a user-supplied shortcut or script. Identify the game build and compatible interpreter before choosing a route.",
+    "evidence": [
+      "esde-linux#ags",
+      "esde-android#ags",
+      "esde-macos#ags",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use a verified AGS runtime or native game executable and test mouse, keyboard and any required plug-ins."
+      }
+    ]
+  },
+  {
+    "entity": "engine.chailove",
+    "assessment": "Android ES-DE lists ChaiLove. Determine which input devices and runtime features the program uses.",
+    "evidence": [
+      "esde-linux#chailove",
+      "esde-android#chailove",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test a direction-and-button program in the installed ChaiLove core after confirming API compatibility."
+      }
+    ]
+  },
+  {
+    "entity": "engine.easyrpg",
+    "assessment": "Android ES-DE lists EasyRPG. Verify the particular game's engine version, required resources and any extensions.",
+    "evidence": [
+      "esde-linux#easyrpg",
+      "esde-android#easyrpg",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Try direction-and-button games once menu, confirm and cancel bindings and required assets are verified."
+      }
+    ]
+  },
+  {
+    "entity": "engine.future-pinball",
+    "assessment": "Windows ES-DE has actual Future Pinball and FPLoader entries. The Mac profile's labeled entry is a placeholder. Tables can have additional resources or scripts.",
+    "evidence": [
+      "esde-linux#fpinball",
+      "esde-windows#fpinball",
+      "esde-macos#fpinball",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Conditional on a working Windows environment and the table's loader, flipper controls and supporting data."
+      }
+    ]
+  },
+  {
+    "entity": "engine.lutro",
+    "assessment": "Android ES-DE lists the Lutro core. Test the specific Lua project and its graphics and input dependencies.",
+    "evidence": [
+      "esde-linux#lutro",
+      "esde-android#lutro",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Try pad-controlled projects on a compatible Lutro build and verify the complete action map."
+      }
+    ]
+  },
+  {
+    "entity": "engine.mugen",
+    "assessment": "Android has a placeholder for M.U.G.E.N while macOS lists Ikemen GO. Confirm that the selected content works with the actual engine and version.",
+    "evidence": [
+      "esde-linux#mugen",
+      "esde-android#mugen",
+      "esde-macos#mugen",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check Ikemen GO compatibility, character assets and six-button controller bindings for the chosen build."
+      }
+    ]
+  },
+  {
+    "entity": "engine.openbor",
+    "assessment": "Android ES-DE lists standalone OpenBOR. Packs can depend on a particular engine build and different button mappings.",
+    "evidence": [
+      "esde-linux#openbor",
+      "esde-android#openbor",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "The six face buttons suit a digital brawler layout if the installed build accepts the pack and every action binds correctly."
+      }
+    ]
+  },
+  {
+    "entity": "engine.scummvm",
+    "assessment": "ScummVM has standalone and core entries. Identify the actual supported game data and verify its engine variant and input requirements.",
+    "evidence": [
+      "esde-linux#scummvm",
+      "esde-android#scummvm",
+      "esde-macos#scummvm",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Use the touchscreen for pointer-led adventures after checking direct or touchpad mode and secondary clicks."
+      },
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use a keyboard and pointer for parser-driven games and adventures with frequent typed answers."
+      }
+    ]
+  },
+  {
+    "entity": "engine.solarus",
+    "assessment": "The macOS configuration includes standalone Solarus. The Android entry is a placeholder. Establish quest version and runtime compatibility.",
+    "evidence": [
+      "esde-linux#solarus",
+      "esde-android#solarus",
+      "esde-macos#solarus",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use a tested Solarus build and confirm gamepad or keyboard mappings for the particular quest."
+      }
+    ]
+  },
+  {
+    "entity": "engine.visual-pinball",
+    "assessment": "Both profiles list standalone Visual Pinball. Check each table's assets, screen layout, scripting support and renderer performance.",
+    "evidence": [
+      "esde-linux#vpinball",
+      "esde-android#vpinball",
+      "esde-macos#vpinball",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try a single-screen table after binding left and right flippers, plunger and nudge and measuring frame pacing."
+      },
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use the computer for tables needing multiple displays, extra controller hardware or a runtime unavailable on the handheld. Verify the physical setup."
+      }
+    ]
+  },
+  {
+    "entity": "fantasy.lowres-nx",
+    "assessment": "Android ES-DE lists the LowRes NX core. Look at the cartridge's input use and verify the installed core.",
+    "evidence": [
+      "esde-linux#lowresnx",
+      "esde-android#lowresnx",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test gamepad-driven programs and exercise screen scaling and the cartridge's button combinations."
+      }
+    ]
+  },
+  {
+    "entity": "fantasy.pico-8",
+    "assessment": "Retain the CubeXX proposal for the square 128 × 128 display. Compare the installed runtime against the cartridge's API requirements. The Android profile lists several alternative runtimes.",
+    "evidence": [
+      "esde-linux#pico8",
+      "pico8-manual",
+      "esde-android#pico8"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "fantasy.tic-80",
+    "assessment": "The TIC-80 core has an Android launch entry. Each cartridge can use different input APIs.",
+    "evidence": [
+      "esde-linux#tic80",
+      "esde-android#tic80",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Try gamepad-only cartridges with digital directions and face buttons. Check runtime version and all required inputs."
+      }
+    ]
+  },
+  {
+    "entity": "fantasy.vircon32",
+    "assessment": "The Android ES-DE profile lists the Vircon32 core. Confirm a compatible runtime, input map and fitted viewport for the cartridge.",
+    "evidence": [
+      "esde-linux#vircon32",
+      "esde-android#vircon32",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test the cartridge's required controller axes and button bindings, then compare its fitted viewport on the Nova."
+      }
+    ]
+  },
+  {
+    "entity": "fantasy.wasm4",
+    "assessment": "The frontend lists a WASM-4 core. Check the cartridge's controller count, mouse use and any persistence requirements.",
+    "evidence": [
+      "esde-linux#wasm4",
+      "esde-android#wasm4",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test a single-player, digital-pad cartridge with direction and action buttons. Check that state persists as expected."
+      }
+    ]
+  },
+  {
+    "entity": "fujitsu.fm-towns",
+    "assessment": "The pinned routes launch a Towns HR machine with CD media. Check firmware, disc dependencies and both mouse and pad use.",
+    "evidence": [
+      "esde-linux#fmtowns",
+      "esde-macos#fmtowns",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME - Current. Check CD startup and available pointer and keyboard controls on a computer before choosing a handheld subset."
+      }
+    ]
+  },
+  {
+    "entity": "fujitsu.fm7",
+    "assessment": "Distinguish the FM-7 diskette definition from other FM-series machines and firmware. Check text entry and keyboard layout.",
+    "evidence": [
+      "esde-linux#fm7",
+      "esde-macos#fm7",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists MAME [FM-7 Diskette] (Standalone). Test the machine's keyboard layout and boot media with a full keyboard."
+      }
+    ]
+  },
+  {
+    "entity": "mgt.sam-coupe",
+    "assessment": "The Android and desktop profiles choose different emulators. Verify a SAM-specific disk and the actual key map on the selected host.",
+    "evidence": [
+      "esde-linux#samcoupe",
+      "esde-macos#samcoupe",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists SimCoupé (Standalone). Test the SAM disk and keyboard with the desktop SimCoupé route."
+      }
+    ]
+  },
+  {
+    "entity": "msx.msx1",
+    "assessment": "Match the MSX1 BIOS and cartridge mapper. Games that use a joystick can still ask for a function key at startup.",
+    "evidence": [
+      "esde-linux#msx1",
+      "esde-macos#msx1",
+      "esde-android#msx1",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists blueMSX. Use a physical keyboard for BASIC, typed commands and software that combines keys with the joystick."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists blueMSX. Check the cartridge in the selected MSX1 machine and map the required function keys on the six-button pad."
+      }
+    ]
+  },
+  {
+    "entity": "msx.msx2",
+    "assessment": "Select an MSX2 configuration and its firmware. Check disk changes, joystick port and use of function keys.",
+    "evidence": [
+      "esde-linux#msx2",
+      "esde-macos#msx2",
+      "esde-android#msx2",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists blueMSX. Use the physical keyboard for disk software with frequent commands."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists blueMSX. Try a joystick-driven MSX2 title after binding startup keys and verifying any disk changes."
+      }
+    ]
+  },
+  {
+    "entity": "msx.msx2-plus",
+    "assessment": "Batocera names blueMSX, fMSX and openMSX, with machine-specific firmware for MSX2+. Select that model before testing any cartridge.",
+    "evidence": [
+      "batocera#msx2+",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Verify the MSX2+ machine and firmware on a computer with the physical function keys available."
+      }
+    ]
+  },
+  {
+    "entity": "msx.turbo-r",
+    "assessment": "Verify that the core implements the needed turbo R machine and CPU mode. A launcher entry alone does not establish operation in that mode.",
+    "evidence": [
+      "esde-linux#msxturbor",
+      "esde-macos#msxturbor",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists blueMSX. Check a turbo R-specific program, firmware and input on the computer before assigning the library."
+      }
+    ]
+  },
+  {
+    "entity": "nec.pc-8800",
+    "assessment": "Select the correct PC-88 mode and disk pair. Check Japanese keyboard layout and whether both drives are needed.",
+    "evidence": [
+      "esde-linux#pc88",
+      "esde-macos#pc88",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists QUASI88. Use the keyboard and validate multi-drive operation before attempting a handheld key map."
+      }
+    ]
+  },
+  {
+    "entity": "nec.pc-9800",
+    "assessment": "Match machine model, firmware and floppy or hard disk boot path. Programs can combine mouse use with Japanese keyboard input.",
+    "evidence": [
+      "esde-linux#pc98",
+      "esde-macos#pc98",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Neko Project II Kai. Use a full keyboard and pointer and exercise disk or hard-disk boot."
+      }
+    ]
+  },
+  {
+    "entity": "oric.atmos",
+    "assessment": "Batocera identifies the Atmos firmware and the related Oric-1 model. Confirm the Atmos BASIC ROM and loader for the selected program.",
+    "evidence": [
+      "batocera#oricatmos",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use the keyboard for program loading and verify the Atmos memory and firmware configuration."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.android",
+    "assessment": "Android is also the installed OS on three owned devices. The generic android definition is a placeholder while androidgames has an Android Game launch entry. Check package compatibility and controls per application.",
+    "evidence": [
+      "esde-linux#android",
+      "esde-android#android",
+      "esde-android#androidgames",
+      "owner",
+      "anbernic-477v",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test touch-first packages on the installed Android version and confirm access to the required services."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test gamepad-oriented packages only after checking their Android version, controller API and stick bindings."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.dos",
+    "assessment": "DOSBox-Pure appears on both hosts. CPU timing, sound, mouse and the number of keys vary with the program.",
+    "evidence": [
+      "esde-linux#dos",
+      "esde-android#dos",
+      "esde-macos#dos",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use keyboard and mouse for text adventures, strategy games or simulators after verifying the DOSBox configuration."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try joystick-driven DOS games in DOSBox-Pure with calibrated axes and a small, tested key map."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.flash",
+    "assessment": "Ruffle appears on Android and macOS. Check the SWF's ActionScript features and input before assigning a title.",
+    "evidence": [
+      "esde-linux#flash",
+      "esde-android#flash",
+      "esde-macos#flash",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test a tap- or pointer-driven SWF using the touchscreen, including dragging and any required keyboard events."
+      },
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Prefer keyboard and pointer for SWFs that combine keys with mouse movement. Check Ruffle support for the specific file."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.java-me",
+    "assessment": "J2ME Loader and JL-Mod appear in Android ES-DE. Match the required MIDP features, phone keypad and original orientation per application.",
+    "evidence": [
+      "esde-linux#j2me",
+      "esde-android#j2me",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test a keypad-led MIDlet with its directional keys, soft keys and number keys bound to reachable controls."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.palm-os",
+    "assessment": "The pinned Android launch label says O2EM but the command loads the Mu core. macOS labels the core Mu. Verify the actual Palm model and input before relying on this route.",
+    "evidence": [
+      "esde-linux#palm",
+      "esde-android#palm",
+      "esde-macos#palm",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test the Mu core, stylus coordinates and device buttons on a compatible Palm application."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.symbian",
+    "assessment": "The upstream Android configuration lists EKA2L1. Match the phone model, firmware and signed application to an installed build.",
+    "evidence": [
+      "esde-linux#symbian",
+      "esde-android#symbian",
+      "owner",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test original phone-key bindings or touch input for the particular Symbian device profile."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.windows",
+    "assessment": "Windows software spans many APIs, CPU targets and input models. Android ES-DE lists compatibility-layer launchers including Winlator Cmod. Startup, graphics and control support require per-application tests.",
+    "evidence": [
+      "esde-linux#windows",
+      "esde-android#windows",
+      "esde-windows#windows",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check the computer's OS, graphics API and runtime for the particular executable before assigning it."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try pad-oriented software in a compatible Android launcher only after checking graphics, sustained frame pacing and both sticks."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.windows-3x",
+    "assessment": "Check the Windows installation, drivers and application with the DOSBox route. Menus and text entry can require a mouse and keyboard together.",
+    "evidence": [
+      "esde-linux#windows3x",
+      "esde-android#windows3x",
+      "esde-macos#windows3x",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Verify the Windows 3.x guest, mouse and keyboard with a representative program."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.windows-9x",
+    "assessment": "DOSBox-Pure appears in both profiles. The specific Windows guest, graphics drivers and selected game's input determine viability.",
+    "evidence": [
+      "esde-linux#windows9x",
+      "esde-android#windows9x",
+      "esde-macos#windows9x",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Test the configured Windows 9x guest and required video or sound drivers using a keyboard and pointer."
+      }
+    ]
+  },
+  {
+    "entity": "runtime.z-machine",
+    "assessment": "The macOS profile lists MojoZork and Gargoyle. Verify the story format/version and whether the chosen interpreter supports it.",
+    "evidence": [
+      "esde-linux#zmachine",
+      "esde-macos#zmachine",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "The keyboard suits repeated command entry. Check interpreter version, text readability and save restoration."
+      }
+    ]
+  },
+  {
+    "entity": "service.epic",
+    "assessment": "Identify the particular distributed game, OS and controller needs before choosing a destination.",
+    "evidence": [
+      "esde-linux#epic"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "service.steam",
+    "assessment": "Resolve each purchased game's supported OS, architecture, input and delivery requirements. Store membership supplies no shared original hardware.",
+    "evidence": [
+      "esde-linux#steam"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "set.advancemame",
+    "assessment": "Identify each AdvanceMAME machine and set revision, then use its physical displays and controls to evaluate targets.",
+    "evidence": [
+      "esde-linux#mame-advmame"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "set.daphne",
+    "assessment": "Resolve the laserdisc game and its required video, audio, frame index and input profile.",
+    "evidence": [
+      "esde-linux#daphne"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "set.fba",
+    "assessment": "Identify the FinalBurn Alpha driver and matching set revision. Evaluate its emulated hardware before choosing a destination.",
+    "evidence": [
+      "esde-linux#fba"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "set.fbneo",
+    "assessment": "Resolve the FBNeo driver and board per game and check its set version and controller requirements.",
+    "evidence": [
+      "esde-linux#fbneo"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "set.mame",
+    "assessment": "Resolve the MAME machine or scoped software-list item. Check BIOS, device dependencies, set version and cabinet controls.",
+    "evidence": [
+      "esde-linux#mame"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "set.mess",
+    "assessment": "Resolve the emulated machine and software-list namespace. A shared MESS folder can hold several unrelated original systems.",
+    "evidence": [
+      "esde-linux#mess"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sharp.x1",
+    "assessment": "The frontend offers separate diskette and tape routes. Verify the particular X1 variant, media and keyboard layout.",
+    "evidence": [
+      "esde-linux#x1",
+      "esde-macos#x1",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists X Millennium. Use a physical keyboard and check disk changes or tape loading on the selected emulator."
+      }
+    ]
+  },
+  {
+    "entity": "sharp.x68000",
+    "assessment": "Match the model, firmware and disk pair. Some action games use a pad while other software needs a mouse or keyboard.",
+    "evidence": [
+      "esde-linux#x68000",
+      "esde-macos#x68000",
+      "esde-android#x68000",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists PX68k. Use the physical keyboard and pointer for desktop-style software and multi-disk setup."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists PX68k. Test a digital action title in PX68k, including the correct pad type and disk changes."
+      }
+    ]
+  },
+  {
+    "entity": "sinclair.zx-spectrum",
+    "assessment": "Check the required Spectrum model and the joystick interface selected by each game. Loading tapes and games with custom keyboard layouts can require several keys.",
+    "evidence": [
+      "esde-linux#zxspectrum",
+      "esde-macos#zxspectrum",
+      "esde-android#zxspectrum",
+      "owner",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Fuse. Use a keyboard for software with many simultaneous or user-defined keys."
+      },
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists Fuse. The six face buttons give room for a fire button and a few fixed Spectrum keys. Check the game's actual bindings."
+      }
+    ]
+  },
+  {
+    "entity": "sinclair.zx-spectrum-next",
+    "assessment": "The desktop profile offers ZEsarUX. Verify Next model-specific features and storage with the selected program.",
+    "evidence": [
+      "esde-linux#zxnext",
+      "esde-macos#zxnext",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists ZEsarUX (Standalone). Use a computer with keyboard and a verified Next configuration."
+      }
+    ]
+  },
+  {
+    "entity": "sinclair.zx81",
+    "assessment": "Decide the RAM expansion and keyboard layout used by the program. A game may rely on several original key positions.",
+    "evidence": [
+      "esde-linux#zx81",
+      "esde-macos#zx81",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists EightyOne. Use a physical keyboard until the title's repeated inputs fit a small stable binding set."
+      }
+    ]
+  },
+  {
+    "entity": "tandy.color-computer",
+    "assessment": "The desktop profile includes CoCo 2 NTSC and PAL routes. Match the required CoCo model, region and cartridge or tape medium.",
+    "evidence": [
+      "esde-linux#coco",
+      "esde-macos#coco",
+      "esde-android#coco",
+      "owner",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists XRoar CoCo 2 NTSC (Standalone). Use a keyboard and check the original joystick axis range before testing analogue-input software."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Android ES-DE lists MAME4droid Current [Cartridge] (Standalone). Calibrate stick axes for the selected CoCo game and verify the MAME4droid machine and media route."
+      }
+    ]
+  },
+  {
+    "entity": "thomson.to8",
+    "assessment": "Confirm the TO8 machine and medium, including any software that depends on a light pen or typed commands.",
+    "evidence": [
+      "esde-linux#to8",
+      "esde-macos#to8",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Mac ES-DE lists Theodore. Use a keyboard and test an appropriate pointing device for light-pen software."
+      }
+    ]
+  }
+]

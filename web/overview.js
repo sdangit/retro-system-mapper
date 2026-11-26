@@ -22,6 +22,7 @@ const rows = Array.from(matrix.tBodies[0].rows, row => {
   if (!candidates.some(c => c.id === picks.get(system))) picks.delete(system);
   if (candidates.length > 1) {
     const label = document.createElement("label");
+    label.dataset.kind = row.dataset.kind;
     label.append(row.cells[0].textContent);
     const select = document.createElement("select");
     select.setAttribute("aria-label", "Preferred handheld for " + row.cells[0].textContent);
@@ -47,16 +48,19 @@ const nameColumns = Array.from(document.querySelectorAll("#by-handheld tbody td"
 function draw() {
   const single = placement.value === "single";
   const selected = new Map();
+  let unresolved = 0;
   choices.hidden = !single;
   for (const {system, candidates, defaultChoice, pending} of rows) {
     const chosen = picks.get(system) || defaultChoice?.id;
     selected.set(system, chosen);
     pending.hidden = !(single && candidates.length > 1 && !chosen);
+    if (!pending.hidden) unresolved++;
     for (const c of candidates) {
       c.cell.textContent = !single ? c.label : c.id !== chosen ? "" :
         (picks.has(system) && c.state !== "conditional" ? "Selected" : c.label);
     }
   }
+  document.getElementById("ties").textContent = unresolved ? " · " + unresolved + " awaiting a choice" : "";
   for (const column of nameColumns) {
     for (const item of column.querySelectorAll("li")) {
       item.hidden = single && selected.get(item.dataset.system) !== column.dataset.device;

@@ -6,6 +6,7 @@ from xml.etree import ElementTree
 from tools.explorer import build_data, render
 from tools.catalog import read_json
 from tools.site import overview
+from tools.mapping import REFERENCE_KINDS, mapping_review
 
 
 class EmbeddedData(HTMLParser):
@@ -55,8 +56,9 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(results["pocket-nova"]["views"], snes)
         self.assertEqual(results["rg477v"]["same_geometry_as"], ["pocket-nova"])
         self.assertEqual(results["pocket-nova"]["same_geometry_as"], ["rg477v"])
-        self.assertEqual({a["proposed_state"] for a in self.snapshot["assignments"]
-                          if a["entity"] == "nintendo.snes"}, {"unranked"})
+        self.assertEqual({a["device"] for a in self.snapshot["assignments"]
+                          if a["entity"] == "nintendo.snes" and a["proposed_state"] == "unranked"},
+                         {"rg477v", "pocket-nova"})
         for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
             for r in self.systems[key]["results"].values():
                 self.assertEqual(r, {"gate": "excluded", "views": {}})
@@ -86,28 +88,27 @@ class ExplorerTests(unittest.TestCase):
         for table in (handheld, matrix):
             self.assertEqual([th.get("data-device") for th in table.findall(".//thead/tr/th[@data-device]")], devices)
         rows = matrix.findall("tbody/tr")
-        names = ["".join(r.find("th").itertext()) for r in rows]
+        names = [r.findtext("th/a") for r in rows]
         self.assertEqual(names, sorted(names, key=str.casefold))
-        assignments = {(a["entity"], a["device"]): a["proposed_state"]
-                       for a in read_json("assignment-candidates.json") if a["device"] in devices}
-        self.assertEqual({r.get("data-system") for r in rows}, set(self.systems) | {k[0] for k in assignments})
+        reports = {r["entity"]: r for r in mapping_review()["records"] if r["kind"] not in REFERENCE_KINDS}
+        self.assertEqual({r.get("data-system") for r in rows}, set(reports))
         for idx, column in enumerate(handheld.findall("tbody/tr/td")):
             device = devices[idx]
             expected = []
             for row in rows:
                 key = row.get("data-system")
-                state = assignments.get((key, device))
-                if key in self.systems and self.systems[key]["results"][device]["gate"] == "excluded":
-                    state = "excluded"
-                system = self.systems.get(row.get("data-system"))
-                if system and system["results"][device]["gate"] == "excluded":
-                    state = "excluded"
-                self.assertEqual(row.findall("td")[idx].get("data-state"), state)
-                if state and state not in ("excluded", "reserved"):
-                    expected.append("".join(row.find("th").itertext()))
+                state = reports[key]["owned_checks"][device]["decision"]
+                self.assertEqual(row.findall("td")[idx].get("data-state"), None if state == "no_proposal" else state)
+                if state not in ("no_proposal", "excluded", "reserved"):
+                    expected.append(row.findtext("th/a"))
             self.assertEqual(["".join(li.itertext()) for li in column.findall("ul/li")], expected)
-            for link in column.findall(".//a"):
-                self.assertIn("device=" + device + "&system=", link.get("href"))
+            for item in column.findall("ul/li"):
+                key = item.get("data-system")
+                link = item.find("a").get("href")
+                if key in self.systems:
+                    self.assertIn("device=" + device + "&system=" + key, link)
+                else:
+                    self.assertEqual(link, "review.html#" + key)
 
     def test_scoped_evidence_and_portable_export(self):
         parser = EmbeddedData()

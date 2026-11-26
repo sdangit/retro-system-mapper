@@ -24,6 +24,16 @@ Run the build from the repository root, then open [dist/index.html](dist/index.h
 make build
 ```
 
+The [mapping review](dist/review.html) covers every canonical entry and records the proposed destinations, conditions and upstream launcher evidence. The matrix includes systems, runtimes and engines. Collections, emulator sets and storefronts refer back to the member system in the review. The [discovery review](dist/discovery.html) also accounts for names from the project discussion and unresolved frontend records. Its test suggestions are preliminary. See the [discovery mapping notes](docs/discovery-mapping.md) for the underlying inventories and their overlap. The [staging key audit](docs/staging-mapping.md) accounts for all 16 unresolved source keys in the saved local inventory.
+
+The build also produces `dist/mapping-review.json` and `dist/discovery-review.json`. Use the following commands to reproduce the assessment and verify its frontend evidence against the pinned source cache.
+
+```sh
+python3 -m tools.mapping
+python3 -m tools.mapping_routes --check
+python3 -m tools.extra_platform_leads --check
+```
+
 Open the [display explorer](dist/display.html) to inspect a specific pairing. The [coverage notes](docs/explorer-coverage.md) list the 15 systems, eight modeled display modes and seven screen-count checks. The GBA preview compares integer scaling and aspect fit. For NTSC NES and SNES, compare the active picture inside its CRT reference frame. The Nintendo DS illustrates the two-screen requirement. Game-specific arcade evidence stays in the research catalog and CLI.
 
 ## Compare the owned handhelds

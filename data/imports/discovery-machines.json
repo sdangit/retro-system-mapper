@@ -1,0 +1,1228 @@
+{
+  "command": [
+    "mame",
+    "-noreadconfig",
+    "-listxml",
+    "a400",
+    "advision",
+    "apfimag",
+    "apfm1000",
+    "apple1",
+    "apple3",
+    "aquarius",
+    "beena",
+    "bk0010",
+    "c16",
+    "cgenie",
+    "ctvboy",
+    "dragon64",
+    "ep128",
+    "ep64",
+    "falcon30",
+    "gamepock",
+    "gp2x",
+    "jr100",
+    "jr200",
+    "jupace",
+    "laser200",
+    "laser310",
+    "laser500",
+    "m5",
+    "mbee",
+    "mc10",
+    "microvsn",
+    "mo5",
+    "mo6",
+    "mtx512",
+    "mz2500",
+    "mz700",
+    "mz800",
+    "odyssey",
+    "orao",
+    "oric1",
+    "p2000t",
+    "pc6001",
+    "pc6601",
+    "pc8001",
+    "pdp1",
+    "pockchv2",
+    "pv2000",
+    "rm380z",
+    "rm480z",
+    "rpc600",
+    "sc3000",
+    "socrates",
+    "studio2",
+    "sv8000",
+    "svi318",
+    "svi328",
+    "svmu",
+    "ti99_4",
+    "ti99_4a",
+    "to7",
+    "to9",
+    "trs80",
+    "trs80m3",
+    "trs80m4",
+    "uk101",
+    "vc4000",
+    "vg5k",
+    "xegs"
+  ],
+  "build": "0.289 (unknown)",
+  "raw_sha256": "af092af65d28f0302141821cf44db730b5e424a4a1953d9a37476eaf1c6e7bf0",
+  "machines": {
+    "a400": {
+      "description": "Atari 400 (NTSC)",
+      "manufacturer": "Atari",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "335",
+          "height": "239"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "advision": {
+      "description": "Adventure Vision",
+      "manufacturer": "Entex",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "480",
+          "height": "161"
+        }
+      ],
+      "controls": [
+        "joy"
+      ]
+    },
+    "apfimag": {
+      "description": "APF Imagination Machine",
+      "manufacturer": "APF Electronics Inc.",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "243"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "apfm1000": {
+      "description": "APF M-1000",
+      "manufacturer": "APF Electronics Inc.",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "243"
+        }
+      ],
+      "controls": [
+        "joy"
+      ]
+    },
+    "apple1": {
+      "description": "Apple I",
+      "manufacturer": "Apple Computer",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "560",
+          "height": "192"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "apple3": {
+      "description": "Apple ///",
+      "manufacturer": "Apple Computer",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "560",
+          "height": "192"
+        }
+      ],
+      "controls": [
+        "keyboard",
+        "stick"
+      ]
+    },
+    "aquarius": {
+      "description": "Aquarius (NTSC)",
+      "manufacturer": "Mattel Electronics",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "352",
+          "height": "232"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "beena": {
+      "description": "Advanced Pico BEENA",
+      "manufacturer": "Sega Toys",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "704",
+          "height": "480"
+        }
+      ],
+      "controls": [
+        "doublejoy",
+        "lightgun",
+        "positional"
+      ]
+    },
+    "bk0010": {
+      "description": "BK 0010",
+      "manufacturer": "Elektronika",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "512",
+          "height": "256"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "c16": {
+      "description": "Commodore 16 (NTSC)",
+      "manufacturer": "Commodore Business Machines",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "336",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "cgenie": {
+      "description": "Colour Genie EG2000",
+      "manufacturer": "EACA",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "384",
+          "height": "256"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "ctvboy": {
+      "description": "Compact Vision TV Boy",
+      "manufacturer": "Gakken",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "243"
+        }
+      ],
+      "controls": [
+        "joy"
+      ]
+    },
+    "dragon64": {
+      "description": "Dragon 64",
+      "manufacturer": "Dragon Data Ltd",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "293"
+        }
+      ],
+      "controls": [
+        "keyboard",
+        "stick"
+      ]
+    },
+    "ep128": {
+      "description": "Enterprise One Two Eight",
+      "manufacturer": "Intelligent Software / Enterprise Computers",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "800",
+          "height": "280"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "ep64": {
+      "description": "Enterprise Sixty Four",
+      "manufacturer": "Intelligent Software / Enterprise Computers",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "800",
+          "height": "280"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "falcon30": {
+      "description": "Falcon030",
+      "manufacturer": "Atari",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "512",
+          "height": "312"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "lightgun",
+        "mouse",
+        "paddle"
+      ]
+    },
+    "gamepock": {
+      "description": "Game Pocket Computer",
+      "manufacturer": "Epoch",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "lcd",
+          "rotate": "0",
+          "width": "75",
+          "height": "64"
+        }
+      ],
+      "controls": [
+        "joy"
+      ]
+    },
+    "gp2x": {
+      "description": "GP2X",
+      "manufacturer": "Game Park Holdings",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "320",
+          "height": "240"
+        }
+      ],
+      "controls": []
+    },
+    "jr100": {
+      "description": "JR-100",
+      "manufacturer": "National",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "256",
+          "height": "192"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "jr200": {
+      "description": "JR-200",
+      "manufacturer": "National",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "288",
+          "height": "224"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "jupace": {
+      "description": "Jupiter Ace",
+      "manufacturer": "Jupiter Cantab",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "336",
+          "height": "304"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "laser200": {
+      "description": "Laser 200",
+      "manufacturer": "Video Technology",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "293"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "laser310": {
+      "description": "Laser 310",
+      "manufacturer": "Video Technology",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "293"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "laser500": {
+      "description": "Laser 500",
+      "manufacturer": "Video Technology",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "704",
+          "height": "224"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "m5": {
+      "description": "m.5 (Japan)",
+      "manufacturer": "Sord",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "mbee": {
+      "description": "Microbee 16k Standard",
+      "manufacturer": "Applied Technology",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "512",
+          "height": "304"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "mc10": {
+      "description": "MC-10",
+      "manufacturer": "Tandy Radio Shack",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "243"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "microvsn": {
+      "description": "Microvision",
+      "manufacturer": "Milton Bradley",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "lcd",
+          "rotate": "0",
+          "width": "16",
+          "height": "16"
+        }
+      ],
+      "controls": [
+        "paddle"
+      ]
+    },
+    "mo5": {
+      "description": "MO5",
+      "manufacturer": "Thomson",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "864",
+          "height": "294"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "lightgun",
+        "mouse"
+      ]
+    },
+    "mo6": {
+      "description": "MO6",
+      "manufacturer": "Thomson",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "864",
+          "height": "294"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "lightgun",
+        "mouse"
+      ]
+    },
+    "mtx512": {
+      "description": "MTX 512",
+      "manufacturer": "Memotech Ltd",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "mz2500": {
+      "description": "MZ-2500",
+      "manufacturer": "Sharp",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "640",
+          "height": "200"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "mouse"
+      ]
+    },
+    "mz700": {
+      "description": "MZ-700",
+      "manufacturer": "Sharp",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "320",
+          "height": "200"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "mz800": {
+      "description": "MZ-800",
+      "manufacturer": "Sharp",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "320",
+          "height": "200"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "odyssey": {
+      "description": "Odyssey",
+      "manufacturer": "Silicon Gaming",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "270",
+          "width": "640",
+          "height": "480"
+        }
+      ],
+      "controls": [
+        "keyboard",
+        "mouse"
+      ]
+    },
+    "orao": {
+      "description": "Orao 102",
+      "manufacturer": "PEL Varazdin",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "256",
+          "height": "256"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "oric1": {
+      "description": "Oric-1",
+      "manufacturer": "Tangerine",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "240",
+          "height": "224"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "p2000t": {
+      "description": "P2000T",
+      "manufacturer": "Philips",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "480",
+          "height": "480"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "pc6001": {
+      "description": "PC-6001 (Japan)",
+      "manufacturer": "NEC",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "320",
+          "height": "240"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "pc6601": {
+      "description": "PC-6601 (Japan)",
+      "manufacturer": "NEC",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "320",
+          "height": "240"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "pc8001": {
+      "description": "PC-8001",
+      "manufacturer": "NEC",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "640",
+          "height": "200"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "pdp1": {
+      "description": "PDP-1",
+      "manufacturer": "Digital Equipment Corporation",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "896",
+          "height": "672"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "trackball"
+      ]
+    },
+    "pockchv2": {
+      "description": "Pocket Challenge V2",
+      "manufacturer": "Benesse Corporation",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "lcd",
+          "rotate": "0",
+          "width": "224",
+          "height": "144"
+        }
+      ],
+      "controls": [
+        "joy"
+      ]
+    },
+    "pv2000": {
+      "description": "PV-2000",
+      "manufacturer": "Casio",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "rm380z": {
+      "description": "RM-380Z, COS 4.0B/M",
+      "manufacturer": "Research Machines",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "640",
+          "height": "240"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "rm480z": {
+      "description": "LINK 480Z (set 1)",
+      "manufacturer": "Research Machines",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "640",
+          "height": "240"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "rpc600": {
+      "description": "Risc PC 600",
+      "manufacturer": "Acorn",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "735",
+          "height": "292"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "sc3000": {
+      "description": "SC-3000 (NTSC)",
+      "manufacturer": "Sega",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "keypad"
+      ]
+    },
+    "socrates": {
+      "description": "Socrates Educational Video System",
+      "manufacturer": "Video Technology",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "264",
+          "height": "220"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "studio2": {
+      "description": "Studio II",
+      "manufacturer": "RCA",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "100",
+          "height": "246"
+        }
+      ],
+      "controls": [
+        "keypad"
+      ]
+    },
+    "sv8000": {
+      "description": "Super Vision 8000",
+      "manufacturer": "Bandai",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "372",
+          "height": "243"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keypad"
+      ]
+    },
+    "svi318": {
+      "description": "SVI-318 (PAL)",
+      "manufacturer": "Spectravideo",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "svi328": {
+      "description": "SVI-328 (PAL)",
+      "manufacturer": "Spectravideo",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "svmu": {
+      "description": "Visual Memory Unit",
+      "manufacturer": "Sega",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "lcd",
+          "rotate": "0",
+          "width": "384",
+          "height": "256"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keypad"
+      ]
+    },
+    "ti99_4": {
+      "description": "TI-99/4 Home Computer (US)",
+      "manufacturer": "Texas Instruments",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "ti99_4a": {
+      "description": "TI-99/4A Home Computer (US)",
+      "manufacturer": "Texas Instruments",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "280",
+          "height": "216"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "to7": {
+      "description": "TO7",
+      "manufacturer": "Thomson",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "864",
+          "height": "294"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "lightgun",
+        "mouse"
+      ]
+    },
+    "to9": {
+      "description": "TO9",
+      "manufacturer": "Thomson",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "864",
+          "height": "294"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard",
+        "lightgun",
+        "mouse"
+      ]
+    },
+    "trs80": {
+      "description": "TRS-80 Model I (Level I Basic)",
+      "manufacturer": "Tandy Radio Shack",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "384",
+          "height": "192"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "trs80m3": {
+      "description": "TRS-80 Model III",
+      "manufacturer": "Tandy Radio Shack",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "640",
+          "height": "240"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "trs80m4": {
+      "description": "TRS-80 Model 4",
+      "manufacturer": "Tandy Radio Shack",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "640",
+          "height": "240"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "uk101": {
+      "description": "UK101",
+      "manufacturer": "Compukit",
+      "driver_status": "good",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "512",
+          "height": "256"
+        }
+      ],
+      "controls": [
+        "keyboard"
+      ]
+    },
+    "vc4000": {
+      "description": "Interton Electronic VC 4000",
+      "manufacturer": "Interton",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "177",
+          "height": "270"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keypad"
+      ]
+    },
+    "vg5k": {
+      "description": "VG-5000",
+      "manufacturer": "Philips",
+      "driver_status": "preliminary",
+      "emulation": "preliminary",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "336",
+          "height": "270"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    },
+    "xegs": {
+      "description": "Atari XE Game System",
+      "manufacturer": "Atari",
+      "driver_status": "imperfect",
+      "emulation": "good",
+      "displays": [
+        {
+          "type": "raster",
+          "rotate": "0",
+          "width": "335",
+          "height": "239"
+        }
+      ],
+      "controls": [
+        "joy",
+        "keyboard"
+      ]
+    }
+  }
+}

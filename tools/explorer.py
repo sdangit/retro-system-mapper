@@ -8,6 +8,7 @@ from pathlib import Path
 from .catalog import ROOT, crt_route_observations, read_json
 from .compare import integer_geometry
 from .policy import display_gate
+from .mapping import mapping_review
 from .presentation import crt_view
 
 WEB = ROOT / "web"
@@ -80,8 +81,10 @@ def build_data():
     evidence = {e.split("#")[0] for row in systems + devices for e in row["evidence"]}
     routes = read_json("compatibility.json") + crt_route_observations(read_json("imports/baseline.json"))
     evidence.update(r["frontend_profile"] for r in routes)
+    included = {s["id"] for s in systems}
+    assignments = [a for r in mapping_review()["records"] if r["entity"] in included for a in r["proposals"]]
     return dict(devices=devices, systems=systems, routes=routes,
-                assignments=read_json("assignment-candidates.json"),
+                assignments=assignments,
                 sources={i: refs[i] for i in sorted(evidence)})
 
 

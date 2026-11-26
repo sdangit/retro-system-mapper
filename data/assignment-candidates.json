@@ -103,5 +103,19 @@
     "proposed_state": "reserved",
     "rationale": "Two independent physical displays are required. Validate touch, layout, OS and emulator.",
     "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.nes",
+    "device": "rg477v",
+    "proposed_state": "unranked",
+    "rationale": "The full NTSC reference frame fits the 1280 × 960 panel at 4× scanlines. The RG477V and Pocket Nova tie on this measure; confirm the preferred D-pad and installed emulator.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.nes",
+    "device": "pocket-nova",
+    "proposed_state": "unranked",
+    "rationale": "The full NTSC reference frame fits the 1280 × 960 panel at 4× scanlines. The RG477V and Pocket Nova tie on this measure; confirm the preferred D-pad and installed emulator.",
+    "status": "unvalidated"
   }
 ]

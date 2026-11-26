@@ -1,0 +1,1882 @@
+[
+  {
+    "entity": "nintendo.nes",
+    "assessment": "The modeled NTSC picture has the same active dimensions and CRT frame on RG477V and Pocket Nova. The two 1280 × 960 panels are tied for this comparison. Verify bindings and the chosen Android core before preferring either.",
+    "evidence": [
+      "esde-linux#nes",
+      "nesdev-overscan",
+      "anbernic-477v",
+      "retroid-nova-panel",
+      "esde-android#nes",
+      "retroid-nova",
+      "anbernic-sp-formats",
+      "anbernic-sp",
+      "g350-dts",
+      "owner",
+      "esde-linuxarm#nes"
+    ],
+    "proposals": [
+      {
+        "device": "rg-sp",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists FC. The 2× scanline fit gives a 585 × 480 active image in a centered 640 × 480 reference frame. Check stock aspect controls and bindings."
+      },
+      {
+        "device": "g350",
+        "proposed_state": "conditional",
+        "rationale": "The 640 × 480 panel fits the full reference frame at 2× scanline height. Confirm a suitable core on this unit's unidentified Linux image, including correct pixel aspect."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.fds",
+    "assessment": "The Disk System runs in the Famicom environment. Both 1280 × 960 Android panels are candidates for TV presentation. Disk-side handling adds a separate usability check. ES-DE lists Mesen for Android.",
+    "evidence": [
+      "esde-linux#fds",
+      "esde-android#fds",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Confirm the FDS BIOS, core disk controls and region-specific presentation. Either 4:3 Android device can be tested."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Confirm the FDS BIOS, core disk controls and region-specific presentation. Either 4:3 Android device can be tested."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.snes",
+    "assessment": "The modeled NTSC 224-line picture yields identical geometry on the two 1280 × 960 Android devices. The existing unranked pair stays open pending a control or performance preference.",
+    "evidence": [
+      "esde-linux#snes",
+      "snesdev-ppu",
+      "nesdev-overscan",
+      "anbernic-477v",
+      "retroid-nova-panel",
+      "esde-android#snes",
+      "retroid-nova",
+      "anbernic-sp-formats",
+      "anbernic-sp",
+      "g350-dts",
+      "owner",
+      "esde-linuxarm#snes"
+    ],
+    "proposals": [
+      {
+        "device": "rg-sp",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists SFC. The 2× scanline fit gives a 585 × 448 active image in a centered 640 × 480 reference frame. Check stock aspect controls and bindings."
+      },
+      {
+        "device": "g350",
+        "proposed_state": "conditional",
+        "rationale": "The 640 × 480 panel fits the full reference frame at 2× scanline height. Confirm a suitable core on this unit's unidentified Linux image, including correct pixel aspect."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.satellaview",
+    "assessment": "Treat Satellaview as a Super Famicom expansion. Broadcast data, cartridge content and time-dependent software need their own launch checks. ES-DE lists Snes9x - Current for Android.",
+    "evidence": [
+      "esde-linux#satellaview",
+      "esde-android#satellaview",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Try the Snes9x route on RG477V with a known local broadcast and verify the required BIOS, clock behavior and scaling."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try the Snes9x route on Pocket Nova with a known local broadcast and verify the required BIOS, clock behavior and scaling. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.n64",
+    "assessment": "The Nova has a physical analog stick and four face buttons. The C-button group needs a comfortable layout in addition to the analog input. ES-DE lists Mupen64Plus-Next for Android.",
+    "evidence": [
+      "esde-linux#n64",
+      "esde-android#n64",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try the Mupen64Plus route on Nova. Validate C buttons, trigger access and sustained frame pacing for the intended games."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.64dd",
+    "assessment": "A working Nintendo 64 cartridge route does not validate the 64DD disk environment. The Nova has the analog controls needed for a test. ES-DE lists Mupen64Plus-Next for Android.",
+    "evidence": [
+      "esde-linux#n64dd",
+      "esde-android#n64dd",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Verify the 64DD IPL, disk support and intended cartridge pairing in the installed N64 emulator before assigning the disk library."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.gamecube",
+    "assessment": "Nova provides two sticks and analog triggers for the GameCube pad. A Dolphin launch entry is available for an Android test. ES-DE lists Dolphin for Android.",
+    "evidence": [
+      "esde-linux#gc",
+      "esde-android#gc",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Validate analog trigger travel, full-click binding and per-title performance in Dolphin on Nova."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.wii",
+    "assessment": "Wii controller requirements vary across the library. The two-stick Nova is a candidate for software with a practical pad layout. ES-DE lists Dolphin for Android.",
+    "evidence": [
+      "esde-linux#wii",
+      "esde-android#wii",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Check the title's actual controller mode in Dolphin. Pointer or motion-heavy controls need a usable mapping or external controller before inclusion."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "assessment": "The owner's Wii U policy requires independent TV and GamePad displays even for software with an alternate layout. Preserve the existing dual-screen reservation.",
+    "evidence": [
+      "esde-linux#wiiu",
+      "nintendo-wii-u-displays",
+      "owner",
+      "esde-android#wiiu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nintendo.game-boy",
+    "assessment": "The borderless 160 × 144 mode gives Pocket Classic a 7× integer fit. Keep the existing proposal pending an on-device core check.",
+    "evidence": [
+      "esde-linux#gb",
+      "core-mgba",
+      "nintendo-gb-displays",
+      "gearboy-geometry",
+      "esde-android#gb",
+      "retroid-classic",
+      "anbernic-cube-formats",
+      "anbernic-cube",
+      "anbernic-sp-formats",
+      "anbernic-sp"
+    ],
+    "proposals": [
+      {
+        "device": "cube-xx",
+        "proposed_state": "secondary",
+        "rationale": "CubeXX offers a 4× integer image of 640 × 576 on its square panel. Anbernic lists this system. Check the installed core, settings and controls."
+      },
+      {
+        "device": "rg-sp",
+        "proposed_state": "secondary",
+        "rationale": "The stickless clamshell offers a 3× integer image of 480 × 432. Anbernic lists this system. Check the installed core and controls."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.game-boy-color",
+    "assessment": "The borderless color mode also fits Pocket Classic at 7×. Verify color rendering and controls with the installed core.",
+    "evidence": [
+      "esde-linux#gbc",
+      "core-mgba",
+      "nintendo-gb-displays",
+      "gearboy-geometry",
+      "esde-android#gbc",
+      "retroid-classic",
+      "anbernic-cube-formats",
+      "anbernic-cube",
+      "anbernic-sp-formats",
+      "anbernic-sp"
+    ],
+    "proposals": [
+      {
+        "device": "cube-xx",
+        "proposed_state": "secondary",
+        "rationale": "CubeXX offers a 4× integer image of 640 × 576 on its square panel. Anbernic lists this system. Check the installed core, settings and controls."
+      },
+      {
+        "device": "rg-sp",
+        "proposed_state": "secondary",
+        "rationale": "The stickless clamshell offers a 3× integer image of 480 × 432. Anbernic lists this system. Check the installed core and controls."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.game-boy-advance",
+    "assessment": "The 720 × 480 RG SP panel exactly accommodates the 240 × 160 image at 3×. The staged GBA folder and display fit support the existing proposal. Launch and save handling still need validation.",
+    "evidence": [
+      "esde-linux#gba",
+      "core-mgba",
+      "nintendo-gba",
+      "esde-android#gba",
+      "anbernic-sp"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nintendo.pokemon-mini",
+    "assessment": "PokeMini has a dedicated Android launch route. The Pocket Classic's stickless handheld layout is a candidate once small-screen scaling and non-button inputs are checked. ES-DE lists PokeMini for Android.",
+    "evidence": [
+      "esde-linux#pokemini",
+      "software-pokemini",
+      "esde-android#pokemini",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test the installed PokeMini core, verify the intended image shape and map shake where required."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.ds",
+    "assessment": "The collection requires independent physical screens for DS. Every owned handheld has one. Retain the future dual-screen reservation and check touch routing when a device is chosen.",
+    "evidence": [
+      "esde-linux#nds",
+      "nintendo-ds-displays",
+      "esde-android#nds",
+      "owner"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nintendo.dsi",
+    "assessment": "DSi requires independent screens. The shared nds folder key cannot establish that a launcher runs in DSi mode. Validate mode, firmware and touch on the reserved dual-screen device.",
+    "evidence": [
+      "nintendo-dsi-manual",
+      "esde-android#nds",
+      "owner"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nintendo.3ds",
+    "assessment": "The independent-screen gate excludes all six owned devices. The future dual-screen target still needs a suitable native build, tested touch routing and per-title performance.",
+    "evidence": [
+      "esde-linux#n3ds",
+      "nintendo-3ds-displays",
+      "esde-android#n3ds",
+      "owner"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nintendo.game-and-watch",
+    "assessment": "Display count varies by unit. Retain a per-unit decision even when the family appears in one launcher directory. ES-DE lists Multi (MESS) for Android.",
+    "evidence": [
+      "esde-linux#gameandwatch",
+      "esde-android#gameandwatch",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Only consider single-screen units on RG477V. Check control mapping, artwork and active geometry. A two-screen unit fails the owned-device gate."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.virtual-boy",
+    "assessment": "The stereoscopic left and right eye views have a different role from independent playfields. No validated stereo viewing arrangement or explicit mono preference exists for the owned devices. Leave the home open.",
+    "evidence": [
+      "esde-linux#virtualboy",
+      "esde-android#virtualboy"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nintendo.super-game-boy",
+    "assessment": "Super Game Boy is a television adapter environment with a border and adapter-specific software behavior. The standalone Game Boy panel calculation cannot settle this placement. ES-DE lists Mesen-S for Android.",
+    "evidence": [
+      "esde-linux#sgb",
+      "esde-android#sgb",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test a core in Super Game Boy mode, check its boot media and border presentation on the RG477V panel."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test a core in Super Game Boy mode, check its boot media and border presentation on the Pocket Nova panel. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "sega.mega-drive",
+    "assessment": "Pocket Classic offers six face buttons for six-button software. RG477V provides an existing overlap candidate. The modeled H40 NTSC geometry applies to that mode only.",
+    "evidence": [
+      "esde-linux#genesis",
+      "sega-mega-drive-hardware",
+      "genesis-software-manual",
+      "genesis-h40-timing",
+      "nesdev-overscan",
+      "esde-android#genesis",
+      "retroid-classic",
+      "anbernic-477v"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sega.mega-cd",
+    "assessment": "The Mega-CD extends the existing Mega Drive setup with disc media and a region-specific boot environment. Pocket Classic retains the six-face-button test layout. ES-DE lists Genesis Plus GX for Android.",
+    "evidence": [
+      "esde-linux#megacd",
+      "esde-android#megacd",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Validate the CD BIOS, disc tracks, region and controller mode on the installed Android core."
+      }
+    ]
+  },
+  {
+    "entity": "sega.32x",
+    "assessment": "The 32X requires support distinct from base Mega Drive cartridge support. The Pocket Classic can preserve six-button gamepad layouts. ES-DE lists PicoDrive for Android.",
+    "evidence": [
+      "esde-linux#sega32x",
+      "esde-android#sega32x",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test PicoDrive in 32X mode, check region and controller bindings, then measure gameplay."
+      }
+    ]
+  },
+  {
+    "entity": "sega.saturn",
+    "assessment": "A six-face-button handheld can preserve a Saturn digital-pad layout. Analog-controller titles and emulator performance need separate tests. ES-DE lists Beetle Saturn for Android.",
+    "evidence": [
+      "esde-linux#saturn",
+      "esde-android#saturn",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Try digital-pad Saturn software on Pocket Classic. Confirm the installed build, BIOS/region and sustained speed before extending the assignment."
+      }
+    ]
+  },
+  {
+    "entity": "sega.dreamcast",
+    "assessment": "Nova has the analog stick and analog triggers needed for a Dreamcast pad test. The Android launcher lists a dedicated Dreamcast route. ES-DE lists Flycast for Android.",
+    "evidence": [
+      "esde-linux#dreamcast",
+      "esde-android#dreamcast",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try Flycast with the correct media, trigger range and VMU saves. Check performance per title."
+      }
+    ]
+  },
+  {
+    "entity": "sega.game-gear",
+    "assessment": "The Game Gear display has a small native raster. Its LCD pixel shape has not been modeled here, so raw integer fill is insufficient to choose a primary. ES-DE lists Genesis Plus GX for Android.",
+    "evidence": [
+      "esde-linux#gamegear",
+      "sega-game-gear-display",
+      "esde-android#gamegear",
+      "retroid-classic",
+      "anbernic-sp-formats",
+      "anbernic-sp"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test the digital-pad layout on Pocket Classic using the core's Game Gear aspect setting and compare the visible image before choosing a home."
+      },
+      {
+        "device": "rg-sp",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists GG. Test digital controls and the intended LCD aspect on the 720 × 480 clamshell. Preserve borders where the corrected picture does not fill the panel."
+      }
+    ]
+  },
+  {
+    "entity": "nec.pc-engine",
+    "assessment": "An Android PC Engine HuCard route and a 4:3 panel provide a starting point for a TV-oriented setup. Corrected active geometry still needs measurement. ES-DE lists Beetle PCE for Android.",
+    "evidence": [
+      "esde-linux#pcengine",
+      "esde-android#pcengine",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel",
+      "anbernic-sp-formats",
+      "anbernic-sp",
+      "g350-dts",
+      "owner",
+      "esde-linuxarm#pcengine"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test a standard pad title on RG477V, including turbo behavior and the core's intended TV aspect."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test a standard pad title on Pocket Nova, including turbo behavior and the core's intended TV aspect. Its panel shares the RG477V pixel dimensions."
+      },
+      {
+        "device": "rg-sp",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists PCE. Test the HuCard route, TV correction and turbo inputs on the stickless clamshell; the listed format alone does not validate CD support."
+      },
+      {
+        "device": "g350",
+        "proposed_state": "conditional",
+        "rationale": "For standard HuCard software, test the TV-shaped panel and digital pad. Verify a compatible core and turbo controls on the custom image."
+      }
+    ]
+  },
+  {
+    "entity": "nec.supergrafx",
+    "assessment": "The Android profile lists Beetle SuperGrafx explicitly. Verify the enhanced machine mode separately from the base PC Engine. ES-DE lists Beetle SuperGrafx for Android.",
+    "evidence": [
+      "esde-linux#supergrafx",
+      "esde-android#supergrafx",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Try a SuperGrafx-specific cartridge on RG477V, check video mode and controller bindings."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try a SuperGrafx-specific cartridge on Pocket Nova, check video mode and controller bindings. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "snk.pocket-color",
+    "assessment": "The Pocket Classic's stickless layout is a candidate for the Neo Geo Pocket Color's digital controls. LCD geometry is still unmodeled. ES-DE lists Beetle NeoPop for Android.",
+    "evidence": [
+      "esde-linux#ngpc",
+      "esde-android#ngpc",
+      "retroid-classic",
+      "anbernic-cube-formats",
+      "anbernic-cube",
+      "anbernic-sp-formats",
+      "anbernic-sp"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Check diagonals, action-button mapping and corrected LCD aspect in the installed NeoPop route."
+      },
+      {
+        "device": "cube-xx",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists NGPC. Test the digital directional input and the corrected handheld image on the square panel, including accurate diagonals and readable small graphics."
+      },
+      {
+        "device": "rg-sp",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists NGPC and the clamshell has digital controls. Verify the corrected LCD image and diagonal input before adding the title here."
+      }
+    ]
+  },
+  {
+    "entity": "sony.playstation",
+    "assessment": "PlayStation spans digital and analog gamepads. Nova has two sticks, four face buttons and triggers, allowing both pad types to be tested. ES-DE lists Beetle PSX for Android.",
+    "evidence": [
+      "esde-linux#psx",
+      "esde-android#psx",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Validate the chosen core, BIOS region, DualShock mode where needed, multidisc switching and saves."
+      }
+    ]
+  },
+  {
+    "entity": "sony.ps2",
+    "assessment": "Two sticks and triggers make Nova a candidate for a PS2 controller test. Android routes provide no guarantee that a particular game sustains full speed. ES-DE lists PCEE2 for Android.",
+    "evidence": [
+      "esde-linux#ps2",
+      "esde-android#ps2",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Check the installed emulator, BIOS, pressure-sensitive actions where required and frame pacing per game."
+      }
+    ]
+  },
+  {
+    "entity": "sony.psp",
+    "assessment": "The uncropped 480 × 272 image fits a 1280 × 960 panel at 2× integer scale with bars. Keep the existing widescreen reservation. ES-DE lists PPSSPP for Android.",
+    "evidence": [
+      "esde-linux#psp",
+      "sony-psp-display",
+      "ppsspp-native-scaling",
+      "esde-android#psp",
+      "retroid-nova",
+      "retroid-nova-panel",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Try PPSSPP on the Nova for its analog stick and horizontal layout. Confirm frame pacing and whether the reduced image size is comfortable."
+      }
+    ]
+  },
+  {
+    "entity": "bandai.wonderswan",
+    "assessment": "WonderSwan games can use different orientations and paired directional groups. A simple panel ratio cannot select a primary across both layouts. ES-DE lists Beetle Cygne for Android.",
+    "evidence": [
+      "esde-linux#wonderswan",
+      "esde-android#wonderswan",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test the intended orientation and both directional groups using the Pocket Classic's D-pad and six face buttons before assigning a game."
+      }
+    ]
+  },
+  {
+    "entity": "watara.supervision",
+    "assessment": "The Android profile includes Potator for Supervision. The small digital handheld controls suggest a Pocket Classic trial, with LCD geometry pending. ES-DE lists Potator for Android.",
+    "evidence": [
+      "esde-linux#supervision",
+      "esde-android#supervision",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Check the core's display aspect and map the Supervision action buttons on Pocket Classic."
+      }
+    ]
+  },
+  {
+    "entity": "epoch.super-cassette-vision",
+    "assessment": "Super Cassette Vision has an Android MAME route and separate EmuSCV core metadata. Its BIOS and control configuration must be checked for the chosen route. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#scv",
+      "core-emuscv",
+      "esde-android#scv",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Use the RG477V Android route to test an SCV cartridge and check firmware, controller functions and display geometry."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Use the Pocket Nova Android route to test an SCV cartridge and check firmware, controller functions and display geometry. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "arduboy.arduboy",
+    "assessment": "The digital handheld layout suits a Pocket Classic trial. The installed core must match the software format and Arduboy variant. ES-DE lists Arduous for Android.",
+    "evidence": [
+      "esde-linux#arduboy",
+      "esde-android#arduboy",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Launch a supported Arduboy format, check monochrome scaling and test directional and action buttons without assuming FX support."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.cd32",
+    "assessment": "CD32 games can use a multi-button controller. Pocket Classic offers six face buttons; shoulder and menu functions still need a practical mapping. ES-DE lists PUAE for Android.",
+    "evidence": [
+      "esde-linux#amigacd32",
+      "esde-android#amigacd32",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Validate the PUAE CD32 machine setup, local boot ROMs and each required pad action with the chosen disc."
+      }
+    ]
+  },
+  {
+    "entity": "capcom.cps1",
+    "assessment": "CPS1 is an arcade board family. A six-button Pocket Classic is a candidate for digital-stick fighting layouts. Player count and control panels vary by machine. ES-DE lists MAME - Current for Android.",
+    "evidence": [
+      "esde-linux#cps1",
+      "mame-machines#sf2",
+      "core-fbneo",
+      "esde-android#cps1",
+      "retroid-classic",
+      "anbernic-cube-formats",
+      "anbernic-cube"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Match the game and parent set to the installed emulator and test its actual control panel and rotation."
+      },
+      {
+        "device": "cube-xx",
+        "proposed_state": "conditional",
+        "rationale": "For a single-screen vertical cabinet, the square panel offers the same space in either orientation. Anbernic lists arcade formats. Confirm the machine-specific core, compatible set, rotation and required buttons."
+      }
+    ]
+  },
+  {
+    "entity": "capcom.cps2",
+    "assessment": "CPS2 has six-action-button fighting layouts as well as games with different requirements. The Pocket Classic can expose six actions without a modifier. ES-DE lists MAME - Current for Android.",
+    "evidence": [
+      "esde-linux#cps2",
+      "core-fbneo",
+      "esde-android#cps2",
+      "retroid-classic",
+      "anbernic-cube-formats",
+      "anbernic-cube"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Check the machine's ROM set, display rotation and full button arrangement before including it in a handheld library."
+      },
+      {
+        "device": "cube-xx",
+        "proposed_state": "conditional",
+        "rationale": "Consider single-screen vertical shooters with a workable button layout. Anbernic lists arcade formats; verify the CPS2 driver, set version, rotation and timing on this firmware."
+      }
+    ]
+  },
+  {
+    "entity": "sega.naomi",
+    "assessment": "NAOMI machines have distinct cabinets and input panels. Flycast is listed on Android and Nova has analog inputs for a subset of titles. ES-DE lists Flycast for Android.",
+    "evidence": [
+      "esde-linux#naomi",
+      "esde-android#naomi",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test the exact machine, boot media and controls in Flycast. Gun, wheel or other specialist panels need separate treatment."
+      }
+    ]
+  },
+  {
+    "entity": "nokia.n-gage",
+    "assessment": "EKA2L1 is listed for Android. The phone keypad and application installation workflow need to be checked on the chosen device. ES-DE lists EKA2L1 (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#ngage",
+      "esde-android#ngage",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Use RG477V touch input for occasional keypad actions only if active play remains practical. Check the device profile and installed game data."
+      }
+    ]
+  },
+  {
+    "entity": "epoch.cassette-vision",
+    "assessment": "EmuCV documents early development and missing save states. No reviewed ES-DE route for this canonical ID or installed target build has been established. Keep this distinct from Super Cassette Vision.",
+    "evidence": [
+      "core-emucv"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "bandai.playdia",
+    "assessment": "PlaydiaEmu describes a disc player with F1/F2/F3 routing and MODE2 track requirements. Verify a target build, usable button mapping and a supported disc layout before selecting a device.",
+    "evidence": [
+      "core-playdiaemu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "mattel.hyperscan",
+    "assessment": "HyperScanEmu requires firmware and accepts BIN/CUE/ZIP disc packages. A match needs a target build and a test of the software's card-dependent interaction.",
+    "evidence": [
+      "core-hyperscanemu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "aquaplus.piece",
+    "assessment": "The P/ECE core accepts flash images containing a kernel and applications. No verified target build or handheld launch route is recorded for that image type.",
+    "evidence": [
+      "core-piece"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sony.pocketstation",
+    "assessment": "Pokket documents a Windows standalone implementation and memory-card image support. A desktop trial can check both the application and save interchange.",
+    "evidence": [
+      "core-pokket",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Use a compatible computer build to test a copy of the memory-card image and BIOS requirements. Check handheld packaging before assigning an owned device."
+      }
+    ]
+  },
+  {
+    "entity": "bbk.dictionary",
+    "assessment": "BBKEmu documents keyboard-driven dictionary hardware and model-specific font and OS ROMs. A keyboard-equipped computer is a conditional test host.",
+    "evidence": [
+      "core-bbkemu",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check the exact dictionary model, data files, current core build and key map on the intended computer."
+      }
+    ]
+  },
+  {
+    "entity": "wqx.dictionary",
+    "assessment": "WQXEmu boots selected models without content and expects model-specific firmware. The keyboard interface favors a computer for initial assessment.",
+    "evidence": [
+      "core-wqxemu",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Match the dictionary model to its firmware and installed core. Verify keyboard entry before assigning software."
+      }
+    ]
+  },
+  {
+    "entity": "platform.3do",
+    "assessment": "Opera is listed for Android. The RG477V has a TV-shaped panel for a 3DO trial while CD and controller requirements remain open. ES-DE lists Opera for Android.",
+    "evidence": [
+      "esde-linux#3do",
+      "esde-android#3do",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test BIOS region, disc layout, the game's input device and corrected picture on RG477V."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test BIOS region, disc layout, the game's input device and corrected picture on Pocket Nova. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "emerson.arcadia-2001",
+    "assessment": "The Android profile lists Arcadia-specific launchers. Evaluate the controller keypad and overlays before assuming that ordinary digital inputs suffice. ES-DE lists AmiArcadia for Android.",
+    "evidence": [
+      "esde-linux#arcadia",
+      "esde-android#arcadia",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Try an Arcadia title on RG477V and verify that keypad actions are accessible during play."
+      }
+    ]
+  },
+  {
+    "entity": "bally.astrocade",
+    "assessment": "Astrocade controller schemes can include a rotary input. The Nova's analog sticks give a possible substitute for compatible games. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#astrocde",
+      "esde-android#astrocde",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Validate the MAME machine, button mappings and rotary response. Leave software requiring an impractical control scheme unassigned."
+      }
+    ]
+  },
+  {
+    "entity": "atari.2600",
+    "assessment": "A 4:3 handheld is a candidate for joystick games in Stella. Paddle, keypad and other controller games require separate evaluation. ES-DE lists Stella for Android.",
+    "evidence": [
+      "esde-linux#atari2600",
+      "esde-android#atari2600",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel",
+      "g350-dts",
+      "owner",
+      "esde-linuxarm#atari2600"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test a joystick title, select its region and verify TV correction; test paddle response separately."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test a joystick title, select its region and verify TV correction; test paddle response separately. Its panel shares the RG477V pixel dimensions."
+      },
+      {
+        "device": "g350",
+        "proposed_state": "conditional",
+        "rationale": "Try single-joystick games on the 4:3 panel if the installed firmware has a Stella-compatible route. Check TV correction and timings. Paddle titles need separate input review."
+      }
+    ]
+  },
+  {
+    "entity": "atari.5200",
+    "assessment": "Atari 5200 analog controls and keypad actions need more than a D-pad. Nova offers analog sticks but the keypad must be made reachable. ES-DE lists a5200 for Android.",
+    "evidence": [
+      "esde-linux#atari5200",
+      "esde-android#atari5200",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test stick calibration, start/pause and title-specific keypad functions before accepting a 5200 assignment."
+      }
+    ]
+  },
+  {
+    "entity": "atari.7800",
+    "assessment": "Android lists a dedicated 7800 route. A standard digital-controller title is a reasonable RG477V test for TV presentation. ES-DE lists ProSystem for Android.",
+    "evidence": [
+      "esde-linux#atari7800",
+      "esde-android#atari7800",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Verify the chosen 7800 core, region-specific timing and two-button mapping."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Verify the chosen 7800 core, region-specific timing and two-button mapping. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "atari.jaguar",
+    "assessment": "Jaguar software can use keypad overlays. A touchscreen on RG477V provides a possible secondary input surface if the installed emulator exposes it. ES-DE lists Virtual Jaguar for Android.",
+    "evidence": [
+      "esde-linux#atarijaguar",
+      "esde-android#atarijaguar",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Check actual keypad reach, transport controls and sustained speed per game. Keep keypad-intensive titles open if the layout fails."
+      }
+    ]
+  },
+  {
+    "entity": "philips.cd-i",
+    "assessment": "CD-i titles often depend on pointing. A touch panel may be useful only if the chosen Android core translates it into the required pointer input. ES-DE lists SAME CDi for Android.",
+    "evidence": [
+      "esde-linux#cdimono1",
+      "esde-android#cdimono1",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test pointer calibration, buttons, disc format and BIOS. Avoid assigning a title whose frequent interactions cannot be reached."
+      }
+    ]
+  },
+  {
+    "entity": "commodore.cdtv",
+    "assessment": "CDTV can involve remote-control, pointer and keyboard input. A computer can provide a practical first test for interactive discs. ES-DE lists PUAE for Linux desktop.",
+    "evidence": [
+      "esde-linux#cdtv",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Validate the configured CDTV machine, firmware, disc layout and required input device on the available computer."
+      }
+    ]
+  },
+  {
+    "entity": "fairchild.channel-f",
+    "assessment": "Channel F's hand controller has actions beyond ordinary direction presses. A naïve four-direction pad mapping can leave functions unreachable. ES-DE lists FreeChaF for Android.",
+    "evidence": [
+      "esde-linux#channelf",
+      "esde-android#channelf",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Check twist and push/pull mappings on RG477V with the selected Channel F core before including a game."
+      }
+    ]
+  },
+  {
+    "entity": "coleco.colecovision",
+    "assessment": "ColecoVision keypad use varies by title. A touchscreen-capable RG477V can be tested with an overlay if the selected core offers one. ES-DE lists blueMSX for Android.",
+    "evidence": [
+      "esde-linux#colecovision",
+      "esde-android#colecovision",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Validate the BIOS, keypad selection and both action buttons, including any keypad actions needed during play."
+      }
+    ]
+  },
+  {
+    "entity": "vtech.creativision",
+    "assessment": "CreatiVision software can involve controller keypads or keyboard input. A keyboard-equipped computer is the first conditional home for keyboard-heavy software. ES-DE lists JollyCV for Linux desktop.",
+    "evidence": [
+      "esde-linux#crvision",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Validate the exact machine and input mode on the installed desktop emulator. Reassess joystick-only games for a handheld."
+      }
+    ]
+  },
+  {
+    "entity": "amstrad.gx4000",
+    "assessment": "GX4000 is a console cartridge environment. PC keyboard availability alone does not establish that a CPC emulator boots the console image correctly. ES-DE lists Caprice32 for Android.",
+    "evidence": [
+      "esde-linux#gx4000",
+      "esde-android#gx4000",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test GX4000 cartridge mode, digital controls and TV geometry on RG477V."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test GX4000 cartridge mode, digital controls and TV geometry on Pocket Nova. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "mattel.intellivision",
+    "assessment": "Intellivision uses a directional disc, keypad and side actions. Touch overlays might cover some keypad functions but frequent combinations need direct testing. ES-DE lists FreeIntv for Android.",
+    "evidence": [
+      "esde-linux#intellivision",
+      "esde-android#intellivision",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test keypad access and directional-disc behavior in FreeIntv on the RG477V. Reject bindings that interrupt movement."
+      }
+    ]
+  },
+  {
+    "entity": "sega.master-system",
+    "assessment": "The pinned Android profile provides Master System routes. RG477V offers a 4:3 panel for digital-pad titles. ES-DE lists Genesis Plus GX for Android.",
+    "evidence": [
+      "esde-linux#mastersystem",
+      "esde-linux#mark3",
+      "esde-android#mastersystem",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel",
+      "anbernic-sp-formats",
+      "anbernic-sp",
+      "g350-dts",
+      "owner",
+      "esde-linuxarm#mastersystem"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Verify region-specific timing and the core's TV aspect, plus any pause or accessory functions used by the title."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Verify region-specific timing and the core's TV aspect, plus any pause or accessory functions used by the title. Its panel shares the RG477V pixel dimensions."
+      },
+      {
+        "device": "rg-sp",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists SMS. Consider standard digital-pad software on the clamshell after confirming TV aspect correction and the pause mapping."
+      },
+      {
+        "device": "g350",
+        "proposed_state": "conditional",
+        "rationale": "The 640 × 480 panel provides a 4:3 TV-shaped target and G350 has digital controls. Check an SMS core, region and corrected display on the actual Linux image."
+      }
+    ]
+  },
+  {
+    "entity": "tsukuda.multivision",
+    "assessment": "A distinct Multivision launcher key maps to the canonical system. Its own inputs and cartridge behavior should be checked independently of SG-1000. ES-DE lists Gearsystem for Android.",
+    "evidence": [
+      "esde-linux#multivision",
+      "esde-android#multivision",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test the selected Multivision mode and controller functions on RG477V with software identified for this hardware."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test the selected Multivision mode and controller functions on Pocket Nova with software identified for this hardware. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "snk.neo-geo-cd",
+    "assessment": "Pocket Classic has sufficient face positions for a four-action-button Neo Geo layout. The CD machine has its own boot and media dependencies. ES-DE lists NeoCD for Android.",
+    "evidence": [
+      "esde-linux#neogeocd",
+      "esde-linux#neogeocdjp",
+      "esde-android#neogeocd",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Validate Neo Geo CD firmware, disc layout and four-button order in NeoCD on the Pocket Classic."
+      }
+    ]
+  },
+  {
+    "entity": "magnavox.odyssey2",
+    "assessment": "The Odyssey² combines joystick and keyboard input. A keyboard-equipped computer is a useful conditional home for software that depends on entering text or commands. ES-DE lists O2EM for Linux desktop.",
+    "evidence": [
+      "esde-linux#odyssey2",
+      "esde-linux#videopac",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check the selected O2EM build, console firmware and keyboard mapping. Handheld suitability depends on how often the title needs keys."
+      }
+    ]
+  },
+  {
+    "entity": "nec.pc-fx",
+    "assessment": "A six-face-button handheld is a candidate for the PC-FX controller layout. The Beetle PC-FX route is only an upstream launch configuration. ES-DE lists Beetle PC-FX for Android.",
+    "evidence": [
+      "esde-linux#pcfx",
+      "esde-android#pcfx",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Validate disc tracks, BIOS, controller mapping and actual emulation speed on the Pocket Classic."
+      }
+    ]
+  },
+  {
+    "entity": "sony.ps3",
+    "assessment": "Desktop ES-DE lists RPCS3. An Android launcher entry alone does not demonstrate that either owned Android device delivers acceptable performance. ES-DE lists RPCS3 Shortcut (Standalone) for Linux desktop.",
+    "evidence": [
+      "esde-linux#ps3",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Try the available computer only after confirming its platform, the RPCS3 build, controller features and per-game performance."
+      }
+    ]
+  },
+  {
+    "entity": "sony.ps4",
+    "assessment": "Desktop ES-DE lists shadPS4 launch routes. A particular game's compatibility and controller behavior must be checked against the installed build. ES-DE lists shadPS4 Shortcut (Standalone) for Linux desktop.",
+    "evidence": [
+      "esde-linux#ps4",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Consider the computer only after verifying its OS, renderer and game-specific playability."
+      }
+    ]
+  },
+  {
+    "entity": "casio.pv1000",
+    "assessment": "The PV-1000 has a specific Android launcher entry using MAME4droid. A 4:3 display candidate remains subject to actual driver status and geometry. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#pv1000",
+      "esde-android#pv1000",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test the machine's local cartridge and input mapping on RG477V. Check the current MAME driver and TV presentation."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test the machine's local cartridge and input mapping on Pocket Nova. Check the current MAME driver and TV presentation. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "sega.sg-1000",
+    "assessment": "The SG-1000 route provides a digital-console trial on an Android 4:3 panel. Linked Sega family aliases are not interchangeable media identities. ES-DE lists Genesis Plus GX for Android.",
+    "evidence": [
+      "esde-linux#sg-1000",
+      "esde-android#sg-1000",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test an SG-1000-specific cartridge, controller binding and corrected TV view on RG477V."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test an SG-1000-specific cartridge, controller binding and corrected TV view on Pocket Nova. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "funtech.super-acan",
+    "assessment": "Super A'Can has a MAME4droid Android route. Driver coverage and speed for the actual cartridge have not been established. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#supracan",
+      "esde-android#supracan",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Check the Super A'Can machine driver, game status and mapped pad buttons on the RG477V."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Check the Super A'Can machine driver, game status and mapped pad buttons on the Pocket Nova. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "nintendo.switch",
+    "assessment": "The Android profile has standalone Switch routes. Nova's analog controls make a test possible, with substantial per-game software and performance uncertainty. ES-DE lists Eden (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#switch",
+      "esde-android#switch",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Verify a compatible installed emulator, local firmware and required inputs. Leave any game without confirmed performance or required controllers unassigned."
+      }
+    ]
+  },
+  {
+    "entity": "uzebox.uzebox",
+    "assessment": "The Uzem route allows a test of Uzebox software with an Android handheld and TV-shaped panel. Actual video behavior can vary with software. ES-DE lists Uzem for Android.",
+    "evidence": [
+      "esde-linux#uzebox",
+      "esde-android#uzebox",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Confirm the software format, digital input and active picture in the installed core on RG477V."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Confirm the software format, digital input and active picture in the installed core on Pocket Nova. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "gce.vectrex",
+    "assessment": "Vector artwork, overlays and title orientation determine visible geometry. A square CubeXX panel is a candidate for preserving a centered vertical drawing area. The ES-DE AArch64 profile lists vecx; the CubeXX stock installation still needs inspection.",
+    "evidence": [
+      "esde-linux#vectrex",
+      "anbernic-cube",
+      "esde-linuxarm#vectrex"
+    ],
+    "proposals": [
+      {
+        "device": "cube-xx",
+        "proposed_state": "conditional",
+        "rationale": "Verify a working vector core in stock Linux, controller mappings and legibility with the correct overlay. Raster integer scaling is inapplicable."
+      }
+    ]
+  },
+  {
+    "entity": "vtech.vsmile",
+    "assessment": "The V.Smile profile has an Android launcher. The original educational controller's buttons and any title-specific input must be available in the target layout. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#vsmile",
+      "esde-android#vsmile",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Identify the supported V.Smile model, firmware and required controller actions, then test a local cartridge on RG477V."
+      }
+    ]
+  },
+  {
+    "entity": "microsoft.xbox",
+    "assessment": "Desktop ES-DE lists xemu. The separate ParaLLEl Xbox core reports experimental status. Neither listing proves playability on the owned handhelds. ES-DE lists xemu (Standalone) for Linux desktop.",
+    "evidence": [
+      "esde-linux#xbox",
+      "core-parallel-xbox",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Test xemu on the available computer after identifying its OS, required system files and selected game's performance."
+      }
+    ]
+  },
+  {
+    "entity": "microsoft.xbox-360",
+    "assessment": "Desktop profiles list Xenia. Treat game-specific compatibility, graphics backend and the actual computer configuration as unresolved. ES-DE lists xenia (Standalone) for Linux desktop.",
+    "evidence": [
+      "esde-linux#xbox360",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Try a supported desktop Xenia configuration with the intended controller and measure the individual game before assignment."
+      }
+    ]
+  },
+  {
+    "entity": "microsoft.xbox-one",
+    "assessment": "The reviewed Android and desktop ES-DE Xbox One records have no usable emulator command. No native route or alternative suitable device is established by this evidence.",
+    "evidence": [
+      "esde-linux#xboxone",
+      "esde-android#xboxone",
+      "esde-windows#xboxone"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "atari.lynx",
+    "assessment": "The Atari Lynx library includes different display orientations. Nova's landscape controls suit a trial for landscape software, subject to the core's LCD presentation. ES-DE lists Handy for Android.",
+    "evidence": [
+      "esde-linux#atarilynx",
+      "esde-android#atarilynx",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Check Handy's rotation and control remapping for the actual game. Portrait titles need separate ergonomic review."
+      }
+    ]
+  },
+  {
+    "entity": "bitcorp.gamate",
+    "assessment": "An Android MAME route exists for Gamate. A Pocket Classic trial can check directional controls and original LCD visibility. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#gamate",
+      "esde-android#gamate",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Verify the driver, any required firmware and the display aspect before treating the handheld as a library home."
+      }
+    ]
+  },
+  {
+    "entity": "tiger.game-com",
+    "assessment": "The game.com touchscreen makes a touch-capable target relevant. A MAME4droid launch command alone does not establish working touch emulation. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#gamecom",
+      "esde-android#gamecom",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Check stylus coordinate mapping, button access and software compatibility on RG477V."
+      }
+    ]
+  },
+  {
+    "entity": "hartung.game-master",
+    "assessment": "The Android profile maps Game Master to MAME4droid. The Pocket Classic provides a candidate for a small monochrome handheld library. ES-DE lists MAME4droid Current (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#gmaster",
+      "esde-android#gmaster",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test a supported cartridge and confirm that the LCD image and every required input are reproduced."
+      }
+    ]
+  },
+  {
+    "entity": "creatronic.mega-duck",
+    "assessment": "SameDuck provides an Android launch target specifically for Mega Duck. Use the Pocket Classic as a candidate for digital handheld software. ES-DE lists SameDuck for Android.",
+    "evidence": [
+      "esde-linux#megaduck",
+      "esde-android#megaduck",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Verify the selected Mega Duck core, cartridge, input layout and LCD aspect separately from Game Boy."
+      }
+    ]
+  },
+  {
+    "entity": "snk.pocket",
+    "assessment": "The monochrome Neo Geo Pocket has a dedicated Android launcher key. Pocket Classic is a candidate for its digital handheld controls. ES-DE lists Beetle NeoPop for Android.",
+    "evidence": [
+      "esde-linux#ngp",
+      "esde-android#ngp",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Test diagonals, two-button response and monochrome display settings in the installed core."
+      }
+    ]
+  },
+  {
+    "entity": "sony.vita",
+    "assessment": "Nova offers two analog sticks for a Vita test. Front and rear touch or motion requirements differ by game and emulator. ES-DE lists Vita3K (Standalone) for Android.",
+    "evidence": [
+      "esde-linux#psvita",
+      "sony-vita-display",
+      "esde-android#psvita",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Verify the Vita3K build, local system software, required touch surfaces and actual game speed before assigning Vita software."
+      }
+    ]
+  },
+  {
+    "entity": "bandai.wonderswan-color",
+    "assessment": "WonderSwan Color has separate Android routing and both horizontal and vertical software. The two directional clusters need an orientation-aware plan. ES-DE lists Beetle Cygne for Android.",
+    "evidence": [
+      "esde-linux#wonderswancolor",
+      "esde-android#wonderswancolor",
+      "retroid-classic",
+      "anbernic-cube-formats",
+      "anbernic-cube"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Try both directional groups and face buttons on Pocket Classic. Confirm rotation, color mode and control comfort per game."
+      },
+      {
+        "device": "cube-xx",
+        "proposed_state": "conditional",
+        "rationale": "Anbernic lists WSC. A square panel offers the same available dimensions after a 90° rotation. Check image aspect, both directional groups and rotation-specific bindings for each layout."
+      }
+    ]
+  },
+  {
+    "entity": "sammy.atomiswave",
+    "assessment": "Flycast is listed for Atomiswave. Cabinet control panels vary, so Nova's digital and analog inputs qualify only for suitable machines. ES-DE lists Flycast for Android.",
+    "evidence": [
+      "esde-linux#atomiswave",
+      "esde-android#atomiswave",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Match the game and BIOS set, then test player controls and frame pacing. A dedicated cabinet peripheral may require a different destination."
+      }
+    ]
+  },
+  {
+    "entity": "capcom.cps3",
+    "assessment": "A six-face-button Pocket Classic is a useful starting point for CPS3 fighting controls. The installed emulator must accept the exact set and any associated media. ES-DE lists MAME - Current for Android.",
+    "evidence": [
+      "esde-linux#cps3",
+      "esde-android#cps3",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Verify machine identity, media dependencies, six-action-button layout and sustained speed for the target game."
+      }
+    ]
+  },
+  {
+    "entity": "sega.model2",
+    "assessment": "The board includes cabinets with specialist controls. A computer can accept relevant peripherals; the ES-DE machine folder alone gives no performance evidence. ES-DE lists MAME - Current for Linux desktop.",
+    "evidence": [
+      "esde-linux#model2",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Confirm the desktop emulator's support for the game and connect a suitable controller, wheel or pointer as required."
+      }
+    ]
+  },
+  {
+    "entity": "sega.model3",
+    "assessment": "Model 3 needs an emulator that supports the individual cabinet and suitable input hardware. Begin with a computer for wheel, pedal or gun configurations. ES-DE lists Supermodel for Linux desktop.",
+    "evidence": [
+      "esde-linux#model3",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Validate the Supermodel build on the computer, game identity, actual performance and the cabinet's input path."
+      }
+    ]
+  },
+  {
+    "entity": "sega.naomi2",
+    "assessment": "The Android profile offers Flycast for NAOMI 2. The NAOMI 1 listing cannot establish NAOMI 2 game speed or controls. ES-DE lists Flycast for Android.",
+    "evidence": [
+      "esde-linux#naomi2",
+      "esde-android#naomi2",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test the exact machine and BIOS on Nova; confirm sustained speed and accessibility of all cabinet actions."
+      }
+    ]
+  },
+  {
+    "entity": "sega.st-v",
+    "assessment": "The ST-V arcade environment has dedicated launch routes. Pocket Classic is a conditional test for suitable digital-button cabinets. ES-DE lists MAME - Current for Android.",
+    "evidence": [
+      "esde-linux#stv",
+      "esde-android#stv",
+      "retroid-classic"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-classic",
+        "proposed_state": "conditional",
+        "rationale": "Match the BIOS and cartridge set to the selected MAME build. Validate the game-specific panel and orientation."
+      }
+    ]
+  },
+  {
+    "entity": "arcade.triforce",
+    "assessment": "The Triforce branch of arcade hardware requires machine-specific support beyond ordinary GameCube emulation. A computer can accommodate specialist cabinet controls. ES-DE lists Triforce (Standalone) for Linux desktop.",
+    "evidence": [
+      "esde-linux#triforce",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Verify that the installed Triforce emulator supports the specific machine, then test peripherals and performance."
+      }
+    ]
+  },
+  {
+    "entity": "taito.type-x",
+    "assessment": "Taito Type X software is PC-based. Android routes use compatibility layers. Actual host environment, dependencies and cabinet controls are title-specific. ES-DE lists Wine (Standalone) for Linux desktop.",
+    "evidence": [
+      "esde-linux#type-x",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check the game's desktop operating environment, renderer and inputs on the computer before assigning it."
+      }
+    ]
+  },
+  {
+    "entity": "atari.jaguar-cd",
+    "assessment": "Jaguar CD extends an already controller-sensitive console. Its dedicated launch route needs a CD-capable build and working boot media. ES-DE lists Virtual Jaguar for Android.",
+    "evidence": [
+      "esde-linux#atarijaguarcd",
+      "esde-android#atarijaguarcd",
+      "anbernic-477v"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test a supported disc on RG477V, including keypad actions, CD loading and game speed."
+      }
+    ]
+  },
+  {
+    "entity": "nec.pc-engine-cd",
+    "assessment": "The PC Engine CD route introduces system-card firmware and disc tracks. A HuCard test cannot certify the CD configuration. ES-DE lists Beetle PCE for Android.",
+    "evidence": [
+      "esde-linux#pcenginecd",
+      "esde-linux#tg-cd",
+      "esde-android#pcenginecd",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Check the matching system card, media layout and controller mode in the installed Beetle PCE route on RG477V."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Check the matching system card, media layout and controller mode in the installed Beetle PCE route on Pocket Nova. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "bandai.sufami-turbo",
+    "assessment": "SuFami Turbo is an adapter on the Super Famicom. Its cartridge combination and slot handling can affect correct startup. ES-DE lists Snes9x - Current for Android.",
+    "evidence": [
+      "esde-linux#sufami",
+      "esde-android#sufami",
+      "anbernic-477v",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "rg477v",
+        "proposed_state": "conditional",
+        "rationale": "Test an adapter-aware core, correct slot configuration and local cartridge set on the RG477V before adopting the SNES layout."
+      },
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Test an adapter-aware core, correct slot configuration and local cartridge set on the Pocket Nova before adopting the SNES layout. Its panel shares the RG477V pixel dimensions."
+      }
+    ]
+  },
+  {
+    "entity": "sega.naomi-gd",
+    "assessment": "NAOMI GD-ROM needs its own disc and boot dependencies in addition to the underlying arcade board. The Android profile has a dedicated Flycast route. ES-DE lists Flycast for Android.",
+    "evidence": [
+      "esde-linux#naomigd",
+      "esde-android#naomigd",
+      "retroid-nova",
+      "retroid-nova-panel"
+    ],
+    "proposals": [
+      {
+        "device": "pocket-nova",
+        "proposed_state": "conditional",
+        "rationale": "Resolve BIOS, disc and game-set dependencies for the exact machine, then test Nova controls and speed."
+      }
+    ]
+  },
+  {
+    "entity": "gamepark.gp32",
+    "assessment": "Batocera names the GP32 BIOS as a requirement. The catalog lacks a reviewed route on an owned firmware and a verified local BIOS, so hold the assignment until both are identified.",
+    "evidence": [
+      "batocera#gp32"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "philips.videopac-plus",
+    "assessment": "Batocera distinguishes Videopac+ G7400. The enhanced machine mode and keypad or keyboard use must be resolved independently of basic Odyssey² support.",
+    "evidence": [
+      "batocera#videopacplus",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Test the enhanced machine's output and required keys with a keyboard-equipped computer and compatible emulator."
+      }
+    ]
+  },
+  {
+    "entity": "casio.loopy",
+    "assessment": "Batocera identifies the Loopy machine and a required MAME BIOS. Driver status, controller support and a target-specific route remain open.",
+    "evidence": [
+      "batocera#loopy"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sega.model1",
+    "assessment": "Batocera has a Model 1 platform definition. The individual machine, emulator driver and cabinet inputs determine whether a practical home exists.",
+    "evidence": [
+      "batocera#model1",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check the specific Model 1 game's driver status and use a computer with appropriate cabinet peripherals if available."
+      }
+    ]
+  },
+  {
+    "entity": "cave.cv1000",
+    "assessment": "The pinned Batocera description scopes CV1000 to machine-dependent x86_64 performance and warns of incomplete emulation. A square panel alone cannot establish an owned handheld assignment.",
+    "evidence": [
+      "batocera#cave3rd",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Verify a suitable desktop architecture, exact set, timing and rotation for the selected CV1000 game."
+      }
+    ]
+  },
+  {
+    "entity": "sega.chihiro",
+    "assessment": "Batocera identifies supported Chihiro netboot inputs, and the ParaLLEl Xbox core marks itself experimental. An Xbox launch entry alone cannot certify Chihiro.",
+    "evidence": [
+      "batocera#chihiro",
+      "core-parallel-xbox",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Test an explicitly supported Chihiro game and input format on a compatible computer. Validate its cabinet controls and driver."
+      }
+    ]
+  },
+  {
+    "entity": "sega.hikaru",
+    "assessment": "Batocera describes Odin's Hikaru support as work in progress and identifies machine BIOS dependencies. A per-game result is required.",
+    "evidence": [
+      "batocera#hikaru",
+      "owner"
+    ],
+    "proposals": [
+      {
+        "device": "computer",
+        "proposed_state": "conditional",
+        "rationale": "Check the computer's supported build, game status, BIOS set and real frame pacing before assigning a Hikaru machine."
+      }
+    ]
+  },
+  {
+    "entity": "sega.pico",
+    "assessment": "The Batocera definition establishes the Pico platform. No reviewed target launch route with verified pen and page interaction is recorded for the owned devices.",
+    "evidence": [
+      "batocera#pico"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sega.system-sp",
+    "assessment": "The Batocera System SP definition identifies the board. Identify a supported machine, its media and specific cabinet inputs before proposing an owned or computer destination.",
+    "evidence": [
+      "batocera#systemsp"
+    ],
+    "proposals": []
+  }
+]
