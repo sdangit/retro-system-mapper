@@ -1,19 +1,20 @@
 """Build the offline handheld overview and its display explorer."""
 from html import escape
 import json
+import subprocess
 from urllib.parse import urlencode
 
 from .catalog import ROOT, read_json
+from .criteria import criteria_data
 from .theme import page_template
 from .explorer import WEB, display_name, render
 from .mapping import REFERENCE_KINDS, mapping_review
-from .review_page import OUTCOMES, discovery_page, review_page
+from .review_page import discovery_page, review_page
 
 
-STATE_LABELS = {"primary": "Primary", "secondary": "Overlap", "conditional": "Conditional",
-                "unranked": "Candidate", "reserved": "Reserved", "excluded": "Excluded",
-                "first_try": "Try first", "trial_option": "Alternate trial", "selected": "Selected", "equivalent": "Equal fit", "test_lead": "To test"}
-MARKS = {"primary": "★", "secondary": "◎", "conditional": "△", "equivalent": "=", "unranked": "?", "first_try": "▷", "trial_option": "◇", "selected": "✓"}
+STATE_LABELS = {"primary": "Best fit", "secondary": "Other fit", "equivalent": "Equal fit",
+                "mode": "Varies by mode", "limited": "Title-dependent", "selected": "Selected", "excluded": "Excluded"}
+MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_board": "Arcade boards"}
@@ -24,8 +25,9 @@ def overview(report=None):
     columns = {d["id"]: [] for d in devices}
     report = report if report is not None else mapping_review()
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
-    systems = {key: {a["device"]: a for a in r["proposals"] if a["device"] in columns}
-               for key, r in reviews.items()}
+    facts = criteria_data(report)
+    ranked = json.loads(subprocess.run(["node", str(WEB / "placement-ranking.js")], input=json.dumps(facts),
+                                      capture_output=True, check=True, text=True).stdout)
 
     def system_name(key):
         return display_name(key, reviews[key]["name"])
@@ -36,44 +38,35 @@ def overview(report=None):
     other_destinations = {}
     groups = set()
     shown_states = set()
-    for key in sorted(systems, key=lambda k: system_name(k).casefold()):
+    for key in sorted(facts, key=lambda k: system_name(k).casefold()):
         name = escape(system_name(key))
         kind = reviews[key]["kind"]
         groups.add(kind)
         cell_data = f'data-system="{escape(key)}" data-kind="{escape(kind)}"'
-        default = reviews[key]["default_destination"]
+        default = ranked[key]
         cells = []
         for device in columns:
-            assignment = systems[key].get(device)
-            if reviews[key]["owned_checks"][device]["screen_gate"] == "excluded":
-                cells.append('<td data-state="excluded" title="Too few physical screens">Excluded</td>')
-                continue
-            if not assignment:
+            state = default["states"].get(device)
+            if not state:
                 cells.append("<td></td>")
                 continue
-            state = assignment["proposed_state"]
-            reason = assignment.get("review_reason", assignment["rationale"])
-            if state == "first_try":
-                reason = default["reason"] + " " + reason
-            cells.append(f'<td data-state="{escape(state)}" title="{escape(reason)}">'
-                         f'{STATE_LABELS[state]}</td>')
+            reason = default["reasons"][device]
+            cells.append(f'<td data-state="{state}" title="{escape(reason)}">{STATE_LABELS[state]}</td>')
             if state not in MARKS:
                 continue
             shown_states.add(state)
-            href = f'review.html#{escape(key)}'
-            if state not in ("conditional", "first_try", "trial_option"):
-                query = urlencode({"device": device, "system": key})
-                href = f'display.html?{escape(query)}#system-{escape(key)}'
+            query = urlencode({"device": device, "system": key})
+            href = f'display.html?{escape(query)}#system-{escape(key)}'
             columns[device].append(
                 f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
                 f'title="{STATE_LABELS[state]}">{MARKS[state]}</span>'
                 f'<a href="{href}" aria-describedby="key-{state}" title="{escape(reason)}">{name}</a></li>')
         row_label = f'<a href="review.html#{escape(key)}">{name}</a>'
-        outcome = reviews[key]["outcome"]
-        if outcome != "owned_candidate":
+        outcome = default["outside"]
+        if outcome:
             other_destinations.setdefault(outcome, []).append(
-                f'<li {cell_data}><a href="review.html#{escape(key)}">{name}</a></li>')
-            row_label += f'<small>{OUTCOMES[outcome]}</small>'
+                f'<li {cell_data} data-state="unplaced"><a href="review.html#{escape(key)}">{name}</a></li>')
+            row_label += f'<small>{escape(outcome)}</small>'
         first = escape(default.get("first", ""))
         rows.append(f'<tr {cell_data} data-default="{first}"><th scope="row">{row_label}</th>{"".join(cells)}</tr>')
 
@@ -81,9 +74,7 @@ def overview(report=None):
                     for device, items in columns.items())
     legend = []
     for state, mark in MARKS.items():
-        if state not in shown_states and state != "selected":
-            continue
-        hidden = ' hidden="hidden"' if state == "selected" else ""
+        hidden = ' hidden="hidden"' if state not in shown_states else ""
         legend.append(f'<li data-key="{state}"{hidden}><span class="assignment-mark" aria-hidden="true">{mark}</span>'
                       f'<span id="key-{state}">{STATE_LABELS[state]}</span></li>')
     options = "".join(f'<option value="{escape(group)}">{escape(GROUP_LABELS.get(group, group.replace("_", " ").title()))}</option>'
@@ -93,11 +84,20 @@ def overview(report=None):
         f'body:has(#group option[value="{kind}"]:checked) .outside:not(:has(li[data-kind="{kind}"])){{display:none}}'
         for kind in sorted(groups)
     )
-    other = "".join(f'<details class="outside"><summary>{OUTCOMES[outcome]} '
+    other = "".join(f'<details class="outside"><summary>{escape(outcome)} '
                     f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
                     for outcome, items in sorted(other_destinations.items()))
+    shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
+    payload = dict(rows=facts, labels=STATE_LABELS, marks=MARKS,
+                   devices={d["id"]: d["name"] for d in devices},
+                   performance=read_json("performance.json"))
     return (page_template("overview.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
+            .replace("CRITERIA_DATA", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
+            .replace("<!-- SHAPES -->", "".join(f'<option>{escape(shape)}</option>' for shape in shapes))
+            .replace("/* RANKING_JS */", (WEB / "placement-ranking.js").read_text())
+            .replace("/* OVERVIEW_FILTER_JS */", (WEB / "overview-filters.js").read_text())
+            .replace("/* OVERVIEW_FILTER_CSS */", (WEB / "overview-filters.css").read_text())
             .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
             .replace("/* GROUP_FILTERS */", group_styles)
             .replace("<!-- DEVICES -->", headers)

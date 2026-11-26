@@ -21,6 +21,8 @@ Stock Linux describes the installed firmware choice. Its frontend, folder conven
 
 ## Eligibility and ranking
 
+The organization overview starts with display fit. Performance and emulator support are independent criteria that can be added, removed or used on their own. The two views recompute from the same evidence when any criterion changes. Best fit in a display-only view describes picture geometry. A deployment still requires a working runtime and resolved inputs and dependencies.
+
 1. Resolve the game, system, media and presentation mode. Keep ambiguous titles pending. A platform default can supply a starting point for title-specific research.
 2. Check physical displays. DS, DSi, 3DS and, by collection policy, Wii U require two physical screens even when an individual title has a workaround. Apply the same gate to dual-screen Game & Watch and dual-display arcade games at title level. Single-screen Game & Watch titles remain candidates. Virtual Boy needs a stereoscopic assessment. Two eye views serve a different purpose from two independent playfields.
 3. Confirm a viable runtime on the installed OS, CPU architecture and firmware. Check essential inputs, BIOS and other dependencies. A generic launch route without model-level corroboration can be recorded as a test lead. A failed hard gate always overrides any score.

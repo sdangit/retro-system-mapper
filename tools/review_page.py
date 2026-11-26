@@ -100,7 +100,7 @@ def review_page(report):
         default = r.get("default_destination", {})
         if default.get("first"):
             name_first = escape(devices[default["first"]])
-            section.append(f'<p><strong>Automatic first choice · {name_first}</strong><br/>{escape(default["reason"])}</p>')
+            section.append(f'<p><strong>Reviewed gameplay placement · {name_first}</strong><br/>{escape(default["reason"])}</p>')
         comparisons = default.get("display_comparison", [])
         if comparisons:
             fits = []

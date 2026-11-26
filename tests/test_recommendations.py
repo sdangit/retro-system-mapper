@@ -19,14 +19,12 @@ class RecommendationTests(unittest.TestCase):
         self.assertEqual({i.get("data-system") for i in handhelds.findall(".//li[@data-system]")}, set(self.rows))
         for tr in root.findall(".//section[@id='matrix']//tbody/tr"):
             row = self.rows[tr.get("data-system")]
-            default = row["default_destination"]
-            self.assertEqual(tr.get("data-default"), default.get("first", ""))
-            if row["outcome"] == "owned_candidate":
-                self.assertIn(default["first"], default["devices"])
-                self.assertEqual(default["state"], row["owned_checks"][default["first"]]["decision"])
-                self.assertNotEqual(row["owned_checks"][default["first"]]["screen_gate"], "excluded")
+            picked = tr.get("data-default")
+            if picked:
+                self.assertIn(picked, row["owned_checks"])
+                self.assertNotEqual(row["owned_checks"][picked]["screen_gate"], "excluded")
             else:
-                self.assertEqual(default["state"], row["outcome"])
+                self.assertIsNotNone(tr.find("th/small"))
 
     def test_shared_geometry_decides_between_documented_ngpc_trials(self):
         default = self.rows["snk.pocket-color"]["default_destination"]

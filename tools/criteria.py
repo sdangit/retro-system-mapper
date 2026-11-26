@@ -1,0 +1,139 @@
+"""Prepare independent display, performance and emulator observations for the live overview."""
+from collections import defaultdict
+from fractions import Fraction
+
+from .catalog import read_json
+from .display_geometry import aspect_fit, geometry, paired_fit
+from .handheld_evidence import compatible_os
+from .mapping import REFERENCE_KINDS
+
+
+def ratio(size):
+    value = Fraction(*size)
+    return f"{value.numerator}:{value.denominator}"
+
+
+def coverage(size, panel):
+    return round(100 * size[0] * size[1] / (panel[0] * panel[1]), 1)
+
+
+def display_facts(device, modes, observation):
+    measures = []
+    panel = device.get("panel_px")
+    if observation.get("screen_pixels"):
+        source = observation["screen_pixels"]
+        fits = paired_fit(source, device)
+        if fits.keys() == source.keys():
+            for side, f in fits.items():
+                measures.append([side.title(), coverage(f["aspect"], f["panel"]),
+                                 coverage(f["integer"] or [0, 0], f["panel"])])
+        return measures
+    if not panel:
+        return measures
+    for mode in modes:
+        views = geometry(mode, panel)
+        aspect = views.get("Reference fit") or views["Aspect fit"]
+        whole = views.get("Whole scanlines") or views.get("Integer scale")
+        measures.append([mode["mode"], coverage(aspect["active"], panel),
+                         coverage(whole["active"], panel) if whole else 0])
+    if not measures and observation.get("frame_dar"):
+        frame = aspect_fit(observation["frame_dar"], panel)
+        measures.append(["Monitor reference", coverage(frame, panel), None])
+    return measures
+
+
+def support_fact(row, device, proposal, observation):
+    if proposal.get("trial_blocker"):
+        return [0, proposal["trial_blocker"]]
+    findings = [f for f in row.get("handheld_research", {}).get("findings", [])
+                if device["id"] in f["owned_devices"] and compatible_os(f, device)]
+    if proposal.get("proposed_state") == "test_lead" and "previous_state" in proposal and proposal.get("review_sources"):
+        if not any(f.get("result") == "ran" or f["level"] == "documented_support" for f in findings):
+            return [0, proposal.get("review_reason", proposal["rationale"])]
+    evidence = []
+    for f in findings:
+        if f["level"] == "observed_run":
+            score = {"ran": 4, "limited": 2}.get(f.get("result"), 0)
+        else:
+            score = 3 if f["level"] == "documented_support" else 1
+        if score:
+            evidence.append((score, f["note"]))
+    if observation.get("route_os") == device["os"] and observation["rating"] != "poor":
+        grade = 4 if observation["rating"] == "comfortable" else 2
+        evidence.append((grade, "Published model and OS test. " + observation["note"]))
+    if evidence:
+        return max(evidence, key=lambda pair: pair[0])
+    if proposal.get("reviewed_state", proposal.get("proposed_state")) == "test_lead" and proposal.get("review_sources"):
+        return [0, proposal.get("review_reason") or proposal["rationale"]]
+    if device["os"] == "Android":
+        launchers = row["esde_profiles"].get("esde-android", {})
+        example = next((name for folder in launchers.values() for name in folder["listed"]), None)
+        if example:
+            return [1, f"Android launcher list includes {example}. Installation and gameplay on this model are unverified."]
+    return [0, "No matching emulator evidence for this model and OS."]
+
+
+# Baseline controls for system-wide assignments. Individual titles can use fewer controls.
+STICKS = {"sony.psp": 1, "sony.ps2": 2, "sony.vita": 2, "nintendo.n64": 1,
+          "nintendo.gamecube": 2, "microsoft.xbox": 2, "microsoft.xbox-360": 2,
+          "sony.ps3": 2, "nintendo.switch": 2}
+
+
+def hardware_limit(entity, device, check, proposal):
+    if check["screen_gate"] == "excluded":
+        return "Too few independent physical screens."
+    if proposal.get("proposed_state") == "excluded":
+        return proposal["rationale"]
+    if entity.get("screen_rule") == "per-title":
+        return "Choose the original unit or title to establish its physical-screen requirements."
+    if entity["id"] == "nintendo.virtual-boy":
+        return "The collection has no reviewed stereoscopic presentation for this system."
+    required = STICKS.get(entity["id"], 0)
+    sticks = device.get("controls", {}).get("sticks")
+    if sticks is not None and sticks < required:
+        return f"The standard system layout calls for {required} analog stick(s). A title-specific remap needs review."
+    if entity["id"] in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds") and device.get("panels", {}).get("lower", {}).get("touch") is False:
+        return "The lower panel lacks touch input."
+    return ""
+
+
+def criteria_data(report):
+    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    entities = {e["id"]: e for e in read_json("catalog.json")}
+    observations = read_json("display-observations.json")["systems"]
+    performance = read_json("performance.json")
+    demand = read_json("system-demand.json")["systems"]
+    modes = defaultdict(list)
+    for mode in read_json("display-modes.json"):
+        if mode.get("basis") != "output" and mode.get("mode_type") != "output_frame":
+            modes[mode["entity"]].append(mode)
+    rows = {}
+    context = {
+        "computer": "Handheld play depends on the title’s keyboard, pointer or joystick bindings.",
+        "computer_family": "Verify the original machine model and the title’s keyboard or pointer controls.",
+        "arcade_board": "The cabinet release determines orientation, controls and monitor layout.",
+    }
+    for row in report["records"]:
+        if row["kind"] in REFERENCE_KINDS:
+            continue
+        key = row["entity"]
+        entity, obs = entities[key], observations.get(key, {})
+        shapes = list(dict.fromkeys(ratio(m["display_dar"]) for m in modes[key]))
+        if obs.get("screen_pixels"):
+            shapes = ["Dual screen"]
+        elif not shapes and obs.get("frame_dar"):
+            shapes = [ratio(obs["frame_dar"])]
+        proposals = {p["device"]: p for p in row["proposals"]}
+        data = {}
+        for d in devices:
+            ident = d["id"]
+            p = proposals.get(ident, {})
+            model = performance["devices"].get(ident, {})
+            observed = model.get("systems", {}).get(key, {})
+            data[ident] = dict(limit=hardware_limit(entity, d, row["owned_checks"][ident], p),
+                               display=display_facts(d, modes[key], obs),
+                               support=support_fact(row, d, p, observed), rating=observed.get("rating"),
+                               note=observed.get("note", ""), tier=model.get("comfortable_tier"))
+        rows[key] = dict(devices=data, shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
+                         kind=row["kind"], fallback=row["outcome"], context=context.get(row["kind"], ""))
+    return rows

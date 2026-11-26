@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>My handhelds · Retro System Mapper</title>
   <style>/* EXPLORER_CSS */
-  /* GROUP_FILTERS */</style>
+  /* GROUP_FILTERS */
+  /* OVERVIEW_FILTER_CSS */</style>
 <!-- THEME_HEAD -->
 </head>
 <body>
@@ -15,29 +16,49 @@
   </div></header>
   <main>
     <div class="page-head"><h1>My handhelds</h1></div>
+    <fieldset id="criteria" hidden="hidden"><legend>Rank by</legend>
+      <label><input type="checkbox" value="display" checked="checked"/> Display fit</label>
+      <label><input type="checkbox" value="performance"/> Performance</label>
+      <label><input type="checkbox" value="support"/> Emulator support</label>
+      <label class="scaling-control">Scaling <select id="scaling"><option value="aspect">Proportional</option><option value="integer">Prefer integer</option></select></label>
+    </fieldset>
     <div class="table-tools">
       <nav class="view-links" aria-label="Table view">
         <a href="#by-handheld">By handheld</a> <a href="#matrix">System matrix</a>
       </nav>
+      <label class="group-filter" id="shape-field" hidden="hidden">Picture shape
+        <select id="shape"><option value="">All shapes</option><!-- SHAPES --></select>
+      </label>
       <label class="group-filter">System group
         <select id="group"><option value="">All systems</option><!-- GROUPS --></select>
       </label>
     </div>
+    <details id="performance-guide" hidden="hidden">
+      <summary>Handheld performance research</summary>
+      <label>Handheld <select id="performance-device"></select></label>
+      <div id="performance-profile"></div>
+    </details>
     <details class="preferences" hidden="hidden">
       <summary>Assignment preferences</summary>
-      <p>Defaults use the reviewed controls and emulator support for each handheld. Among comparable devices, the mapper favors better picture fit across modeled source modes. Inventory order breaks remaining ties in single-device view.</p>
+      <p>Overlap includes alternatives within five percentage points of the best screen coverage in every compared mode. Single-device view uses inventory order for remaining ties. Select a matrix cell to inspect its evidence.</p>
       <label>System placement
         <select id="placement"><option value="overlap">Allow overlap</option><option value="single">One handheld per system</option></select>
       </label>
       <div id="choices"></div>
     </details>
+    <details id="placement-filter" hidden="hidden">
+      <summary>Show placements <span id="placement-filter-summary"></span></summary>
+      <div class="placement-filter-options" role="group" aria-label="Visible placements"></div>
+      <button type="button" id="placement-filter-all">Show all</button>
+    </details>
+    <p id="placement-filter-empty" role="status" hidden="hidden">No systems match these filters.</p>
     <div class="table-views">
       <section id="by-handheld" aria-label="Systems by handheld">
         <ul class="assignment-key" aria-label="Assignment symbols"><!-- ASSIGNMENT_KEY --></ul>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Handheld columns">
           <table><thead><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
         </div>
-        <!-- OUTSIDE -->
+        <div id="outside"><!-- OUTSIDE --></div>
       </section>
       <section id="matrix" aria-label="System assignment matrix">
         <div class="table-scroll" tabindex="0" role="region" aria-label="System matrix columns">
@@ -46,6 +67,10 @@
       </section>
     </div>
   </main>
+  <dialog id="fit-info" aria-labelledby="fit-info-title"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="fit-info-title"></h2><p></p><div></div></dialog>
+  <script id="criteria-data" type="application/json">CRITERIA_DATA</script>
+  <script>/* RANKING_JS */</script>
   <script>/* OVERVIEW_JS */</script>
+  <script>/* OVERVIEW_FILTER_JS */</script>
 </body>
 </html>

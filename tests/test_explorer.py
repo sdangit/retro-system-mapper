@@ -135,14 +135,14 @@ class ExplorerTests(unittest.TestCase):
             expected = []
             for row in rows:
                 key = row.get("data-system")
-                state = reports[key]["owned_checks"][device]["decision"]
-                self.assertEqual(row.findall("td")[idx].get("data-state"), None if state == "no_proposal" else state)
-                if state not in ("no_proposal", "excluded", "reserved", "test_lead"):
+                state = row.findall("td")[idx].get("data-state")
+                if state and state != "excluded":
                     expected.append(row.findtext("th/a"))
             self.assertEqual([li.findtext("a") for li in column.findall("ul/li")], expected)
             for item in column.findall("ul/li"):
                 key = item.get("data-system")
-                state = reports[key]["owned_checks"][device]["decision"]
+                matrix_row = next(r for r in rows if r.get("data-system") == key)
+                state = matrix_row.findall("td")[idx].get("data-state")
                 self.assertEqual(item.get("data-state"), state)
                 self.assertEqual(item.find("a").get("aria-describedby"), "key-" + state)
                 legend = main.find(f'.//li[@data-key="{state}"]')

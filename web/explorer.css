@@ -78,3 +78,18 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
 #paired-preview{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}
 .paired-frame{display:grid;place-items:center;max-width:90%;height:42%;background:#14201f;outline:1px solid #96a69b}
 .paired-active{display:grid;place-items:center;background:#8cbd9e;color:#14201f;font-size:.75rem;font-weight:600}
+
+#criteria{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;border:1px solid var(--hair);border-radius:.4rem;margin:0 0 .8rem;padding:.45rem .8rem .65rem}
+#criteria legend{font-size:.85rem;color:var(--muted);padding:0 .3rem}
+#criteria label{display:inline-flex;align-items:center;gap:.3rem}
+#criteria .scaling-control{margin-inline-start:auto}
+#criteria input{accent-color:var(--pine)}
+#matrix .fit-button{appearance:none;color:inherit;background:none;border:0;padding:0;text-align:left;font:inherit;text-decoration:underline dotted;text-underline-offset:.2em}
+#fit-info{width:min(32rem,90vw);border:1px solid var(--hair);border-radius:.6rem;padding:1.2rem;background:var(--surface,#fff);color:var(--ink)}
+#fit-info::backdrop{background:#0007}
+#fit-info form{text-align:right}#fit-info p{margin:.65rem 0}
+
+#performance-guide{margin:0 0 .8rem;font-size:.9rem}
+#performance-guide summary{cursor:pointer;width:fit-content}
+#performance-guide label{display:block;margin:.5rem 0}
+#performance-profile li{margin-bottom:.3rem}

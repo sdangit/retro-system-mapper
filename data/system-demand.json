@@ -1,0 +1,854 @@
+{
+  "systems": {
+    "acorn.archimedes": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "acorn.atom": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "acorn.bbc-micro": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "acorn.electron": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "amstrad.cpc": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "amstrad.gx4000": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "apple.ii": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "apple.iigs": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "apple.macintosh-family": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "aquaplus.piece": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Available evidence does not establish a defensible workload band for this system. Use a matching emulator and game test."
+    },
+    "arcade.triforce": {
+      "tier": 4,
+      "basis": "system",
+      "note": "GameCube-derived arcade board estimate. Verify the exact arcade game and emulator variant."
+    },
+    "arduboy.arduboy": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Small microcontroller-based game hardware. Use its limited hardware workload as the baseline."
+    },
+    "atari.2600": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "atari.5200": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "atari.7800": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "atari.800": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "atari.jaguar": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Jaguar CPU, DSP and blitter timing make this a higher estimate than a simple 2D console. Check the selected core."
+    },
+    "atari.jaguar-cd": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Jaguar CPU, DSP and blitter timing make this a higher estimate than a simple 2D console. Check the selected core."
+    },
+    "atari.lynx": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early handheld hardware estimate. The estimate says little about driver completeness."
+    },
+    "atari.st": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "atari.xe": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "bally.astrocade": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "bandai.playdia": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Available evidence does not establish a defensible workload band for this system. Use a matching emulator and game test."
+    },
+    "bandai.sufami-turbo": {
+      "tier": 2,
+      "basis": "system",
+      "note": "Later 2D baseline. The particular cartridge and emulator accuracy settings can increase demand."
+    },
+    "bandai.wonderswan": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "bandai.wonderswan-color": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "bbk.dictionary": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "bitcorp.gamate": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early handheld hardware estimate. The estimate says little about driver completeness."
+    },
+    "capcom.cps1": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later 2D hardware estimate for original-speed play, with exact core and title still relevant."
+    },
+    "capcom.cps2": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later 2D hardware estimate for original-speed play, with exact core and title still relevant."
+    },
+    "capcom.cps3": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later 2D arcade estimate. Test the specific release and selected arcade core."
+    },
+    "casio.loopy": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Approximate portable or 2D-era hardware band. Check the target emulator for this specific machine."
+    },
+    "casio.pv1000": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "cave.cv1000": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Available evidence does not establish a defensible workload band for this system. Use a matching emulator and game test."
+    },
+    "coleco.adam": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "coleco.colecovision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "commodore.amiga-1200": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "commodore.amiga-600": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "commodore.amiga-family": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "commodore.c128": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "commodore.c64": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "commodore.cd32": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "commodore.cdtv": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "commodore.pet": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "commodore.plus4": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "commodore.vic20": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "creatronic.mega-duck": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early handheld hardware estimate. The estimate says little about driver completeness."
+    },
+    "dragon-data.dragon-32": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "emerson.arcadia-2001": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "engine.ags": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.chailove": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.easyrpg": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.future-pinball": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.lutro": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.mugen": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.openbor": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.scummvm": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.solarus": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "engine.visual-pinball": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Titles, rendering features and supported engine versions span different workloads. Use a game-specific result."
+    },
+    "epoch.cassette-vision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "epoch.super-cassette-vision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "fairchild.channel-f": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "fantasy.lowres-nx": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Constrained virtual-machine baseline. Host implementation and individual software may change the result."
+    },
+    "fantasy.pico-8": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Constrained virtual-machine baseline. Host implementation and individual software may change the result."
+    },
+    "fantasy.tic-80": {
+      "tier": 2,
+      "basis": "era",
+      "note": "A modest 2D virtual-hardware workload is a starting estimate. Native and interpreted execution can differ."
+    },
+    "fantasy.vircon32": {
+      "tier": 2,
+      "basis": "era",
+      "note": "A modest 2D virtual-hardware workload is a starting estimate. Native and interpreted execution can differ."
+    },
+    "fantasy.wasm4": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Constrained virtual-machine baseline. Host implementation and individual software may change the result."
+    },
+    "fujitsu.fm-towns": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "fujitsu.fm7": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "funtech.super-acan": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Approximate portable or 2D-era hardware band. Check the target emulator for this specific machine."
+    },
+    "gamepark.gp32": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Approximate portable or 2D-era hardware band. Check the target emulator for this specific machine."
+    },
+    "gce.vectrex": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "hartung.game-master": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early handheld hardware estimate. The estimate says little about driver completeness."
+    },
+    "magnavox.odyssey2": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "mattel.hyperscan": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Available evidence does not establish a defensible workload band for this system. Use a matching emulator and game test."
+    },
+    "mattel.intellivision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "mgt.sam-coupe": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "microsoft.xbox": {
+      "tier": 4,
+      "basis": "system",
+      "note": "Original Xbox hardware family estimate. A compatible emulator and graphics implementation are especially important."
+    },
+    "microsoft.xbox-360": {
+      "tier": 5,
+      "basis": "system",
+      "note": "High-demand anchor. Use title, emulator build and GPU driver evidence to refine the estimate."
+    },
+    "microsoft.xbox-one": {
+      "tier": 6,
+      "basis": "system",
+      "note": "PS4/Xbox One-class workload anchor. OS, emulator availability and title support need independent evidence."
+    },
+    "msx.msx1": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "msx.msx2": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "msx.msx2-plus": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "msx.turbo-r": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "nec.pc-8800": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "nec.pc-9800": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "nec.pc-engine": {
+      "tier": 1,
+      "basis": "system",
+      "note": "PC Engine family baseline. CD firmware and media handling can affect emulator suitability."
+    },
+    "nec.pc-engine-cd": {
+      "tier": 1,
+      "basis": "system",
+      "note": "PC Engine family baseline. CD firmware and media handling can affect emulator suitability."
+    },
+    "nec.pc-fx": {
+      "tier": 3,
+      "basis": "era",
+      "note": "CD-era workload estimate. Video decoding and the available emulator make the specific setup important."
+    },
+    "nec.supergrafx": {
+      "tier": 1,
+      "basis": "system",
+      "note": "PC Engine family baseline. CD firmware and media handling can affect emulator suitability."
+    },
+    "nintendo.3ds": {
+      "tier": 4,
+      "basis": "era",
+      "note": "Later 3D handheld estimate. Title and graphics-driver results are stronger evidence than the release era."
+    },
+    "nintendo.64dd": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Nintendo 64 anchor. Renderer and title matter; 64DD also needs support for the drive."
+    },
+    "nintendo.ds": {
+      "tier": 3,
+      "basis": "era",
+      "note": "Dual-screen handheld estimate. The two processors and DS versus DSi mode make emulator choice important."
+    },
+    "nintendo.dsi": {
+      "tier": 3,
+      "basis": "era",
+      "note": "Dual-screen handheld estimate. The two processors and DS versus DSi mode make emulator choice important."
+    },
+    "nintendo.fds": {
+      "tier": 1,
+      "basis": "system",
+      "note": "NES-class baseline. FDS firmware and disk access are separate compatibility checks."
+    },
+    "nintendo.game-and-watch": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "nintendo.game-boy": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "nintendo.game-boy-advance": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later 2D hardware estimate for original-speed play, with exact core and title still relevant."
+    },
+    "nintendo.game-boy-color": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "nintendo.gamecube": {
+      "tier": 4,
+      "basis": "system",
+      "note": "GameCube/Wii anchor for Dolphin at native rendering resolution. Host CPU, renderer and title affect speed."
+    },
+    "nintendo.n64": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Nintendo 64 anchor. Renderer and title matter; 64DD also needs support for the drive."
+    },
+    "nintendo.nes": {
+      "tier": 1,
+      "basis": "system",
+      "note": "NES-class baseline. FDS firmware and disk access are separate compatibility checks."
+    },
+    "nintendo.pokemon-mini": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "nintendo.satellaview": {
+      "tier": 2,
+      "basis": "system",
+      "note": "Later 2D baseline. The particular cartridge and emulator accuracy settings can increase demand."
+    },
+    "nintendo.snes": {
+      "tier": 2,
+      "basis": "system",
+      "note": "Later 2D baseline. The particular cartridge and emulator accuracy settings can increase demand."
+    },
+    "nintendo.super-game-boy": {
+      "tier": 2,
+      "basis": "system",
+      "note": "A complete Super Game Boy setup also emulates its SNES host."
+    },
+    "nintendo.switch": {
+      "tier": 5,
+      "basis": "system",
+      "note": "High-demand anchor. Use title, emulator build and GPU driver evidence to refine the estimate."
+    },
+    "nintendo.virtual-boy": {
+      "tier": 3,
+      "basis": "era",
+      "note": "Early 3D system estimate. Performance and presentation depend on the selected emulator."
+    },
+    "nintendo.wii": {
+      "tier": 4,
+      "basis": "system",
+      "note": "GameCube/Wii anchor for Dolphin at native rendering resolution. Host CPU, renderer and title affect speed."
+    },
+    "nintendo.wii-u": {
+      "tier": 5,
+      "basis": "era",
+      "note": "Later home-console workload estimate. Check the title, independent GamePad output and emulator."
+    },
+    "nokia.n-gage": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Approximate portable or 2D-era hardware band. Check the target emulator for this specific machine."
+    },
+    "oric.atmos": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "philips.cd-i": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Available evidence does not establish a defensible workload band for this system. Use a matching emulator and game test."
+    },
+    "philips.videopac-plus": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "platform.3do": {
+      "tier": 3,
+      "basis": "era",
+      "note": "Early 3D system estimate. Performance and presentation depend on the selected emulator."
+    },
+    "runtime.android": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.dos": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.flash": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.java-me": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.palm-os": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.symbian": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.windows": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.windows-3x": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.windows-9x": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The application and emulated machine or runtime determine demand. Use observations for the specific configuration."
+    },
+    "runtime.z-machine": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Constrained virtual-machine baseline. Host implementation and individual software may change the result."
+    },
+    "sammy.atomiswave": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Dreamcast-related arcade hardware estimate. Check the actual board, game and Flycast build."
+    },
+    "sega.32x": {
+      "tier": 2,
+      "basis": "system",
+      "note": "Additional hardware raises the baseline above bare Mega Drive. Emulator implementation affects the cost."
+    },
+    "sega.chihiro": {
+      "tier": 4,
+      "basis": "system",
+      "note": "Original Xbox hardware family estimate. A compatible emulator and graphics implementation are especially important."
+    },
+    "sega.dreamcast": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Dreamcast and PSP are anchors for this band at original rendering resolution."
+    },
+    "sega.game-gear": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "sega.hikaru": {
+      "tier": 4,
+      "basis": "era",
+      "note": "Later 3D arcade estimate. Use a title- and driver-specific result when one exists."
+    },
+    "sega.master-system": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Base 2D Sega hardware class. Expansion hardware has its own estimate."
+    },
+    "sega.mega-cd": {
+      "tier": 2,
+      "basis": "system",
+      "note": "Additional hardware raises the baseline above bare Mega Drive. Emulator implementation affects the cost."
+    },
+    "sega.mega-drive": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Base 2D Sega hardware class. Expansion hardware has its own estimate."
+    },
+    "sega.model1": {
+      "tier": 3,
+      "basis": "era",
+      "note": "Early 3D arcade estimate. Board-specific rendering and the chosen emulator can dominate performance."
+    },
+    "sega.model2": {
+      "tier": 3,
+      "basis": "era",
+      "note": "Early 3D arcade estimate. Board-specific rendering and the chosen emulator can dominate performance."
+    },
+    "sega.model3": {
+      "tier": 4,
+      "basis": "era",
+      "note": "Later 3D arcade estimate. Use a title- and driver-specific result when one exists."
+    },
+    "sega.naomi": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Dreamcast-related arcade hardware estimate. Check the actual board, game and Flycast build."
+    },
+    "sega.naomi-gd": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Dreamcast-related arcade hardware estimate. Check the actual board, game and Flycast build."
+    },
+    "sega.naomi2": {
+      "tier": 4,
+      "basis": "system",
+      "note": "NAOMI 2 has additional graphics hardware. Allow more headroom than the base NAOMI estimate."
+    },
+    "sega.pico": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Base 2D Sega hardware class. Expansion hardware has its own estimate."
+    },
+    "sega.saturn": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Saturn-family multi-processor emulation can require more headroom than a PS1-era date suggests."
+    },
+    "sega.sg-1000": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "sega.st-v": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Saturn-family multi-processor emulation can require more headroom than a PS1-era date suggests."
+    },
+    "sega.system-sp": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Dreamcast-related arcade hardware estimate. Check the actual board, game and Flycast build."
+    },
+    "sharp.x1": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "sharp.x68000": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "sinclair.zx-spectrum": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "sinclair.zx-spectrum-next": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later or extended microcomputer-class estimate. Acceleration, peripherals and system model can alter the workload."
+    },
+    "sinclair.zx81": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "snk.neo-geo-cd": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Later 2D hardware estimate for original-speed play, with exact core and title still relevant."
+    },
+    "snk.pocket": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "snk.pocket-color": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Early handheld baseline for native-resolution emulation."
+    },
+    "sony.playstation": {
+      "tier": 2,
+      "basis": "system",
+      "note": "First-generation PlayStation anchor at native output. Internal upscaling and accuracy enhancements can raise demand."
+    },
+    "sony.pocketstation": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early handheld hardware estimate. The estimate says little about driver completeness."
+    },
+    "sony.ps2": {
+      "tier": 4,
+      "basis": "system",
+      "note": "PlayStation 2 anchor at native rendering resolution. Individual games can exceed a device’s usual PS2 performance."
+    },
+    "sony.ps3": {
+      "tier": 5,
+      "basis": "system",
+      "note": "High-demand anchor. Use title, emulator build and GPU driver evidence to refine the estimate."
+    },
+    "sony.ps4": {
+      "tier": 6,
+      "basis": "system",
+      "note": "PS4/Xbox One-class workload anchor. OS, emulator availability and title support need independent evidence."
+    },
+    "sony.psp": {
+      "tier": 3,
+      "basis": "system",
+      "note": "Dreamcast and PSP are anchors for this band at original rendering resolution."
+    },
+    "sony.vita": {
+      "tier": 4,
+      "basis": "era",
+      "note": "Later 3D handheld estimate. Title and graphics-driver results are stronger evidence than the release era."
+    },
+    "taito.type-x": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "tandy.color-computer": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "thomson.to8": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Classic microcomputer estimate for a base configuration. Keyboard and peripheral requirements are evaluated separately."
+    },
+    "tiger.game-com": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early handheld hardware estimate. The estimate says little about driver completeness."
+    },
+    "tsukuda.multivision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "uzebox.uzebox": {
+      "tier": 1,
+      "basis": "system",
+      "note": "Small microcontroller-based game hardware. Use its limited hardware workload as the baseline."
+    },
+    "vtech.creativision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "vtech.vsmile": {
+      "tier": 2,
+      "basis": "era",
+      "note": "Approximate portable or 2D-era hardware band. Check the target emulator for this specific machine."
+    },
+    "watara.supervision": {
+      "tier": 1,
+      "basis": "era",
+      "note": "Early home-console estimate. A verified result for the specific machine driver takes precedence."
+    },
+    "wqx.dictionary": {
+      "tier": null,
+      "basis": "varies",
+      "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    }
+  }
+}

@@ -1,0 +1,493 @@
+{
+  "sources": {
+    "sp-rh": {
+      "title": "Retro Handhelds · Anbernic RG SP review",
+      "url": "https://retrohandhelds.gg/anbernic-rg-sp-review/",
+      "accessed": "2026-11-26"
+    },
+    "sp-gba": {
+      "title": "GBAtemp · Anbernic RG SP hands-on review",
+      "url": "https://gbatemp.net/review/anbernic-rg-sp.2742/",
+      "accessed": "2026-11-26"
+    },
+    "cube-joey": {
+      "title": "Joey’s Retro Handhelds · Anbernic RG CubeXX review",
+      "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-cubexx-review/",
+      "accessed": "2026-11-26"
+    },
+    "classic-aa": {
+      "title": "Android Authority · Retroid Pocket Classic review",
+      "url": "https://www.androidauthority.com/retroid-pocket-classic-review-3557622/",
+      "accessed": "2026-11-26"
+    },
+    "classic-te": {
+      "title": "Time Extension · Retroid Pocket Classic 6 Saturn tests",
+      "url": "https://www.timeextension.com/reviews/retroid-pocket-classic-6-the-portable-sega-saturn-ive-always-wanted",
+      "accessed": "2026-11-26"
+    },
+    "nova-te": {
+      "title": "Time Extension · Retroid Pocket Nova review",
+      "url": "https://www.timeextension.com/reviews/retroid-pocket-nova-the-new-retro-emulation-handheld-to-beat",
+      "accessed": "2026-11-26"
+    },
+    "nova-joey": {
+      "title": "Joey’s Retro Handhelds · Retroid Pocket Nova review",
+      "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-nova-review/",
+      "accessed": "2026-11-26"
+    },
+    "nova-edb": {
+      "title": "Emulation Database · Pocket Nova editorial system grades",
+      "url": "https://emulationdatabase.com/retroid-pocket-nova/",
+      "accessed": "2026-11-26"
+    },
+    "rgds-tx": {
+      "title": "TechXReviews · Anbernic RG DS review",
+      "url": "https://techxreviews.com/anbernic-rg-ds-review/",
+      "accessed": "2026-11-26"
+    },
+    "rgds-dd": {
+      "title": "Digitally Downloaded · commercial-release RG DS hands-on review",
+      "url": "https://www.digitallydownloaded.net/2026/01/gadget-review-anbernic-rg-ds.html",
+      "accessed": "2026-11-26"
+    },
+    "rgds-ktec": {
+      "title": "K-TEC · Anbernic RG DS guide and partial systems on its GammaOS Lite configuration",
+      "url": "https://k-tec.uk/docs/kb/user-guides/anbernic-rg-ds-user-guide/",
+      "accessed": "2026-11-26"
+    },
+    "odin-rh": {
+      "title": "Retro Handhelds · AYN Odin 3 review",
+      "url": "https://retrohandhelds.gg/ayn-odin-3-review/",
+      "accessed": "2026-11-26"
+    },
+    "odin-joey": {
+      "title": "Joey’s Retro Handhelds · AYN Odin 3 emulator tests",
+      "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-3-review/",
+      "accessed": "2026-11-26"
+    }
+  },
+  "devices": {
+    "rg-sp": {
+      "comfortable_tier": 2,
+      "sources": [
+        "sp-rh",
+        "sp-gba"
+      ],
+      "systems": {
+        "sony.playstation": {
+          "rating": "comfortable",
+          "sources": [
+            "sp-gba"
+          ],
+          "note": "Crash Bandicoot ran well on the review unit.",
+          "route_os": "stock Linux"
+        },
+        "nintendo.snes": {
+          "rating": "comfortable",
+          "sources": [
+            "sp-gba"
+          ],
+          "note": "The reviewer played Yoshi’s Island successfully.",
+          "route_os": "stock Linux"
+        },
+        "nintendo.n64": {
+          "rating": "mixed",
+          "sources": [
+            "sp-rh",
+            "sp-gba"
+          ],
+          "note": "Reviewers found simpler titles playable and heavier 3D games taxing."
+        },
+        "sega.dreamcast": {
+          "rating": "mixed",
+          "sources": [
+            "sp-rh",
+            "sp-gba"
+          ],
+          "note": "The House of the Dead 2 ran well. Coverage varies across the library.",
+          "route_os": "stock Linux"
+        },
+        "sony.psp": {
+          "rating": "mixed",
+          "sources": [
+            "sp-rh",
+            "sp-gba"
+          ],
+          "note": "Lighter PSP games are realistic. Demanding titles slow down."
+        },
+        "sega.saturn": {
+          "rating": "mixed",
+          "sources": [
+            "sp-gba"
+          ],
+          "note": "The reviewer reports difficulty with demanding 3D games."
+        }
+      }
+    },
+    "cube-xx": {
+      "comfortable_tier": 2,
+      "sources": [
+        "cube-joey"
+      ],
+      "systems": {
+        "sony.playstation": {
+          "rating": "comfortable",
+          "sources": [
+            "cube-joey"
+          ],
+          "note": "The reviewer puts PS1 inside the CubeXX’s comfortable range."
+        },
+        "nintendo.n64": {
+          "rating": "mixed",
+          "sources": [
+            "cube-joey"
+          ],
+          "note": "Some games run with settings changes and performance varies."
+        },
+        "sega.dreamcast": {
+          "rating": "mixed",
+          "sources": [
+            "cube-joey"
+          ],
+          "note": "Several titles need frameskip for a playable frame rate."
+        },
+        "sony.psp": {
+          "rating": "mixed",
+          "sources": [
+            "cube-joey"
+          ],
+          "note": "Only part of the library is practical on the H700."
+        }
+      }
+    },
+    "pocket-classic": {
+      "comfortable_tier": 3,
+      "sources": [
+        "classic-aa",
+        "classic-te"
+      ],
+      "systems": {
+        "sega.dreamcast": {
+          "rating": "comfortable",
+          "sources": [
+            "classic-aa"
+          ],
+          "note": "The reviewer reports good Dreamcast performance. The stickless layout limits some games.",
+          "route_os": "Android"
+        },
+        "nintendo.n64": {
+          "rating": "comfortable",
+          "sources": [
+            "classic-aa"
+          ],
+          "note": "N64 ran well in testing. Required analog inputs remain a separate check.",
+          "route_os": "Android"
+        },
+        "sony.psp": {
+          "rating": "comfortable",
+          "sources": [
+            "classic-aa"
+          ],
+          "note": "The reviewer reports good PSP performance.",
+          "route_os": "Android"
+        },
+        "nintendo.ds": {
+          "rating": "comfortable",
+          "sources": [
+            "classic-aa"
+          ],
+          "note": "The review reports good DS emulation speed. Collection policy still requires two physical screens.",
+          "route_os": "Android"
+        },
+        "sega.saturn": {
+          "rating": "mixed",
+          "sources": [
+            "classic-te",
+            "classic-aa"
+          ],
+          "note": "Sega Rally and Panzer Dragoon Saga ran at full speed on the six-button model. Other tests found graphics issues or crashes in Batsugun and Sakura Wars.",
+          "route_os": "Android"
+        },
+        "sony.ps2": {
+          "rating": "mixed",
+          "sources": [
+            "classic-aa"
+          ],
+          "note": "Several RPGs and strategy games ran well. Demanding titles slowed down.",
+          "route_os": "Android"
+        },
+        "nintendo.gamecube": {
+          "rating": "mixed",
+          "sources": [
+            "classic-aa"
+          ],
+          "note": "The review found playable games as well as slowdowns in demanding titles. Game-specific controls matter.",
+          "route_os": "Android"
+        }
+      }
+    },
+    "pocket-nova": {
+      "comfortable_tier": 4,
+      "sources": [
+        "nova-te",
+        "nova-joey",
+        "nova-edb"
+      ],
+      "systems": {
+        "sony.playstation": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-te",
+            "nova-edb"
+          ],
+          "note": "The reviewers place PS1 within the Nova’s upscaled performance range."
+        },
+        "nintendo.n64": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-te",
+            "nova-edb"
+          ],
+          "note": "N64 has headroom for higher rendering resolution."
+        },
+        "sony.psp": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-edb"
+          ],
+          "note": "Editors rate PSP full speed. They do not supply a per-title frame-time trace."
+        },
+        "sega.dreamcast": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-te",
+            "nova-edb"
+          ],
+          "note": "Review evidence supports playing Dreamcast at higher rendering resolution."
+        },
+        "nintendo.gamecube": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-te",
+            "nova-joey"
+          ],
+          "note": "Both reviewers report good results with upscaling in tested games.",
+          "route_os": "Android"
+        },
+        "sony.ps2": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-te",
+            "nova-joey"
+          ],
+          "note": "Reviewers report headroom for upscaling. Individual problem games remain.",
+          "route_os": "Android"
+        },
+        "nintendo.wii": {
+          "rating": "comfortable",
+          "sources": [
+            "nova-edb"
+          ],
+          "note": "Editors rate Wii full speed. Motion controls and peripherals still depend on the game."
+        },
+        "nintendo.wii-u": {
+          "rating": "mixed",
+          "sources": [
+            "nova-edb"
+          ],
+          "note": "Editors rate Wii U playable with issues. The current dual-screen rule still applies."
+        },
+        "nintendo.switch": {
+          "rating": "mixed",
+          "sources": [
+            "nova-te",
+            "nova-edb"
+          ],
+          "note": "Lighter games are practical. A device-wide editorial grade gives no guarantee for a particular title."
+        },
+        "sony.ps3": {
+          "rating": "mixed",
+          "sources": [
+            "nova-edb"
+          ],
+          "note": "The editorial grade describes play with compromises. Individual titles, emulator version and measured frame rates are unspecified."
+        },
+        "runtime.windows": {
+          "rating": "mixed",
+          "sources": [
+            "nova-te",
+            "nova-joey"
+          ],
+          "note": "Light Windows games can run locally. The reviews support title-specific trials.",
+          "route_os": "Android"
+        }
+      }
+    },
+    "rg-ds": {
+      "comfortable_tier": 2,
+      "sources": [
+        "rgds-tx",
+        "rgds-dd"
+      ],
+      "systems": {
+        "sony.playstation": {
+          "rating": "comfortable",
+          "sources": [
+            "rgds-tx"
+          ],
+          "note": "PS1 performed well in the Android review.",
+          "route_os": "Android"
+        },
+        "nintendo.game-boy-advance": {
+          "rating": "comfortable",
+          "sources": [
+            "rgds-tx"
+          ],
+          "note": "The reviewer reports good GBA performance.",
+          "route_os": "Android"
+        },
+        "nintendo.ds": {
+          "rating": "comfortable",
+          "sources": [
+            "rgds-tx",
+            "rgds-dd"
+          ],
+          "note": "Sonic Rush ran well in DraStic. The commercial-release reviewer also reported good results in several DS games.",
+          "route_os": "Android"
+        },
+        "nintendo.dsi": {
+          "rating": "poor",
+          "sources": [
+            "rgds-dd"
+          ],
+          "note": "DraStic lacks DSi mode. The reviewer found melonDS slow on the commercial Android unit."
+        },
+        "nintendo.3ds": {
+          "rating": "poor",
+          "sources": [
+            "rgds-tx",
+            "rgds-dd"
+          ],
+          "note": "Reviews put demanding 3DS software beyond this RK3568 model. Isolated light games may fare better."
+        },
+        "nintendo.n64": {
+          "rating": "mixed",
+          "sources": [
+            "rgds-tx",
+            "rgds-ktec"
+          ],
+          "note": "One Android review reports good results. K-TEC describes partial N64 coverage even on its configured GammaOS units.",
+          "route_os": "Android"
+        },
+        "sega.dreamcast": {
+          "rating": "mixed",
+          "sources": [
+            "rgds-tx",
+            "rgds-ktec"
+          ],
+          "note": "Positive Android review results coexist with partial Dreamcast coverage in the retailer’s GammaOS configuration.",
+          "route_os": "Android"
+        },
+        "sony.psp": {
+          "rating": "mixed",
+          "sources": [
+            "rgds-tx",
+            "rgds-ktec"
+          ],
+          "note": "The reviewer found Tekken playable. Results depend on the title and software image.",
+          "route_os": "Android"
+        },
+        "nintendo.gamecube": {
+          "rating": "poor",
+          "sources": [
+            "rgds-tx"
+          ],
+          "note": "Only selected titles boot and most demanding software exceeds the device’s practical range."
+        },
+        "sony.ps2": {
+          "rating": "poor",
+          "sources": [
+            "rgds-tx"
+          ],
+          "note": "The reviewer reports that most games are impractical on this hardware."
+        }
+      }
+    },
+    "odin-3": {
+      "comfortable_tier": 4,
+      "sources": [
+        "odin-rh",
+        "odin-joey"
+      ],
+      "systems": {
+        "nintendo.n64": {
+          "rating": "mixed",
+          "sources": [
+            "odin-joey"
+          ],
+          "note": "In the tested build, RetroArch cores produced a black screen. Standalone M64Plus FZ worked.",
+          "route_os": "Android"
+        },
+        "sony.psp": {
+          "rating": "comfortable",
+          "sources": [
+            "odin-joey"
+          ],
+          "note": "PPSSPP ran the tested games with substantial room for upscaling.",
+          "route_os": "Android"
+        },
+        "sony.ps2": {
+          "rating": "comfortable",
+          "sources": [
+            "odin-joey",
+            "odin-rh"
+          ],
+          "note": "NetherSX2 handled upscaling and the tested opening of The Getaway.",
+          "route_os": "Android"
+        },
+        "nintendo.gamecube": {
+          "rating": "comfortable",
+          "sources": [
+            "odin-joey"
+          ],
+          "note": "The tested games ran well after selecting a suitable renderer. Pokémon Colosseum needed OpenGL.",
+          "route_os": "Android"
+        },
+        "nintendo.wii": {
+          "rating": "mixed",
+          "sources": [
+            "odin-joey"
+          ],
+          "note": "Two tested Wii games required Dolphin graphics settings changes. Results depend on the title.",
+          "route_os": "Android"
+        },
+        "nintendo.switch": {
+          "rating": "mixed",
+          "sources": [
+            "odin-rh",
+            "odin-joey"
+          ],
+          "note": "Several lighter games ran well in Eden. Reviewers encountered rendering faults and crashes in others across emulator builds.",
+          "route_os": "Android"
+        },
+        "sony.ps3": {
+          "rating": "mixed",
+          "sources": [
+            "odin-rh"
+          ],
+          "note": "The reviewer obtained playable performance in selected PS3 games. Android emulator maturity limits coverage.",
+          "route_os": "Android"
+        },
+        "runtime.windows": {
+          "rating": "mixed",
+          "sources": [
+            "odin-rh",
+            "odin-joey"
+          ],
+          "note": "Several local GameHub tests ran well. Other games showed graphical faults or high power use.",
+          "route_os": "Android"
+        }
+      }
+    }
+  }
+}
