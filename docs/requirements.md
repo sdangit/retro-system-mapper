@@ -37,7 +37,7 @@ For example, an owner might favor the RG477V for older 4:3 systems and reserve t
 | Equal fit | Multiple devices have demonstrated this system and fit the evaluated criteria equally. In strict mode the owner chooses one. |
 | Candidate | A proposed placement awaiting review. |
 | To test | A lead to pursue, visible in the matrix and evidence view. It does not participate in single-device selection. |
-| Secondary | Useful overlap. Include only when overlap is enabled. |
+| Secondary | Additional home alongside a current primary or two equal-fit choices. A fallback or reservation alone does not establish a handheld overlap. Include only when overlap is enabled. |
 | Conditional | Name the condition, such as a per-game key map or attached peripheral. Require opt-in and satisfaction of that condition. |
 | Reserved | Hold for a suitable future environment. Generate no copy operation. |
 | Excluded | Ineligible on this target. Show the reason and omit it from deployment. |

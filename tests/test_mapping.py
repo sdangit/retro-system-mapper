@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from tools.catalog import CACHE, ES_PLATFORMS, read_json
 from tools.mapping import REFERENCE_KINDS, mapping_review
@@ -34,6 +35,21 @@ class MappingTests(unittest.TestCase):
             row = self.rows[key]
             self.assertEqual(row["outcome"], "reserved")
             self.assertTrue(all(c["decision"] == "excluded" for c in row["owned_checks"].values()))
+
+    def test_ags_primary_and_orphan_overlap_guard(self):
+        self.assertEqual(self.rows["engine.ags"]["owned_checks"]["rg477v"]["decision"], "primary")
+
+        def orphaned_ags(name):
+            data = read_json(name)
+            if name == "assignment-decisions.json":
+                for proposal in data:
+                    if proposal["entity"] == "engine.ags" and proposal["device"] == "rg477v":
+                        proposal["proposed_state"] = "secondary"
+            return data
+
+        with patch("tools.mapping.read_json", side_effect=orphaned_ags):
+            with self.assertRaisesRegex(ValueError, "Handheld overlap.*engine[.]ags"):
+                mapping_review()
 
     def test_esde_route_index_tracks_only_unambiguous_system_keys(self):
         data = read_json("imports/mapping-routes.json")

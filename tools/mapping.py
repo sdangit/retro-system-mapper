@@ -70,6 +70,9 @@ def mapping_review(*, apply_research=True):
         proposals = row["proposals"]
         if sum(p["proposed_state"] == "primary" for p in proposals) > 1:
             raise ValueError(f"Multiple primary placements for {row['entity']}")
+        handheld_roles = Counter(c["decision"] for c in row["owned_checks"].values())
+        if handheld_roles["secondary"] and not (handheld_roles["primary"] or handheld_roles["equivalent"] >= 2):
+            raise ValueError(f"Handheld overlap needs a primary or a pair of equal fits for {row['entity']}")
         if row["kind"] in REFERENCE_KINDS:
             outcome = "resolve_member_system"
         elif any(c["decision"] in {"primary", "secondary", "equivalent", "conditional", "unranked"}
