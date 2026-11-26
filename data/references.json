@@ -70,5 +70,89 @@
     "url": null,
     "description": "Read-only observation of the owned RG SP microSD. Its ROM root contains the GBA system directory. This observation applies to this card layout.",
     "accessed": "2026-11-25"
+  },
+  {
+    "id": "nintendo-gb-displays",
+    "url": "https://www.nintendo.com/de-de/Support/Fruhere-Konsolen/Technische-Daten-619585.html",
+    "description": "Nintendo hardware support specifies a 160 × 144 LCD on both Game Boy and Game Boy Color.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "gearboy-geometry",
+    "url": "https://docs.libretro.com/library/gearboy/",
+    "description": "Gearboy core documentation, Geometry and Timing. Borderless single-screen mode uses 160 × 144 at 10:9.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "nintendo-ds-displays",
+    "url": "https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-DS/Nintendo-DS-627143.html",
+    "description": "Nintendo DS hardware overview describes the upper and lower LCDs.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "nintendo-3ds-displays",
+    "url": "https://www.nintendo.com/eu/media/downloads/systems_7/nintendo_3ds_24/3DS_Family_PDF_table_enGB.pdf",
+    "description": "Nintendo 3DS family comparison sheet (2014), upper and lower screens.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "nintendo-wii-u-displays",
+    "url": "https://www.nintendo.com/en-gb/News/2013/February/Spotlight-on-Wii-U-Off-TV-Play-728535.html",
+    "description": "Nintendo on TV and GamePad presentation and selected Off-TV Play software (2013). The owner reserves Wii U for two-screen targets.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "sega-mega-drive-hardware",
+    "url": "https://www.sega.jp/history/hard/megadrive/index.html",
+    "description": "Sega HAA-2500 hardware diagram identifies the A/V output.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "genesis-software-manual",
+    "url": "https://nemesis.hacking-cult.org/MegaDrive/Documentation/GenesisSoftwareManual.pdf",
+    "description": "Sega Genesis Software Manual (1992), VDP specifications for 320 × 224 output in 40 × 28 cells.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "genesis-h40-timing",
+    "url": "https://plutiedev.com/mirror/kabuto-hardware-notes",
+    "description": "Kabuto’s hardware measurements, Timing tricks with the H40 mode flags. H40 active pixels take eight clock cycles to H32’s ten.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "sega-game-gear-display",
+    "url": "https://www.sega.jp/history/hard/gamegear/index.html",
+    "description": "Sega HGG-3200 hardware page identifies one built-in color LCD.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "c64-users-guide",
+    "url": "https://www.homecomputermuseum.nl/wp-content/uploads/2020/04/Commodore-64_Users-Guide-1982.pdf",
+    "description": "Commodore 64 User’s Guide (1982), chapter 1 covers connecting a television or monitor.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "sony-psp-display",
+    "url": "https://sonyinteractive.com/en/press-releases/2004/sony-computer-entertainment-inc-announces-product-specifications-of-handheld-video-game-system-playstationportable-psp/",
+    "description": "Sony’s launch specification (2004) lists a 480 × 272 widescreen TFT LCD.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "ppsspp-native-scaling",
+    "url": "https://www.ppsspp.org/docs/settings/graphics/",
+    "description": "PPSSPP graphics documentation describes 480 × 272 rendering and the 1920 × 1088 fourfold raster. The modeled mode uses the whole native raster.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "sony-vita-display",
+    "url": "https://sonyinteractive.com/en/press-releases/2011/playstationvita-expands-its-entertainment-experience-by-introducing-various-applications-for-social-networking-services-and-communications/",
+    "description": "Sony’s PlayStation Vita product outline (2011) specifies one 960 × 544 OLED touch display.",
+    "accessed": "2026-11-25"
+  },
+  {
+    "id": "pico8-manual",
+    "url": "https://www.lexaloffle.com/dl/docs/pico-8_manual.html",
+    "description": "Lexaloffle PICO-8 manual v0.2.7, specifications and graphics API for the 128 × 128 virtual display.",
+    "accessed": "2026-11-25"
   }
 ]

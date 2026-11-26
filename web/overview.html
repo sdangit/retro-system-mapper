@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My handhelds · Retro System Mapper</title>
+  <style>/* EXPLORER_CSS */
+  /* GROUP_FILTERS */</style>
+</head>
+<body>
+  <header class="mast"><div class="mast-in">
+    <div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div>
+    <nav aria-label="Page navigation"><a href="display.html">Display explorer</a></nav>
+  </div></header>
+  <main>
+    <div class="page-head"><h1>My handhelds</h1></div>
+    <div class="table-tools">
+      <nav class="view-links" aria-label="Table view">
+        <a href="#by-handheld">By handheld</a> <a href="#matrix">System matrix</a>
+      </nav>
+      <label class="group-filter">System group
+        <select id="group"><option value="">All systems</option><!-- GROUPS --></select>
+      </label>
+    </div>
+    <details class="preferences" hidden="hidden">
+      <summary>Assignment preferences</summary>
+      <label>System placement
+        <select id="placement"><option value="overlap">Allow overlap</option><option value="single">One handheld per system</option></select>
+      </label>
+      <div id="choices"></div>
+    </details>
+    <div class="table-views">
+      <section id="by-handheld" aria-label="Systems by handheld">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Handheld columns">
+          <table><thead><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
+        </div>
+      </section>
+      <section id="matrix" aria-label="System assignment matrix">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="System matrix columns">
+          <table><thead><tr><th scope="col">Original system</th><!-- DEVICES --></tr></thead><tbody><!-- MATRIX --></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>/* OVERVIEW_JS */</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ import unittest
 from xml.etree import ElementTree
 
 from tools.explorer import build_data, render
+from tools.catalog import read_json
+from tools.site import overview
 
 
 class EmbeddedData(HTMLParser):
@@ -39,7 +41,9 @@ class ExplorerTests(unittest.TestCase):
 
     def test_geometry_and_physical_display_limits(self):
         self.assertEqual(len(self.snapshot["devices"]), 6)
-        self.assertEqual(len(self.systems), 7)
+        catalog_ids = {e["id"] for e in read_json("catalog.json")}
+        self.assertLessEqual(set(self.systems), catalog_ids)
+        self.assertEqual(len(self.systems), len(self.snapshot["systems"]))
         gba = self.systems["nintendo.game-boy-advance"]["results"]
         self.assertEqual(gba["rg-sp"]["views"]["Integer scale"]["active"], [720, 480])
         self.assertEqual(gba["g350"]["views"]["Integer scale"]["active"], [480, 320])
@@ -47,10 +51,63 @@ class ExplorerTests(unittest.TestCase):
         snes = self.systems["nintendo.snes"]["results"]["rg477v"]["views"]
         self.assertEqual(snes["Reference fit"]["frame"], (1280, 960))
         self.assertEqual(snes["Reference fit"]["active"], (1170, 896))
-        for key in ("nintendo.ds", "mame:punchout"):
+        results = self.systems["nintendo.snes"]["results"]
+        self.assertEqual(results["pocket-nova"]["views"], snes)
+        self.assertEqual(results["rg477v"]["same_geometry_as"], ["pocket-nova"])
+        self.assertEqual(results["pocket-nova"]["same_geometry_as"], ["rg477v"])
+        self.assertEqual({a["proposed_state"] for a in self.snapshot["assignments"]
+                          if a["entity"] == "nintendo.snes"}, {"unranked"})
+        for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
             for r in self.systems[key]["results"].values():
                 self.assertEqual(r, {"gate": "excluded", "views": {}})
-        self.assertTrue(all(not r["views"] for r in self.systems["mame:pacman"]["results"].values()))
+        self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
+
+    def test_expanded_system_display_modes(self):
+        for key in ("nintendo.game-boy", "nintendo.game-boy-color"):
+            views = self.systems[key]["results"]["rg477v"]["views"]
+            self.assertEqual(views["Integer scale"]["active"], [960, 864])
+        pico = self.systems["fantasy.pico-8"]["results"]["cube-xx"]["views"]
+        self.assertEqual(pico["Aspect fit"]["active"], [720, 720])
+        self.assertEqual(pico["Integer scale"]["active"], [640, 640])
+        psp = self.systems["sony.psp"]["results"]["rg477v"]["views"]
+        self.assertEqual(psp["Integer scale"]["active"], [960, 544])
+        genesis = self.systems["sega.mega-drive"]["results"]["rg477v"]["views"]["Reference fit"]
+        self.assertEqual(genesis, dict(active=(1170, 896), frame=(1280, 960)))
+        for key in ("sega.game-gear", "commodore.c64", "sony.vita"):
+            self.assertIsNone(self.systems[key]["mode"])
+            for result in self.systems[key]["results"].values():
+                self.assertEqual(result, dict(gate="pass", views={}))
+
+    def test_overview_tables_agree_without_scripts(self):
+        main = ElementTree.fromstring("<main>" + overview().split("<main>", 1)[1].split("</main>", 1)[0] + "</main>")
+        handheld = main.find('.//section[@id="by-handheld"]//table')
+        matrix = main.find('.//section[@id="matrix"]//table')
+        devices = [d["id"] for d in self.snapshot["devices"]]
+        for table in (handheld, matrix):
+            self.assertEqual([th.get("data-device") for th in table.findall(".//thead/tr/th[@data-device]")], devices)
+        rows = matrix.findall("tbody/tr")
+        names = ["".join(r.find("th").itertext()) for r in rows]
+        self.assertEqual(names, sorted(names, key=str.casefold))
+        assignments = {(a["entity"], a["device"]): a["proposed_state"]
+                       for a in read_json("assignment-candidates.json") if a["device"] in devices}
+        self.assertEqual({r.get("data-system") for r in rows}, set(self.systems) | {k[0] for k in assignments})
+        for idx, column in enumerate(handheld.findall("tbody/tr/td")):
+            device = devices[idx]
+            expected = []
+            for row in rows:
+                key = row.get("data-system")
+                state = assignments.get((key, device))
+                if key in self.systems and self.systems[key]["results"][device]["gate"] == "excluded":
+                    state = "excluded"
+                system = self.systems.get(row.get("data-system"))
+                if system and system["results"][device]["gate"] == "excluded":
+                    state = "excluded"
+                self.assertEqual(row.findall("td")[idx].get("data-state"), state)
+                if state and state not in ("excluded", "reserved"):
+                    expected.append("".join(row.find("th").itertext()))
+            self.assertEqual(["".join(li.itertext()) for li in column.findall("ul/li")], expected)
+            for link in column.findall(".//a"):
+                self.assertIn("device=" + device + "&system=", link.get("href"))
 
     def test_scoped_evidence_and_portable_export(self):
         parser = EmbeddedData()

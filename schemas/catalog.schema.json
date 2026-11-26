@@ -51,7 +51,8 @@
       },
       "screen_rule": {
         "enum": [
-          "per-title"
+          "per-title",
+          "collection-policy"
         ]
       }
     },

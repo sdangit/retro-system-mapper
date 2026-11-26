@@ -88,5 +88,156 @@
       "snesdev-ppu",
       "nesdev-overscan"
     ]
+  },
+  {
+    "entity": "nintendo.game-boy",
+    "mode": "Borderless 10:9 (Gearboy)",
+    "region": null,
+    "raster_px": [
+      160,
+      144
+    ],
+    "active_px": [
+      160,
+      144
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      10,
+      9
+    ],
+    "display_dar": [
+      10,
+      9
+    ],
+    "overscan": "none in this mode",
+    "evidence": [
+      "nintendo-gb-displays",
+      "gearboy-geometry"
+    ]
+  },
+  {
+    "entity": "nintendo.game-boy-color",
+    "mode": "Borderless 10:9 (Gearboy)",
+    "region": null,
+    "raster_px": [
+      160,
+      144
+    ],
+    "active_px": [
+      160,
+      144
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      10,
+      9
+    ],
+    "display_dar": [
+      10,
+      9
+    ],
+    "overscan": "none in this mode",
+    "evidence": [
+      "nintendo-gb-displays",
+      "gearboy-geometry"
+    ]
+  },
+  {
+    "entity": "sony.psp",
+    "mode": "Uncropped native raster (PPSSPP)",
+    "region": null,
+    "raster_px": [
+      480,
+      272
+    ],
+    "active_px": [
+      480,
+      272
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      30,
+      17
+    ],
+    "display_dar": [
+      30,
+      17
+    ],
+    "overscan": "none in this mode",
+    "evidence": [
+      "sony-psp-display",
+      "ppsspp-native-scaling"
+    ]
+  },
+  {
+    "entity": "fantasy.pico-8",
+    "mode": "Standard virtual display",
+    "region": null,
+    "raster_px": [
+      128,
+      128
+    ],
+    "active_px": [
+      128,
+      128
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "none in this mode",
+    "evidence": [
+      "pico8-manual"
+    ]
+  },
+  {
+    "entity": "sega.mega-drive",
+    "mode": "NTSC H40, 224 active lines",
+    "region": "NTSC",
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      32,
+      35
+    ],
+    "active_dar": [
+      64,
+      49
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "reference_height_lines": 240,
+    "overscan": "240-line CRT reference aperture. Visible crop depends on the television.",
+    "evidence": [
+      "genesis-software-manual",
+      "genesis-h40-timing",
+      "nesdev-overscan"
+    ]
   }
 ]

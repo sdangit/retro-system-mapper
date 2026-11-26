@@ -16,8 +16,18 @@ SYSTEMS = [
     ("nintendo.nes", "NES / Famicom", "Nintendo"),
     ("nintendo.snes", "SNES / Super Famicom", "Nintendo"),
     ("nintendo.ds", "Nintendo DS", "Nintendo"),
+    ("nintendo.3ds", "Nintendo 3DS", "Nintendo"),
+    ("nintendo.dsi", "Nintendo DSi", "Nintendo"),
+    ("nintendo.wii-u", "Wii U", "Nintendo"),
+    ("nintendo.game-boy", "Game Boy", "Nintendo"),
+    ("nintendo.game-boy-color", "Game Boy Color", "Nintendo"),
+    ("sega.game-gear", "Game Gear", "Sega"),
+    ("sega.mega-drive", "Mega Drive / Genesis", "Sega"),
+    ("commodore.c64", "Commodore 64", "Commodore"),
+    ("sony.psp", "PlayStation Portable", "Sony"),
+    ("sony.vita", "PlayStation Vita", "Sony"),
+    ("fantasy.pico-8", "PICO-8", "Lexaloffle"),
 ]
-ARCADE = {"pacman": "Pac-Man", "sf2": "Street Fighter II", "punchout": "Punch-Out!!"}
 
 
 def geometry(mode, panel):
@@ -50,19 +60,22 @@ def build_data():
         entity = entities[key]
         systems.append(dict(id=key, name=name, maker=maker, kind=entity["kind"],
                             screens=entity["required_physical_screens"], mode=modes.get(key),
+                            screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
                             evidence=list(dict.fromkeys(entity["evidence"] + modes.get(key, {}).get("evidence", [])))))
-    for machine in read_json("imports/baseline.json")["mame-machines"]["machines"]:
-        key = machine["key"]
-        if key in ARCADE:
-            systems.append(dict(id="mame:" + key, name=ARCADE[key], maker="Arcade", kind="arcade",
-                                screens=len(machine["displays"]), mode=None, machine=machine,
-                                evidence=["mame-machines"]))
     for s in systems:
         s["results"] = {}
         for d in devices:
             gate = display_gate(s["screens"], d["physical_screens"])
             views = geometry(s["mode"], d["panel_px"]) if gate == "pass" else {}
             s["results"][d["id"]] = dict(gate=gate, views=views)
+        for device in devices:
+            result = s["results"][device["id"]]
+            if result["views"]:
+                result["same_geometry_as"] = [
+                    other["id"] for other in devices if other["id"] != device["id"]
+                    and other["panel_px"] == device["panel_px"]
+                    and s["results"][other["id"]]["views"] == result["views"]
+                ]
     refs = {s["id"]: s for s in read_json("references.json") + read_json("sources.lock.json")}
     evidence = {e.split("#")[0] for row in systems + devices for e in row["evidence"]}
     routes = read_json("compatibility.json") + crt_route_observations(read_json("imports/baseline.json"))
@@ -76,7 +89,7 @@ def pixels(size):
     return " × ".join(str(v) for v in size) + " px"
 
 
-def comparison_row(device, result):
+def comparison_row(device, result, names):
     panel = device["panel_px"]
     measurements = []
     for label, view in result["views"].items():
@@ -91,6 +104,9 @@ def comparison_row(device, result):
                      f'style="aspect-ratio:{panel[0]}/{panel[1]}">'
                      f'<i style="width:{100*w/panel[0]:.3f}%;height:{100*h/panel[1]:.3f}%"></i></span>')
         outcome = "<br>".join(measurements)
+        peers = result.get("same_geometry_as")
+        if peers:
+            outcome += "<br>Same pixel geometry as " + ", ".join(escape(names[key]) for key in peers)
     else:
         miniature = ""
         outcome = {"excluded": "Excluded · too few physical screens",
@@ -102,9 +118,10 @@ def comparison_row(device, result):
 
 def comparison_report(data):
     systems, devices = data["systems"], data["devices"]
+    names = {d["id"]: d["name"] for d in devices}
     links = " · ".join(f'<a href="#system-{escape(s["id"])}">{escape(s["name"])}</a>' for s in systems)
     parts = ['<div id="comparison-report"><div class="page-head"><div><h1>Display explorer</h1>',
-             f'<p>{len(devices)} owned handhelds · {len(systems)} system and game comparisons</p>',
+             f'<p>{len(systems)} original systems · {len(devices)} owned handhelds</p>',
              '</div></div>', f'<p class="report-index">{links}</p>']
     for s in systems:
         mode = s["mode"]
@@ -115,11 +132,13 @@ def comparison_report(data):
         else:
             count = s["screens"]
             description = f'{count} physical screen{"s" if count != 1 else ""} required'
+            if s["screen_count_is_policy"]:
+                description += " by collection policy"
         parts.extend([f'<section class="report-section" id="system-{escape(s["id"])}">',
                       f'<h2>{escape(s["name"])}</h2><p>{description}</p>',
                       '<table><thead><tr><th scope="col">Handheld</th><th scope="col">Panel</th>'
                       '<th scope="col">Display result</th></tr></thead><tbody>'])
-        parts.extend(comparison_row(d, s["results"][d["id"]]) for d in devices)
+        parts.extend(comparison_row(d, s["results"][d["id"]], names) for d in devices)
         parts.append('</tbody></table></section>')
     parts.append('<section id="comparison-sources" class="report-section"><h2>Evidence</h2>'
                  '<p>ES-DE profiles record launcher configuration. Gameplay performance on the owned devices is untested.</p><ul>')
@@ -133,8 +152,9 @@ def comparison_report(data):
     return "\n".join(parts)
 
 
-def render():
+def render(*, include_overview=False):
     template = (WEB / "explorer.html").read_text(encoding="utf-8")
+    template = template.replace("<!-- OVERVIEW_LINK -->", '<a href="index.html">My handhelds</a>' if include_overview else "")
     snapshot = build_data()
     data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return template.replace("<!-- COMPARISON_REPORT -->", comparison_report(snapshot)).replace(

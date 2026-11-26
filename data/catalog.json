@@ -73,9 +73,12 @@
     "kind": "console",
     "name": "Nintendo Wii U",
     "evidence": [
-      "esde-linux#wiiu"
+      "esde-linux#wiiu",
+      "nintendo-wii-u-displays",
+      "owner"
     ],
-    "required_physical_screens": 2
+    "required_physical_screens": 2,
+    "screen_rule": "collection-policy"
   },
   {
     "id": "nintendo.game-boy",
@@ -83,8 +86,10 @@
     "name": "Game Boy",
     "evidence": [
       "esde-linux#gb",
-      "core-mgba"
-    ]
+      "core-mgba",
+      "nintendo-gb-displays"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.game-boy-color",
@@ -92,8 +97,10 @@
     "name": "Game Boy Color",
     "evidence": [
       "esde-linux#gbc",
-      "core-mgba"
-    ]
+      "core-mgba",
+      "nintendo-gb-displays"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.game-boy-advance",
@@ -119,7 +126,8 @@
     "kind": "handheld",
     "name": "Nintendo DS",
     "evidence": [
-      "esde-linux#nds"
+      "esde-linux#nds",
+      "nintendo-ds-displays"
     ],
     "required_physical_screens": 2
   },
@@ -137,7 +145,8 @@
     "kind": "handheld",
     "name": "Nintendo 3DS",
     "evidence": [
-      "esde-linux#n3ds"
+      "esde-linux#n3ds",
+      "nintendo-3ds-displays"
     ],
     "required_physical_screens": 2
   },
@@ -171,8 +180,10 @@
     "kind": "console",
     "name": "Mega Drive / Genesis",
     "evidence": [
-      "esde-linux#genesis"
-    ]
+      "esde-linux#genesis",
+      "sega-mega-drive-hardware"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sega.mega-cd",
@@ -213,8 +224,10 @@
     "kind": "handheld",
     "name": "Game Gear",
     "evidence": [
-      "esde-linux#gamegear"
-    ]
+      "esde-linux#gamegear",
+      "sega-game-gear-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nec.pc-engine",
@@ -261,8 +274,10 @@
     "kind": "handheld",
     "name": "PlayStation Portable",
     "evidence": [
-      "esde-linux#psp"
-    ]
+      "esde-linux#psp",
+      "sony-psp-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "bandai.wonderswan",
@@ -301,8 +316,10 @@
     "kind": "computer",
     "name": "Commodore 64",
     "evidence": [
-      "esde-linux#c64"
-    ]
+      "esde-linux#c64",
+      "c64-users-guide"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.amiga-1200",
@@ -381,8 +398,10 @@
     "kind": "fantasy_console",
     "name": "PICO-8",
     "evidence": [
-      "esde-linux#pico8"
-    ]
+      "esde-linux#pico8",
+      "pico8-manual"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fantasy.tic-80",
@@ -816,8 +835,10 @@
     "kind": "handheld",
     "name": "Sony PlayStation Vita",
     "evidence": [
-      "esde-linux#psvita"
-    ]
+      "esde-linux#psvita",
+      "sony-vita-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "bandai.wonderswan-color",

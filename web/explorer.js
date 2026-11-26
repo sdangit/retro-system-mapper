@@ -17,16 +17,27 @@ const ratio = ([w,h]) => {
 };
 const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"").replace(" (six-button)","");
 const pick = {system:db.systems[0].id, device:db.devices[0].id, view:null, profile:null};
-const groups = new Map();
-for(const s of db.systems){
-  const group = s.kind === "arcade" ? "Arcade games" : "Consoles & handhelds";
-  if(!groups.has(group)){
-    const optgroup=el("optgroup"); optgroup.label=group;
-    $("system").append(optgroup); groups.set(group,optgroup);
-  }
-  groups.get(group).append(new Option(s.name,s.id));
+const query = new URLSearchParams(location.search);
+if(db.systems.some(s=>s.id===query.get("system")))pick.system=query.get("system");
+if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device");
+const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
+  computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards"};
+const categories=new Map();
+for(const system of db.systems){
+  const category=kindNames[system.kind] || system.kind.replaceAll("_"," ");
+  if(!categories.has(category))categories.set(category,[]);
+  categories.get(category).push(system);
 }
-$("scope").textContent=db.devices.length+" owned handhelds · "+db.systems.length+" system and game comparisons";
+for(const category of [...categories.keys()].sort()){
+  const group=el("optgroup");
+  group.label=category;
+  for(const system of categories.get(category).sort((a,b)=>a.name.localeCompare(b.name,"en"))){
+    group.append(new Option(system.name,system.id));
+  }
+  $("system").append(group);
+}
+$("system").value=pick.system;
+$("scope").textContent=db.systems.length+" original systems · "+db.devices.length+" owned handhelds";
 $("system").onchange=()=>{pick.system=$("system").value;pick.view=null;pick.profile=null;render();};
 $("pattern").onclick=()=>{
   const on=$("pattern").getAttribute("aria-pressed")!=="true";
@@ -98,6 +109,7 @@ function fillPct(view,d){
   return 100*view.active[0]*view.active[1]/(d.panel_px[0]*d.panel_px[1]);
 }
 function pc(n){return Number(n.toFixed(1))+"%";}
+const gateLabels={pass:"Screen count passes",excluded:"Screen excluded",unknown:"Screen count unknown"};
 function renderFleet(s){
   const oldFocus=document.activeElement?.dataset.device;
   $("devices").replaceChildren();
@@ -111,7 +123,7 @@ function renderFleet(s){
     mini.style.setProperty("--ratio",d.panel_px[0]/d.panel_px[1]);
     if(v){position(picture,v.active,d.panel_px);} else {picture.hidden=true;}
     mini.append(picture);wrap.append(mini);
-    const info=r.gate==="excluded"?"Screen excluded" : v?pc(fillPct(v,d))+" panel area" : "Screen count passes";
+    const info=v?pc(fillPct(v,d))+" panel area":gateLabels[r.gate];
     b.append(wrap,el("b",nameOf(d)),el("small",info));$("devices").append(b);
     if(oldFocus===d.id)b.focus({preventScroll:true});
   }
@@ -148,7 +160,7 @@ function renderEvidence(s,d){
   $("sources").replaceChildren();
   for(const key of ids){
     const ref=db.sources[key]; if(!ref)continue;
-    const li=el("li"),desc=ref.description || (profileNames[key]?"ES-DE · "+profileNames[key]:"") || ref.path || "MAME machine definitions";
+    const li=el("li"),desc=ref.description || (profileNames[key]?"ES-DE · "+profileNames[key]:"") || ref.path || key;
     if(ref.url && /^https?:\/\//.test(ref.url)){
       const a=el("a",desc);a.href=ref.url;a.target="_blank";a.rel="noopener noreferrer";li.append(a);
     }else li.textContent=desc;
@@ -163,17 +175,25 @@ function render(){
   const assignment=db.assignments.find(a=>a.entity===s.id&&a.device===d.id);
   $("device-name").textContent=d.name;$("device-os").textContent=d.os+(d.frontend?" · "+d.frontend:"");
   $("mode").textContent=s.name+(s.mode?" · "+s.mode.mode:"");
-  $("status").textContent=excluded?"Screen excluded":assignment?.proposed_state==="primary"?"Primary candidate":r.gate==="pass"?"Screen count passes":"Screen count unknown";
+  const candidateLabels={primary:"Primary candidate",secondary:"Overlap candidate",conditional:"Conditional candidate",unranked:"Candidate · primary open"};
+  $("status").textContent=gateLabels[r.gate];
+  if(r.gate==="pass" && candidateLabels[assignment?.proposed_state]){
+    $("status").textContent=candidateLabels[assignment.proposed_state];
+  }
   $("status").classList.toggle("excluded",excluded);
+  $("assignment").hidden=!assignment;
+  $("assignment-reason").textContent=assignment?.rationale || "";
   $("panel").style.setProperty("--ratio",panel[0]/panel[1]);$("panel-aspect").textContent=ratio(panel)+" panel";
   position($("aperture"),view?.frame,panel);position($("active"),view?.active,panel);
   $("gate-icon").hidden=!!view;$("gate-icon").textContent=excluded?"×":"?";
   $("pattern").hidden=!view;
-  $("diagram-caption").textContent=excluded?"Two physical screens required":view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid · full-panel viewport":"Illustrative image · full-panel viewport"):"Cabinet display geometry unaudited";
+  const screenRequirement=s.screens==null?"Unknown":s.screens+" physical screen"+(s.screens===1?"":"s");
+  const ruleLabel=s.screen_count_is_policy?"Collection rule · ":"";
+  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid":"Illustrative image"):"Display geometry unknown";
   $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+" active image.":$("diagram-caption").textContent));
-  $("metric-a").textContent=view?pc(fillPct(view,d)):d.physical_screens;
+  $("metric-a").textContent=view?pc(fillPct(view,d)):(d.physical_screens ?? "Unknown");
   $("metric-a-label").textContent=view?"Panel area used":"Physical screens available";
-  $("metric-b").textContent=view?(view.scale!=null?view.scale+"×":(view.frame?"4:3":ratio(s.mode.active_dar))):s.screens;
+  $("metric-b").textContent=view?(view.scale!=null?view.scale+"×":(view.frame?ratio(s.mode.display_dar):ratio(s.mode.active_dar))):(s.screens ?? "Unknown");
   $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":"Integer scale"):(view.frame?"Reference frame":"Active aspect")):"Physical screens required";
   $("detail-list").replaceChildren();fact("Device panel",px(panel)+" px");
   if(view){
@@ -181,21 +201,17 @@ function render(){
     if(view.frame)fact("CRT reference frame",px(view.frame)+" px");
     fact("Original raster",px(s.mode.raster_px)+" px");
     if(view.frame)fact("Pixel aspect · active aspect",s.mode.par.join(":")+" PAR · "+s.mode.active_dar.join(":")+" DAR");
-  }else if(s.machine){
-    fact("Original displays",s.machine.displays.map(x=>x.width+" × "+x.height+" / "+x.rotate+"°").join(" + "));
-    const controls=[...new Set(s.machine.controls.map(c=>(c.ways?c.ways+"-way ":"")+c.type+(c.buttons?" · "+c.buttons+" buttons":"")))];
-    fact("Cabinet controls",controls.join(", "));
-  }else fact("Display requirement",s.screens+" independent screens");
+    if(r.same_geometry_as?.length)fact("Same pixel geometry",db.devices.filter(other=>r.same_geometry_as.includes(other.id)).map(nameOf).join(", "));
+  }else fact(s.screen_count_is_policy?"Collection rule":"Screen check",gateLabels[r.gate]);
   const oldView=document.activeElement?.dataset.view;
   $("views").replaceChildren();
   for(const key of vkeys){
     const b=actionButton(key,key===pick.view,()=>{pick.view=key;render();});
     b.dataset.view=key;$("views").append(b);if(oldView===key)b.focus({preventScroll:true});
   }
-  const buttons=s.machine?Math.max(0,...s.machine.controls.map(c=>Number(c.buttons||0))):0;
-  $("result-note").textContent=excluded?"Reserved for a device with two independent physical displays.":
-    s.machine?(buttons ? ("This title uses "+buttons+" action buttons. "+(d.controls.face_buttons!=null?d.controls.face_buttons+" face buttons available. ":"")+"Verify the bindings on the device."):"Verify four-way input and diagonal handling on this device.") :
-    s.mode?.region==="NTSC"?"Border is included in the 4:3 reference frame. Actual CRT overscan varies.":
+  $("result-note").textContent=excluded?"This handheld has too few physical displays for the selected system.":
+    !view?"Active image dimensions and scaling are pending.":
+    view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
     (pick.view==="Integer scale"?"Whole source pixels, centered with no crop.":"Proportional scaling fills the largest available rectangle.");
   renderFleet(s);renderEvidence(s,d);
 }

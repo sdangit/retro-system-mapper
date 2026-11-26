@@ -1,0 +1,75 @@
+"use strict";
+const matrix = document.querySelector("#matrix table");
+const devices = Array.from(matrix.querySelectorAll("thead [data-device]"));
+const placement = document.getElementById("placement");
+const choices = document.getElementById("choices");
+const key = "retro-system-mapper:placement:v1:" + location.pathname;
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(key)) || {};
+} catch { /* The tables also work when browser storage is unavailable. */ }
+placement.value = saved.placement === "single" ? "single" : "overlap";
+const picks = new Map(Object.entries(saved.picks || {}));
+const rows = Array.from(matrix.tBodies[0].rows, row => {
+  const candidates = Array.from(row.cells).slice(1).flatMap((cell, index) => {
+    const state = cell.dataset.state;
+    if (!state || state === "reserved" || state === "excluded") return [];
+    return [{cell, index, id: devices[index].dataset.device, state, label: cell.textContent}];
+  });
+  const primaries = candidates.filter(c => c.state === "primary");
+  const defaultChoice = candidates.length === 1 ? candidates[0] : primaries.length === 1 ? primaries[0] : null;
+  const system = row.dataset.system;
+  if (!candidates.some(c => c.id === picks.get(system))) picks.delete(system);
+  if (candidates.length > 1) {
+    const label = document.createElement("label");
+    label.append(row.cells[0].textContent);
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Preferred handheld for " + row.cells[0].textContent);
+    select.add(new Option(defaultChoice ? "Default · " + devices[defaultChoice.index].textContent : "Choose handheld", ""));
+    for (const c of candidates) select.add(new Option(devices[c.index].textContent, c.id));
+    select.value = picks.get(system) || "";
+    select.onchange = () => {
+      if (select.value) picks.set(system, select.value);
+      else picks.delete(system);
+      saveAndDraw();
+    };
+    label.append(select);
+    choices.append(label);
+  }
+  const pending = document.createElement("small");
+  pending.textContent = "Choose in preferences";
+  pending.hidden = true;
+  row.cells[0].append(pending);
+  return {system, candidates, defaultChoice, pending};
+});
+const nameColumns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
+
+function draw() {
+  const single = placement.value === "single";
+  const selected = new Map();
+  choices.hidden = !single;
+  for (const {system, candidates, defaultChoice, pending} of rows) {
+    const chosen = picks.get(system) || defaultChoice?.id;
+    selected.set(system, chosen);
+    pending.hidden = !(single && candidates.length > 1 && !chosen);
+    for (const c of candidates) {
+      c.cell.textContent = !single ? c.label : c.id !== chosen ? "" :
+        (picks.has(system) && c.state !== "conditional" ? "Selected" : c.label);
+    }
+  }
+  for (const column of nameColumns) {
+    for (const item of column.querySelectorAll("li")) {
+      item.hidden = single && selected.get(item.dataset.system) !== column.dataset.device;
+    }
+  }
+}
+
+function saveAndDraw() {
+  try {
+    localStorage.setItem(key, JSON.stringify({placement:placement.value, picks:Object.fromEntries(picks)}));
+  } catch { /* Apply the preference for this visit. */ }
+  draw();
+}
+placement.onchange = saveAndDraw;
+draw();
+document.querySelector(".preferences").hidden = false;

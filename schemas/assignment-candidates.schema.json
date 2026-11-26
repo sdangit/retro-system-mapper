@@ -17,6 +17,7 @@
         "enum": [
           "primary",
           "secondary",
+          "unranked",
           "conditional",
           "reserved",
           "excluded"

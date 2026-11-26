@@ -1,5 +1,19 @@
 [
   {
+    "entity": "nintendo.game-boy",
+    "device": "pocket-classic",
+    "proposed_state": "primary",
+    "rationale": "The 160 × 144 image fits at 7×, the largest integer scale among the owned panels. Confirm the installed emulator and controls.",
+    "status": "unvalidated"
+  },
+  {
+    "entity": "nintendo.game-boy-color",
+    "device": "pocket-classic",
+    "proposed_state": "primary",
+    "rationale": "The 160 × 144 image fits at 7×, the largest integer scale among the owned panels. Confirm Game Boy Color mode on the installed emulator.",
+    "status": "unvalidated"
+  },
+  {
     "entity": "nintendo.game-boy-advance",
     "device": "rg-sp",
     "proposed_state": "primary",
@@ -23,15 +37,15 @@
   {
     "entity": "nintendo.snes",
     "device": "rg477v",
-    "proposed_state": "primary",
-    "rationale": "4:3 CRT presentation, subject to region, core settings and title.",
+    "proposed_state": "unranked",
+    "rationale": "Same SNES pixel geometry as Pocket Nova. No control test, performance result or owner preference settles the choice yet.",
     "status": "unvalidated"
   },
   {
     "entity": "nintendo.snes",
     "device": "pocket-nova",
-    "proposed_state": "secondary",
-    "rationale": "Alternative 4:3 screen and horizontal layout.",
+    "proposed_state": "unranked",
+    "rationale": "Same SNES pixel geometry as RG477V. No control test, performance result or owner preference settles the choice yet.",
     "status": "unvalidated"
   },
   {
