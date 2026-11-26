@@ -1,0 +1,3357 @@
+{
+  "sources": {
+    "batocera-matrix": {
+      "title": "Batocera build compatibility report (per-device JSON)",
+      "url": "https://batocera.org/compatibility/batocera_systemsReport.json",
+      "accessed": "2026-11-25",
+      "sha256": "2745e47b486de145d8ed2a7341a92f8126dfc9f3bcf590d262e57a899b040f35"
+    },
+    "anbernic-sp": {
+      "title": "Anbernic RG SP specifications",
+      "url": "https://win.anbernic.com/product/749.html",
+      "accessed": "2026-11-25"
+    },
+    "anbernic-cube": {
+      "title": "Anbernic RG CubeXX specifications",
+      "url": "https://win.anbernic.com/product/486.html",
+      "accessed": "2026-11-25"
+    },
+    "sp-categories": {
+      "title": "GBAtemp RG SP review, included system categories",
+      "url": "https://gbatemp.net/review/anbernic-rg-sp.2742/",
+      "accessed": "2026-11-25"
+    },
+    "sp-review": {
+      "title": "Retro Dodo RG SP review",
+      "url": "https://retrododo.com/anbernic-rg-sp-review/",
+      "accessed": "2026-11-25"
+    },
+    "cube-joey": {
+      "title": "Joey’s Retro Handhelds RG CubeXX review",
+      "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-cubexx-review/",
+      "accessed": "2026-11-25"
+    },
+    "g350-joy": {
+      "title": "RetroJoyLab G350 hands-on review",
+      "url": "https://retrojoylab.com/g350-retro-handheld-review/",
+      "accessed": "2026-11-25"
+    },
+    "g350-setup": {
+      "title": "K-TEC BATLEXP G350 dArkOS configuration guide",
+      "url": "https://k-tec.uk/docs/kb/user-guides/batlexp-g350-user-guide/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-0": {
+      "title": "Best Retro Handheld for Sega 32X Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/11/25/best-retro-handheld-for-sega-32x-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-1": {
+      "title": "Best Retro Handheld for Vectrex Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/11/18/best-retro-handheld-for-vectrex-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-2": {
+      "title": "Best Retro Handheld for Atari Lynx Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/11/06/best-retro-handheld-for-atari-lynx-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-3": {
+      "title": "Best Retro Handheld for Atari 2600 Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/11/05/best-retro-handheld-for-atari-2600-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-12": {
+      "title": "Best Retro Handheld for Game Gear Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/09/16/best-retro-handheld-for-game-gear-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-13": {
+      "title": "Best Retro Handheld for PC Engine & TurboGrafx-16 Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/09/09/best-retro-handheld-for-pc-engine-turbografx-16-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-14": {
+      "title": "Best Retro Handheld for Sega Master System Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/09/01/best-retro-handheld-for-sega-master-system-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-21": {
+      "title": "Best Retro Handheld for SNES and NES Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/07/20/best-retro-handheld-for-snes-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-23": {
+      "title": "Best Retro Handheld for PS1 Games (UK 2026)",
+      "url": "https://k-tec.uk/2026/07/15/best-retro-handheld-for-ps1-uk/",
+      "accessed": "2026-11-25"
+    },
+    "rg477-aa": {
+      "title": "Android Authority RG 477V hands-on review",
+      "url": "https://www.androidauthority.com/anbernic-rg-477v-review-3634194/",
+      "accessed": "2026-11-25"
+    },
+    "nova-te": {
+      "title": "Time Extension Pocket Nova review",
+      "url": "https://www.timeextension.com/reviews/retroid-pocket-nova-the-new-retro-emulation-handheld-to-beat",
+      "accessed": "2026-11-25"
+    },
+    "nova-gc": {
+      "title": "FIFA Street 2 GameCube on Retroid Pocket Nova",
+      "url": "https://www.youtube.com/watch?v=uLgKtwMhQOM",
+      "accessed": "2026-11-25"
+    },
+    "nova-ps2": {
+      "title": "Retroid Pocket Nova PS2 testing with ARMSX2",
+      "url": "https://www.youtube.com/watch?v=YytMsVSjd8I",
+      "accessed": "2026-11-25"
+    },
+    "nova-eta": {
+      "title": "ETA PRIME Pocket Nova emulation review",
+      "url": "https://www.youtube.com/watch?v=u3wQivWkpbI",
+      "accessed": "2026-11-25"
+    },
+    "classic-6-tests": {
+      "title": "Retroid Pocket Classic six-button impressions and gameplay",
+      "url": "https://www.youtube.com/watch?v=bZjS9MSkyp0",
+      "accessed": "2026-11-25"
+    },
+    "classic-wii": {
+      "title": "Kirby’s Return to Dream Land on Retroid Pocket Classic",
+      "url": "https://www.youtube.com/watch?v=9eJdM6XVZXA",
+      "accessed": "2026-11-25"
+    },
+    "classic-sat": {
+      "title": "Time Extension Retroid Pocket Classic 6 Sega Saturn review",
+      "url": "https://www.timeextension.com/reviews/retroid-pocket-classic-6-the-portable-sega-saturn-ive-always-wanted",
+      "accessed": "2026-11-25"
+    },
+    "classic-aa": {
+      "title": "Android Authority Retroid Pocket Classic review",
+      "url": "https://www.androidauthority.com/retroid-pocket-classic-review-3557622/",
+      "accessed": "2026-11-25"
+    },
+    "nova-dodo": {
+      "title": "Retro Dodo Pocket Nova hands-on review",
+      "url": "https://retrododo.com/retroid-pocket-nova-review/",
+      "accessed": "2026-11-25"
+    },
+    "nova-joey": {
+      "title": "Joey’s Retro Handhelds Pocket Nova hands-on review",
+      "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-nova-review/",
+      "accessed": "2026-11-25"
+    },
+    "nova-nes-snes": {
+      "title": "Pocket Nova owners compare NES and SNES cores",
+      "url": "https://www.reddit.com/r/retroid/comments/1wuq04q/rp_nova_nes_and_snes_slowdowns/",
+      "accessed": "2026-11-25"
+    },
+    "nova-kirby": {
+      "title": "Pocket Nova owner compares Samurai Kirby on Android and PortareOS",
+      "url": "https://www.reddit.com/r/retroid/comments/1wpt5s6/own_linux_distro_looking_for_pocket_nova_testers/",
+      "accessed": "2026-11-25"
+    },
+    "onion-consoles": {
+      "title": "Onion 4.3 verified and experimental console packages",
+      "url": "https://onionui.github.io/docs/emulators/consoles",
+      "accessed": "2026-11-25"
+    },
+    "onion-handhelds": {
+      "title": "Onion 4.3 handheld-system packages",
+      "url": "https://onionui.github.io/docs/emulators/handhelds",
+      "accessed": "2026-11-25"
+    },
+    "onion-arcade": {
+      "title": "Onion 4.3 arcade-system packages",
+      "url": "https://onionui.github.io/docs/emulators/arcade",
+      "accessed": "2026-11-25"
+    },
+    "onion-sufami": {
+      "title": "Onion SuFami Turbo verified package",
+      "url": "https://onionui.github.io/docs/emulators/sufami-turbo",
+      "accessed": "2026-11-25"
+    },
+    "deck-model2": {
+      "title": "Sega Rally Model 2 on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=gCimBJpk_Hs",
+      "accessed": "2026-11-25"
+    },
+    "deck-model3": {
+      "title": "Daytona USA 2 Model 3 on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=D_sH6IiRfFo",
+      "accessed": "2026-11-25"
+    },
+    "deck-ps4": {
+      "title": "Ten PS4 games tested on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=syMJ_vMYdkE",
+      "accessed": "2026-11-25"
+    },
+    "deck-ps3": {
+      "title": "Forty PS3 games tested on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=TbV2tFSC-Sw",
+      "accessed": "2026-11-25"
+    },
+    "rp2-3do": {
+      "title": "Gex for 3DO on Retroid Pocket 2+",
+      "url": "https://www.youtube.com/watch?v=J-FyZcu9GFY",
+      "accessed": "2026-11-25"
+    },
+    "deck-cdi": {
+      "title": "CD-i emulation on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=aQzfwN_V4tY",
+      "accessed": "2026-11-25"
+    },
+    "deck-atari": {
+      "title": "Atari system tests on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=1gc6W2mO7lY",
+      "accessed": "2026-11-25"
+    },
+    "miyoo-ws": {
+      "title": "WonderSwan and WonderSwan Color on Miyoo Mini",
+      "url": "https://www.youtube.com/watch?v=fT4r28eFZdo",
+      "accessed": "2026-11-25"
+    },
+    "deck-triforce": {
+      "title": "Mario Kart Arcade GP 2 on Steam Deck",
+      "url": "https://www.youtube.com/watch?v=H9mlSwJBCbc",
+      "accessed": "2026-11-25"
+    },
+    "pocket-pcecd": {
+      "title": "PC Engine CD openFPGA release and developer testing",
+      "url": "https://github.com/kroy-the-rabbit/openfpga-pcengine-cheats",
+      "accessed": "2026-11-25"
+    },
+    "pocket-g7400": {
+      "title": "Odyssey² / G7400 openFPGA core for Analogue Pocket",
+      "url": "https://github.com/nad22/openFPGA-Odyssey-2-G7400",
+      "accessed": "2026-11-25"
+    },
+    "pocket-arcadia": {
+      "title": "Spiritualized1997 Arcadia openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Arcadia",
+      "accessed": "2026-11-25"
+    },
+    "pocket-channel-f": {
+      "title": "Spiritualized1997 Channel-F openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Channel-F",
+      "accessed": "2026-11-25"
+    },
+    "pocket-gamate": {
+      "title": "Spiritualized1997 Gamate openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Gamate",
+      "accessed": "2026-11-25"
+    },
+    "pocket-megaduck": {
+      "title": "Spiritualized1997 Megaduck openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Megaduck",
+      "accessed": "2026-11-25"
+    },
+    "pocket-creativision": {
+      "title": "Spiritualized1997 Creativision openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Creativision",
+      "accessed": "2026-11-25"
+    },
+    "pocket-supervision": {
+      "title": "Spiritualized1997 Supervision openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Supervision",
+      "accessed": "2026-11-25"
+    },
+    "pocket-intellivision": {
+      "title": "Spiritualized1997 Intellivision openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Intellivision",
+      "accessed": "2026-11-25"
+    },
+    "pocket-super-gb": {
+      "title": "Spiritualized1997 Super-GB openFPGA release for Analogue Pocket",
+      "url": "https://github.com/spiritualized1997/openFPGA-Super-GB",
+      "accessed": "2026-11-25"
+    },
+    "pocket-astrocade": {
+      "title": "Analogue Pocket astrocade FPGA core",
+      "url": "https://github.com/danmorelle/openfpga-Astrocade",
+      "accessed": "2026-11-25"
+    },
+    "pocket-arduboy": {
+      "title": "Analogue Pocket arduboy FPGA core",
+      "url": "https://github.com/agg23/openfpga-arduboy",
+      "accessed": "2026-11-25"
+    },
+    "colecods": {
+      "title": "ColecoDS developer’s DS/DSi system and input guide",
+      "url": "https://github.com/wavemotion-dave/ColecoDS",
+      "accessed": "2026-11-25"
+    },
+    "vectrex-overlays": {
+      "title": "Vectrex overlay author reports CubeXX testers and RGB30 setup",
+      "url": "https://www.reddit.com/r/SBCGaming/comments/1idtm18/my_vectrex_bezels_720x720_pack_is_now_available/",
+      "accessed": "2026-11-25"
+    },
+    "rg477-snes": {
+      "title": "RG477V review, Super Adventure Island at 7:48",
+      "url": "https://www.youtube.com/watch?v=RFpph19LMsU",
+      "accessed": "2026-11-25"
+    },
+    "rg477-jp": {
+      "title": "Retro Gamer Japan hands-on RG477V review and named game photos",
+      "url": "https://retro-gamer.jp/?p=41520",
+      "accessed": "2026-11-25"
+    },
+    "nova-retroshelf": {
+      "title": "RetroShelf October 2026 handheld game play logs",
+      "url": "https://www.retroshelf.org/blog/most-played-retro-handheld-games-october-2026",
+      "accessed": "2026-11-25"
+    },
+    "psv-pocketstation": {
+      "title": "PlayStation Vita user guide, PocketStation game operations",
+      "url": "https://manuals.playstation.net/document/en/psvita/game/game_ps1.html",
+      "accessed": "2026-11-25"
+    },
+    "rp4-vita": {
+      "title": "Retroid Pocket 4 Pro Vita3K game tests",
+      "url": "https://www.youtube.com/watch?v=3afV9Lp8AJg",
+      "accessed": "2026-11-25"
+    },
+    "deck-xbox": {
+      "title": "Xbox gameplay tests on Steam Deck using xemu",
+      "url": "https://www.youtube.com/watch?v=XHLf0J4Abh0",
+      "accessed": "2026-11-25"
+    },
+    "deck-360": {
+      "title": "Xbox 360 game tests on Steam Deck with Xenia Canary",
+      "url": "https://www.youtube.com/watch?v=DI6sWiBaigU",
+      "accessed": "2026-11-25"
+    },
+    "deck-hikaru": {
+      "title": "Planet Harriers (arcade) running on Steam Deck, Xbudz",
+      "url": "https://www.youtube.com/watch?v=95GInyfYkCg",
+      "accessed": "2026-11-25"
+    },
+    "ally-chihiro": {
+      "title": "Virtua Cop 3 arcade gameplay on ASUS ROG Ally",
+      "url": "https://www.youtube.com/watch?v=9_lpfGdrPoM",
+      "accessed": "2026-11-25"
+    },
+    "rp2-ngage": {
+      "title": "RetroBreeze N-Gage on the Retroid Pocket 2 Plus",
+      "url": "https://www.youtube.com/watch?v=v18qWLuQg9o",
+      "accessed": "2026-11-25"
+    },
+    "vita-stv": {
+      "title": "ReST-V developer’s on-hardware ST-V game tests",
+      "url": "https://www.reddit.com/r/vitahacks/comments/1xf0rfk/restv_v01457_batman_forever_tecmo_world_cup_98/",
+      "accessed": "2026-11-25"
+    },
+    "deck-model1": {
+      "title": "Steam Deck owner’s Virtua Fighter edition and emulator notes",
+      "url": "https://www.reddit.com/r/SteamDeck/comments/ugzw8y/virtua_fighter_15_all_playable_on_steam_deck/",
+      "accessed": "2026-11-25"
+    },
+    "deck-spelunk": {
+      "title": "Spelunkomp native arcade recompilations and supported platforms",
+      "url": "https://github.com/tmcleroy/spelunkomp",
+      "accessed": "2026-11-25"
+    },
+    "rg351p-naomi": {
+      "title": "Bignella’s RG351P NAOMI compatibility tests, linked by ArkOS",
+      "url": "https://docs.google.com/spreadsheets/d/1Hr73Tx2uQS7L00rfh68lusGENYZDybkM3OitHLMQUPw/edit#gid=357082792",
+      "accessed": "2026-11-25"
+    },
+    "rg351p-aw": {
+      "title": "Bignella’s RG351P Atomiswave compatibility tests, linked by ArkOS",
+      "url": "https://docs.google.com/spreadsheets/d/1Hr73Tx2uQS7L00rfh68lusGENYZDybkM3OitHLMQUPw/edit#gid=152897279",
+      "accessed": "2026-11-25"
+    },
+    "bbkemu-doc": {
+      "title": "Libretro BBKEmu core documentation",
+      "url": "https://docs.libretro.com/library/bbkemu/",
+      "accessed": "2026-11-25"
+    },
+    "wqxemu-doc": {
+      "title": "Libretro WQXEmu core documentation",
+      "url": "https://docs.libretro.com/library/wqxemu/",
+      "accessed": "2026-11-25"
+    },
+    "taitotx-machine": {
+      "title": "MAME Taito Type X hardware driver and registrations",
+      "url": "https://github.com/mamedev/mame/blob/master/src/mame/taito/taitotx.cpp",
+      "accessed": "2026-11-25"
+    },
+    "rp5-naomi2": {
+      "title": "Virtua Fighter 4 Final Tuned on the Retroid Pocket 5",
+      "url": "https://www.youtube.com/watch?v=OjX4gVyXTs4",
+      "accessed": "2026-11-25"
+    },
+    "deck-bigpemu": {
+      "title": "EmuDeck BigPEmu SteamOS configuration",
+      "url": "https://emudeck.github.io/emulators/steamos/bigpemu/",
+      "accessed": "2026-11-25"
+    },
+    "deck-64dd": {
+      "title": "EmuDeck RMG setup on SteamOS, including 64DD",
+      "url": "https://github.com/EmuDeck/emudeck.github.io/blob/main/docs/emulators/steamos/rmg.md",
+      "accessed": "2026-11-25"
+    },
+    "rgb10x-gamecom": {
+      "title": "Powkiddy RGB10X owner reports Game.com launch failures",
+      "url": "https://www.reddit.com/r/SBCGaming/comments/1lh8svk/playing_tiger_game_com/",
+      "accessed": "2026-11-25"
+    },
+    "arkos-systems": {
+      "title": "ArkOS emulator and supported platform guide",
+      "url": "https://github.com/christianhaitian/arkos/wiki/ArkOS-Emulators-and-Ports-information",
+      "accessed": "2026-11-25"
+    }
+  },
+  "records": [
+    {
+      "entity": "nintendo.nes",
+      "queries": [
+        "Nintendo Entertainment System / Family Computer (\"RG SP\" OR \"G350\") emulation gameplay",
+        "\"Nintendo Entertainment System / Family Computer\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\"",
+        "RG477V Famicom Super Famicom RetroArch gameplay Japanese review Excitebike Famista Super Adventure Island",
+        "Pocket Nova NES SNES tests Mesen Nestopia Snes9x RetroShelf Super Mario Kirby"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under nes. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/fceumm, libretro/nestopia"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-review",
+          "level": "observed_run",
+          "note": "The reviewer describes playing this platform on the new RG SP. Individual games and the selected RetroArch core are unspecified.",
+          "result": "ran",
+          "os": "stock Linux",
+          "emulator": "RetroArch"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-21",
+          "level": "documented_support",
+          "note": "K-TEC describes this system on its dArkOS-configured G350. Per-title results and the owner’s firmware are unspecified.",
+          "os": "dArkOS"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-nes-snes",
+          "level": "observed_run",
+          "note": "One owner saw intermittent slowdowns using Vulkan and OpenGL. Titles and firmware build unspecified.",
+          "result": "limited",
+          "emulator": "RetroArch / Mesen 0.9.9"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-nes-snes",
+          "level": "observed_run",
+          "note": "A second owner reports no slowdowns with Vulkan and Standard/Quiet settings. Titles and firmware build unspecified.",
+          "result": "ran",
+          "emulator": "RetroArch / Nestopia 2.0.0"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer identifies the Famicom games and describes adjusting overlays in RetroArch. Emulator build and frame rate are unspecified.",
+          "result": "ran",
+          "os": "Android 14",
+          "game": "Excitebike; Famista"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-retroshelf",
+          "level": "observed_run",
+          "note": "RetroShelf’s play logs identify three Nova devices playing the original NES game. The logs do not measure frame rate or identify a core.",
+          "result": "ran",
+          "game": "Super Mario Bros."
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-review",
+          "level": "observed_run",
+          "note": "The reviewer describes playing this platform on the newer RG SP and considers its controls and performance a good match. Individual titles and frame rates are unspecified.",
+          "result": "ran",
+          "os": "stock Linux",
+          "emulator": "RetroArch"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG SP, Retroid Pocket Nova, Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nintendo.fds",
+      "queries": [
+        "Family Computer Disk System (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Family Computer Disk System\" Miyoo Mini Steam Deck Metroid FDS emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under fds. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/fceumm, libretro/nestopia"
+        },
+        {
+          "device": "Anbernic RG351P",
+          "source": "arkos-systems",
+          "level": "documented_support",
+          "note": "ArkOS includes this system in its handheld software guide. The guide distinguishes it from the base console and provides a separate folder. Individual games were not verified here.",
+          "os": "ArkOS",
+          "emulator": "Nestopia or FCEUmm"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nintendo.snes",
+      "queries": [
+        "Super Nintendo / Super Famicom (\"RG SP\" OR \"G350\") emulation gameplay",
+        "\"Super Nintendo / Super Famicom\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\"",
+        "RG477V Famicom Super Famicom RetroArch gameplay Japanese review Excitebike Famista Super Adventure Island",
+        "Pocket Nova NES SNES tests Mesen Nestopia Snes9x RetroShelf Super Mario Kirby"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under snes. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/snes9x, libretro/snes9x_next"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-21",
+          "level": "documented_support",
+          "note": "K-TEC describes this system on its dArkOS-configured G350. Per-title results and the owner’s firmware are unspecified.",
+          "os": "dArkOS"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-te",
+          "level": "observed_run",
+          "note": "The reviewer describes playing this platform during battery testing. No specific title or emulator build is given.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-joey",
+          "level": "observed_run",
+          "note": "The reviewer tested this platform on the Nova. The finding applies to that review sample.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-nes-snes",
+          "level": "observed_run",
+          "note": "One owner saw intermittent slowdowns using Vulkan and OpenGL. Titles and firmware build unspecified.",
+          "result": "limited",
+          "emulator": "RetroArch / Snes9x 1.63"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-nes-snes",
+          "level": "observed_run",
+          "note": "A second owner reports no slowdowns with Vulkan and Standard/Quiet settings. Titles and firmware build unspecified.",
+          "result": "ran",
+          "emulator": "RetroArch / Snes9x 1.63"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-kirby",
+          "level": "observed_run",
+          "note": "The tester played 20 rounds of the Samurai Kirby minigame per OS on a Nova. The RetroArch core is unspecified.",
+          "result": "ran",
+          "os": "Android; PortareOS",
+          "emulator": "RetroArch",
+          "game": "Kirby Super Star"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-snes",
+          "level": "observed_run",
+          "note": "The reviewer’s gameplay chapter at 7:48 identifies this SNES title. Core, FPS and ES-DE launch path are unspecified.",
+          "result": "ran",
+          "game": "Super Adventure Island",
+          "os": "Android"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer shows the Super Famicom game and describes the system overlay. Emulator build and frame rate are unspecified.",
+          "result": "ran",
+          "os": "Android 14",
+          "game": "The Legend of Zelda: A Link to the Past"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-retroshelf",
+          "level": "observed_run",
+          "note": "RetroShelf identifies this model in its reported October play logs for the game. The log does not identify a core or measure frame rate.",
+          "result": "ran",
+          "game": "Super Mario World"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "nova-retroshelf",
+          "level": "observed_run",
+          "note": "RetroShelf identifies this model in its reported October play logs for the game. The log does not identify a core or measure frame rate. Classic button configuration unspecified.",
+          "result": "ran",
+          "game": "Super Mario World"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket Nova, Anbernic RG477V, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nintendo.satellaview",
+      "queries": [
+        "Satellaview (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Satellaview\" BS Zelda Steam Deck emulator gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under satellaview. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/snes9x"
+        },
+        {
+          "device": "Anbernic RG351P",
+          "source": "arkos-systems",
+          "level": "documented_support",
+          "note": "ArkOS includes this system in its handheld software guide. The guide distinguishes it from the base console and provides a separate folder. Individual games were not verified here.",
+          "os": "ArkOS",
+          "emulator": "Snes9x"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nintendo.n64",
+      "queries": [
+        "Nintendo 64 \"Pocket Nova\" emulation gameplay",
+        "\"Nintendo 64\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under n64. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mupen64plus-next, mupen64plus/glide64mk2, mupen64plus/gliden64"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "cube-joey",
+          "level": "observed_run",
+          "note": "Some games worked immediately and others needed settings changes. Test firmware and game list are unspecified.",
+          "result": "limited",
+          "os": "Linux"
+        },
+        {
+          "device": "g350",
+          "source": "g350-setup",
+          "level": "documented_support",
+          "note": "K-TEC documents its configuration on a G350 running dArkOS. The owner’s custom Linux distribution is unidentified.",
+          "os": "dArkOS",
+          "emulator": "Mupen64Plus / Rice"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-te",
+          "level": "documented_support",
+          "note": "The reviewer reports comfortable upscaled play on the Nova. They do not name a title for this platform in the performance comparison.",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-dodo",
+          "level": "observed_run",
+          "note": "The reviewer played this platform on the Pocket Nova. The article provides a hardware play report without an emulator build or per-game benchmark.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer reports a rendering issue in Famista 64. Emulator build and frame rate are unspecified.",
+          "result": "limited",
+          "os": "Android 14",
+          "game": "Famista 64"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG CubeXX, Retroid Pocket Nova, Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nintendo.64dd",
+      "queries": [
+        "Nintendo 64DD \"Pocket Nova\" emulation gameplay",
+        "\"Nintendo 64DD\" Steam Deck F-Zero X Expansion Kit emulation"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under n64dd. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mupen64plus-next, mupen64plus/glide64mk2, mupen64plus/gliden64"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-64dd",
+          "level": "documented_support",
+          "note": "EmuDeck documents the 64DD disk and regional IPL configuration in its Steam Deck RMG guide. No game-specific result is measured.",
+          "os": "SteamOS",
+          "emulator": "RMG"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nintendo.gamecube",
+      "queries": [
+        "Nintendo GameCube \"Pocket Nova\" emulation gameplay",
+        "\"Nintendo GameCube\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under gamecube. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "dolphin/dolphin (Dolphin only works on x86_64 and armv8 platforms and requires 2GHz CPU (minimum).\n), libretro/dolphin"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-aa",
+          "level": "observed_run",
+          "note": "The reviewer played this platform in Auto performance mode without slowdown in the games they tried. Digital triggers can affect games needing analog travel.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-te",
+          "level": "documented_support",
+          "note": "The reviewer reports comfortable upscaled play on the Nova. They do not name a title for this platform in the performance comparison.",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-gc",
+          "level": "observed_run",
+          "note": "The creator demonstrates the GameCube edition on a Pocket Nova.",
+          "result": "ran",
+          "game": "FIFA Street 2",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-dodo",
+          "level": "observed_run",
+          "note": "The reviewer played this platform on the Pocket Nova. The article provides a hardware play report without an emulator build or per-game benchmark.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-joey",
+          "level": "observed_run",
+          "note": "The reviewer tested this platform on the Nova. The finding applies to that review sample.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer reports a startup error on this title; other reviewers successfully ran different GameCube games. Emulator build and frame rate are unspecified.",
+          "result": "failed",
+          "os": "Android 14",
+          "game": "Star Wars Rogue Squadron III: Rebel Strike"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG477V, Retroid Pocket Nova. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nintendo.wii",
+      "queries": [
+        "Nintendo Wii \"Pocket Nova\" emulation gameplay",
+        "\"Nintendo Wii\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under wii. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "dolphin/dolphin (Dolphin only works on x86_64 and armv8 platforms and requires 2GHz CPU (minimum).\n), libretro/dolphin"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-eta",
+          "level": "observed_run",
+          "note": "The creator includes a demonstration of this platform. No library-wide performance or controller equivalence is established.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-wii",
+          "level": "observed_run",
+          "note": "The creator plays this Wii game using Dolphin for Handheld. The face-button variant is unspecified.",
+          "result": "ran",
+          "game": "Kirby’s Return to Dream Land",
+          "emulator": "Dolphin for Handheld",
+          "build": "1.2.1",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nintendo.pokemon-mini",
+      "queries": [
+        "Pokémon mini \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Pokémon mini\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under pokemini. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/pokemini"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nintendo.game-and-watch",
+      "queries": [
+        "Game & Watch \"RG477V\" emulation gameplay",
+        "\"Game & Watch\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under gameandwatch. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/gw, libretro/mame, mame/mame"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "Onion marks the GW package verified for GW-format recreations. Original MAME Game & Watch dumps use a different route.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nintendo.super-game-boy",
+      "queries": [
+        "Super Game Boy (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Super Game Boy\" Miyoo Mini Steam Deck sameboy real SGB Super Game Boy emulation"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under sgb. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mgba"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-super-gb",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.mega-cd",
+      "queries": [
+        "Mega-CD / Sega CD \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Mega-CD / Sega CD\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under megacd. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/genesisplusgx, libretro/picodrive"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-6-tests",
+          "level": "observed_run",
+          "note": "The six-button reviewer includes these gameplay chapters at 57:22 and 1:04:57. No average frame rate is cited; games that require analog inputs need separate control checks.",
+          "result": "ran",
+          "game": "Keio Flying Squadron; Sonic CD",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sega.32x",
+      "queries": [
+        "32X \"Retroid Pocket Classic\" emulation gameplay",
+        "\"32X\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under sega32x. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/picodrive"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-0",
+          "level": "observed_run",
+          "note": "The seller reports testing this platform on its own G350 configuration. No game is named in the test result. The owner’s custom Linux distribution is unidentified.",
+          "result": "ran",
+          "os": "dArkOS",
+          "emulator": "PicoDrive"
+        }
+      ],
+      "summary": "Hands-on evidence on BATLEXP G350. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sega.saturn",
+      "queries": [
+        "Sega Saturn \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Sega Saturn\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under saturn. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/yabasanshiro (Some sports games are good with yabasanshiro: college slam & slam n jam 96. These game on yabause present a lot of graphical issues.\n)"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-sat",
+          "level": "observed_run",
+          "note": "The six-button reviewer reports full speed in both named games with frame skip disabled. The precise emulator version is unspecified.",
+          "result": "ran",
+          "os": "Android",
+          "game": "Sega Rally Championship; Panzer Dragoon Saga",
+          "emulator": "Robert Broglia’s Saturn emulator"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-aa",
+          "level": "observed_run",
+          "note": "These Saturn games ran, but the reviewer encountered graphics issues and occasional crashes. The core and build are unspecified.",
+          "result": "limited",
+          "os": "Android",
+          "game": "Batsugun; Sakura Wars"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer identifies the Saturn edition. Emulator build and frame rate are unspecified.",
+          "result": "ran",
+          "os": "Android 14",
+          "game": "Sega Rally Championship"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket Classic (six-button), Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sega.dreamcast",
+      "queries": [
+        "Dreamcast \"Pocket Nova\" emulation gameplay",
+        "\"Dreamcast\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under dreamcast. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "flycast/flycast, libretro/flycast, redream/redream"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "cube-joey",
+          "level": "observed_run",
+          "note": "The reviewer reports needing frameskip for some games. Test firmware and game list are unspecified.",
+          "result": "limited",
+          "os": "Linux"
+        },
+        {
+          "device": "g350",
+          "source": "g350-joy",
+          "level": "observed_run",
+          "note": "The reviewer played Sonic Adventure and Virtua Fighter 3. Some other games showed lag. The installed firmware and build are unspecified.",
+          "result": "limited",
+          "game": "Sonic Adventure; Virtua Fighter 3"
+        },
+        {
+          "device": "g350",
+          "source": "g350-setup",
+          "level": "documented_support",
+          "note": "K-TEC documents its configuration on a G350 running dArkOS. The owner’s custom Linux distribution is unidentified.",
+          "os": "dArkOS",
+          "emulator": "retrorun32 / Flycast32"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-te",
+          "level": "documented_support",
+          "note": "The reviewer reports comfortable upscaled play on the Nova. They do not name a title for this platform in the performance comparison.",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-dodo",
+          "level": "observed_run",
+          "note": "The reviewer played this platform on the Pocket Nova. The article provides a hardware play report without an emulator build or per-game benchmark.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer shows the Dreamcast title. Emulator build and frame rate are unspecified.",
+          "result": "ran",
+          "os": "Android 14",
+          "game": "Dead or Alive 2"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG CubeXX, BATLEXP G350, Retroid Pocket Nova, Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sega.game-gear",
+      "queries": [
+        "Game Gear (\"Retroid Pocket Classic\" OR \"RG SP\") emulation gameplay",
+        "\"Game Gear\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under gamegear. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/gearsystem, libretro/genesisplusgx, libretro/picodrive"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-review",
+          "level": "observed_run",
+          "note": "The reviewer describes playing this platform on the new RG SP. Individual games and the selected RetroArch core are unspecified.",
+          "result": "ran",
+          "os": "stock Linux",
+          "emulator": "RetroArch"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-12",
+          "level": "observed_run",
+          "note": "The seller reports testing this platform on its own G350 configuration. No game is named in the test result. The owner’s custom Linux distribution is unidentified.",
+          "result": "ran",
+          "os": "dArkOS"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-review",
+          "level": "observed_run",
+          "note": "The reviewer describes playing this platform on the newer RG SP and considers its controls and performance a good match. Individual titles and frame rates are unspecified.",
+          "result": "ran",
+          "os": "stock Linux",
+          "emulator": "RetroArch"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG SP, BATLEXP G350. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nec.pc-engine",
+      "queries": [
+        "PC Engine / TurboGrafx-16 (\"RG477V\" OR \"Pocket Nova\" OR \"RG SP\" OR \"G350\") emulation gameplay",
+        "\"PC Engine / TurboGrafx-16\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under pcengine. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/pce_fast"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-13",
+          "level": "documented_support",
+          "note": "K-TEC describes this system on its dArkOS-configured G350. Per-title results and the owner’s firmware are unspecified.",
+          "os": "dArkOS"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-6-tests",
+          "level": "observed_run",
+          "note": "The six-button reviewer includes these gameplay chapters at 49:44 and 52:57. No average frame rate is cited; games that require analog inputs need separate control checks.",
+          "result": "ran",
+          "game": "Raiden; Parasol Stars",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "nec.supergrafx",
+      "queries": [
+        "PC Engine SuperGrafx (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"PC Engine SuperGrafx\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under supergrafx. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mednafen_supergrafx"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "snk.pocket-color",
+      "queries": [
+        "Neo Geo Pocket Color (\"Retroid Pocket Classic\" OR \"CubeXX\" OR \"RG SP\") emulation gameplay",
+        "\"Neo Geo Pocket Color\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under ngpc. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mednafen_ngp"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sony.playstation",
+      "queries": [
+        "PlayStation \"Pocket Nova\" emulation gameplay",
+        "\"PlayStation\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under psx. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "duckstation/duckstation, libretro/mednafen_psx, libretro/pcsx_rearmed"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "g350-setup",
+          "level": "documented_support",
+          "note": "K-TEC documents its configuration on a G350 running dArkOS. The owner’s custom Linux distribution is unidentified.",
+          "os": "dArkOS",
+          "emulator": "PCSX-ReARMed"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-23",
+          "level": "documented_support",
+          "note": "K-TEC describes this system on its dArkOS-configured G350. Per-title results and the owner’s firmware are unspecified.",
+          "os": "dArkOS"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-te",
+          "level": "documented_support",
+          "note": "The reviewer reports comfortable upscaled play on the Nova. They do not name a title for this platform in the performance comparison.",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-dodo",
+          "level": "observed_run",
+          "note": "The reviewer played this platform on the Pocket Nova. The article provides a hardware play report without an emulator build or per-game benchmark.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-6-tests",
+          "level": "observed_run",
+          "note": "The six-button reviewer includes these gameplay chapters at 41:59. No average frame rate is cited; games that require analog inputs need separate control checks.",
+          "result": "ran",
+          "game": "Colony Wars",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-retroshelf",
+          "level": "observed_run",
+          "note": "RetroShelf records multiple Nova users playing this PS1 title. The play logs identify the game and handheld; they do not provide settings or measurements.",
+          "result": "ran",
+          "game": "Parasite Eve"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sony.ps2",
+      "queries": [
+        "PlayStation 2 \"Pocket Nova\" emulation gameplay",
+        "\"PlayStation 2\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477-aa",
+          "level": "observed_run",
+          "note": "The reviewer played this platform in Auto performance mode without slowdown in the games they tried. Digital triggers can affect games needing analog travel.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-te",
+          "level": "observed_run",
+          "note": "The reviewer describes playing this platform during battery testing. No specific title or emulator build is given.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-ps2",
+          "level": "observed_run",
+          "note": "The creator tests a selection of 21 PS2 titles with ARMSX2. The video is a game sample.",
+          "result": "ran",
+          "os": "Android",
+          "emulator": "ARMSX2"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-joey",
+          "level": "observed_run",
+          "note": "The reviewer tested this platform on the Nova. The finding applies to that review sample.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-jp",
+          "level": "observed_run",
+          "note": "The reviewer shows the PS2 game. Emulator build and frame rate are unspecified.",
+          "result": "ran",
+          "os": "Android 14",
+          "game": "Dragon Quest VIII"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-6-tests",
+          "level": "observed_run",
+          "note": "The six-button reviewer includes these gameplay chapters at 25:28, 32:09 and 36:58. No average frame rate is cited; games that require analog inputs need separate control checks.",
+          "result": "ran",
+          "game": "Star Ocean 3; Grand Theft Auto III; Persona 3 FES",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG477V, Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sony.psp",
+      "queries": [
+        "PlayStation Portable \"Pocket Nova\" emulation gameplay",
+        "\"PlayStation Portable\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under psp. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/ppsspp, ppsspp/ppsspp"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "cube-joey",
+          "level": "observed_run",
+          "note": "The reviewer reports that only part of the PSP library is practical. Test firmware and game list are unspecified.",
+          "result": "limited",
+          "os": "Linux"
+        },
+        {
+          "device": "g350",
+          "source": "g350-joy",
+          "level": "observed_run",
+          "note": "The reviewer found stutter in Ridge Racer and could run a 2D Super Robot Wars game at 2×. Installed firmware unspecified.",
+          "result": "limited",
+          "game": "Ridge Racer; Super Robot Wars"
+        },
+        {
+          "device": "g350",
+          "source": "g350-setup",
+          "level": "documented_support",
+          "note": "K-TEC documents its configuration on a G350 running dArkOS. The owner’s custom Linux distribution is unidentified.",
+          "os": "dArkOS",
+          "emulator": "PPSSPP"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-eta",
+          "level": "observed_run",
+          "note": "ETA PRIME demonstrates Gran Turismo for PSP at 6:42. The video labels the output 1080p.",
+          "result": "ran",
+          "os": "Android",
+          "game": "Gran Turismo"
+        },
+        {
+          "device": "pocket-classic",
+          "source": "classic-6-tests",
+          "level": "observed_run",
+          "note": "The six-button test includes the PSP edition at 46:24. The Classic lacks an analog stick.",
+          "result": "ran",
+          "game": "Street Fighter Alpha 3 Max",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG CubeXX, BATLEXP G350, Retroid Pocket Nova, Retroid Pocket Classic (six-button). Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "bandai.wonderswan",
+      "queries": [
+        "WonderSwan \"Retroid Pocket Classic\" emulation gameplay",
+        "\"WonderSwan\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under wswan. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mednafen_wswan"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "miyoo-ws",
+          "level": "observed_run",
+          "note": "The creator tests both monochrome and color software on Onion 3.11.2.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on Miyoo Mini; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "watara.supervision",
+      "queries": [
+        "Supervision \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Supervision\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under supervision. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/potator"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-supervision",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "epoch.super-cassette-vision",
+      "queries": [
+        "Super Cassette Vision (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Super Cassette Vision\" Analogue Pocket PSP PS Vita handheld emulator gameplay EmuSCV"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under scv. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/emuscv"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "arduboy.arduboy",
+      "queries": [
+        "Arduboy \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Arduboy\" Miyoo Mini Ardens handheld gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under arduboy. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/arduous"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-arduboy",
+          "level": "documented_support",
+          "note": "The developer documents an FPGA implementation for the Analogue Pocket.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "commodore.cd32",
+      "queries": [
+        "Amiga CD32 \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Amiga CD32\" Miyoo Mini Amiga CD32 gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under amigacd32. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "amiberry/CD32, libretro/puae, libretro/uae4arm"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "capcom.cps1",
+      "queries": [
+        "CP System (\"Retroid Pocket Classic\" OR \"CubeXX\") emulation gameplay",
+        "\"CP System\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-arcade",
+          "level": "documented_support",
+          "note": "Onion documents this CPS generation in its handheld arcade setup. Core choice, ROM set and game controls still matter.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "capcom.cps2",
+      "queries": [
+        "CP System II (\"Retroid Pocket Classic\" OR \"CubeXX\") emulation gameplay",
+        "\"CP System II\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-arcade",
+          "level": "documented_support",
+          "note": "Onion documents this CPS generation in its handheld arcade setup. Core choice, ROM set and game controls still matter.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.naomi",
+      "queries": [
+        "NAOMI \"Pocket Nova\" emulation gameplay",
+        "\"NAOMI\" Retroid Pocket Flycast Virtua Tennis Naomi arcade"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under naomi. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "flycast/flycast, libretro/flycast"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Anbernic RG351P",
+          "source": "rg351p-naomi",
+          "level": "observed_run",
+          "note": "The tester rated Crazy Taxi highly on the original NAOMI arcade route. Results vary, with extra controls needed for some other games.",
+          "result": "ran",
+          "os": "ArkOS",
+          "emulator": "retrorun32 / Flycast rumble",
+          "build": "18 Mar 2021 configuration",
+          "game": "Crazy Taxi"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG351P; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "nokia.n-gage",
+      "queries": [
+        "Nokia N-Gage \"RG477V\" emulation gameplay",
+        "\"Nokia N-Gage\" Retroid Pocket EKA2L1 games tested",
+        "N-Gage Retroid Pocket EKA2L1 gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Retroid Pocket 2+",
+          "source": "rp2-ngage",
+          "level": "documented_support",
+          "note": "The creator documents an EKA2L1 setup on the Retroid Pocket 2+. No named per-game result is asserted here.",
+          "os": "Android",
+          "emulator": "EKA2L1"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "sony.pocketstation",
+      "queries": [
+        "PocketStation \"Steam Deck\" emulation gameplay",
+        "\"PocketStation\" Nintendo DS PSP portable emulator PK201 PocketStation play",
+        "PocketStation for PlayStation Vita Sony user guide"
+      ],
+      "findings": [
+        {
+          "device": "Sony PlayStation Vita",
+          "source": "psv-pocketstation",
+          "level": "documented_support",
+          "note": "Sony documents the PocketStation for PlayStation Vita app, compatible PS1 software and virtual memory-card selection. Current regional availability is unverified.",
+          "emulator": "PocketStation for PlayStation Vita"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "bbk.dictionary",
+      "queries": [
+        "BBK electronic dictionaries \"Steam Deck\" emulation gameplay",
+        "\"BBK electronic dictionaries\" BBKEmu Steam Deck Retroid handheld dictionary",
+        "BBKEmu and WQXEmu RG477V Retroid G350 RG CubeXX Miyoo handheld RetroArch dictionary"
+      ],
+      "findings": [],
+      "summary": "The Libretro BBKEmu core exists. No identified handheld run or tested dictionary keyboard configuration surfaced.",
+      "background_sources": [
+        "bbkemu-doc"
+      ]
+    },
+    {
+      "entity": "wqx.dictionary",
+      "queries": [
+        "Wenquxing electronic dictionaries \"Steam Deck\" emulation gameplay",
+        "\"Wenquxing electronic dictionaries\" WQXEmu Steam Deck Retroid handheld dictionary",
+        "BBKEmu and WQXEmu RG477V Retroid G350 RG CubeXX Miyoo handheld RetroArch dictionary"
+      ],
+      "findings": [],
+      "summary": "Libretro documents WQXEmu for Wenquxing. No attributable model-specific run or tested keyboard setup surfaced.",
+      "background_sources": [
+        "wqxemu-doc"
+      ]
+    },
+    {
+      "entity": "platform.3do",
+      "queries": [
+        "3DO Interactive Multiplayer (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"3DO Interactive Multiplayer\" Retroid Pocket Road Rash Opera gameplay"
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under 3do. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/opera (Only available on selected boards; requires a powerful one.\n)"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks the package experimental. Game-level compatibility and speed remain open.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Retroid Pocket 2+",
+          "source": "rp2-3do",
+          "level": "observed_run",
+          "note": "The creator demonstrates the 3DO edition on this model.",
+          "result": "ran",
+          "game": "Gex"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket 2+; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "emerson.arcadia-2001",
+      "queries": [
+        "Emerson Arcadia 2001 \"RG477V\" emulation gameplay",
+        "\"Emerson Arcadia 2001\" Analogue Pocket PSP Nintendo DS emulator gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under arcadia. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-arcadia",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "bally.astrocade",
+      "queries": [
+        "Bally Astrocade \"Pocket Nova\" emulation gameplay",
+        "\"Bally Astrocade\" Analogue Pocket openFPGA core games gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under astrocade. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-astrocade",
+          "level": "documented_support",
+          "note": "The developer documents an FPGA implementation for the Analogue Pocket.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "atari.2600",
+      "queries": [
+        "Atari 2600 (\"RG477V\" OR \"Pocket Nova\" OR \"G350\") emulation gameplay",
+        "\"Atari 2600\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under atari2600. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/stella"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-3",
+          "level": "observed_run",
+          "note": "The seller reports testing this platform on its own G350 configuration. No game is named in the test result. The owner’s custom Linux distribution is unidentified.",
+          "result": "ran",
+          "os": "dArkOS"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-atari",
+          "level": "observed_run",
+          "note": "The creator covers this platform in a multi-system Atari gameplay test. Jaguar cartridge and Jaguar CD are distinct.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on BATLEXP G350. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "atari.5200",
+      "queries": [
+        "Atari 5200 \"Pocket Nova\" emulation gameplay",
+        "\"Atari 5200\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under atari5200. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/atari800"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-atari",
+          "level": "observed_run",
+          "note": "The creator covers this platform in a multi-system Atari gameplay test. Jaguar cartridge and Jaguar CD are distinct.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "atari.7800",
+      "queries": [
+        "Atari 7800 ProSystem (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Atari 7800 ProSystem\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under atari7800. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/prosystem"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-3",
+          "level": "observed_run",
+          "note": "The seller reports testing this platform on its own G350 configuration. No game is named in the test result. The owner’s custom Linux distribution is unidentified.",
+          "result": "ran",
+          "os": "dArkOS"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-atari",
+          "level": "observed_run",
+          "note": "The creator covers this platform in a multi-system Atari gameplay test. Jaguar cartridge and Jaguar CD are distinct.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on BATLEXP G350. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "atari.jaguar",
+      "queries": [
+        "Atari Jaguar \"RG477V\" emulation gameplay",
+        "\"Atari Jaguar\" Retroid Pocket Atari Jaguar gameplay BigPEmu"
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under jaguar. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/virtualjaguar"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks the package experimental. Game-level compatibility and speed remain open.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-atari",
+          "level": "observed_run",
+          "note": "The creator covers this platform in a multi-system Atari gameplay test. Jaguar cartridge and Jaguar CD are distinct.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "philips.cd-i",
+      "queries": [
+        "Philips CD-i \"RG477V\" emulation gameplay",
+        "\"Philips CD-i\" Steam Deck same CDi games gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under cdi. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/same_cdi, mame/mame"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-cdi",
+          "level": "observed_run",
+          "note": "The creator demonstrates CD-i using ES-DE and RetroArch.",
+          "result": "ran",
+          "emulator": "RetroArch"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "commodore.cdtv",
+      "queries": [
+        "Commodore CDTV \"Steam Deck\" emulation gameplay",
+        "\"Commodore CDTV\" Steam Deck PUAE CDTV games emulation"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under amigacdtv. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "amiberry/CDTV, libretro/puae, libretro/uae4arm"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "fairchild.channel-f",
+      "queries": [
+        "Fairchild Channel F \"RG477V\" emulation gameplay",
+        "\"Fairchild Channel F\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under channelf. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/freechaf"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-channel-f",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "coleco.colecovision",
+      "queries": [
+        "Coleco ColecoVision \"RG477V\" emulation gameplay",
+        "\"Coleco ColecoVision\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under colecovision. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/bluemsx, libretro/gearcoleco"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Nintendo DSi",
+          "source": "colecods",
+          "level": "documented_support",
+          "note": "ColecoDS documents this system for Nintendo DS-family hardware. Per-system controls and speed may differ between DS and DSi.",
+          "emulator": "ColecoDS"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "vtech.creativision",
+      "queries": [
+        "VTech CreatiVision \"Steam Deck\" emulation gameplay",
+        "\"VTech CreatiVision\" Nintendo DS ColecoDS verified games"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under crvision. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-creativision",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        },
+        {
+          "device": "Nintendo DSi",
+          "source": "colecods",
+          "level": "documented_support",
+          "note": "ColecoDS documents this system for Nintendo DS-family hardware. Per-system controls and speed may differ between DS and DSi.",
+          "emulator": "ColecoDS"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "amstrad.gx4000",
+      "queries": [
+        "Amstrad GX4000 (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Amstrad GX4000\" Miyoo Mini Steam Deck handheld emulation"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under gx4000. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/cap32"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "mattel.intellivision",
+      "queries": [
+        "Mattel Electronics Intellivision \"RG477V\" emulation gameplay",
+        "\"Mattel Electronics Intellivision\" Nintellivision Nintendo DS gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under intellivision. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/freeintv"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-intellivision",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.master-system",
+      "queries": [
+        "Sega Master System (\"RG477V\" OR \"Pocket Nova\" OR \"RG SP\" OR \"G350\") emulation gameplay",
+        "\"Sega Master System\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under mastersystem. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/gearsystem, libretro/genesisplusgx (genesisplusgx is required for Sega SG1000 and picodrive is required for Sega 32x. Thus both are enabled. Historically, genesisplusgx is set by default except on weak boards where picodrive runs faster. genesisplus is alone to read CHD files.\n), libretro/picodrive (genesisplusgx is required for Sega SG1000 and picodrive is required for Sega 32x. Thus both are enabled. Historically, genesisplusgx is set by default except on weak boards where picodrive runs faster. genesisplus is alone to read CHD files.\n)"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-14",
+          "level": "documented_support",
+          "note": "K-TEC describes this system on its dArkOS-configured G350. Per-title results and the owner’s firmware are unspecified.",
+          "os": "dArkOS"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "tsukuda.multivision",
+      "queries": [
+        "Othello Multivision (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Othello Multivision\" Nintendo DS ColecoDS SG1000 Multivision"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under multivision. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/gearsystem"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "snk.neo-geo-cd",
+      "queries": [
+        "SNK Neo Geo CD \"Retroid Pocket Classic\" emulation gameplay",
+        "\"SNK Neo Geo CD\" Miyoo Mini Neo Geo CD handheld gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under neogeocd. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/neocd"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "magnavox.odyssey2",
+      "queries": [
+        "Magnavox Odyssey 2 \"Steam Deck\" emulation gameplay",
+        "\"Magnavox Odyssey 2\" Nintendo DS O2DS Odyssey2 gameplay emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under odyssey2. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/o2em"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-g7400",
+          "level": "documented_support",
+          "note": "The developer documents selectable Odyssey² and enhanced G7400 modes for the Pocket.",
+          "emulator": "openFPGA Odyssey² / G7400"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nec.pc-fx",
+      "queries": [
+        "NEC PC-FX \"Retroid Pocket Classic\" emulation gameplay",
+        "\"NEC PC-FX\" Steam Deck PC-FX emulation gameplay"
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under pcfx. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/pcfx"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks the package experimental. Game-level compatibility and speed remain open.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "sony.ps3",
+      "queries": [
+        "Sony PlayStation 3 \"Steam Deck\" emulation gameplay",
+        "\"Sony PlayStation 3\" RG477V Pocket Nova RPCS3 aPS3e gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-ps3",
+          "level": "observed_run",
+          "note": "The creator tests a selection of 40 titles with differing results.",
+          "result": "limited",
+          "emulator": "RPCS3 0.0.39"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477-snes",
+          "level": "observed_run",
+          "note": "At 8:35 the reviewer identifies PS3 gameplay of 1942. This isolated game does not establish broader PS3 performance.",
+          "result": "ran",
+          "game": "1942 (reviewer’s label)",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "sony.ps4",
+      "queries": [
+        "Sony PlayStation 4 \"Steam Deck\" emulation gameplay",
+        "\"Sony PlayStation 4\" Pocket Nova PS4 emulator handheld shadPS4"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-ps4",
+          "level": "observed_run",
+          "note": "The creator demonstrates a ten-game sample. Compatibility varies by game.",
+          "result": "limited",
+          "emulator": "shadPS4 0.14.1"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "casio.pv1000",
+      "queries": [
+        "Casio PV-1000 (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Casio PV-1000\" Analogue Pocket Casio core"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under pv1000. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        },
+        {
+          "device": "Nintendo DSi",
+          "source": "colecods",
+          "level": "documented_support",
+          "note": "ColecoDS documents this system for Nintendo DS-family hardware. Per-system controls and speed may differ between DS and DSi.",
+          "emulator": "ColecoDS"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.sg-1000",
+      "queries": [
+        "Sega SG-1000 (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Sega SG-1000\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under sg1000. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/gearsystem, libretro/genesisplusgx"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Nintendo DSi",
+          "source": "colecods",
+          "level": "documented_support",
+          "note": "ColecoDS documents this system for Nintendo DS-family hardware. Per-system controls and speed may differ between DS and DSi.",
+          "emulator": "ColecoDS"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "funtech.super-acan",
+      "queries": [
+        "Funtech Super A'Can (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Funtech Super A'Can\" Steam Deck handheld MAME"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under supracan. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "nintendo.switch",
+      "queries": [
+        "Nintendo Switch \"Pocket Nova\" emulation gameplay",
+        "\"Nintendo Switch\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477-aa",
+          "level": "observed_run",
+          "note": "The reviewer reports graphical glitches in some Switch games. Titles, build and settings are unspecified.",
+          "result": "limited",
+          "os": "Android"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG477V. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "uzebox.uzebox",
+      "queries": [
+        "Uzebox Open Source Console (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Uzebox Open Source Console\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under uzebox. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, libretro/uzem, mame/mame"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks the package experimental. Game-level compatibility and speed remain open.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "gce.vectrex",
+      "queries": [
+        "GCE Vectrex \"CubeXX\" emulation gameplay",
+        "\"GCE Vectrex\" RG CubeXX Vectrex gameplay Mine Storm"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under vectrex. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/vecx, mame/mame"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-1",
+          "level": "observed_run",
+          "note": "The seller reports testing this platform on its own G350 configuration. No game is named in the test result. The owner’s custom Linux distribution is unidentified.",
+          "result": "ran",
+          "os": "dArkOS",
+          "emulator": "VecX"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "cube-xx",
+          "source": "vectrex-overlays",
+          "level": "documented_support",
+          "note": "The overlay author relays RG CubeXX testers’ reports for KNULLI and muOS. The owner runs stock Linux. No title-level result was reported.",
+          "os": "KNULLI; muOS"
+        },
+        {
+          "device": "Powkiddy RGB30",
+          "source": "vectrex-overlays",
+          "level": "observed_run",
+          "note": "The author personally tested their Vectrex overlays on RGB30. The exact game, controls and emulator are unspecified.",
+          "result": "ran",
+          "os": "ArkOS; JELOS; ROCKNIX"
+        }
+      ],
+      "summary": "Hands-on evidence on BATLEXP G350. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "vtech.vsmile",
+      "queries": [
+        "VTech V.Smile \"RG477V\" emulation gameplay",
+        "\"VTech V.Smile\" Steam Deck V.Smile MAME gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under vsmile. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "microsoft.xbox",
+      "queries": [
+        "Microsoft Xbox \"Steam Deck\" emulation gameplay",
+        "\"Microsoft Xbox\" Steam Deck xemu Halo original Xbox gameplay",
+        "Steam Deck Jet Set Radio Future xemu gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-xbox",
+          "level": "observed_run",
+          "note": "One of ten original Xbox games in the creator’s SteamOS test. Its chapter begins at 2:45.",
+          "result": "ran",
+          "game": "Jet Set Radio Future",
+          "os": "SteamOS",
+          "emulator": "xemu"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "microsoft.xbox-360",
+      "queries": [
+        "Microsoft Xbox 360 \"Steam Deck\" emulation gameplay",
+        "\"Microsoft Xbox 360\" Steam Deck Xenia Xbox 360 tested games",
+        "Steam Deck Xenia Xbox 360 Fable II gameplay SteamOS"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-360",
+          "level": "observed_run",
+          "note": "The creator tests more than thirty games on SteamOS. Fable II appears at 5:03. Per-game compatibility varies.",
+          "result": "limited",
+          "game": "Fable II",
+          "os": "SteamOS",
+          "emulator": "Xenia Canary"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "atari.lynx",
+      "queries": [
+        "Atari Lynx \"Pocket Nova\" emulation gameplay",
+        "\"Atari Lynx\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under lynx. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/handy, libretro/holani, libretro/mednafen_lynx"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-2",
+          "level": "observed_run",
+          "note": "The seller reports testing this platform on its own G350 configuration. No game is named in the test result. The owner’s custom Linux distribution is unidentified.",
+          "result": "ran",
+          "os": "dArkOS",
+          "emulator": "Handy"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-atari",
+          "level": "observed_run",
+          "note": "The creator covers this platform in a multi-system Atari gameplay test. Jaguar cartridge and Jaguar CD are distinct.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on BATLEXP G350. Consult the individual tests for firmware, controls and title limits."
+    },
+    {
+      "entity": "bitcorp.gamate",
+      "queries": [
+        "Bit Corporation Gamate \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Bit Corporation Gamate\" Analogue Pocket Nintendo DS emulator handheld"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under gamate. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-gamate",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "tiger.game-com",
+      "queries": [
+        "Tiger Electronics Game.com \"RG477V\" emulation gameplay",
+        "\"Tiger Electronics Game.com\" MAME Steam Deck handheld Tiger game.com gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under gamecom. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        },
+        {
+          "device": "Powkiddy RGB10X",
+          "source": "rgb10x-gamecom",
+          "level": "observed_run",
+          "note": "The owner reports the MAME core crashed on each load in their ArkOS setup. The exact BIOS revision and emulator build are unknown.",
+          "result": "failed",
+          "emulator": "MAME core",
+          "os": "ArkOS"
+        }
+      ],
+      "summary": "The RG CubeXX has a Batocera build listing. A Powkiddy RGB10X owner reports failed launches on ArkOS. No successful run on an owned model was verified."
+    },
+    {
+      "entity": "hartung.game-master",
+      "queries": [
+        "Hartung Game Master \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Hartung Game Master\" Analogue Pocket Steam Deck emulator MAME gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under gmaster. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, mame/mame"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "creatronic.mega-duck",
+      "queries": [
+        "Creatronic Mega Duck \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Creatronic Mega Duck\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under megaduck. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mame, libretro/sameduck, mame/mame"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-megaduck",
+          "level": "documented_support",
+          "note": "The developer publishes this hardware implementation for the Analogue Pocket. No game-specific performance result is claimed here.",
+          "emulator": "openFPGA"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "snk.pocket",
+      "queries": [
+        "SNK Neo Geo Pocket \"Retroid Pocket Classic\" emulation gameplay",
+        "\"SNK Neo Geo Pocket\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under ngp. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mednafen_ngp"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sony.vita",
+      "queries": [
+        "Sony PlayStation Vita \"Pocket Nova\" emulation gameplay",
+        "\"Sony PlayStation Vita\" Pocket Nova Vita3K gameplay PS Vita",
+        "Retroid Pocket Vita3K Gravity Rush Retroid Pocket Nova"
+      ],
+      "findings": [
+        {
+          "device": "Retroid Pocket 4 Pro",
+          "source": "rp4-vita",
+          "level": "observed_run",
+          "note": "The creator tests Gravity Rush and other Vita titles live. This evidence applies to the named model, individual games and Android build.",
+          "result": "ran",
+          "emulator": "Vita3K Android release 10",
+          "os": "Android",
+          "game": "Gravity Rush"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket 4 Pro; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "bandai.wonderswan-color",
+      "queries": [
+        "Bandai WonderSwan Color (\"Retroid Pocket Classic\" OR \"CubeXX\") emulation gameplay",
+        "\"Bandai WonderSwan Color\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under wswanc. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/mednafen_wswan"
+        },
+        {
+          "device": "rg-sp",
+          "source": "anbernic-sp",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "cube-xx",
+          "source": "anbernic-cube",
+          "level": "documented_support",
+          "note": "Anbernic includes this format in the model’s supported games list. Titles, settings and software versions are unspecified.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-handhelds",
+          "level": "documented_support",
+          "note": "The Onion project marks this handheld-system package verified. No game-specific benchmark is supplied.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "miyoo-ws",
+          "level": "observed_run",
+          "note": "The creator tests both monochrome and color software on Onion 3.11.2.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Hands-on evidence on Miyoo Mini; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "sammy.atomiswave",
+      "queries": [
+        "Sammy Corporation Atomiswave \"Pocket Nova\" emulation gameplay",
+        "\"Sammy Corporation Atomiswave\" Retroid Pocket Dolphin Blue Flycast gameplay arcade"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under atomiswave. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "flycast/flycast, libretro/flycast"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Anbernic RG351P",
+          "source": "rg351p-aw",
+          "level": "observed_run",
+          "note": "The tester rated Demolish Fist highly and reported occasional slowdown in Dolphin Blue. Extreme Hunting needed extra hardware.",
+          "result": "limited",
+          "os": "ArkOS",
+          "emulator": "retrorun32 / Flycast rumble",
+          "game": "Demolish Fist; Dolphin Blue"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG351P; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "capcom.cps3",
+      "queries": [
+        "Capcom Play System III \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Capcom Play System III\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-arcade",
+          "level": "documented_support",
+          "note": "Onion documents this CPS generation in its handheld arcade setup. Core choice, ROM set and game controls still matter.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.model2",
+      "queries": [
+        "Sega Model 2 \"Steam Deck\" emulation gameplay",
+        "\"Sega Model 2\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-model2",
+          "level": "observed_run",
+          "note": "The creator drove to Lakeside on the original arcade version.",
+          "result": "ran",
+          "emulator": "Model 2 Emulator",
+          "game": "Sega Rally Championship"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "sega.model3",
+      "queries": [
+        "Sega Model 3 \"Steam Deck\" emulation gameplay",
+        "\"Sega Model 3\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under model3. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "supermodel/supermodel-legacy"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-model3",
+          "level": "observed_run",
+          "note": "The creator reports slowdown with the demonstrated configuration.",
+          "result": "limited",
+          "emulator": "Supermodel",
+          "game": "Daytona USA 2"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "sega.naomi2",
+      "queries": [
+        "Sega NAOMI 2 \"Pocket Nova\" emulation gameplay",
+        "\"Sega NAOMI 2\" Retroid Pocket Virtua Fighter 4 flycast Naomi2 gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under naomi2. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "flycast/flycast, libretro/flycast"
+        },
+        {
+          "device": "Retroid Pocket 5",
+          "source": "rp5-naomi2",
+          "level": "observed_run",
+          "note": "The creator demonstrates the arcade NAOMI 2 edition on the Pocket 5 using Flycast.",
+          "result": "ran",
+          "emulator": "Flycast",
+          "game": "Virtua Fighter 4 Final Tuned"
+        }
+      ],
+      "summary": "Hands-on evidence on Retroid Pocket 5; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "sega.st-v",
+      "queries": [
+        "Sega Titan Video Game System \"Retroid Pocket Classic\" emulation gameplay",
+        "\"Sega Titan Video Game System\" Steam Deck arcade Radiant Silvergun ST-V",
+        "Sega ST-V handheld gameplay Steam Deck PS Vita ReST-V"
+      ],
+      "findings": [
+        {
+          "device": "Sony PlayStation Vita",
+          "source": "vita-stv",
+          "level": "observed_run",
+          "note": "The developer reports on-hardware testing of the ST-V arcade games. Batman Forever sustained full speed in 220 of 221 one-second samples.",
+          "result": "ran",
+          "emulator": "ReST-V",
+          "build": "0.1.457",
+          "game": "Batman Forever; Tecmo World Cup ’98"
+        }
+      ],
+      "summary": "Hands-on evidence on Sony PlayStation Vita; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "arcade.triforce",
+      "queries": [
+        "Namco-Sega-Nintendo Triforce \"Steam Deck\" emulation gameplay",
+        "\"Mario Kart Arcade GP 2\" \"Steam Deck\" Dolphin Triforce gameplay"
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under triforce. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "dolphin/dolphin"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-triforce",
+          "level": "documented_support",
+          "note": "The creator documents the Dolphin Triforce setup and game-specific settings for the Steam Deck. The video’s indexed description does not give measured gameplay results.",
+          "game": "Mario Kart Arcade GP 2",
+          "emulator": "Dolphin Triforce"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "taito.type-x",
+      "queries": [
+        "Taito Type X \"Steam Deck\" emulation gameplay",
+        "\"Taito Type X\" Steam Deck TeknoParrot gameplay Taito Type X",
+        "Taito Type X Steam Deck running Raiden III Shikigami no Shiro III Tetris Grand Master 3"
+      ],
+      "findings": [],
+      "summary": "MAME identifies the hardware family. Results for PC or console rereleases of individual games could not confirm the arcade release on a named handheld.",
+      "background_sources": [
+        "taitotx-machine"
+      ]
+    },
+    {
+      "entity": "atari.jaguar-cd",
+      "queries": [
+        "Atari Jaguar CD \"RG477V\" emulation gameplay",
+        "\"Atari Jaguar CD\" BigPEmu Steam Deck Jaguar CD game"
+      ],
+      "findings": [
+        {
+          "device": "GameForce ACE",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for gameforce-ace under jaguarcd. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/virtualjaguar"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-bigpemu",
+          "level": "documented_support",
+          "note": "EmuDeck documents the Jaguar CD launch route and CD-specific folder with BigPEmu on SteamOS. A title-level result was not established.",
+          "os": "SteamOS",
+          "emulator": "BigPEmu / Proton"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "nec.pc-engine-cd",
+      "queries": [
+        "NEC PC Engine CD (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"NEC PC Engine CD\" handheld emulation test \"Miyoo Mini\" OR \"Steam Deck\" OR \"Retroid Pocket Classic\" OR \"G350\""
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under pcenginecd. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/pce_fast"
+        },
+        {
+          "device": "rg-sp",
+          "source": "sp-categories",
+          "level": "port_or_listing",
+          "note": "The reviewer found a category for this platform in the supplied Linux frontend. No title-level test is identified for this entry.",
+          "os": "stock Linux"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-13",
+          "level": "documented_support",
+          "note": "K-TEC describes this system on its dArkOS-configured G350. Per-title results and the owner’s firmware are unspecified.",
+          "os": "dArkOS"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-pcecd",
+          "level": "observed_run",
+          "note": "The developer identifies Rondo of Blood as a tested CD game on the Pocket. FPGA implementation.",
+          "result": "ran",
+          "game": "Castlevania: Rondo of Blood",
+          "emulator": "openFPGA PC Engine CD"
+        }
+      ],
+      "summary": "Hands-on evidence on Analogue Pocket; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "bandai.sufami-turbo",
+      "queries": [
+        "Bandai SuFami Turbo (\"RG477V\" OR \"Pocket Nova\") emulation gameplay",
+        "\"Bandai SuFami Turbo\" Steam Deck MiSTer Analogue Pocket Sufami Turbo gameplay handheld"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under sufami. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/snes9x"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-sufami",
+          "level": "documented_support",
+          "note": "Onion marks its SuFami Turbo package verified. No particular paired cartridge setup is tested in this finding.",
+          "os": "Onion 4.3"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.naomi-gd",
+      "queries": [
+        "Sega NAOMI GD-ROM \"Pocket Nova\" emulation gameplay",
+        "\"Sega NAOMI GD-ROM\" Steam Deck Flycast Ikaruga arcade Naomi GD-ROM",
+        "ArkOS Naomi GD-ROM RG351 Flycast arcade Ikaruga Border Down CHD"
+      ],
+      "findings": [
+        {
+          "device": "Anbernic RG351P",
+          "source": "rg351p-naomi",
+          "level": "observed_run",
+          "note": "The tester reports the arcade Guilty Gear XX Accent Core played well. Border Down ran slowly with audio stutter. These titles originated on NAOMI GD-ROM; the sheet does not say whether the tested images retained disc format.",
+          "result": "limited",
+          "os": "ArkOS",
+          "emulator": "retrorun32 / Flycast rumble",
+          "build": "18 Mar 2021 configuration",
+          "game": "Guilty Gear XX Accent Core; Border Down"
+        }
+      ],
+      "summary": "Hands-on evidence on Anbernic RG351P; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "philips.videopac-plus",
+      "queries": [
+        "Videopac+ G7400 \"Steam Deck\" emulation gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-matrix",
+          "level": "port_or_listing",
+          "note": "Batocera lists enabled builds for anbernic-rgcubexx under videopacplus. The owner uses stock Linux on this model. The build report does not measure gameplay.",
+          "os": "Batocera Linux",
+          "emulator": "libretro/o2em"
+        },
+        {
+          "device": "Miyoo Mini",
+          "source": "onion-consoles",
+          "level": "documented_support",
+          "note": "The Onion project marks this console package as verified on the Miyoo Mini platform. The table does not give a per-game test.",
+          "os": "Onion 4.3"
+        },
+        {
+          "device": "Analogue Pocket",
+          "source": "pocket-g7400",
+          "level": "documented_support",
+          "note": "The developer documents selectable Odyssey² and enhanced G7400 modes for the Pocket.",
+          "emulator": "openFPGA Odyssey² / G7400"
+        }
+      ],
+      "summary": "A build, configuration or support listing identifies an owned model. A title-level test on the owner’s firmware remains open."
+    },
+    {
+      "entity": "sega.model1",
+      "queries": [
+        "Model 1 \"Steam Deck\" emulation gameplay",
+        "\"Virtua Racing\" \"Steam Deck\" \"MAME\" arcade Model 1 gameplay",
+        "Steam Deck Virtua Racing MAME arcade Model 1 Virtua Fighter"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-model1",
+          "level": "documented_support",
+          "note": "The owner identifies the arcade Virtua Fighter 1 route through MAME. Other editions in the comparison use different hardware. No isolated arcade benchmark is supplied.",
+          "game": "Virtua Fighter",
+          "emulator": "RetroArch / MAME"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "cave.cv1000",
+      "queries": [
+        "Cave CV1000 \"Steam Deck\" emulation gameplay",
+        "\"CV1000\" handheld Deathsmiles \"RG\" arcade MAME Retroid",
+        "CAVE CV1000 Mushihimesama handheld FBNeo Steam Deck Spelunkomp"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-spelunk",
+          "level": "port_or_listing",
+          "note": "The developer targets Steam Deck Linux with native recompilations of specific CV1000 games including Ibara and Deathsmiles. This is a title-specific port route; conventional board emulation is unverified here.",
+          "os": "Linux",
+          "emulator": "Spelunkomp (native recompilation)",
+          "game": "Ibara; Deathsmiles"
+        }
+      ],
+      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+    },
+    {
+      "entity": "sega.chihiro",
+      "queries": [
+        "Sega Chihiro \"Steam Deck\" emulation gameplay",
+        "\"Chihiro\" \"Steam deck\" Virtua Cop 3 CXBX arcade gameplay",
+        "Virtua Cop 3 ROG Ally or Steam Deck Chihiro"
+      ],
+      "findings": [
+        {
+          "device": "ASUS ROG Ally",
+          "source": "ally-chihiro",
+          "level": "observed_run",
+          "note": "The creator demonstrates the original Chihiro arcade game in Simple and Normal on the ROG Ally. An equivalent aiming setup on the owner’s handhelds is unverified.",
+          "result": "ran",
+          "game": "Virtua Cop 3",
+          "emulator": "TeknoParrot / CXBX Chihiro"
+        }
+      ],
+      "summary": "Hands-on evidence on ASUS ROG Ally; no directly observed run on an owned model was located."
+    },
+    {
+      "entity": "sega.hikaru",
+      "queries": [
+        "Hikaru \"Steam Deck\" emulation gameplay",
+        "\"Hikaru\" \"Steam Deck\" Star Wars Racer Arcade Demul",
+        "Steam Deck Planet Harriers arcade Hikaru Xbudz"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "deck-hikaru",
+          "level": "observed_run",
+          "note": "The creator demonstrates the Hikaru arcade game on a Steam Deck. OS, emulator build and measured performance are unspecified.",
+          "result": "ran",
+          "game": "Planet Harriers"
+        }
+      ],
+      "summary": "Hands-on evidence on Valve Steam Deck; no directly observed run on an owned model was located."
+    }
+  ]
+}

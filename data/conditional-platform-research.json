@@ -1,0 +1,1852 @@
+{
+  "sources": {
+    "rg477v-scummvm": {
+      "title": "Top 40 Point & Click Adventure Games on ScummVM (Classic & Modern) | Android Handheld RG477V",
+      "url": "https://www.youtube.com/watch?v=4wQttcqxbic",
+      "accessed": "2026-11-25",
+      "creator": "eightiesjapan",
+      "published": "2026-03-03"
+    },
+    "primordia-developer": {
+      "title": "Wormwood Studios on the Primordia engine update",
+      "url": "https://www.wormwoodstudios.com/blog/index.php/2019/12/",
+      "accessed": "2026-11-25"
+    },
+    "rg477v-computers": {
+      "title": "I Turned This Handheld Into My 90s Childhood – Part 1 (Amiga, MS-DOS & Win98) 💾🖱️ RG477V Setup Guide",
+      "url": "https://www.youtube.com/watch?v=2AUlKefFXVk",
+      "accessed": "2026-11-25",
+      "creator": "eightiesjapan",
+      "published": "2026-01-21"
+    },
+    "rg477v-winlator": {
+      "title": "I Turned This Handheld Into My Early 2000s PC – Part 2 (Windows Games, Ports & Winlator) 💿🖥️ RG477V",
+      "url": "https://www.youtube.com/watch?v=HFOadV5-k1E",
+      "accessed": "2026-11-25",
+      "creator": "eightiesjapan",
+      "published": "2026-02-08"
+    },
+    "rg477v-pc-test": {
+      "title": "RG477V – The most powerful vertical handheld",
+      "url": "https://www.youtube.com/watch?v=UzTGbMiJ6O8",
+      "accessed": "2026-11-25",
+      "creator": "blackheart909",
+      "published": "2026-03-10"
+    },
+    "ktec-g350-c64": {
+      "title": "K-TEC technician’s commodore 64 test and setup on G350",
+      "url": "https://k-tec.uk/2026/10/22/best-retro-handheld-for-commodore-64-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-g350-spectrum": {
+      "title": "K-TEC technician’s zx spectrum test and setup on G350",
+      "url": "https://k-tec.uk/2026/09/23/best-retro-handheld-for-zx-spectrum-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-g350-cpc": {
+      "title": "K-TEC technician’s amstrad cpc test and setup on G350",
+      "url": "https://k-tec.uk/2026/10/27/best-retro-handheld-for-amstrad-cpc-uk/",
+      "accessed": "2026-11-25"
+    },
+    "ktec-g350-amiga": {
+      "title": "K-TEC technician’s amiga test and setup on G350",
+      "url": "https://k-tec.uk/2026/10/01/best-retro-handheld-for-amiga-uk/",
+      "accessed": "2026-11-25"
+    },
+    "abyssme-checks": {
+      "title": "AbyssME maintainer’s dated device checks and release status",
+      "url": "https://github.com/EriArk/JavaEmulator/blob/b67638250f34c712511ecc3d330714b40569c8b5/docs/PROJECT_STATUS.md",
+      "accessed": "2026-11-25",
+      "revision": "b67638250f34c712511ecc3d330714b40569c8b5"
+    },
+    "video-FgDh8XfWoY4": {
+      "title": "Boulder Dash  | Steam Deck Gameplay, Cave A | C64 Emulator, Emudeck with RetroArch | Retro Gaming",
+      "url": "https://www.youtube.com/watch?v=FgDh8XfWoY4",
+      "accessed": "2026-11-25",
+      "creator": "EmuReplay",
+      "published": "2023-03-19"
+    },
+    "video-EkrHBoNXZls": {
+      "title": "Shovel Adventure - (Valve Steam Deck) - Fuse ZX Spectrum Emulator",
+      "url": "https://www.youtube.com/watch?v=EkrHBoNXZls",
+      "accessed": "2026-11-25",
+      "creator": "Pixelacos Gameplays",
+      "published": "2022-05-14"
+    },
+    "video-1qMqGDPJm7s": {
+      "title": "Quick Guide: RPG Maker Games on RG351 Devices",
+      "url": "https://www.youtube.com/watch?v=1qMqGDPJm7s",
+      "accessed": "2026-11-25",
+      "creator": "Retro Game Corps",
+      "published": "2021-02-18"
+    },
+    "video-HAHPIrt8b6E": {
+      "title": "Steam Deck: Apple 2 Emulation With EmuDeck (Apple ][ez!)",
+      "url": "https://www.youtube.com/watch?v=HAHPIrt8b6E",
+      "accessed": "2026-11-25",
+      "creator": "MonroeWorld",
+      "published": "2025-04-02"
+    },
+    "video-VpF0NGB1Ak8": {
+      "title": "🕹 ATARI 800 - Attack of the Mutant Camels - Gameplay with Anbernic RG353M 🕹",
+      "url": "https://www.youtube.com/watch?v=VpF0NGB1Ak8",
+      "accessed": "2026-11-25",
+      "creator": "Watt The Tech",
+      "published": "2023-04-09"
+    },
+    "video-MjkxLE_Sats": {
+      "title": "Castaway 006 Atari ST Emulator for Sony PSP",
+      "url": "https://www.youtube.com/watch?v=MjkxLE_Sats",
+      "accessed": "2026-11-25",
+      "creator": "PSPscene",
+      "published": "2010-03-21"
+    },
+    "video-L6ia3Tkgp5U": {
+      "title": "FM TOWNS / Marty Emulator \"Tsugaru\" on Steam Deck (SteamOS)",
+      "url": "https://www.youtube.com/watch?v=L6ia3Tkgp5U",
+      "accessed": "2026-11-25",
+      "creator": "BCC",
+      "published": "2022-12-22"
+    },
+    "video-mBThfM-CI40": {
+      "title": "Trying PC-98 Touhou 4/5 on Anbernic RG351P",
+      "url": "https://www.youtube.com/watch?v=mBThfM-CI40",
+      "accessed": "2026-11-25",
+      "creator": "Leonier's page",
+      "published": "2020-11-15"
+    },
+    "video-RKvq8X4rnCk": {
+      "title": "PC-98 on RG35XX Plus",
+      "url": "https://www.youtube.com/watch?v=RKvq8X4rnCk",
+      "accessed": "2026-11-25",
+      "creator": "MrJackSpade",
+      "published": "2024-01-02"
+    },
+    "video-L4xlLYt0gXw": {
+      "title": "Steam Deck Commodore Vic 20 Gridrunner",
+      "url": "https://www.youtube.com/watch?v=L4xlLYt0gXw",
+      "accessed": "2026-11-25",
+      "creator": "Nick Beardshall",
+      "published": "2023-03-27"
+    },
+    "video-7xNH41vms2g": {
+      "title": "Sharp X68000 on Steam Deck! X68000 Emulation Setup Guide and Tutorial! The Legendary Japanese PC",
+      "url": "https://www.youtube.com/watch?v=7xNH41vms2g",
+      "accessed": "2026-11-25",
+      "creator": "Video Game Esoterica",
+      "published": "2023-11-04"
+    },
+    "video-p7kmyTYzG0w": {
+      "title": "Adventure Game Studio PSP port",
+      "url": "https://www.youtube.com/watch?v=p7kmyTYzG0w",
+      "accessed": "2026-11-25",
+      "creator": "pointerofinterest",
+      "published": "2011-07-25"
+    },
+    "video-5WwScqOSVhI": {
+      "title": "MUGEN running on the Steam Deck",
+      "url": "https://www.youtube.com/watch?v=5WwScqOSVhI",
+      "accessed": "2026-11-25",
+      "creator": "DFG Network",
+      "published": "2023-02-09"
+    },
+    "video-0Ny12Y8byOk": {
+      "title": "OpenBor on the SteamDeck testing Double Dragon reloaded",
+      "url": "https://www.youtube.com/watch?v=0Ny12Y8byOk",
+      "accessed": "2026-11-25",
+      "creator": "nodiscnobuy",
+      "published": "2026-02-18"
+    },
+    "video-A2-2BaYIbZ0": {
+      "title": "How to Emulate Pinball Tables on the Steam Deck (Visual Pinball)",
+      "url": "https://www.youtube.com/watch?v=A2-2BaYIbZ0",
+      "accessed": "2026-11-25",
+      "creator": "DragonWare Decaf",
+      "published": "2025-04-03"
+    },
+    "video-3FWqljEcuBA": {
+      "title": "Future Pinball ROG Ally X",
+      "url": "https://www.youtube.com/watch?v=3FWqljEcuBA",
+      "accessed": "2026-11-25",
+      "creator": "meatballsaucey",
+      "published": "2024-12-24"
+    },
+    "video-8A2o55Y1jCc": {
+      "title": "Bringing Flash Games Back from the Dead on Steam Deck!",
+      "url": "https://www.youtube.com/watch?v=8A2o55Y1jCc",
+      "accessed": "2026-11-25",
+      "creator": "MonroeWorld",
+      "published": "2025-10-21"
+    },
+    "video-kmOXa4rmB_w": {
+      "title": "Steam Deck - Game Pass and DOSBOX and Win 3.1 - Quick Look",
+      "url": "https://www.youtube.com/watch?v=kmOXa4rmB_w",
+      "accessed": "2026-11-25",
+      "creator": "Weird Old Tech",
+      "published": "2022-07-19"
+    },
+    "video-9k_2qXTclsM": {
+      "title": "NDS Zork",
+      "url": "https://www.youtube.com/watch?v=9k_2qXTclsM",
+      "accessed": "2026-11-25",
+      "creator": "Jonas Minnberg",
+      "published": "2013-09-25"
+    },
+    "odroid-go-fmsx": {
+      "title": "fMSX on the ODROID-GO - MSX1, MSX2 and MSX2+ emulation!",
+      "url": "https://www.youtube.com/watch?v=ahSPkKaUSSo",
+      "accessed": "2026-11-25",
+      "creator": "Kamots Talks Tech",
+      "published": "2018-08-18"
+    },
+    "pandora-beebem": {
+      "title": "BeebEm Pandora release and player reports",
+      "url": "https://pyra-handheld.com/boards/threads/beebem-alpha-acorn-bbc-micro-emulator.66660/",
+      "accessed": "2026-11-25"
+    },
+    "pandora-oricutron": {
+      "title": "PandOricutron 1.0.8 maintainer test report",
+      "url": "https://pyra-handheld.com/boards/threads/pandoricutron-1-0-8.50983/",
+      "accessed": "2026-11-25"
+    },
+    "ds81": {
+      "title": "DS81 maintainer compatibility notes",
+      "url": "https://cgit.deathstation9000.org.uk/index.php?content=ds81",
+      "accessed": "2026-11-25"
+    },
+    "dracods": {
+      "title": "DracoDS author’s Tandy and Dragon setup and gameplay notes",
+      "url": "https://github.com/wavemotion-dave/DracoDS",
+      "accessed": "2026-11-25"
+    },
+    "colecods": {
+      "title": "ColecoDS maintainer’s hardware, emulation and compatibility notes",
+      "url": "https://github.com/wavemotion-dave/ColecoDS",
+      "accessed": "2026-11-25"
+    },
+    "batocera-cubexx": {
+      "title": "Batocera board report for Anbernic RG CubeXX",
+      "url": "https://batocera.org/compatibility/batocera_systemsReport.html?boards=anbernic-rgcubexx",
+      "accessed": "2026-11-25",
+      "metadata_url": "https://batocera.org/compatibility/batocera_systemsReport.json",
+      "sha256": "2745e47b486de145d8ed2a7341a92f8126dfc9f3bcf590d262e57a899b040f35"
+    },
+    "amberelec-systems": {
+      "title": "AmberELEC supported systems and RG552 performance ratings",
+      "url": "https://amberelec.org/systems/",
+      "accessed": "2026-11-25",
+      "sha256": "b48482ae0deb093ab3719c0d8490be0955e72f4e04384186cf6efc8e8c1469a9"
+    },
+    "theodore-modes": {
+      "title": "Theodore supported Thomson machine models",
+      "url": "https://github.com/Zlika/theodore",
+      "accessed": "2026-11-25"
+    },
+    "a8ds-modes": {
+      "title": "A8DS Atari XL/XE modes on Nintendo DS/DSi",
+      "url": "https://github.com/wavemotion-dave/A8DS",
+      "accessed": "2026-11-25"
+    },
+    "pspuae-ecs": {
+      "title": "PSPUAE developer’s handheld installation guide and model-specific Kickstarts",
+      "url": "https://vecttrz.itch.io/pspuae",
+      "accessed": "2026-11-25"
+    },
+    "vita-uae": {
+      "title": "UAE4All2 handheld maintainer’s compatibility and configuration tests",
+      "url": "https://github.com/rsn8887/uae4all2",
+      "accessed": "2026-11-25"
+    },
+    "video-nxeTk12KcvA": {
+      "title": "RG35XX Amiga A1200 Breathless PUAE 2021 New core for GarlicOS",
+      "url": "https://www.youtube.com/watch?v=nxeTk12KcvA",
+      "accessed": "2026-11-25",
+      "creator": "S1eepy",
+      "published": "2023-08-09"
+    },
+    "video-JIyAn1KVv24": {
+      "title": "RG35XX Amiga A1200 FEARS UAE4ARM New core for GarlicOS",
+      "url": "https://www.youtube.com/watch?v=JIyAn1KVv24",
+      "accessed": "2026-11-25",
+      "creator": "S1eepy",
+      "published": "2023-08-27"
+    },
+    "chailove-a30": {
+      "title": "plumOS-A30 maintainer’s emulator configuration notes",
+      "url": "https://github.com/game-de-it/plumOS-A30/blob/main/docs/emulator-issue-triage.md",
+      "accessed": "2026-11-25"
+    },
+    "zed-next-steamdeck": {
+      "title": "ZED-Next 0.95.0 Spectrum Next timing and handheld controls",
+      "url": "https://morcar.itch.io/zed-next/devlog/1727030/0920-to-0950-big-update",
+      "accessed": "2026-11-25"
+    },
+    "video-PnBQyW-jSOU": {
+      "title": "Running Mac OS on a Nintendo DS!",
+      "url": "https://www.youtube.com/watch?v=PnBQyW-jSOU",
+      "accessed": "2026-11-25",
+      "creator": "Michael MJD",
+      "published": "2024-02-17"
+    },
+    "solarus-switch": {
+      "title": "Solarus developer FAQ on its Switch port",
+      "url": "https://www.solarus-games.org/about/faq/",
+      "accessed": "2026-11-25"
+    },
+    "nova-android-games": {
+      "title": "Retroid Pocket Nova Performance / Gameplay Android Games Best to Play On RP Nova",
+      "url": "https://www.youtube.com/watch?v=M_LKc_VWcss",
+      "accessed": "2026-11-25",
+      "creator": "Rbz Gaming Channel",
+      "published": "2026-08-01"
+    },
+    "nova-windows-gta5": {
+      "title": "Retroid Pocket Nova, PC, Grand Theft Auto V tested",
+      "url": "https://www.youtube.com/watch?v=QLTtuAfHfQQ",
+      "accessed": "2026-11-25",
+      "creator": "forthenext",
+      "published": "2026-07-29"
+    }
+  },
+  "records": [
+    {
+      "entity": "acorn.archimedes",
+      "queries": [
+        "Acorn Archimedes gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Acorn Archimedes emulator Steam Deck Archimedes MAME",
+        "Archimedes emulator Pandora handheld ArcEm GP2X Archimedes Elite"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for Archimedes. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "acorn.atom",
+      "queries": [
+        "Atom gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Acorn Atom emulator handheld PSP MAME Steam Deck",
+        "Acorn Atom Pandora handheld emulator Atomulator Pandoraphile"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for Atom. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "acorn.bbc-micro",
+      "queries": [
+        "Acorn Computers BBC Micro gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "BBC Micro emulator PSP Beeb"
+      ],
+      "findings": [
+        {
+          "device": "OpenPandora",
+          "source": "pandora-beebem",
+          "level": "observed_run",
+          "note": "In the alpha release thread, users tried Imogen and Arcadians. The Arcadians player could not bind its movement keys in that build.",
+          "result": "limited"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for BBC Micro. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "OpenPandora has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "acorn.electron",
+      "queries": [
+        "Acorn Electron gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Acorn Electron emulator handheld PSP",
+        "Acorn Electron OpenPandora GP2X handheld Elkulator emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for Electron. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "amstrad.cpc",
+      "queries": [
+        "Amstrad CPC gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Amstrad CPC RG CubeXX G350"
+      ],
+      "findings": [
+        {
+          "device": "g350",
+          "source": "ktec-g350-cpc",
+          "level": "observed_run",
+          "note": "The retailer verified its CPC configuration on G350. Its setup covers joystick play and provides a keyboard for start-up prompts or games requiring keys.",
+          "result": "ran",
+          "os": "dArkOS (custom Linux)"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/cap32 for Amstrad CPC. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Amstrad CPC good on the RG552 and lists crocods, cap32, ep128emu. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "G350 has a first-hand dArkOS test from a retailer that configures its own units. The owner’s Linux distribution and game-specific keyboard or mouse bindings remain unverified."
+    },
+    {
+      "entity": "apple.ii",
+      "queries": [
+        "Apple II gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Apple II emulator Steam Deck gameplay",
+        "Apple II games handheld RG350 Apple II emulator gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-HAHPIrt8b6E",
+          "level": "observed_run",
+          "note": "The author demonstrates an EmuDeck setup and getting Apple II games running on the handheld. The scope is the Apple II, not an IIGS test.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables gsplus/gsplus, libretro/mame, mame/mame for Apple II. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "apple.iigs",
+      "queries": [
+        "Apple IIGS gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Apple IIGS emulator Steam Deck gameplay",
+        "Apple IIGS ROM handheld emulation GSPlus on SteamDeck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables gsplus/gsplus, libretro/mame, mame/mame for Apple IIGS. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "apple.macintosh-family",
+      "queries": [
+        "Apple Macintosh family gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Macintosh emulation Steam Deck Basilisk II",
+        "Macintosh handheld Anbernic RG35XX Mini vMac Basilisk II gameplay macOS Emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/minivmac, libretro/mame, mame/mame for Macintosh. The board entry gives no measured game run on stock Linux. This evidence covers the listed classic Macintosh routes, not every Mac generation.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Nintendo DS",
+          "source": "video-PnBQyW-jSOU",
+          "level": "observed_run",
+          "note": "The creator demonstrates classic Mac OS via Mini vMac DS. The result covers a classic Macintosh environment and has no bearing on later PowerPC or Intel Mac software.",
+          "result": "ran",
+          "emulator": "Mini vMac DS"
+        }
+      ],
+      "summary": "Published handheld routes use other software environments. The installed stock RG CubeXX firmware lacks a confirmed game run for this target."
+    },
+    {
+      "entity": "atari.800",
+      "queries": [
+        "Atari 800 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Atari 800 emulator handheld PSP Atari800"
+      ],
+      "findings": [
+        {
+          "device": "Anbernic RG353M",
+          "source": "video-VpF0NGB1Ak8",
+          "level": "observed_run",
+          "note": "Attack of the Mutant Camels is demonstrated on the handheld with an external 8BitDo NES30 Pro. The built-in control mapping was not tested.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/atari800 for Atari 800. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Atari 800 good on the RG552 and lists atari800. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Anbernic RG353M has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "atari.st",
+      "queries": [
+        "Atari ST gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Atari ST emulator Steam Deck Hatari",
+        "Atari ST CaSTaway PSP games gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Sony PSP",
+          "source": "video-MjkxLE_Sats",
+          "level": "observed_run",
+          "note": "The author demonstrates the CaSTaway 006 Atari ST emulator on a PSP. The PSP hardware revision and ST title are unspecified.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/hatari, hatari/hatari for Atari ST. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Atari ST good on the RG552 and lists hatari, HATARISA. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Sony PSP has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "atari.xe",
+      "queries": [
+        "Atari XE gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Atari 130XE emulator handheld PSP Atari800",
+        "Atari 130XE RG350 handheld games emulator 130XE Atari800",
+        "Atari 130XE emulation DSi A8DS 130XE Yoomp Nintendo DS"
+      ],
+      "findings": [
+        {
+          "device": "Nintendo DSi",
+          "source": "a8ds-modes",
+          "level": "documented_support",
+          "note": "A8DS targets 130XE as well as 800XL on DS/DSi. Its default 128 KB XL/XE mode can be changed to match a title. The report supplies no separately timed 130XE game."
+        }
+      ],
+      "summary": "A8DS explicitly supports 130XE on Nintendo DSi. No owned-device test distinguished 130XE mode from Atari 800 or XEGS."
+    },
+    {
+      "entity": "coleco.adam",
+      "queries": [
+        "Coleco Adam gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Coleco Adam emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Nintendo DSi",
+          "source": "colecods",
+          "level": "documented_support",
+          "note": "ColecoDS includes an ADAM mode and a touch keyboard. Select the ADAM-specific media and BIOS configuration. DSi clock mode improves performance relative to the original DS."
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for ADAM. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "commodore.amiga-1200",
+      "queries": [
+        "Amiga 1200 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Amiga A1200 emulation Steam Deck",
+        "Amiga AGA Banshee Steam Deck handheld Amiga 1200",
+        "Amiga AGA Banshee Anbernic handheld RG35XX Amiga 1200",
+        "Alien Breed 3D Amiga RG35XX handheld QEMU UAE Amiga 1200",
+        "Amiga AGA Super Stardust Amiga Anbernic RG CubeXX handheld gameplay",
+        "Amiga AGA Amiga 1200 OpenPandora Pandora UAE4All2 AGA gameplay",
+        "Amiga AGA Amiga 1200 PlayStation Vita Amiga UAE4All2 gameplay Turrican AGA",
+        "Alien Breed 3D Amiga RG477V Retroid Pocket Classic Pocket Nova G350 emulator",
+        "Amiga 1200 AGA Amiberry Anbernic RG35XX SP Emulation AGA demos"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/puae, amiberry/A1200, amiberry/A4000 for Amiga AGA. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Sony PlayStation Vita",
+          "source": "vita-uae",
+          "level": "observed_run",
+          "note": "The author records Lionheart with an A1200 configuration running slowly on Vita with graphics glitches in water and caves. This is specific to that profile and game.",
+          "result": "limited",
+          "emulator": "UAE4All2"
+        },
+        {
+          "device": "Anbernic RG35XX",
+          "source": "video-nxeTk12KcvA",
+          "level": "observed_run",
+          "note": "The creator demonstrates Breathless with the PUAE 2021 build for GarlicOS using an Amiga A1200 profile on an RG35XX.",
+          "result": "ran",
+          "os": "GarlicOS",
+          "emulator": "PUAE 2021"
+        },
+        {
+          "device": "Anbernic RG35XX",
+          "source": "video-JIyAn1KVv24",
+          "level": "observed_run",
+          "note": "FEARS is shown running in an Amiga A1200 profile using a UAE4ARM core compiled by XQuader for GarlicOS. The handheld is the RG35XX.",
+          "result": "ran",
+          "os": "GarlicOS",
+          "emulator": "UAE4ARM"
+        }
+      ],
+      "summary": "An RG35XX ran A1200 examples on GarlicOS. A Vita test found graphics issues and slowdown. Batocera lists an A1200 route on CubeXX; its stock firmware still lacks a verified A1200 run."
+    },
+    {
+      "entity": "commodore.amiga-600",
+      "queries": [
+        "Commodore Amiga 600 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Amiga 600 emulation Steam Deck",
+        "Amiga 600 emulation handheld Amiga 600 WHDload Anbernic Steam Deck A600",
+        "A600 Amiga 600 Anbernic RG35xx PUAE Amiga 600 boot handheld Sony PSP PSVita Amiga 600 workbench Kickstart A600"
+      ],
+      "findings": [
+        {
+          "device": "Sony PSP",
+          "source": "pspuae-ecs",
+          "level": "documented_support",
+          "note": "The port author specifies ECS-class A600 operation on a custom-firmware PSP and lists A600 Kickstart 2.05. A controller-playable game explicitly tested in A600 mode remains unverified.",
+          "os": "PSP custom firmware"
+        }
+      ],
+      "summary": "PSPUAE documents the A600 configuration on Sony PSP. General Amiga gameplay reports for G350 and RG477V did not specify A600 mode."
+    },
+    {
+      "entity": "commodore.amiga-family",
+      "queries": [
+        "Commodore Amiga family gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Commodore Amiga family emulator Steam Deck gameplay",
+        "Anbernic RG SP stock Amiga gameplay 2026 RG SP ScummVM DOS games retro handheld",
+        "RG CubeXX stock AMIGA gameplay PUAE Anbernic stock Linux Amiga CubeXX gameplay"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-computers",
+          "level": "observed_run",
+          "note": "The guide demonstrates Amiga setup and control adjustments from 00:52. It does not identify the machine model or chipset for every example.",
+          "result": "ran",
+          "os": "GammaOS Next (Android 14)",
+          "frontend": "Daijisho"
+        },
+        {
+          "device": "g350",
+          "source": "ktec-g350-amiga",
+          "level": "observed_run",
+          "note": "The retailer tested AmiBerry on G350 with joystick defaults and pad-driven mouse emulation. The report covers classic Amiga software without naming a tested chipset or exact machine.",
+          "result": "ran",
+          "os": "dArkOS (custom Linux)"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/puae, amiberry/A500, amiberry/A500+ for Amiga OCS/ECS. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Commodore Amiga good on the RG552 and lists puae2021, puae, amiberry. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "G350 has a first-hand dArkOS test from a retailer that configures its own units. The owner’s Linux distribution and game-specific keyboard or mouse bindings remain unverified."
+    },
+    {
+      "entity": "commodore.c128",
+      "queries": [
+        "Commodore 128 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Commodore 128 emulator Steam Deck gameplay",
+        "C128 on handheld RG35XX C128 VICE emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables vice/x128, libretro/vice_x128 for Commodore 128. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Commodore C128 good on the RG552 and lists vice_x128. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "commodore.c64",
+      "queries": [
+        "Commodore 64 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Commodore 64 emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "g350",
+          "source": "ktec-g350-c64",
+          "level": "observed_run",
+          "note": "The retailer reports testing the configured C64 system on G350, including per-game joystick port selection. No game-level frame timing or build hash was supplied.",
+          "result": "ran",
+          "os": "dArkOS (custom Linux)"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-FgDh8XfWoY4",
+          "level": "observed_run",
+          "note": "The author played Cave A of Boulder Dash using EmuDeck, RetroArch and EmulationStation.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/vice_x64, libretro/vice_x64sc, libretro/vice_xscpu64 for Commodore 64. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Commodore C64 good on the RG552 and lists vice_x64. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "G350 has a first-hand dArkOS test from a retailer that configures its own units. The owner’s Linux distribution and game-specific keyboard or mouse bindings remain unverified."
+    },
+    {
+      "entity": "commodore.pet",
+      "queries": [
+        "Commodore PET gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Commodore PET emulator handheld PSP VICE",
+        "Commodore PET handheld Batocera PET emulator Anbernic Mini gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables vice/xpet, libretro/vice_xpet for Commodore PET. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "commodore.plus4",
+      "queries": [
+        "Commodore Plus/4 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Commodore Plus 4 emulator handheld PSP",
+        "Commodore plus 4 on handheld PSP Plus4Emu handheld gameplay",
+        "Commodore Plus4 emulation Nintendo DS Gamepark GP2X PSP Plus4 emulator plus4emu handheld Nintendo Switch YAPE GP32"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables vice/xplus4, libretro/vice_xplus4 for Commodore Plus4. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "commodore.vic20",
+      "queries": [
+        "Commodore VIC-20 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Commodore VIC-20 emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-L4xlLYt0gXw",
+          "level": "observed_run",
+          "note": "The creator plays Gridrunner through EmuDeck on a Steam Deck.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables vice/xvic, libretro/vice_xvic for Commodore VIC-20. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Commodore VIC-20 good on the RG552 and lists vice_xvic. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "dragon-data.dragon-32",
+      "queries": [
+        "Dragon Data Dragon 32 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Dragon 32 emulator PSP Xroar",
+        "Dragon 32 GP2X Dingoo handheld emulator Dragon 32 PSPDragon"
+      ],
+      "findings": [
+        {
+          "device": "Nintendo DSi",
+          "source": "dracods",
+          "level": "documented_support",
+          "note": "DracoDS explicitly supports PAL Dragon 32 via tape or cartridge on DS/DSi, with an on-screen keyboard. Its disk reader is restricted to CoCo software."
+        }
+      ],
+      "summary": "Nintendo DSi has a documented route. The search did not establish a run on an owned handheld with its configured OS."
+    },
+    {
+      "entity": "engine.ags",
+      "queries": [
+        "Adventure Game Studio  gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Adventure Game Studio PSP AGS demo gameplay"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-scummvm",
+          "level": "observed_run",
+          "note": "Primordia runs at 2:46 in the RG477V capture. Its developer identifies the engine as AGS. This route uses the ScummVM AGS backend.",
+          "result": "ran",
+          "os": "Android",
+          "emulator": "ScummVM AGS",
+          "additional_sources": [
+            "primordia-developer"
+          ]
+        },
+        {
+          "device": "Sony PSP",
+          "source": "video-p7kmyTYzG0w",
+          "level": "observed_run",
+          "note": "The PSP port demonstration shows Gemini Rue. The description identifies the 3.21 R7 port and support starting at AGS 2.60.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Primordia ran through ScummVM’s AGS engine on RG477V. The other handheld test covers the standalone AGS PSP port."
+    },
+    {
+      "entity": "engine.chailove",
+      "queries": [
+        "ChaiLove  gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "ChaiLove emulator handheld RetroArch Anbernic Steam Deck",
+        "ChaiLove games Anbernic RG handheld FloppyBird",
+        "ChaiLove handheld Steam Deck games core Floppy Bird"
+      ],
+      "findings": [
+        {
+          "device": "Miyoo A30",
+          "source": "chailove-a30",
+          "level": "documented_support",
+          "note": "The A30 firmware documents ChaiLove via RetroArch or PicoArch. It specifies the libretro SDL driver required for the core’s SDL1 path. No title or frame rate was recorded.",
+          "os": "plumOS-A30"
+        }
+      ],
+      "summary": "A Miyoo A30 firmware documents how to configure the engine. No specific owned handheld game run was verified."
+    },
+    {
+      "entity": "engine.easyrpg",
+      "queries": [
+        "EasyRPG gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "EasyRPG Yume Nikki Anbernic handheld"
+      ],
+      "findings": [
+        {
+          "device": "Anbernic RG351P",
+          "source": "video-1qMqGDPJm7s",
+          "level": "observed_run",
+          "note": "Retro Game Corps demonstrates RPG Maker 2000/2003 game testing at 04:04 in its RG351P/M EasyRPG setup guide. RTP requirements vary by game.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables easyrpg/easyrpg, libretro/easyrpg for EasyRPG. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Anbernic RG351P has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "engine.future-pinball",
+      "queries": [
+        "Future Pinball gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Future Pinball emulator Steam Deck gameplay",
+        "Future Pinball BAM on Steam Deck Future Pinball ROG Ally gameplay"
+      ],
+      "findings": [
+        {
+          "device": "ASUS ROG Ally X",
+          "source": "video-3FWqljEcuBA",
+          "level": "observed_run",
+          "note": "The creator shows Future Pinball on a ROG Ally X and identifies the showcased tables as PinEvent and PinEvent Lite offerings.",
+          "result": "ran"
+        }
+      ],
+      "summary": "ASUS ROG Ally X has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "engine.lutro",
+      "queries": [
+        "Lutro  gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Lutro emulator handheld libretro",
+        "Lutro Lutris game running Retroarch RG351 Odroid go handheld Lutro"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/lutro for Lutro. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "engine.mugen",
+      "queries": [
+        "M.U.G.E.N  gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "MUGEN Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-5WwScqOSVhI",
+          "level": "observed_run",
+          "note": "The creator demonstrates a Windows-side M.U.G.E.N installation on Steam Deck. Verify engine build and screenpack before assigning a game.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "engine.openbor",
+      "queries": [
+        "OpenBOR  gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "OpenBOR emulator Steam Deck gameplay",
+        "ANBERNIC RG CubeXX stock Linux Ports OpenBOR gameplay OpenBOR RG CubeXX Double Dragon",
+        "RG CubeXX OpenBOR Streets of Rage remake OpenBOR Double Dragon port Cube XX stock Anbernic"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-0Ny12Y8byOk",
+          "level": "observed_run",
+          "note": "The creator tested Double Dragon Reloaded on Steam Deck. Other game PAKs may need a different OpenBOR engine build.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables openbor/openbor6412, openbor/openbor4432, openbor/openbor7142 for OpenBOR. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "engine.scummvm",
+      "queries": [
+        "ScummVM gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "ScummVM emulator Steam Deck gameplay",
+        "Anbernic RG CubeXX stock ScummVM gameplay RG CubeXX stock ScummVM Monkey Island",
+        "Anbernic RG SP stock Amiga gameplay 2026 RG SP ScummVM DOS games retro handheld"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-scummvm",
+          "level": "observed_run",
+          "note": "The creator captured 40 ScummVM games directly on the RG477V, including Full Throttle, Day of the Tentacle and The Secret of Monkey Island. Android app version and ES-DE configuration were unreported.",
+          "result": "ran",
+          "os": "Android",
+          "emulator": "ScummVM"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables scummvm/scummvm, libretro/scummvm for ScummVM. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "The RG477V capture covers dozens of ScummVM-supported adventures on Android, including Full Throttle and Day of the Tentacle."
+    },
+    {
+      "entity": "engine.solarus",
+      "queries": [
+        "Solarus  gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Solarus Zelda handheld Anbernic RG portmaster",
+        "Zelda Mystery of Solarus DX Anbernic RG351 handheld Steam Deck gameplay",
+        "Solarus game handheld Zelda Mystery of Solarus Game Anbernic emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables solarus/solarus for Solarus. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Nintendo Switch",
+          "source": "solarus-switch",
+          "level": "documented_support",
+          "note": "The developer describes its private, licensed Nintendo Switch port. This is a developer publishing route and is not a publicly available user emulator."
+        }
+      ],
+      "summary": "Published handheld routes use other software environments. The installed stock RG CubeXX firmware lacks a confirmed game run for this target."
+    },
+    {
+      "entity": "engine.visual-pinball",
+      "queries": [
+        "Visual Pinball gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Visual Pinball emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-A2-2BaYIbZ0",
+          "level": "observed_run",
+          "note": "The author demonstrates a Visual Pinball table setup on Steam Deck, including a launcher script with per-table paths.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "fantasy.lowres-nx",
+      "queries": [
+        "LowRes NX Fantasy Console gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "LowRes NX handheld Retroarch Anbernic",
+        "LowRes NX Miyoo Mini handheld LowRes NX Miyoo Mini gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/lowresnx for Lowres NX. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates LowRes NX good on the RG552 and lists lowresnx. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "fantasy.tic-80",
+      "queries": [
+        "TIC-80 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "TIC-80 emulator Steam Deck gameplay",
+        "TIC-80 Anbernic games TIC-80 RG35XX gameplay"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/tic80 for TIC-80. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Nesbox TIC-80 good on the RG552 and lists tic80. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "fantasy.vircon32",
+      "queries": [
+        "Vircon32 Virtual Console gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Vircon32 handheld emulator Anbernic",
+        "Vircon32 on Steam Deck or Miyoo Mini emulator game handheld Vircon32"
+      ],
+      "findings": [
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Vircon32 good on the RG552 and lists vircon32. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Anbernic RG552 has a documented route. The search did not establish a run on an owned handheld with its configured OS."
+    },
+    {
+      "entity": "fantasy.wasm4",
+      "queries": [
+        "WASM-4 Fantasy Console gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "WASM-4 Anbernic RetroArch games handheld Steam Deck",
+        "WASM-4 on Miyoo mini handheld WASM4 gameplay Anbernic Retroarch"
+      ],
+      "findings": [
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates WASM-4 good on the RG552 and lists wasm4. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Anbernic RG552 has a documented route. The search did not establish a run on an owned handheld with its configured OS."
+    },
+    {
+      "entity": "fujitsu.fm-towns",
+      "queries": [
+        "Fujitsu FM Towns gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Fujitsu FM Towns emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-L6ia3Tkgp5U",
+          "level": "observed_run",
+          "note": "The creator compiled the 2022-12-22 Windows Tsugaru code and demonstrates it via SteamOS with a 33 MHz, 16 MB guest, including ALLTYNEX. Results depend on the guest configuration. The creator reports uneven frame rate in some titles and an on-screen keyboard issue in image selection.",
+          "result": "limited",
+          "os": "SteamOS"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for FM-TOWNS. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "fujitsu.fm7",
+      "queries": [
+        "Fujitsu FM-7 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Fujitsu FM-7 emulator portable PSP",
+        "FM7 handheld emulator FM-7 on handheld Anbernic emulator PSP XM7"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for FM-7. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "mgt.sam-coupe",
+      "queries": [
+        "MGT SAM Coupé gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "SAM Coupe SimCoupe PSP",
+        "Sam Coupe on PSP PSPSim SimCoupe demo handheld",
+        "PSP Sam Coupe PSP SamCoupe PSP port simcoupe Pandora SimCoupe emulator handheld"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables samcoupe/samcoupe, libretro/mame, mame/mame for SAM Coupé. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "msx.msx1",
+      "queries": [
+        "MSX1 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "MSX1 emulator Steam Deck gameplay",
+        "MSX on Anbernic handheld Metal Gear gameplay MSX Vampire Killer Android"
+      ],
+      "findings": [
+        {
+          "device": "Hardkernel ODROID-GO",
+          "source": "odroid-go-fmsx",
+          "level": "documented_support",
+          "note": "The fMSX-go demonstration explicitly lists MSX1 among its ODROID-GO machine modes. A distinct timed run for this mode was not identified."
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/bluemsx, libretro/fmsx for MSX1. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Microsoft MSX good on the RG552 and lists bluemsx, fmsx. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "msx.msx2",
+      "queries": [
+        "MSX2 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "MSX2 emulator Steam Deck gameplay",
+        "MSX2 Metal Gear RG35XX gameplay MSX2 Anbernic"
+      ],
+      "findings": [
+        {
+          "device": "Hardkernel ODROID-GO",
+          "source": "odroid-go-fmsx",
+          "level": "documented_support",
+          "note": "The fMSX-go demonstration explicitly lists MSX2 among its ODROID-GO machine modes. A distinct timed run for this mode was not identified."
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/bluemsx, libretro/fmsx for MSX2. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Microsoft MSX2 good on the RG552 and lists bluemsx, fmsx. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "msx.msx2-plus",
+      "queries": [
+        "MSX2+ gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "MSX2+ handheld emulator Steam Deck",
+        "MSX2+ PSP Go fMSX Aleste 2 on PSP"
+      ],
+      "findings": [
+        {
+          "device": "Hardkernel ODROID-GO",
+          "source": "odroid-go-fmsx",
+          "level": "documented_support",
+          "note": "The fMSX-go demonstration explicitly lists MSX2+ among its ODROID-GO machine modes. A distinct timed run for this mode was not identified."
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/bluemsx, libretro/fmsx for MSX2+. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "msx.turbo-r",
+      "queries": [
+        "MSX Turbo R gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "MSX turboR handheld emulator Steam Deck",
+        "MSX Turbo R handheld emulation Panasonic FS-A1GT Steam Deck"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/bluemsx for MSX Turbo-R. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "nec.pc-8800",
+      "queries": [
+        "NEC PC-8800 Series gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "NEC PC-8800 Series emulator Steam Deck gameplay",
+        "PC88 emulator PSP QUASI88 PC-8801 Steam Deck handheld"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/quasi88 for PC-8800. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates NEC PC-88 good on the RG552 and lists quasi88. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "nec.pc-9800",
+      "queries": [
+        "NEC PC-9800 Series gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "NEC PC-9800 Series emulator Steam Deck gameplay",
+        "PC98 on Anbernic RG35XX PC-98 Touhou gameplay handheld"
+      ],
+      "findings": [
+        {
+          "device": "Anbernic RG351P",
+          "source": "video-mBThfM-CI40",
+          "level": "observed_run",
+          "note": "The author tried Touhou 4 and 5 on the RG351P with Neko Project 21 kai and reports that the core ran too slowly.",
+          "result": "limited"
+        },
+        {
+          "device": "Anbernic RG35XX Plus",
+          "source": "video-RKvq8X4rnCk",
+          "level": "observed_run",
+          "note": "The author demonstrates PC-98 running and describes the setup as functional with limitations. Core version and controls were unreported.",
+          "result": "limited"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/np2kai for PC-9800. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates NEC PC-98 good on the RG552 and lists np2kai, nekop2. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Anbernic RG351P has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "oric.atmos",
+      "queries": [
+        "Oric Atmos gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Oric Atmos emulator PSP handheld",
+        "Oric Atmos handheld emulation Oric GP2X Oricutron Pandora Oric emulator"
+      ],
+      "findings": [
+        {
+          "device": "OpenPandora",
+          "source": "pandora-oricutron",
+          "level": "observed_run",
+          "note": "On Zaxxon, the developer tested Space:1999, 4kKong and Pulsoids with PandOricutron 1.0.8. Some disks and shifted keys had issues.",
+          "result": "limited"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame for Oric Atmos. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "OpenPandora has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "runtime.android",
+      "queries": [
+        "native Android games gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Google Android emulator Steam Deck gameplay",
+        "Retroid Pocket Nova Android native games gameplay Genshin Impact Hollow Knight Android Dead Cells Nova",
+        "Retroid Pocket Classic Android games dead cells streets of rage 4 gameplay retro handheld Android"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-winlator",
+          "level": "observed_run",
+          "note": "The creator runs native Android ports including idtech4a++ and VCMI in the first half of the demonstration. Each port requires its own compatible data and bindings.",
+          "result": "ran",
+          "os": "Stock Android 14"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-android-games",
+          "level": "observed_run",
+          "note": "The reviewer demonstrates Wuthering Waves and Genshin Impact on a manufacturer-provided Nova. The creator identifies Android 13 and supplies separate chapters for the two games. No minimum sustained frame rate was reported.",
+          "result": "ran",
+          "os": "Android 13"
+        }
+      ],
+      "summary": "Modern native games were demonstrated on Pocket Nova, and Android native ports were shown on RG477V. Game-specific controller support and title availability still matter."
+    },
+    {
+      "entity": "runtime.dos",
+      "queries": [
+        "DOS DOSBox gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "DOS emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-computers",
+          "level": "observed_run",
+          "note": "The creator demonstrates DOS games and mouse/keyboard mappings beginning at 19:24. A per-game control profile matters on a handheld.",
+          "result": "ran",
+          "os": "GammaOS Next (Android 14)",
+          "frontend": "Daijisho"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/dosbox_pure, dosbox_staging/dosbox_staging, dosboxx/dosbox-x for Dos (x86). The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "RG477V has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "runtime.flash",
+      "queries": [
+        "Adobe Flash gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Flash games Steam Deck Flashpoint Ruffle",
+        "flashpoint flash games playable Steam Deck Ruffle gameplay example"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-8A2o55Y1jCc",
+          "level": "observed_run",
+          "note": "The author demonstrates Ruffle with EmuDeck and ES-DE on Steam Deck and shows working examples and compatibility issues.",
+          "result": "limited"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables lightspark/lightspark for Flash Player. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "runtime.java-me",
+      "queries": [
+        "Java ME gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "J2ME games Retroid Pocket Classic"
+      ],
+      "findings": [
+        {
+          "device": "pocket-classic",
+          "source": "abyssme-checks",
+          "level": "observed_run",
+          "note": "The developer reached level one of Bounce Tales 1.15 using the Series 40 profile and played TouchMare on a Pocket Classic. Per-game keypad, touch and controller mappings are available.",
+          "result": "ran",
+          "os": "Android 14",
+          "emulator": "AbyssME"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Sun Microsystems J2ME good on the RG552 and lists freej2me-plus, freej2me. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Bounce Tales and TouchMare ran on Pocket Classic. Handset profiles and per-game input mappings affect other MIDlets."
+    },
+    {
+      "entity": "runtime.palm-os",
+      "queries": [
+        "Palm OS gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Palm OS Retroid Pocket Classic AbyssME"
+      ],
+      "findings": [
+        {
+          "device": "pocket-classic",
+          "source": "abyssme-checks",
+          "level": "observed_run",
+          "note": "A private ARM64 build using uARM and prepared Tungsten E2 firmware ran Bejeweled 2.1. The developer played by touch, confirmed stereo output and restored a saved score after restart.",
+          "result": "ran",
+          "os": "Android 14",
+          "emulator": "AbyssME private build / uARM"
+        }
+      ],
+      "summary": "The private Pocket Classic test establishes a hardware candidate. A publicly obtainable matching Palm runtime and suitable model firmware are still needed."
+    },
+    {
+      "entity": "runtime.symbian",
+      "queries": [
+        "Symbian gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Symbian EKA2L1 Retroid Pocket Classic"
+      ],
+      "findings": [
+        {
+          "device": "pocket-classic",
+          "source": "abyssme-checks",
+          "level": "observed_run",
+          "note": "The EKA2L1 integration reached gameplay in Snakes. Asphalt 3 reached a moving race but cold relaunch was unreliable. The experimental route requires a compatible user-supplied phone environment.",
+          "result": "limited",
+          "os": "Android 14",
+          "emulator": "AbyssME / EKA2L1"
+        }
+      ],
+      "summary": "Pocket Classic has N-Gage gameplay evidence alongside an Asphalt 3 cold-relaunch issue. A compatible user-supplied Symbian environment is required."
+    },
+    {
+      "entity": "runtime.windows",
+      "queries": [
+        "Microsoft Windows gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Microsoft Windows emulator Steam Deck gameplay",
+        "Retroid Pocket Nova PC GameHub Winlator Windows games gameplay Fallout 3 Tomb Raider game test"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-winlator",
+          "level": "observed_run",
+          "note": "The stock Android guide demonstrates Winlator Star and GameHub Lite setup. Earlier native ports in the video are separate routes. Compatibility needs an executable-specific check.",
+          "result": "limited",
+          "os": "Stock Android 14"
+        },
+        {
+          "device": "rg477v",
+          "source": "rg477v-pc-test",
+          "level": "observed_run",
+          "note": "The reviewer includes Dark Souls II in the PC-game test on the RG477V. Compatibility-layer version, settings and sustained frame timing were unreported.",
+          "result": "ran",
+          "os": "Android"
+        },
+        {
+          "device": "pocket-nova",
+          "source": "nova-windows-gta5",
+          "level": "observed_run",
+          "note": "The reviewer shows BannerHub 3.8.0 settings, starts Grand Theft Auto V (PC) at 08:25 and checks the handheld temperature after more than an hour. This supports that specific game and compatibility layer.",
+          "result": "ran",
+          "os": "Android",
+          "emulator": "BannerHub 3.8.0"
+        }
+      ],
+      "summary": "There are direct handheld demonstrations on both Nova and RG477V. The Nova test identifies BannerHub 3.8.0 and Grand Theft Auto V; games require individual compatibility and input checks."
+    },
+    {
+      "entity": "runtime.windows-3x",
+      "queries": [
+        "Microsoft Windows 3.x gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Windows 3.1 Steam Deck DOSBox"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-kmOXa4rmB_w",
+          "level": "observed_run",
+          "note": "The creator shows a DOSBox Windows 3.1 setup on Steam Deck. No other Windows 3.x guest version is established.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "runtime.windows-9x",
+      "queries": [
+        "Microsoft Windows 9x gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Microsoft Windows 9x emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "rg477v",
+          "source": "rg477v-computers",
+          "level": "observed_run",
+          "note": "The guide shows a Windows 98 environment on the handheld at 30:32. Other 9x releases and games were outside the demonstration.",
+          "result": "ran",
+          "os": "GammaOS Next (Android 14)",
+          "frontend": "Daijisho"
+        }
+      ],
+      "summary": "RG477V has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "runtime.z-machine",
+      "queries": [
+        "Infocom Z-machine gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Zork handheld Z-machine PSP Frotz",
+        "Frotz Zork Nintendo DS DSFrotz Zork Nintendo DS Infocom"
+      ],
+      "findings": [
+        {
+          "device": "Nintendo DS",
+          "source": "video-9k_2qXTclsM",
+          "level": "observed_run",
+          "note": "The interpreter author demonstrates their own interactive fiction player with Zork on Nintendo DS. Hardware revision and a maintained release were unreported.",
+          "result": "ran"
+        }
+      ],
+      "summary": "Nintendo DS has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "sharp.x1",
+      "queries": [
+        "Sharp X1 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Sharp X1 emulator handheld PSP",
+        "Sharp X1 on handheld PC-8801 Anbernic Sharp X1 Gameplay Emulator"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/x1 for Sharp X1. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Sharp X1 good on the RG552 and lists x1. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    },
+    {
+      "entity": "sharp.x68000",
+      "queries": [
+        "Sharp X68000 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Sharp X68000 emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-7xNH41vms2g",
+          "level": "observed_run",
+          "note": "The creator shows Sharp X68000 game operation using RetroArch and EmuDeck on a Steam Deck.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/px68k for Sharp X68000. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Sharp x68000 good on the RG552 and lists px68k. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Valve Steam Deck has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "sinclair.zx-spectrum",
+      "queries": [
+        "ZX Spectrum gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "ZX Spectrum emulator Steam Deck gameplay"
+      ],
+      "findings": [
+        {
+          "device": "g350",
+          "source": "ktec-g350-spectrum",
+          "level": "observed_run",
+          "note": "The retailer tested its G350 configuration with Fuse. Verify key assignments for keyboard-driven games on another build.",
+          "result": "ran",
+          "os": "dArkOS (custom Linux)"
+        },
+        {
+          "device": "Valve Steam Deck",
+          "source": "video-EkrHBoNXZls",
+          "level": "observed_run",
+          "note": "The creator demonstrates Shovel Adventure using Fuse on Steam Deck.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/fuse for ZX Spectrum. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Sinclair ZX Spectrum good on the RG552 and lists fuse, ep128emu. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "G350 has a first-hand dArkOS test from a retailer that configures its own units. The owner’s Linux distribution and game-specific keyboard or mouse bindings remain unverified."
+    },
+    {
+      "entity": "sinclair.zx-spectrum-next",
+      "queries": [
+        "Sinclair ZX Spectrum Next gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "ZX Spectrum Next emulation Steam Deck CSpect",
+        "ZX Spectrum Next Steam Deck CSpect handheld Next game emulation handheld",
+        "Spectrum Next handheld emulator Steam Deck Head Over Heels Next Cspect"
+      ],
+      "findings": [
+        {
+          "device": "Valve Steam Deck",
+          "source": "zed-next-steamdeck",
+          "level": "documented_support",
+          "note": "The developer documents Spectrum Next NEX timing and a Steam Deck build with Select+Y for the controller-driven Spectrum keyboard. The release notes contain no title-level benchmark.",
+          "emulator": "ZED-Next 0.95.0"
+        }
+      ],
+      "summary": "The ZED-Next developer supplies a Steam Deck build and documents Next-specific NEX timing. The G350 Fuse test covered the original Spectrum family."
+    },
+    {
+      "entity": "sinclair.zx81",
+      "queries": [
+        "Sinclair ZX81 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Sinclair ZX81 emulator Steam Deck gameplay",
+        "ZX81 on Nintendo DS ZXDS ZX81DS PSP ZX81 Mazogs"
+      ],
+      "findings": [
+        {
+          "device": "Nintendo DS",
+          "source": "ds81",
+          "level": "observed_run",
+          "note": "The Nintendo DS author documents 3D Monster Maze and reports that Forty Niner hangs and Manic Miner fails in mixed hi-res mode.",
+          "result": "limited"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/81 for ZX81. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Sinclair ZX81 good on the RG552 and lists 81. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Nintendo DS has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "tandy.color-computer",
+      "queries": [
+        "Tandy Color Computer gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "TRS-80 Color Computer emulator PSP Dragon handheld",
+        "PSP Dragon Tandy CoCo game emulator gameplay"
+      ],
+      "findings": [
+        {
+          "device": "Nintendo DSi",
+          "source": "dracods",
+          "level": "observed_run",
+          "note": "The maintainer plays and maps keys for CoCo games including Dungeons of Daggorath. DracoDS emulates CoCo 2 and supports cassette, cartridge and CoCo disk images. Testing notes cover the DS/DSi family without a per-title model breakdown.",
+          "result": "ran"
+        },
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/mame, mame/mame, xroar/xroar for Color Computer. The board entry gives no measured game run on stock Linux.",
+          "os": "Batocera (custom Linux)"
+        }
+      ],
+      "summary": "Nintendo DSi has a first-hand device report. The tested software and control requirements define its scope."
+    },
+    {
+      "entity": "thomson.to8",
+      "queries": [
+        "Thomson TO8 gameplay \"RG CubeXX\" OR \"RG477V\" OR \"Retroid Pocket Classic\" OR \"Retroid Pocket Nova\" OR \"BATLEXP G350\" OR \"RG SP\" emulator",
+        "Thomson TO8 emulator Steam Deck gameplay",
+        "Thomson TO8 on Anbernic handheld TO8 emulator Theodore GP2X"
+      ],
+      "findings": [
+        {
+          "device": "cube-xx",
+          "source": "batocera-cubexx",
+          "level": "documented_support",
+          "note": "The RG CubeXX Batocera board report enables libretro/theodore for Thomson - MO/TO (Theodore). The board entry gives no measured game run on stock Linux. Theodore identifies TO8 as a supported machine mode.",
+          "os": "Batocera (custom Linux)",
+          "additional_sources": [
+            "theodore-modes"
+          ]
+        },
+        {
+          "device": "Anbernic RG552",
+          "source": "amberelec-systems",
+          "level": "documented_support",
+          "note": "The AmberELEC project rates Thomson MO/TO good on the RG552 and lists theodore. The table supplies no specific test game or release.",
+          "os": "AmberELEC (custom Linux)"
+        }
+      ],
+      "summary": "Batocera publishes a route for the owned RG CubeXX. A working route and suitable controls on its installed stock Linux still need verification."
+    }
+  ]
+}

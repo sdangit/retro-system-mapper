@@ -4,12 +4,13 @@ import json
 
 from .catalog import read_json
 from .policy import display_gate
+from .handheld_evidence import attach_evidence, recommendation_review
 
 REFERENCE_KINDS = {"collection", "emulator_set", "distribution"}
 STATES = {"primary", "secondary", "conditional", "unranked", "reserved", "excluded"}
 
 
-def mapping_review():
+def mapping_review(*, apply_research=True):
     catalog = read_json("catalog.json")
     devices = {d["id"]: d for d in read_json("devices.json")}
     owned = [d for d in devices.values() if d["role"] == "owned"]
@@ -50,11 +51,29 @@ def mapping_review():
                 raise ValueError(f"Screen rule conflicts with proposal: {key}, {d['id']}")
             checks[d["id"]] = dict(screen_gate=gate, decision=by_device.get(
                 d["id"], "excluded" if gate == "excluded" else "no_proposal"))
-        if entity["kind"] in REFERENCE_KINDS:
-            if proposals:
-                raise ValueError(f"Aggregate assigned directly: {key}")
+        if entity["kind"] in REFERENCE_KINDS and proposals:
+            raise ValueError(f"Aggregate assigned directly: {key}")
+        results.append(dict(entity=key, name=entity["name"], kind=entity["kind"],
+                            assessment=review["assessment"], evidence=evidence, proposals=proposals,
+                            owned_checks=checks, esde_profiles=routes.get(key, {})))
+
+    report = dict(records=results, sources=sources)
+    if apply_research:
+        attach_evidence(report, devices.values())
+    choices = read_json("assignment-decisions.json") if apply_research else []
+    decisions = {(d["entity"], d["device"]): d for d in choices}
+    if len(decisions) != len(choices):
+        raise ValueError("Duplicate evidence-based assignment decisions")
+    owned_by_id = {d["id"]: d for d in owned}
+    for row in results:
+        recommendation_review(row, owned_by_id, decisions)
+        proposals = row["proposals"]
+        if sum(p["proposed_state"] == "primary" for p in proposals) > 1:
+            raise ValueError(f"Multiple primary placements for {row['entity']}")
+        if row["kind"] in REFERENCE_KINDS:
             outcome = "resolve_member_system"
-        elif any(c["decision"] in {"primary", "secondary", "conditional", "unranked"} for c in checks.values()):
+        elif any(c["decision"] in {"primary", "secondary", "equivalent", "conditional", "unranked"}
+                 for c in row["owned_checks"].values()):
             outcome = "owned_candidate"
         elif any(p["proposed_state"] == "reserved" for p in proposals):
             outcome = "reserved"
@@ -62,11 +81,11 @@ def mapping_review():
             outcome = "computer_candidate"
         else:
             outcome = "open"
-        results.append(dict(entity=key, name=entity["name"], kind=entity["kind"], outcome=outcome,
-                            assessment=review["assessment"], evidence=evidence, proposals=proposals,
-                            owned_checks=checks, esde_profiles=routes.get(key, {})))
-    return dict(outcomes=dict(Counter(row["outcome"] for row in results)), records=results,
-                sources=sources)
+        row["outcome"] = outcome
+    if decisions:
+        raise ValueError(f"Assignment reviews without a matching proposal: {sorted(decisions)}")
+    report["outcomes"] = dict(Counter(row["outcome"] for row in results))
+    return report
 
 
 if __name__ == "__main__":

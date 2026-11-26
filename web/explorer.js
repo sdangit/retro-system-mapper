@@ -173,16 +173,18 @@ function render(){
   if(!vkeys.includes(pick.view))pick.view=vkeys[0]||null;
   const view=r.views[pick.view],excluded=r.gate==="excluded",panel=d.panel_px;
   const assignment=db.assignments.find(a=>a.entity===s.id&&a.device===d.id);
+  const researchLink = $("system-research");
+  if (researchLink) researchLink.hash = s.id;
   $("device-name").textContent=d.name;$("device-os").textContent=d.os+(d.frontend?" · "+d.frontend:"");
   $("mode").textContent=s.name+(s.mode?" · "+s.mode.mode:"");
-  const candidateLabels={primary:"Primary candidate",secondary:"Overlap candidate",conditional:"Conditional candidate",unranked:"Candidate · primary open"};
+  const candidateLabels={primary:"Primary",secondary:"Overlap",conditional:"Conditional",unranked:"Candidate · primary open",equivalent:"Equal fit",test_lead:"To test"};
   $("status").textContent=gateLabels[r.gate];
   if(r.gate==="pass" && candidateLabels[assignment?.proposed_state]){
     $("status").textContent=candidateLabels[assignment.proposed_state];
   }
   $("status").classList.toggle("excluded",excluded);
   $("assignment").hidden=!assignment;
-  $("assignment-reason").textContent=assignment?.rationale || "";
+  $("assignment-reason").textContent=assignment?.review_reason || assignment?.rationale || "";
   $("panel").style.setProperty("--ratio",panel[0]/panel[1]);$("panel-aspect").textContent=ratio(panel)+" panel";
   position($("aperture"),view?.frame,panel);position($("active"),view?.active,panel);
   $("gate-icon").hidden=!!view;$("gate-icon").textContent=excluded?"×":"?";

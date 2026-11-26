@@ -13,6 +13,11 @@
         "type": "string",
         "minLength": 1
       },
+      "research_model": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional exact model label from a handheld research finding for this unit."
+      },
       "role": {
         "enum": [
           "owned",

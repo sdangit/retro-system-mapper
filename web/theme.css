@@ -1,0 +1,35 @@
+:root { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { /* DARK_PALETTE */ }
+}
+
+:root[data-theme="dark"] { /* DARK_PALETTE */ }
+
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font: inherit;
+  font-size: .85rem;
+}
+.theme-control[hidden] { display: none; }
+.theme-control select {
+  border: 1px solid var(--control-border, #a4b4a8);
+  border-radius: .3rem;
+  background: var(--surface, #fffef7);
+  color: var(--ink, #1d302c);
+  font: inherit;
+  padding: .3rem .4rem;
+}
+.mast nav { align-items: center; }
+@media (max-width: 720px) {
+  .mast-in {
+    height: auto;
+    min-height: 53px;
+    padding-block: .55rem;
+    flex-wrap: wrap;
+    gap: .4rem .8rem;
+  }
+  .mast nav { gap: .75rem; flex-wrap: wrap; }
+}

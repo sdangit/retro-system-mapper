@@ -13,7 +13,7 @@ const picks = new Map(Object.entries(saved.picks || {}));
 const rows = Array.from(matrix.tBodies[0].rows, row => {
   const candidates = Array.from(row.cells).slice(1).flatMap((cell, index) => {
     const state = cell.dataset.state;
-    if (!state || state === "reserved" || state === "excluded") return [];
+    if (!state || state === "reserved" || state === "excluded" || state === "test_lead") return [];
     return [{cell, index, id: devices[index].dataset.device, state, label: cell.textContent}];
   });
   const primaries = candidates.filter(c => c.state === "primary");
@@ -44,11 +44,13 @@ const rows = Array.from(matrix.tBodies[0].rows, row => {
   return {system, candidates, defaultChoice, pending};
 });
 const nameColumns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
+const statusKeys = new Map(Array.from(document.querySelectorAll(".assignment-key li"), item => [item.dataset.key, item]));
 
 function draw() {
   const single = placement.value === "single";
   const selected = new Map();
   let unresolved = 0;
+  let hasSelection = false;
   choices.hidden = !single;
   for (const {system, candidates, defaultChoice, pending} of rows) {
     const chosen = picks.get(system) || defaultChoice?.id;
@@ -64,8 +66,17 @@ function draw() {
   for (const column of nameColumns) {
     for (const item of column.querySelectorAll("li")) {
       item.hidden = single && selected.get(item.dataset.system) !== column.dataset.device;
+      const explicit = single && picks.get(item.dataset.system) === column.dataset.device && item.dataset.state !== "conditional";
+      const state = explicit ? "selected" : item.dataset.state;
+      hasSelection ||= explicit;
+      const legend = statusKeys.get(state);
+      const mark = item.querySelector(".assignment-mark");
+      mark.textContent = legend.querySelector(".assignment-mark").textContent;
+      mark.title = document.getElementById("key-" + state).textContent;
+      item.querySelector("a").setAttribute("aria-describedby", "key-" + state);
     }
   }
+  statusKeys.get("selected").hidden = !hasSelection;
 }
 
 function saveAndDraw() {

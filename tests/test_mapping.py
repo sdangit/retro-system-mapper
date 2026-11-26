@@ -28,7 +28,7 @@ class MappingTests(unittest.TestCase):
     def test_nes_has_equal_candidates_and_dual_screen_systems_are_reserved(self):
         nes = self.rows["nintendo.nes"]
         for device in ("rg477v", "pocket-nova"):
-            self.assertEqual(nes["owned_checks"][device], {"screen_gate": "pass", "decision": "unranked"})
+            self.assertEqual(nes["owned_checks"][device], {"screen_gate": "pass", "decision": "equivalent"})
         self.assertIn("Mesen", nes["esde_profiles"]["esde-android"]["nes"]["listed"])
         for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
             row = self.rows[key]

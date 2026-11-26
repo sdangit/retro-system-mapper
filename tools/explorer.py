@@ -8,6 +8,7 @@ from pathlib import Path
 from .catalog import ROOT, crt_route_observations, read_json
 from .compare import integer_geometry
 from .policy import display_gate
+from .theme import page_template
 from .mapping import mapping_review
 from .presentation import crt_view
 
@@ -156,7 +157,8 @@ def comparison_report(data):
 
 
 def render(*, include_overview=False):
-    template = (WEB / "explorer.html").read_text(encoding="utf-8")
+    template = page_template("explorer.html")
+    template = template.replace("<!-- SYSTEM_RESEARCH -->", '<a id="system-research" href="review.html">View system research</a>' if include_overview else "")
     template = template.replace("<!-- OVERVIEW_LINK -->", '<a href="index.html">My handhelds</a>' if include_overview else "")
     snapshot = build_data()
     data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

@@ -1,0 +1,325 @@
+[
+  {
+    "entity": "amstrad.cpc",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, CPC core and per-game joystick or keyboard bindings before selecting it.",
+    "sources": [
+      "platform/ktec-g350-cpc"
+    ]
+  },
+  {
+    "entity": "atari.7800",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, 7800 emulator and button layout before selecting it.",
+    "sources": [
+      "hardware/ktec-3"
+    ]
+  },
+  {
+    "entity": "atari.lynx",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, Lynx core and rotation controls before selecting it.",
+    "sources": [
+      "hardware/ktec-2"
+    ]
+  },
+  {
+    "entity": "commodore.amiga-family",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, Amiga model, AmiBerry build and pointer bindings before selecting it.",
+    "sources": [
+      "platform/ktec-g350-amiga"
+    ]
+  },
+  {
+    "entity": "commodore.amiga-family",
+    "device": "rg477v",
+    "proposed_state": "conditional",
+    "rationale": "An RG477V running GammaOS Next demonstrated Amiga controls. Verify the installed emulator, the specific Amiga model and pointer or keyboard requirements for the game.",
+    "sources": [
+      "platform/rg477v-computers"
+    ]
+  },
+  {
+    "entity": "engine.ags",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "Primordia runs on the RG477V through the ScummVM AGS backend. Use this handheld for compatible touch adventures and check the backend for each additional title.",
+    "sources": [
+      "platform/rg477v-scummvm"
+    ]
+  },
+  {
+    "entity": "engine.scummvm",
+    "device": "rg477v",
+    "proposed_state": "primary",
+    "rationale": "Forty games were captured on the RG477V, including Full Throttle and Day of the Tentacle. Touch input suits point-and-click games. Check data files and launch settings for each engine.",
+    "sources": [
+      "platform/rg477v-scummvm"
+    ]
+  },
+  {
+    "entity": "gce.vectrex",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, Vectrex core and portrait image size before selecting it.",
+    "sources": [
+      "hardware/ktec-1"
+    ]
+  },
+  {
+    "entity": "nec.pc-engine",
+    "device": "pocket-classic",
+    "proposed_state": "primary",
+    "rationale": "The six-button Classic ran Raiden and Parasol Stars. Its D-pad and face buttons cover standard TurboGrafx-16 pad games.",
+    "sources": [
+      "hardware/classic-6-tests"
+    ]
+  },
+  {
+    "entity": "nintendo.gamecube",
+    "device": "pocket-nova",
+    "proposed_state": "primary",
+    "rationale": "Multiple reviewers played GameCube games on the Nova, including FIFA Street 2. Its two sticks and analog triggers suit standard-controller games. Check emulator settings per title.",
+    "sources": [
+      "hardware/nova-gc",
+      "hardware/nova-joey"
+    ]
+  },
+  {
+    "entity": "nintendo.gamecube",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "An exact-model GameCube test supports a second copy for games with workable shoulder bindings. Verify the title and settings.",
+    "sources": [
+      "hardware/rg477-aa"
+    ]
+  },
+  {
+    "entity": "nintendo.n64",
+    "device": "pocket-nova",
+    "proposed_state": "primary",
+    "rationale": "The Nova reviewer played N64 on the device. Its 4:3 panel and analog controls make it a practical first choice. Bind the C buttons and check accessory requirements per game.",
+    "sources": [
+      "hardware/nova-dodo"
+    ]
+  },
+  {
+    "entity": "nintendo.nes",
+    "device": "pocket-nova",
+    "proposed_state": "equivalent",
+    "rationale": "Three Nova users logged Super Mario Bros. The NES reference image matches the RG477V. Core choice matters if a title slows down.",
+    "sources": [
+      "hardware/nova-retroshelf",
+      "hardware/nova-nes-snes"
+    ]
+  },
+  {
+    "entity": "nintendo.nes",
+    "device": "rg-sp",
+    "proposed_state": "secondary",
+    "rationale": "A reviewer played NES on the newer RG SP. The clamshell and D-pad suit a portable copy, and both larger 4:3 panels provide more room for the CRT reference image.",
+    "sources": [
+      "hardware/sp-review"
+    ]
+  },
+  {
+    "entity": "nintendo.nes",
+    "device": "rg477v",
+    "proposed_state": "equivalent",
+    "rationale": "Excitebike and Famista ran on the RG477V. It fits the same NTSC reference image as the Nova. Either can hold the NES library.",
+    "sources": [
+      "hardware/rg477-jp"
+    ]
+  },
+  {
+    "entity": "nintendo.snes",
+    "device": "pocket-classic",
+    "proposed_state": "secondary",
+    "rationale": "Pocket Classic owners logged Super Mario World. It is a portable overlap choice for digital SNES games. Map the shoulder buttons on the six-button model.",
+    "sources": [
+      "hardware/nova-retroshelf"
+    ]
+  },
+  {
+    "entity": "nintendo.snes",
+    "device": "pocket-nova",
+    "proposed_state": "equivalent",
+    "rationale": "Kirby Super Star and Super Mario World have exact-model play reports. The SNES reference image matches the RG477V. Reported Snes9x results vary with setup.",
+    "sources": [
+      "hardware/nova-kirby",
+      "hardware/nova-retroshelf",
+      "hardware/nova-nes-snes"
+    ]
+  },
+  {
+    "entity": "nintendo.snes",
+    "device": "rg477v",
+    "proposed_state": "equivalent",
+    "rationale": "A Link to the Past and Super Adventure Island ran on the RG477V. The SNES reference image matches the Nova. Choose the controls you prefer.",
+    "sources": [
+      "hardware/rg477-jp",
+      "hardware/rg477-snes"
+    ]
+  },
+  {
+    "entity": "runtime.android",
+    "device": "pocket-nova",
+    "proposed_state": "primary",
+    "rationale": "Wuthering Waves and Genshin Impact were demonstrated on a Nova running Android 13. Choose this first for demanding native Android games and check each title’s controller support.",
+    "sources": [
+      "platform/nova-android-games"
+    ]
+  },
+  {
+    "entity": "runtime.android",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "Native Android ports including idtech4a++ and VCMI have been demonstrated on the RG477V. Each port has its own data and control requirements.",
+    "sources": [
+      "platform/rg477v-winlator"
+    ]
+  },
+  {
+    "entity": "runtime.dos",
+    "device": "rg477v",
+    "proposed_state": "conditional",
+    "rationale": "DOS games and keyboard and mouse bindings were demonstrated on this model under GammaOS Next. Choose individual games once their bindings work on the installed Android setup.",
+    "sources": [
+      "platform/rg477v-computers"
+    ]
+  },
+  {
+    "entity": "runtime.java-me",
+    "device": "pocket-classic",
+    "proposed_state": "primary",
+    "rationale": "The AbyssME developer played Bounce Tales and TouchMare on a Pocket Classic. Start here for supported MIDlets and set keypad or touch bindings per game. The report does not identify the face-button variant.",
+    "sources": [
+      "platform/abyssme-checks"
+    ]
+  },
+  {
+    "entity": "runtime.windows",
+    "device": "pocket-nova",
+    "proposed_state": "secondary",
+    "rationale": "A sustained PC Grand Theft Auto V session on the Nova used BannerHub 3.8.0. This supports a handheld copy for individually verified games. Use the computer for the general Windows collection.",
+    "sources": [
+      "platform/nova-windows-gta5"
+    ]
+  },
+  {
+    "entity": "sega.32x",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, 32X core before selecting it.",
+    "sources": [
+      "hardware/ktec-0"
+    ]
+  },
+  {
+    "entity": "sega.dreamcast",
+    "device": "pocket-nova",
+    "proposed_state": "primary",
+    "rationale": "Reported Dreamcast play, a 4:3 panel, an analog stick and analog triggers make the Nova the first choice for standard-controller games. Check specialty peripherals per title.",
+    "sources": [
+      "hardware/nova-dodo"
+    ]
+  },
+  {
+    "entity": "sega.dreamcast",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "Dead or Alive 2 ran on the RG477V. It is a second home for games with workable trigger bindings.",
+    "sources": [
+      "hardware/rg477-jp"
+    ]
+  },
+  {
+    "entity": "sega.game-gear",
+    "device": "rg-sp",
+    "proposed_state": "primary",
+    "rationale": "The newer RG SP has a hands-on Game Gear play report. Its digital controls cover the standard Game Gear layout. The reviewer did not name the core.",
+    "sources": [
+      "hardware/sp-review"
+    ]
+  },
+  {
+    "entity": "sega.mega-cd",
+    "device": "pocket-classic",
+    "proposed_state": "primary",
+    "rationale": "Keio Flying Squadron and Sonic CD were tested on the six-button Classic. The D-pad and face buttons suit these games. Check the regional BIOS and disc layout.",
+    "sources": [
+      "hardware/classic-6-tests"
+    ]
+  },
+  {
+    "entity": "sega.saturn",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "Sega Rally Championship ran on the RG477V. It is an overlap option for games whose controls fit this layout. Check the emulator and bindings for each game.",
+    "sources": [
+      "hardware/rg477-jp"
+    ]
+  },
+  {
+    "entity": "sinclair.zx-spectrum",
+    "device": "g350",
+    "proposed_state": "conditional",
+    "rationale": "A retailer reports testing this system on its G350 running dArkOS. Confirm the installed G350 image, Fuse build and per-game keyboard bindings before selecting it.",
+    "sources": [
+      "platform/ktec-g350-spectrum"
+    ]
+  },
+  {
+    "entity": "sony.playstation",
+    "device": "pocket-classic",
+    "proposed_state": "secondary",
+    "rationale": "The six-button Classic ran Colony Wars. Choose a second copy for titles supporting digital controls. Games that require analog sticks belong on the Nova.",
+    "sources": [
+      "hardware/classic-6-tests"
+    ]
+  },
+  {
+    "entity": "sony.playstation",
+    "device": "pocket-nova",
+    "proposed_state": "primary",
+    "rationale": "Nova users logged Parasite Eve, and the reviewer played PlayStation on the 4:3 display. Its D-pad and twin sticks cover digital and DualShock games. Check special controllers separately.",
+    "sources": [
+      "hardware/nova-dodo",
+      "hardware/nova-retroshelf"
+    ]
+  },
+  {
+    "entity": "sony.ps2",
+    "device": "pocket-nova",
+    "proposed_state": "primary",
+    "rationale": "A 21-title ARMSX2 test and a separate Nova review support this as the first PS2 handheld. Settings and games requiring pressure-sensitive buttons need individual checks.",
+    "sources": [
+      "hardware/nova-ps2",
+      "hardware/nova-joey"
+    ]
+  },
+  {
+    "entity": "sony.ps2",
+    "device": "rg477v",
+    "proposed_state": "secondary",
+    "rationale": "Dragon Quest VIII and other PS2 tests establish the RG477V as an overlap device. Choose settings for the individual game.",
+    "sources": [
+      "hardware/rg477-jp",
+      "hardware/rg477-aa"
+    ]
+  },
+  {
+    "entity": "sony.psp",
+    "device": "pocket-nova",
+    "proposed_state": "secondary",
+    "rationale": "PSP gameplay is demonstrated on the Nova. It is a working widescreen option today with letterboxing on its 4:3 panel. A future 16:9 handheld retains the reserved placement.",
+    "sources": [
+      "hardware/nova-eta"
+    ]
+  }
+]

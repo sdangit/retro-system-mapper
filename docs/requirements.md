@@ -23,9 +23,9 @@ Stock Linux describes the installed firmware choice. Its frontend, folder conven
 
 1. Resolve the game, system, media and presentation mode. Keep ambiguous titles pending. A platform default can supply a starting point for title-specific research.
 2. Check physical displays. DS, DSi, 3DS and, by collection policy, Wii U require two physical screens even when an individual title has a workaround. Apply the same gate to dual-screen Game & Watch and dual-display arcade games at title level. Single-screen Game & Watch titles remain candidates. Virtual Boy needs a stereoscopic assessment. Two eye views serve a different purpose from two independent playfields.
-3. Confirm a viable runtime on the installed OS, CPU architecture and firmware. Check essential inputs, BIOS and other dependencies. A listed launch route with unknown performance stays a candidate. A failed hard gate always overrides any score.
+3. Confirm a viable runtime on the installed OS, CPU architecture and firmware. Check essential inputs, BIOS and other dependencies. A generic launch route without model-level corroboration can be recorded as a test lead. A failed hard gate always overrides any score.
 4. Rank eligible destinations by corrected geometry, usable image size, controls, consistent emulation, integer scaling and collection specialization. Form factor and ergonomic preference can break ties. Keep component explanations visible. Fixed score weights await comparison against actual play.
-5. Choose at most one primary for an original system and configuration. If the recorded evidence supports several candidates equally, keep them unranked until a system-relevant test or an explicit owner preference distinguishes them. Record the reason with the assignment. Allow multiple secondary homes and title-specific exceptions. The two-screen gate still applies to overrides. Deployment requires validated gates.
+5. Choose at most one primary for an original system and configuration. Mark equally suitable, demonstrated devices as equal fits. Leave a strict assignment open until a system-relevant test or explicit owner preference distinguishes them. Record the reason with the assignment. Allow multiple secondary homes and title-specific exceptions. The two-screen gate still applies to overrides. Deployment requires validated gates.
 
 When the owner enters their handhelds, the planned setup flow should identify shared characteristics and offer a reusable tie-breaker. The owner can rank the devices directly without giving a reason, state a preference for a group of systems, or leave the choice open. A preference scoped to a system or group takes precedence over the general order among eligible devices. Show which preference decided the assignment and let the owner revise it once for all affected systems.
 
@@ -34,7 +34,9 @@ For example, an owner might favor the RG477V for older 4:3 systems and reserve t
 | State | Meaning for a future manifest |
 | --- | --- |
 | Primary | Preferred home. Include in the proposed default plan after resolving gates. |
-| Unranked | Candidate with no preferred home established. Keep the primary choice open. |
+| Equal fit | Multiple devices have demonstrated this system and fit the evaluated criteria equally. In strict mode the owner chooses one. |
+| Candidate | A proposed placement awaiting review. |
+| To test | A lead to pursue, visible in the matrix and evidence view. It does not participate in single-device selection. |
 | Secondary | Useful overlap. Include only when overlap is enabled. |
 | Conditional | Name the condition, such as a per-game key map or attached peripheral. Require opt-in and satisfaction of that condition. |
 | Reserved | Hold for a suitable future environment. Generate no copy operation. |
@@ -55,3 +57,11 @@ Record digital directions (including four-way restriction), action and shoulder 
 ## Scope
 
 Cover consoles, expansions, handhelds, dedicated games, mobile runtimes, fantasy consoles, microcomputers, arcade boards, interpreters and ports. Preserve obscure and newer platforms even when practical emulation is unknown. Prioritize computers with substantial gaming libraries for full display/input research. Keep preservation-oriented entries discoverable. Ownership of a title, a system's historical existence and its emulation status are separate facts.
+
+## Handheld research and placement decisions
+
+Each hardware or software-platform research record identifies a canonical entity, its searches, and the results. Each finding identifies a handheld model, source and evidence level. Reported tests distinguish success, limited results, failures and unclear outcomes. Firmware documentation and port listings retain their own evidence levels. Missing documentation or gameplay is recorded as an open question. An unsuccessful search does not establish incompatibility.
+
+The build joins these records to exact owned models. If a newly owned unit uses a local nickname, its optional `research_model` can identify the recorded model. A compatible published run on a newly added model can suggest a conditional placement. Device-specific limitations, firmware, touch, peripherals and library coverage still apply. The computer and future-device reservations are evaluated independently.
+
+Reviewed promotions to primary, overlap or equal fit require a successful report for the system and model and an explicit rationale. Their evidence can describe another unit on the same platform. Owner validation, ES-DE launch verification and approval to deploy remain separate from the recommendation. The generated review retains original proposals and cites the sources used for each change.

@@ -4,13 +4,16 @@ import json
 from urllib.parse import urlencode
 
 from .catalog import ROOT, read_json
+from .theme import page_template
 from .explorer import WEB, SYSTEMS, render
 from .mapping import REFERENCE_KINDS, mapping_review
 from .review_page import OUTCOMES, discovery_page, review_page
 
 
 STATE_LABELS = {"primary": "Primary", "secondary": "Overlap", "conditional": "Conditional",
-                "unranked": "Candidate", "reserved": "Reserved", "excluded": "Excluded"}
+                "unranked": "Candidate", "reserved": "Reserved", "excluded": "Excluded",
+                "selected": "Selected", "equivalent": "Equal fit", "test_lead": "To test"}
+MARKS = {"primary": "★", "secondary": "◎", "conditional": "△", "equivalent": "=", "unranked": "◇", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_board": "Arcade boards"}
@@ -32,6 +35,7 @@ def overview(report=None):
                       for d in devices)
     rows = []
     groups = set()
+    shown_states = set()
     for key in sorted(systems, key=lambda k: system_name(k).casefold()):
         name = escape(system_name(key))
         kind = reviews[key]["kind"]
@@ -47,15 +51,20 @@ def overview(report=None):
                 cells.append("<td></td>")
                 continue
             state = assignment["proposed_state"]
-            cells.append(f'<td data-state="{escape(state)}" title="{escape(assignment["rationale"])}">'
+            reason = assignment.get("review_reason", assignment["rationale"])
+            cells.append(f'<td data-state="{escape(state)}" title="{escape(reason)}">'
                          f'{STATE_LABELS[state]}</td>')
-            if state in ("excluded", "reserved"):
+            if state not in MARKS:
                 continue
-            label = f'<a href="review.html#{escape(key)}">{name}</a>'
-            if key in comparisons:
+            shown_states.add(state)
+            href = f'review.html#{escape(key)}'
+            if key in comparisons and state != "conditional":
                 query = urlencode({"device": device, "system": key})
-                label = f'<a href="display.html?{escape(query)}#system-{escape(key)}">{name}</a>'
-            columns[device].append(f'<li {cell_data}>{label}</li>')
+                href = f'display.html?{escape(query)}#system-{escape(key)}'
+            columns[device].append(
+                f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
+                f'title="{STATE_LABELS[state]}">{MARKS[state]}</span>'
+                f'<a href="{href}" aria-describedby="key-{state}">{name}</a></li>')
         row_label = f'<a href="review.html#{escape(key)}">{name}</a>'
         outcome = reviews[key]["outcome"]
         if outcome != "owned_candidate":
@@ -64,18 +73,26 @@ def overview(report=None):
 
     names = "".join(f'<td data-device="{escape(device)}"><ul>{"".join(items)}</ul></td>'
                     for device, items in columns.items())
+    legend = []
+    for state, mark in MARKS.items():
+        if state not in shown_states and state != "selected":
+            continue
+        hidden = ' hidden="hidden"' if state == "selected" else ""
+        legend.append(f'<li data-key="{state}"{hidden}><span class="assignment-mark" aria-hidden="true">{mark}</span>'
+                      f'<span id="key-{state}">{STATE_LABELS[state]}</span></li>')
     options = "".join(f'<option value="{escape(group)}">{escape(GROUP_LABELS.get(group, group.replace("_", " ").title()))}</option>'
                       for group in sorted(groups))
     group_styles = "\n".join(
         f'body:has(#group option[value="{kind}"]:checked) :is(.table-views,#choices) [data-kind]:not([data-kind="{kind}"]){{display:none}}'
         for kind in sorted(groups)
     )
-    return ((WEB / "overview.html").read_text(encoding="utf-8")
+    return (page_template("overview.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
             .replace("/* GROUP_FILTERS */", group_styles)
             .replace("<!-- DEVICES -->", headers)
             .replace("<!-- NAMES -->", names)
+            .replace("<!-- ASSIGNMENT_KEY -->", "".join(legend))
             .replace("<!-- MATRIX -->", "".join(rows))
             .replace("<!-- GROUPS -->", options))
 

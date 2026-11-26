@@ -57,7 +57,7 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(results["rg477v"]["same_geometry_as"], ["pocket-nova"])
         self.assertEqual(results["pocket-nova"]["same_geometry_as"], ["rg477v"])
         self.assertEqual({a["device"] for a in self.snapshot["assignments"]
-                          if a["entity"] == "nintendo.snes" and a["proposed_state"] == "unranked"},
+                          if a["entity"] == "nintendo.snes" and a["proposed_state"] == "equivalent"},
                          {"rg477v", "pocket-nova"})
         for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
             for r in self.systems[key]["results"].values():
@@ -99,13 +99,18 @@ class ExplorerTests(unittest.TestCase):
                 key = row.get("data-system")
                 state = reports[key]["owned_checks"][device]["decision"]
                 self.assertEqual(row.findall("td")[idx].get("data-state"), None if state == "no_proposal" else state)
-                if state not in ("no_proposal", "excluded", "reserved"):
+                if state not in ("no_proposal", "excluded", "reserved", "test_lead"):
                     expected.append(row.findtext("th/a"))
-            self.assertEqual(["".join(li.itertext()) for li in column.findall("ul/li")], expected)
+            self.assertEqual([li.findtext("a") for li in column.findall("ul/li")], expected)
             for item in column.findall("ul/li"):
                 key = item.get("data-system")
+                state = reports[key]["owned_checks"][device]["decision"]
+                self.assertEqual(item.get("data-state"), state)
+                self.assertEqual(item.find("a").get("aria-describedby"), "key-" + state)
+                legend = main.find(f'.//li[@data-key="{state}"]')
+                self.assertEqual(item.findtext("span"), legend.findtext("span"))
                 link = item.find("a").get("href")
-                if key in self.systems:
+                if key in self.systems and state != "conditional":
                     self.assertIn("device=" + device + "&system=" + key, link)
                 else:
                     self.assertEqual(link, "review.html#" + key)

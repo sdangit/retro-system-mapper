@@ -3,10 +3,12 @@ from collections import defaultdict
 from html import escape
 
 from .catalog import read_json
+from .handheld_evidence import LEVEL_LABELS, RESULT_LABELS
 from .explorer import SYSTEMS, WEB
+from .theme import page_template
 
 OUTCOMES = {
-    "owned_candidate": "Owned handheld candidate",
+    "owned_candidate": "Owned handheld placement",
     "computer_candidate": "Computer fallback candidate",
     "reserved": "Future device",
     "open": "No destination established",
@@ -16,11 +18,48 @@ PROFILES = {"esde-android": "Android", "esde-linux": "Linux desktop", "esde-linu
             "esde-macos": "macOS", "esde-windows": "Windows"}
 
 
+def finding_label(finding):
+    if finding["level"] == "observed_run":
+        return RESULT_LABELS[finding["result"]]
+    return LEVEL_LABELS[finding["level"]]
+
+
+def handheld_section(research, sources):
+    content = ["<h3>Handheld evidence</h3>", f'<p>{escape(research["summary"])}</p>']
+    by_ownership = defaultdict(list)
+    for finding in research["findings"]:
+        tag = finding_label(finding)
+        citations = []
+        for key in [finding["source"], *finding["additional_sources"]]:
+            source = sources[key]
+            citations.append(f'<a href="{escape(source["url"])}">{escape(source["title"])}</a>')
+        group = "Owned models" if finding["owned_devices"] else "Other handhelds"
+        metadata = [str(finding[k]) for k in ("os", "emulator", "build", "game") if finding.get(k)]
+        context = " · " + escape(" · ".join(metadata)) if metadata else ""
+        by_ownership[group].append(
+            f'<li><strong>{escape(finding["model_label"])}</strong> · {tag}{context}'
+            f'<p>{escape(finding["note"])} {" · ".join(citations)}</p></li>')
+    for group in ("Owned models", "Other handhelds"):
+        if group in by_ownership:
+            content.append(f'<details><summary>{group} ({len(by_ownership[group])})</summary>'
+                           f'<ul>{"".join(by_ownership[group])}</ul></details>')
+    if research["background_sources"]:
+        links = [f'<a href="{escape(sources[key]["url"])}">{escape(sources[key]["title"])}</a>'
+                 for key in research["background_sources"]]
+        content.append('<p>Background sources · ' + " · ".join(links) + '</p>')
+    if not research["findings"]:
+        terms = "".join(f"<li>{escape(q)}</li>" for q in research["queries"])
+        content.append(f"<details><summary>Searches checked</summary><ul>{terms}</ul></details>")
+    return "".join(content)
+
+
 def review_page(report):
     devices = {d["id"]: d["name"] for d in read_json("devices.json")}
     sources = report["sources"]
     comparisons = {key: name for key, name, _ in SYSTEMS}
     sections, groups = [], defaultdict(list)
+    model_index = defaultdict(lambda: defaultdict(set))
+    without_tests = []
     for r in sorted(report["records"], key=lambda r: comparisons.get(r["entity"], r["name"]).casefold()):
         key = escape(r["entity"])
         name = escape(comparisons.get(r["entity"], r["name"]))
@@ -28,8 +67,14 @@ def review_page(report):
         proposals = []
         for p in r["proposals"]:
             target = escape(devices[p["device"]])
-            state = escape(p["proposed_state"].capitalize())
-            proposals.append(f'<li><strong>{target}</strong> · {state}<p>{escape(p["rationale"])}</p></li>')
+            labels = {"secondary": "Overlap", "unranked": "Candidate", "equivalent": "Equal fit", "test_lead": "To test"}
+            state = labels.get(p["proposed_state"], p["proposed_state"].capitalize())
+            reason = p.get("review_reason", p["rationale"])
+            citations = []
+            for ref in p.get("review_sources", []):
+                source = report["handheld_sources"][ref]
+                citations.append(f'<a href="{escape(source["url"])}">{escape(source["title"])}</a>')
+            proposals.append(f'<li><strong>{target}</strong> · {state}<p>{escape(reason)} {" · ".join(citations)}</p></li>')
         evidence = []
         for ref in r["evidence"]:
             source = sources[ref.split("#")[0]]
@@ -46,16 +91,38 @@ def review_page(report):
                 rows.append(f'<li>{escape(folder)} · {", ".join(labels) or "No commands"}</li>')
             profiles.append(f'<details><summary>{PROFILES[profile]}</summary><ul>{"".join(rows)}</ul></details>')
         section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
-                   f'<p>{OUTCOMES[r["outcome"]]}</p><p>{escape(r["assessment"])}</p>']
+                   f'<p>{OUTCOMES[r["outcome"]]}</p>']
         if proposals:
-            section.append('<h3>Proposed destinations</h3><ul>' + "".join(proposals) + '</ul>')
+            section.append('<h3>Destination review</h3><ul>' + "".join(proposals) + '</ul>')
+        if "handheld_research" in r:
+            research = r["handheld_research"]
+            section.append(handheld_section(research, report["handheld_sources"]))
+            if not any(f["level"] == "observed_run" for f in research["findings"]):
+                without_tests.append(f'<a href="#{key}">{name}</a>')
+            for finding in research["findings"]:
+                label = finding_label(finding)
+                model_index[finding["model_label"]][label].add((name, key))
         if key in comparisons:
             section.append(f'<p><a href="display.html?system={key}#system-{key}">Compare displays</a></p>')
+        section.append(f'<details><summary>Initial assessment</summary><p>{escape(r["assessment"])}</p></details>')
         if profiles:
             section.append('<h3>Upstream ES-DE launchers</h3>' + "".join(profiles))
         section.append('<p>Evidence · ' + " · ".join(evidence) + '</p></section>')
         sections.append("".join(section))
     index = []
+    if model_index:
+        models = []
+        for model, evidence in sorted(model_index.items(), key=lambda pair: pair[0].casefold()):
+            items = []
+            for label, entries in evidence.items():
+                links = [f'<a href="#{key}">{name}</a>' for name, key in sorted(entries)]
+                items.append(f'<p><strong>{label}</strong> · {" · ".join(links)}</p>')
+            models.append(f'<details><summary>{escape(model)}</summary>{"".join(items)}</details>')
+        index.append('<details class="model-index"><summary>Browse evidence by handheld model</summary>' +
+                     "".join(models) + '</details>')
+    if without_tests:
+        index.append(f'<details><summary>No handheld test located ({len(without_tests)})</summary>'
+                     f'<p>{" · ".join(without_tests)}</p></details>')
     open_entries = sorted((r for r in report["records"] if r["outcome"] == "open"),
                           key=lambda r: r["name"].casefold())
     if open_entries:
@@ -65,7 +132,7 @@ def review_page(report):
     for kind, links in sorted(groups.items()):
         index.append(f'<details><summary>{escape(kind.replace("_", " ").title())} ({len(links)})</summary>'
                      f'<p>{" · ".join(links)}</p></details>')
-    return ((WEB / "review.html").read_text(encoding="utf-8")
+    return (page_template("review.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("<!-- INDEX -->", "".join(index)).replace("<!-- REVIEWS -->", "".join(sections))
             .replace("<!-- TOTAL -->", str(len(sections))))
@@ -100,7 +167,7 @@ def discovery_page(audit):
     for category, items in sorted(groups.items()):
         sections.append(f'<details><summary>{escape(category.capitalize())} ({len(items)})</summary>'
                         f'<ul>{"".join(items)}</ul></details>')
-    return ((WEB / "discovery.html").read_text(encoding="utf-8")
+    return (page_template("discovery.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("<!-- RECORDS -->", "".join(sections))
             .replace("<!-- TOTAL -->", str(len(audit["records"]))))
