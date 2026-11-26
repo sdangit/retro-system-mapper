@@ -50,6 +50,8 @@ Design the workflow as inventory → identify → resolve dependencies → previ
 
 ## Web and collection analysis
 
+The first offline explorer compares six owned devices for GBA, NES, SNES, DS and three MAME games. It exports to a self-contained HTML file. Physical-screen eligibility and geometry are computed at export time from the same catalog and policy functions the CLI uses. A preview illustrates the selected presentation. Source evidence and on-device performance have distinct scopes.
+
 Provide a filterable system × device matrix with primary, overlap, conditional, reserved, excluded and unknown states. Selecting a cell should expose gates, source dates, emulator route, performance observations and per-title exceptions. Compare scaled viewports using actual display dimensions, bars, pixel geometry, regions and rotation. Show what remains unknown when a target is only a future profile.
 
 Answer two separate collection questions. For a user's local game inventory, show playable coverage, ambiguous identification, missing dependencies, duplicates, titles with overlapping homes, and titles with no usable destination. For a device collection, compare current coverage with a hypothetical dual-screen, 16:9 or 16:10 device. Count newly eligible titles/systems separately from improvements to existing assignments. Distinguish a hard screen exclusion from missing performance evidence. Report coverage denominators and filters so an engine, a storefront or two regional aliases cannot inflate a hardware count.

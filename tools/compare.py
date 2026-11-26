@@ -7,7 +7,7 @@ from .policy import display_gate
 from .presentation import compare_arcade, compare_crt
 
 
-def integer_fit(active_px, par, panel_px):
+def integer_geometry(active_px, par, panel_px):
     """Largest exact, aspect-correct pixel blocks on a square-pixel panel."""
     width, height = active_px
     panel_width, panel_height = panel_px
@@ -15,9 +15,14 @@ def integer_fit(active_px, par, panel_px):
     block_width = width * aspect.numerator
     block_height = height * aspect.denominator
     scale = min(panel_width // block_width, panel_height // block_height)
+    return scale, scale * block_width, scale * block_height
+
+
+def integer_fit(active_px, par, panel_px):
+    scale, w, h = integer_geometry(active_px, par, panel_px)
     if scale < 1:
         return "No integer fit"
-    w, h = scale * block_width, scale * block_height
+    panel_width, panel_height = panel_px
     return f"{scale}× · {w} × {h} · {w * h / (panel_width * panel_height):.1%}"
 
 

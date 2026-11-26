@@ -13,8 +13,18 @@ The Game Boy Advance is a useful first example. Its 240 × 160 LCD image fits th
 | [Display modes](data/display-modes.json) | GBA, NTSC NES and low-resolution NTSC SNES examples with separate active image, PAR and intended display geometry. |
 | [Compatibility](data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |
 | [Source lock](data/sources.lock.json), [references](data/references.json) and [reviewed source relationships](data/source-links.json) | Source revisions, content digests, field evidence and typed links across projects. |
-| [Import baseline](data/imports/baseline.json) | Per-profile coverage, unresolved keys, core metadata and firmware references, sample arcade games and a Pokémon mini software list. |
+| [Import baseline](data/imports/baseline.json) | Per-profile coverage, unresolved keys, 132 NES and SNES launch options across five ES-DE profiles, core and firmware metadata, arcade games and a Pokémon mini software list. |
 | [Schemas](schemas/) and [tests](tests/test_catalog.py) | Data contracts, joins, geometry, physical-screen eligibility, import integrity and platform scoping. |
+
+## Open the display explorer
+
+Generate the interactive page from the committed catalog. Open the resulting HTML file in a browser. The page runs offline and uses the same screen gates and display calculations as the CLI.
+
+```sh
+python3 -m tools.explorer --output handheld-explorer.html
+```
+
+Choose an original system or arcade game, then select a handheld. The GBA preview shows the difference between integer scaling and fitting the 3:2 image to the panel. For NTSC NES and SNES, compare the active picture inside its CRT reference frame. The DS and Punch-Out!! examples show how two independent screens affect eligibility. The evidence section identifies which emulator routes the upstream frontend lists.
 
 ## Compare the owned handhelds
 
@@ -56,7 +66,7 @@ python3 tools/catalog.py records > .cache/frontend-records.json
 - [Research ledger](docs/research.md) records what the sources actually establish, open hardware questions and the next import passes.
 - [Discovery backlog](docs/discovery-backlog.md) preserves the breadth of the earlier conversation, including unverified systems and ecosystem names.
 
-The project includes a read-only staging inventory, a GBA deployment preview and the catalog, geometry and screen checks above. Full matching, dependency resolution, device writes and a general web interface are future milestones.
+The project includes a read-only staging inventory, a GBA deployment preview and the catalog, geometry and screen checks above. The offline web explorer covers the seven display and arcade comparisons. Full matching, dependency resolution, device writes and collection-level visual analysis are future milestones.
 
 ## CRT, arcade and staging tools
 

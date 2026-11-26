@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Display explorer · Retro System Mapper</title>
+<style>/* EXPLORER_CSS */</style></head>
+<body><header class="mast"><div class="mast-in"><div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div>
+<nav aria-label="Page navigation"><a href="#explorer">Explorer</a><a href="#evidence">Evidence</a></nav></div></header>
+<main id="explorer">
+<div class="page-head"><div><h1>Display explorer</h1><p id="scope"></p></div><label class="field">Original system or game<select id="system"></select></label></div>
+<section class="inspector" aria-label="Selected handheld">
+<div class="preview"><div class="preview-head"><strong>Viewport preview</strong><button type="button" id="pattern" aria-pressed="false">Test grid</button></div>
+<div id="stage" class="stage" role="img" aria-label="Panel viewport">
+<div class="panel" id="panel"><div id="aperture"></div><div id="active"><canvas id="landscape" width="240" height="160" aria-hidden="true"></canvas><div class="grid-art" aria-hidden="true"><span></span></div></div><div id="gate-icon" aria-hidden="true">×</div></div></div>
+<div class="preview-foot"><span id="diagram-caption"></span><span id="panel-aspect"></span></div></div>
+<div class="details" aria-live="polite"><div class="device-eyebrow"><span id="device-os"></span><span class="status" id="status"></span></div><h2 id="device-name"></h2>
+<p class="system-line" id="mode"></p><div class="metrics"><div><strong id="metric-a"></strong><span id="metric-a-label"></span></div><div><strong id="metric-b"></strong><span id="metric-b-label"></span></div></div>
+<dl id="detail-list"></dl><div class="switch" id="views" aria-label="Scale method"></div><p class="note" id="result-note"></p></div>
+</section>
+<section class="fleet" aria-labelledby="fleet-heading"><div class="section-head"><h2 id="fleet-heading">Compare handhelds</h2><span>Select a device to inspect</span></div><div class="cards" id="devices"></div></section>
+<section id="evidence" aria-labelledby="evidence-heading"><div class="section-head"><h2 id="evidence-heading">Evidence</h2><span id="evidence-context"></span></div>
+<div class="evidence-grid"><article><h3>Emulator routes</h3><p id="routes-note"></p><div id="routes"></div></article>
+<article><h3>Sources &amp; checks</h3><p id="checks"></p><ul id="sources"></ul></article></div></section>
+<noscript><p>Enable JavaScript to change systems and compare viewports.</p></noscript>
+</main><script type="application/json" id="catalog-data">EXPLORER_DATA</script><script>/* EXPLORER_JS */</script></body></html>
