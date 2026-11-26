@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 
 from .catalog import ROOT, read_json
 from .criteria import criteria_data
+from .collection import index, build_profiles
 from .theme import page_template
 from .explorer import WEB, display_name, render
 from .mapping import REFERENCE_KINDS, mapping_review
@@ -91,13 +92,14 @@ def overview(report=None):
                     f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
                     for outcome, items in sorted(other_destinations.items()))
     shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
-    payload = dict(rows=facts, labels=STATE_LABELS, marks=MARKS,
+    payload = dict(models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
                    performance=read_json("performance.json"))
     return (page_template("overview.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("CRITERIA_DATA", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
             .replace("<!-- SHAPES -->", "".join(f'<option>{escape(shape)}</option>' for shape in shapes))
+            .replace("/* COLLECTION_JS */", (WEB / "collection.js").read_text())
             .replace("/* RANKING_JS */", (WEB / "placement-ranking.js").read_text())
             .replace("/* OVERVIEW_FILTER_JS */", (WEB / "overview-filters.js").read_text())
             .replace("/* OVERVIEW_FILTER_CSS */", (WEB / "overview-filters.css").read_text())
@@ -116,7 +118,9 @@ if __name__ == "__main__":
 
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
+    from .explorer import build_data
     report = mapping_review()
+    build_profiles(dist, report, build_data()["systems"])
     discovery = build_audit()
     (dist / "index.html").write_text(overview(report), encoding="utf-8")
     (dist / "display.html").write_text(render(include_overview=True), encoding="utf-8")

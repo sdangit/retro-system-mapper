@@ -6,6 +6,7 @@ from .catalog import read_json
 from .display_geometry import aspect_fit, geometry, paired_fit
 from .handheld_evidence import compatible_os
 from .mapping import REFERENCE_KINDS
+from .policy import display_gate, in_placement_scope
 
 
 def ratio(size):
@@ -101,11 +102,13 @@ def hardware_limit(entity, device, check, proposal):
     return ""
 
 
-def criteria_data(report):
-    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+def criteria_data(report, devices=None, performance=None):
+    if devices is None:
+        devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     entities = {e["id"]: e for e in read_json("catalog.json")}
     observations = read_json("display-observations.json")["systems"]
-    performance = read_json("performance.json")
+    if performance is None:
+        performance = read_json("performance.json")
     demand = read_json("system-demand.json")["systems"]
     modes = defaultdict(list)
     output_frames = defaultdict(dict)
@@ -142,13 +145,17 @@ def criteria_data(report):
         data = {}
         for d in devices:
             ident = d["id"]
-            if row["owned_checks"][ident].get("placement_scope") == "outside":
+            check = row["owned_checks"].get(ident)
+            if check is None:
+                check = dict(screen_gate=display_gate(entity.get("required_physical_screens"), d["physical_screens"],
+                                                       per_title=entity.get("screen_rule") == "per-title"))
+            if not in_placement_scope(d, entity.get("required_physical_screens")) or check.get("placement_scope") == "outside":
                 continue
             p = proposals.get(ident, {})
             model = performance["devices"].get(ident, {})
             observed = model.get("systems", {}).get(key, {})
             needs_text_entry = entity.get("input_requirement") == "typed_commands" and not d.get("controls", {}).get("text_entry")
-            data[ident] = dict(input_pending=needs_text_entry, limit=hardware_limit(entity, d, row["owned_checks"][ident], p),
+            data[ident] = dict(input_pending=needs_text_entry, limit=hardware_limit(entity, d, check, p),
                                display=display_facts(d, modes[key], obs, frames),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"))

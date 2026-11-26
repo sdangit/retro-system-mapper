@@ -239,10 +239,11 @@ def render(*, include_overview=False):
     template = template.replace("<!-- SYSTEM_RESEARCH -->", '<a id="system-research" href="review.html">View system research</a>' if include_overview else "")
     template = template.replace("<!-- OVERVIEW_LINK -->", '<a href="index.html">My handhelds</a>' if include_overview else "")
     snapshot = build_data()
+    snapshot["editable_collection"] = include_overview
     data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return template.replace("<!-- COMPARISON_REPORT -->", comparison_report(snapshot)).replace(
         "/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8")).replace(
-        "/* EXPLORER_JS */", (WEB / "explorer.js").read_text(encoding="utf-8")).replace("EXPLORER_DATA", data)
+        "/* EXPLORER_JS */", (WEB / "collection.js").read_text() + "\n" + (WEB / "explorer.js").read_text(encoding="utf-8")).replace("EXPLORER_DATA", data)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ The catalog, evidence and decision rules form a shared library for the future CL
 
 ## Editing a handheld collection
 
-The current static site captures the owned device list at build time. The planned **My handhelds** editor should let an owner add a known model or enter a custom device, choose its installed OS, and change their priorities. Store those choices separately from the shared model catalog and published evidence.
+The build packages the shared model catalog and comparison facts. **Edit my handhelds** searches that catalog offline and saves the selected model IDs in the browser. Adding or removing a model updates the overview and Explorer. Custom hardware, installed OS selection and preference overrides belong to the settings revamp.
 
 On save, the browser should evaluate the edited collection with the same rules used by the CLI. Refresh the overview, matrix and display comparisons together. Preserve eligible choices, reopen ties when a chosen device is removed, and explain which evidence applies to a new unit. If the model has no gameplay evidence, it can still show a display comparison when its panel is known. Editing a collection should work offline with the installed catalog and require no site rebuild.
 

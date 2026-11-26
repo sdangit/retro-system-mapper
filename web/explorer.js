@@ -1,5 +1,51 @@
+(async () => {
 "use strict";
 const db = JSON.parse(document.getElementById("catalog-data").textContent);
+let collectionWarning = "";
+if (db.editable_collection) {
+  const inventory = new Map(db.devices.map(d=>[d.id,d]));
+  const params = new URLSearchParams(location.search);
+  let ids = HandheldCollection.selection([...inventory.keys()]);
+  if (params.has("collection")) {
+    try {
+      const request=JSON.parse(params.get("collection"));
+      if (Array.isArray(request) && request.every(id=>typeof id==="string")) ids=[...new Set(request)];
+    } catch { /* An invalid link uses the current collection. */ }
+  }
+  try {
+    const added=await Promise.all(ids.filter(id=>!inventory.has(id)).map(id=>HandheldCollection.load(id)));
+    for (const p of added) {
+      inventory.set(p.device.id,p.device);
+      Object.assign(db.sources,p.sources);
+      for (const system of db.systems) {
+        [system,...system.alternate_modes].forEach((variant,i)=>{variant.results[p.device.id]=p.views[system.id][i];});
+      }
+    }
+    db.devices=ids.map(id=>inventory.get(id));
+    for (const system of db.systems) {
+      for (const variant of [system,...system.alternate_modes]) {
+        const groups = new Map();
+        for (const d of db.devices) {
+          const result=variant.results[d.id];
+          delete result.same_geometry_as;
+          if (!Object.keys(result.views).length) continue;
+          const key=JSON.stringify([d.panel_px,result.views]);
+          if (!groups.has(key)) groups.set(key,[]);
+          groups.get(key).push(d.id);
+        }
+        for (const peers of groups.values()) {
+          if (peers.length>1) for (const id of peers) variant.results[id].same_geometry_as=peers.filter(peer=>peer!==id);
+        }
+      }
+    }
+  } catch {
+    collectionWarning = "A local model profile could not be loaded. Showing the bundled inventory.";
+  }
+  if (!db.devices.length) {
+    const back=document.createElement("a"); back.href="index.html"; back.textContent="Add a handheld to compare displays";
+    document.getElementById("explorer").replaceChildren(back); return;
+  }
+}
 // Build the controls off-screen so a failed startup leaves the readable report in place.
 const explorer = document.createElement("div");
 explorer.append(document.getElementById("interactive-template").content.cloneNode(true));
@@ -122,7 +168,7 @@ function renderFleet(s){
     });b.className="card";b.dataset.device=d.id;
     const wrap=el("span"),mini=el("span"),picture=el("i");
     wrap.className="mini-wrap";mini.className="mini";
-    mini.style.setProperty("--ratio",d.panel_px[0]/d.panel_px[1]);
+    if (d.panel_px) mini.style.setProperty("--ratio",d.panel_px[0]/d.panel_px[1]);
     if(v){position(picture,s.mode?.basis==="output" && pick.contentAspect ? pictureInFrame(v.active,pick.contentAspect) : v.active,d.panel_px);} else {picture.hidden=true;}
     mini.append(picture);wrap.append(mini);
     const fit=r.views["Aspect fit"] || r.views["Reference fit"];
@@ -279,7 +325,7 @@ function render(){
   $("status").classList.toggle("excluded",excluded);
   $("assignment").hidden=!assignment;
   $("assignment-reason").textContent=assignment?.review_reason || assignment?.rationale || "";
-  $("panel").style.setProperty("--ratio",panel[0]/panel[1]);$("panel-aspect").textContent=ratio(panel)+" panel";
+  $("panel").style.setProperty("--ratio",panel ? panel[0]/panel[1] : 1);$("panel-aspect").textContent=panel ? ratio(panel)+" panel" : "Panel geometry unknown";
   position($("aperture"),boundary?view?.active:view?.frame,panel);
   position($("active"),boundary?picture:view?.active,panel);
   $("gate-icon").hidden=!!view;$("gate-icon").textContent=excluded?"×":s.raster_example?"Raster known":s.kind==="runtime"||s.kind==="engine"||s.kind==="interpreter"?"By game":s.per_title?"By title":"See details";
@@ -337,6 +383,7 @@ function render(){
 }
 render();
 document.getElementById("explorer").replaceChildren(explorer);
+if (collectionWarning) document.getElementById("explorer").prepend(collectionWarning);
 document.getElementById("evidence-link").href = "#evidence";
 
 function setupSystemPicker() {
@@ -501,3 +548,5 @@ function setupSystemPicker() {
     if (!popup.hidden && !picker.contains(event.target)) close();
   });
 }
+
+})();
