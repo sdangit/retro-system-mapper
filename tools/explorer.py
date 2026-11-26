@@ -1,5 +1,6 @@
 """Export the handheld display explorer as a self-contained, offline HTML file."""
 import argparse
+from collections import defaultdict
 from fractions import Fraction
 from html import escape
 import json
@@ -58,16 +59,41 @@ def geometry(mode, panel):
     }
 
 
+def system_folder_aliases(devices, baseline):
+    aliases = defaultdict(set)
+    for folders in read_json("aliases.json").values():
+        for folder, targets in folders.items():
+            for target in targets:
+                aliases[target].add(folder)
+    for link in read_json("source-links.json"):
+        if link["relation"] == "frontend_folder" or (
+                link["source"] == "batocera" and link["relation"] == "platform_definition"):
+            folder = link["key"]
+        elif link["relation"] == "frontend_profile" and "folder" in baseline.get(link["source"], {}):
+            folder = Path(baseline[link["source"]]["folder"]).name
+        else:
+            continue
+        for target in link["targets"]:
+            aliases[target].add(folder)
+    for device in devices:
+        for target, folder in device.get("rom_folders", {}).items():
+            aliases[target].add(folder)
+    return aliases
+
+
 def build_data():
     entities = {e["id"]: e for e in read_json("catalog.json")}
     modes = {m["entity"]: m for m in read_json("display-modes.json")}
     devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    baseline = read_json("imports/baseline.json")
+    aliases = system_folder_aliases(devices, baseline)
     systems = []
     for key, entity in entities.items():
         if entity["kind"] in REFERENCE_KINDS:
             continue
         name, maker = DISPLAY_LABELS.get(key, (entity["name"], None))
-        systems.append(dict(id=key, name=name, maker=maker, kind=entity["kind"],
+        systems.append(dict(id=key, name=name, canonical_name=entity["name"], maker=maker, kind=entity["kind"],
+                            folder_aliases=sorted(aliases[key]),
                             screens=entity.get("required_physical_screens"), mode=modes.get(key),
                             per_title=entity.get("screen_rule") == "per-title",
                             screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
@@ -88,7 +114,7 @@ def build_data():
                 ]
     refs = {s["id"]: s for s in read_json("references.json") + read_json("sources.lock.json")}
     evidence = {e.split("#")[0] for row in systems + devices for e in row["evidence"]}
-    routes = read_json("compatibility.json") + crt_route_observations(read_json("imports/baseline.json"))
+    routes = read_json("compatibility.json") + crt_route_observations(baseline)
     evidence.update(r["frontend_profile"] for r in routes)
     included = {s["id"] for s in systems}
     assignments = [a for r in mapping_review()["records"] if r["entity"] in included for a in r["proposals"]]

@@ -69,6 +69,17 @@ class ExplorerTests(unittest.TestCase):
                 self.assertEqual(r, {"gate": "excluded", "views": {}})
         self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
 
+    def test_picker_indexes_names_and_reviewed_folder_aliases(self):
+        systems = self.systems
+        self.assertEqual(systems["nintendo.nes"]["canonical_name"], "Nintendo Entertainment System / Family Computer")
+        for alias, expected in {
+            "gba": {"nintendo.game-boy-advance"}, "ags": {"engine.ags"},
+            "nds": {"nintendo.ds", "nintendo.dsi"}, "cave3rd": {"cave.cv1000"},
+            "mgba": set(),  # An emulator core, not a frontend folder.
+        }.items():
+            with self.subTest(alias=alias):
+                self.assertEqual({key for key, row in systems.items() if alias in row["folder_aliases"]}, expected)
+
     def test_expanded_system_display_modes(self):
         for key in ("nintendo.game-boy", "nintendo.game-boy-color"):
             views = self.systems[key]["results"]["rg477v"]["views"]

@@ -10,7 +10,13 @@
 <!-- COMPARISON_REPORT -->
 </main>
 <template id="interactive-template">
-<div class="page-head"><div><h1>Display explorer</h1><p id="scope"></p></div><label class="field">Original system<select id="system"></select></label></div>
+<div class="page-head"><div><h1>Display explorer</h1><p id="scope"></p></div><div class="field system-picker" id="system-picker">
+<label for="system">Original system</label>
+<div class="picker-control"><input id="system" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="system-options" placeholder="Search by name or folder" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button id="system-toggle" type="button" tabindex="-1" aria-label="Browse systems" aria-controls="system-options">▾</button></div>
+<div class="picker-popup" id="system-popup" hidden><div role="listbox" id="system-options" aria-label="Original systems"></div>
+<p id="system-empty" hidden>No matching systems</p></div>
+<span id="system-count" class="picker-announcement" role="status"></span></div></div>
 <section class="inspector" aria-label="Selected handheld">
 <div class="preview"><div class="preview-head"><strong>Viewport preview</strong><button type="button" id="pattern" aria-pressed="false">Test grid</button></div>
 <div id="stage" class="stage" role="img" aria-label="Panel viewport">

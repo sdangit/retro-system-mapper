@@ -23,23 +23,9 @@ if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device"
 const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
   computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
   runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
-const categories=new Map();
-for(const system of db.systems){
-  const category=kindNames[system.kind] || system.kind.replaceAll("_"," ");
-  if(!categories.has(category))categories.set(category,[]);
-  categories.get(category).push(system);
-}
-for(const category of [...categories.keys()].sort()){
-  const group=el("optgroup");
-  group.label=category;
-  for(const system of categories.get(category).sort((a,b)=>a.name.localeCompare(b.name,"en"))){
-    group.append(new Option(system.name,system.id));
-  }
-  $("system").append(group);
-}
-$("system").value=pick.system;
+setupSystemPicker();
 $("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with modeled geometry · "+db.devices.length+" owned handhelds";
-$("system").onchange=()=>{pick.system=$("system").value;pick.view=null;pick.profile=null;render();};
+
 $("pattern").onclick=()=>{
   const on=$("pattern").getAttribute("aria-pressed")!=="true";
   $("pattern").setAttribute("aria-pressed",String(on));
@@ -221,3 +207,163 @@ function render(){
 render();
 document.getElementById("explorer").replaceChildren(explorer);
 document.getElementById("evidence-link").href = "#evidence";
+
+function setupSystemPicker() {
+  const picker = $("system-picker");
+  const input = $("system");
+  const list = $("system-options");
+  const popup = $("system-popup");
+  const empty = $("system-empty");
+  const count = $("system-count");
+  const toggle = $("system-toggle");
+
+  function normalize(text) {
+    return text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+      .replace(/\+/g, " plus ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  }
+
+  const entries = db.systems.map(system => {
+    const terms = [system.name, system.canonical_name, system.id, ...system.folder_aliases];
+    return {system, group:kindNames[system.kind] || system.kind,
+      terms:Array.from(new Set(terms.map(normalize)))};
+  }).sort((a, b) => a.system.name.localeCompare(b.system.name, "en"));
+  let options = [];
+  let active = -1;
+
+  function rank(entry, query) {
+    if (entry.terms.includes(query)) return 0;
+    if (entry.terms.some(term => term.startsWith(query))) return 1;
+    if (entry.terms.some(term => term.includes(query))) return 2;
+    return Infinity;
+  }
+
+  function highlight(index) {
+    if (active >= 0) options[active].setAttribute("aria-selected", "false");
+    active = index;
+    if (index < 0) {
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    const option = options[index];
+    option.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", option.id);
+    const rect = option.getBoundingClientRect();
+    const bounds = popup.getBoundingClientRect();
+    if (rect.top < bounds.top) popup.scrollTop += rect.top - bounds.top;
+    else if (rect.bottom > bounds.bottom) popup.scrollTop += rect.bottom - bounds.bottom;
+  }
+
+  function showResults(text) {
+    const query = normalize(text);
+    const browsing = !text.trim();
+    let matches;
+    if (browsing) {
+      matches = entries.slice().sort((a, b) => a.group.localeCompare(b.group, "en"));
+    } else {
+      matches = query ? entries.map(entry => ({entry, score:rank(entry, query)}))
+        .filter(match => Number.isFinite(match.score)).sort((a, b) => a.score - b.score)
+        .map(match => match.entry) : [];
+    }
+
+    highlight(-1);
+    options = [];
+    const items = document.createDocumentFragment();
+    let groupName;
+    let parent = items;
+    for (const {system, group} of matches) {
+      if (browsing && group !== groupName) {
+        parent = el("div");
+        parent.setAttribute("role", "group");
+        parent.setAttribute("aria-label", group);
+        const heading = el("div", group);
+        heading.className = "picker-heading";
+        heading.setAttribute("aria-hidden", "true");
+        parent.append(heading);
+        items.append(parent);
+        groupName = group;
+      }
+      const option = el("div", system.name);
+      option.id = "system-option-" + system.id;
+      option.dataset.system = system.id;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      options.push(option);
+      parent.append(option);
+    }
+    list.replaceChildren(items);
+    popup.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    popup.scrollTop = 0;
+    empty.hidden = matches.length > 0;
+    count.textContent = matches.length ? matches.length + (matches.length === 1 ? " match" : " matches") : "No matching systems";
+    if (!browsing && matches.length) highlight(0);
+  }
+
+  function close() {
+    popup.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    highlight(-1);
+    count.textContent = "";
+    input.value = db.systems.find(system => system.id === pick.system).name;
+  }
+
+  function open() {
+    input.value = "";
+    showResults("");
+  }
+
+  function choose(id) {
+    if (id !== pick.system) {
+      pick.system = id;
+      pick.view = null;
+      pick.profile = null;
+      render();
+    }
+    close();
+    input.select();
+  }
+
+  close();
+  input.addEventListener("focus", open);
+  input.addEventListener("click", () => { if (popup.hidden) open(); });
+  input.addEventListener("input", () => showResults(input.value));
+  input.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape" && !popup.hidden) {
+      event.preventDefault();
+      close();
+      input.select();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (popup.hidden) open();
+      if (!options.length) return;
+      const next = event.key === "ArrowDown" ? Math.min(active + 1, options.length - 1)
+        : (active < 0 ? options.length - 1 : Math.max(0, active - 1));
+      highlight(next);
+    } else if (event.key === "Enter" && !popup.hidden && active >= 0) {
+      event.preventDefault();
+      choose(options[active].dataset.system);
+    }
+  });
+  toggle.addEventListener("mousedown", event => event.preventDefault());
+  toggle.addEventListener("click", () => {
+    if (popup.hidden) {
+      input.focus();
+      if (popup.hidden) open();
+    } else {
+      close();
+      input.select();
+    }
+  });
+  list.addEventListener("mousedown", event => event.preventDefault());
+  list.addEventListener("click", event => {
+    const option = event.target.closest('[role="option"]');
+    if (option) choose(option.dataset.system);
+  });
+  picker.addEventListener("focusout", event => {
+    if (!picker.contains(event.relatedTarget)) close();
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!popup.hidden && !picker.contains(event.target)) close();
+  });
+}
