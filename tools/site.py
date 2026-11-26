@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 
 from .catalog import ROOT, read_json
 from .theme import page_template
-from .explorer import WEB, SYSTEMS, render
+from .explorer import WEB, display_name, render
 from .mapping import REFERENCE_KINDS, mapping_review
 from .review_page import OUTCOMES, discovery_page, review_page
 
@@ -22,14 +22,13 @@ GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Com
 def overview(report=None):
     devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     columns = {d["id"]: [] for d in devices}
-    comparisons = {key: name for key, name, _ in SYSTEMS}
     report = report if report is not None else mapping_review()
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
     systems = {key: {a["device"]: a for a in r["proposals"] if a["device"] in columns}
                for key, r in reviews.items()}
 
     def system_name(key):
-        return comparisons.get(key, reviews[key]["name"])
+        return display_name(key, reviews[key]["name"])
 
     headers = "".join(f'<th scope="col" data-device="{escape(d["id"])}">{escape(d["name"])}</th>'
                       for d in devices)
@@ -58,7 +57,7 @@ def overview(report=None):
                 continue
             shown_states.add(state)
             href = f'review.html#{escape(key)}'
-            if key in comparisons and state != "conditional":
+            if state != "conditional":
                 query = urlencode({"device": device, "system": key})
                 href = f'display.html?{escape(query)}#system-{escape(key)}'
             columns[device].append(

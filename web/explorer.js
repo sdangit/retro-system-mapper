@@ -16,12 +16,13 @@ const ratio = ([w,h]) => {
   return (w/a)+":"+(h/a);
 };
 const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"").replace(" (six-button)","");
-const pick = {system:db.systems[0].id, device:db.devices[0].id, view:null, profile:null};
+const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, view:null, profile:null};
 const query = new URLSearchParams(location.search);
 if(db.systems.some(s=>s.id===query.get("system")))pick.system=query.get("system");
 if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device");
 const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
-  computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards"};
+  computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
+  runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
 const categories=new Map();
 for(const system of db.systems){
   const category=kindNames[system.kind] || system.kind.replaceAll("_"," ");
@@ -37,7 +38,7 @@ for(const category of [...categories.keys()].sort()){
   $("system").append(group);
 }
 $("system").value=pick.system;
-$("scope").textContent=db.systems.length+" original systems · "+db.devices.length+" owned handhelds";
+$("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with modeled geometry · "+db.devices.length+" owned handhelds";
 $("system").onchange=()=>{pick.system=$("system").value;pick.view=null;pick.profile=null;render();};
 $("pattern").onclick=()=>{
   const on=$("pattern").getAttribute("aria-pressed")!=="true";
@@ -179,7 +180,7 @@ function render(){
   $("mode").textContent=s.name+(s.mode?" · "+s.mode.mode:"");
   const candidateLabels={primary:"Primary",secondary:"Overlap",conditional:"Conditional",unranked:"Candidate · primary open",equivalent:"Equal fit",test_lead:"To test"};
   $("status").textContent=gateLabels[r.gate];
-  if(r.gate==="pass" && candidateLabels[assignment?.proposed_state]){
+  if(!excluded && candidateLabels[assignment?.proposed_state]){
     $("status").textContent=candidateLabels[assignment.proposed_state];
   }
   $("status").classList.toggle("excluded",excluded);
@@ -195,7 +196,7 @@ function render(){
   $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+" active image.":$("diagram-caption").textContent));
   $("metric-a").textContent=view?pc(fillPct(view,d)):(d.physical_screens ?? "Unknown");
   $("metric-a-label").textContent=view?"Panel area used":"Physical screens available";
-  $("metric-b").textContent=view?(view.scale!=null?view.scale+"×":(view.frame?ratio(s.mode.display_dar):ratio(s.mode.active_dar))):(s.screens ?? "Unknown");
+  $("metric-b").textContent=view?(view.scale!=null?view.scale+"×":(view.frame?ratio(s.mode.display_dar):ratio(s.mode.active_dar))):(s.per_title ? "Varies by title" : (s.screens ?? "Unknown"));
   $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":"Integer scale"):(view.frame?"Reference frame":"Active aspect")):"Physical screens required";
   $("detail-list").replaceChildren();fact("Device panel",px(panel)+" px");
   if(view){
@@ -212,7 +213,7 @@ function render(){
     b.dataset.view=key;$("views").append(b);if(oldView===key)b.focus({preventScroll:true});
   }
   $("result-note").textContent=excluded?"This handheld has too few physical displays for the selected system.":
-    !view?"Active image dimensions and scaling are pending.":
+    !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
     (pick.view==="Integer scale"?"Whole source pixels, centered with no crop.":"Proportional scaling fills the largest available rectangle.");
   renderFleet(s);renderEvidence(s,d);

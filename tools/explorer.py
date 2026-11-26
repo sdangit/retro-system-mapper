@@ -9,27 +9,32 @@ from .catalog import ROOT, crt_route_observations, read_json
 from .compare import integer_geometry
 from .policy import display_gate
 from .theme import page_template
-from .mapping import mapping_review
+from .mapping import REFERENCE_KINDS, mapping_review
 from .presentation import crt_view
 
 WEB = ROOT / "web"
-SYSTEMS = [
-    ("nintendo.game-boy-advance", "Game Boy Advance", "Nintendo"),
-    ("nintendo.nes", "NES / Famicom", "Nintendo"),
-    ("nintendo.snes", "SNES / Super Famicom", "Nintendo"),
-    ("nintendo.ds", "Nintendo DS", "Nintendo"),
-    ("nintendo.3ds", "Nintendo 3DS", "Nintendo"),
-    ("nintendo.dsi", "Nintendo DSi", "Nintendo"),
-    ("nintendo.wii-u", "Wii U", "Nintendo"),
-    ("nintendo.game-boy", "Game Boy", "Nintendo"),
-    ("nintendo.game-boy-color", "Game Boy Color", "Nintendo"),
-    ("sega.game-gear", "Game Gear", "Sega"),
-    ("sega.mega-drive", "Mega Drive / Genesis", "Sega"),
-    ("commodore.c64", "Commodore 64", "Commodore"),
-    ("sony.psp", "PlayStation Portable", "Sony"),
-    ("sony.vita", "PlayStation Vita", "Sony"),
-    ("fantasy.pico-8", "PICO-8", "Lexaloffle"),
-]
+# Presentation labels used by existing exports. Catalog kind determines inclusion.
+DISPLAY_LABELS = {
+    "nintendo.game-boy-advance": ("Game Boy Advance", "Nintendo"),
+    "nintendo.nes": ("NES / Famicom", "Nintendo"),
+    "nintendo.snes": ("SNES / Super Famicom", "Nintendo"),
+    "nintendo.ds": ("Nintendo DS", "Nintendo"),
+    "nintendo.3ds": ("Nintendo 3DS", "Nintendo"),
+    "nintendo.dsi": ("Nintendo DSi", "Nintendo"),
+    "nintendo.wii-u": ("Wii U", "Nintendo"),
+    "nintendo.game-boy": ("Game Boy", "Nintendo"),
+    "nintendo.game-boy-color": ("Game Boy Color", "Nintendo"),
+    "sega.game-gear": ("Game Gear", "Sega"),
+    "sega.mega-drive": ("Mega Drive / Genesis", "Sega"),
+    "commodore.c64": ("Commodore 64", "Commodore"),
+    "sony.psp": ("PlayStation Portable", "Sony"),
+    "sony.vita": ("PlayStation Vita", "Sony"),
+    "fantasy.pico-8": ("PICO-8", "Lexaloffle"),
+}
+
+
+def display_name(key, canonical_name):
+    return DISPLAY_LABELS.get(key, (canonical_name, None))[0]
 
 
 def geometry(mode, panel):
@@ -58,16 +63,19 @@ def build_data():
     modes = {m["entity"]: m for m in read_json("display-modes.json")}
     devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     systems = []
-    for key, name, maker in SYSTEMS:
-        entity = entities[key]
+    for key, entity in entities.items():
+        if entity["kind"] in REFERENCE_KINDS:
+            continue
+        name, maker = DISPLAY_LABELS.get(key, (entity["name"], None))
         systems.append(dict(id=key, name=name, maker=maker, kind=entity["kind"],
-                            screens=entity["required_physical_screens"], mode=modes.get(key),
+                            screens=entity.get("required_physical_screens"), mode=modes.get(key),
+                            per_title=entity.get("screen_rule") == "per-title",
                             screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
                             evidence=list(dict.fromkeys(entity["evidence"] + modes.get(key, {}).get("evidence", [])))))
     for s in systems:
         s["results"] = {}
         for d in devices:
-            gate = display_gate(s["screens"], d["physical_screens"])
+            gate = display_gate(s["screens"], d["physical_screens"], per_title=s["per_title"])
             views = geometry(s["mode"], d["panel_px"]) if gate == "pass" else {}
             s["results"][d["id"]] = dict(gate=gate, views=views)
         for device in devices:
@@ -115,7 +123,7 @@ def comparison_row(device, result, names):
         miniature = ""
         outcome = {"excluded": "Excluded · too few physical screens",
                    "pass": "Screen count passes · display geometry unaudited"}.get(
-                       result["gate"], "Screen count unknown")
+                       result["gate"], "Screen count unknown · display geometry unaudited")
     return (f'<tr><th scope="row">{escape(device["name"])}</th>'
             f'<td>{miniature}{pixels(panel) if panel else "Unknown"}</td><td>{outcome}</td></tr>')
 
@@ -135,7 +143,12 @@ def comparison_report(data):
                 description += " · " + ":".join(map(str, mode["display_dar"])) + " CRT reference frame"
         else:
             count = s["screens"]
-            description = f'{count} physical screen{"s" if count != 1 else ""} required'
+            if s["per_title"]:
+                description = "Screen requirements vary by title."
+            elif count is None:
+                description = "Screen requirement unknown."
+            else:
+                description = f'{count} physical screen{"s" if count != 1 else ""} required'
             if s["screen_count_is_policy"]:
                 description += " by collection policy"
         parts.extend([f'<section class="report-section" id="system-{escape(s["id"])}">',

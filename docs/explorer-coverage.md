@@ -1,6 +1,6 @@
 # Display Explorer coverage
 
-The explorer covers 15 original systems. Eight have a modeled display mode. The other seven expose a physical-screen count check. All six owned devices have one physical screen. Assignment candidates, launcher listings and on-device test results have their own records.
+The picker covers every entry in the system matrix, grouped by kind. Eight systems currently have a modeled display mode. Other entries show the known screen requirement, a per-title requirement, or an unknown value. Collections and emulator sets lead to their member systems in Mapping Review. All six owned devices have one physical screen. Assignment candidates, launcher listings and on-device test results have their own records.
 
 | Original system | Modeled presentation |
 | --- | --- |

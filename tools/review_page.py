@@ -4,7 +4,8 @@ from html import escape
 
 from .catalog import read_json
 from .handheld_evidence import LEVEL_LABELS, RESULT_LABELS
-from .explorer import SYSTEMS, WEB
+from .explorer import WEB, display_name
+from .mapping import REFERENCE_KINDS
 from .theme import page_template
 
 OUTCOMES = {
@@ -56,13 +57,12 @@ def handheld_section(research, sources):
 def review_page(report):
     devices = {d["id"]: d["name"] for d in read_json("devices.json")}
     sources = report["sources"]
-    comparisons = {key: name for key, name, _ in SYSTEMS}
     sections, groups = [], defaultdict(list)
     model_index = defaultdict(lambda: defaultdict(set))
     without_tests = []
-    for r in sorted(report["records"], key=lambda r: comparisons.get(r["entity"], r["name"]).casefold()):
+    for r in sorted(report["records"], key=lambda r: display_name(r["entity"], r["name"]).casefold()):
         key = escape(r["entity"])
-        name = escape(comparisons.get(r["entity"], r["name"]))
+        name = escape(display_name(r["entity"], r["name"]))
         groups[r["kind"]].append(f'<a href="#{key}">{name}</a>')
         proposals = []
         for p in r["proposals"]:
@@ -102,7 +102,7 @@ def review_page(report):
             for finding in research["findings"]:
                 label = finding_label(finding)
                 model_index[finding["model_label"]][label].add((name, key))
-        if key in comparisons:
+        if r["kind"] not in REFERENCE_KINDS:
             section.append(f'<p><a href="display.html?system={key}#system-{key}">Compare displays</a></p>')
         section.append(f'<details><summary>Initial assessment</summary><p>{escape(r["assessment"])}</p></details>')
         if profiles:

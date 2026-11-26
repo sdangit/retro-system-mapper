@@ -42,9 +42,14 @@ class ExplorerTests(unittest.TestCase):
 
     def test_geometry_and_physical_display_limits(self):
         self.assertEqual(len(self.snapshot["devices"]), 6)
-        catalog_ids = {e["id"] for e in read_json("catalog.json")}
-        self.assertLessEqual(set(self.systems), catalog_ids)
+        catalog_ids = {e["id"] for e in read_json("catalog.json") if e["kind"] not in REFERENCE_KINDS}
+        self.assertEqual(set(self.systems), catalog_ids)
         self.assertEqual(len(self.systems), len(self.snapshot["systems"]))
+        self.assertTrue(self.systems["nintendo.game-and-watch"]["per_title"])
+        for entry in ("engine.ags", "nintendo.game-and-watch"):
+            self.assertIsNone(self.systems[entry]["screens"])
+            for result in self.systems[entry]["results"].values():
+                self.assertEqual(result, {"gate": "unknown", "views": {}})
         gba = self.systems["nintendo.game-boy-advance"]["results"]
         self.assertEqual(gba["rg-sp"]["views"]["Integer scale"]["active"], [720, 480])
         self.assertEqual(gba["g350"]["views"]["Integer scale"]["active"], [480, 320])

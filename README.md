@@ -38,7 +38,7 @@ python3 -m tools.mapping_routes --check
 python3 -m tools.extra_platform_leads --check
 ```
 
-Open the [display explorer](dist/display.html) to inspect a specific pairing. The [coverage notes](docs/explorer-coverage.md) list the 15 systems, eight modeled display modes and seven screen-count checks. The GBA preview compares integer scaling and aspect fit. For NTSC NES and SNES, compare the active picture inside its CRT reference frame. The Nintendo DS illustrates the two-screen requirement. Game-specific arcade evidence stays in the research catalog and CLI.
+Open the [display explorer](dist/display.html) to inspect a specific pairing. The picker includes the full system matrix. The [coverage notes](docs/explorer-coverage.md) describe the eight systems with modeled geometry. Other entries show available placement and screen information. The GBA preview compares integer scaling and aspect fit. For NTSC NES and SNES, compare the active picture inside its CRT reference frame. The Nintendo DS illustrates the two-screen requirement. Game-specific arcade evidence stays in the research catalog and CLI.
 
 ## Compare the owned handhelds
 
