@@ -1,6 +1,9 @@
 """Build the offline handheld overview and its display explorer."""
+from fractions import Fraction
 from html import escape
+from itertools import groupby
 import json
+import re
 import subprocess
 from urllib.parse import urlencode
 
@@ -21,9 +24,37 @@ GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Com
                 "arcade_board": "Arcade boards"}
 
 
+def handheld_groups(models, inventory):
+    profiles = {m["id"]: m for m in models}
+    for device in inventory:
+        profiles[device["id"]] = {**profiles.get(device["id"], {}), **device}
+
+    def aspect(profile):
+        pixels = profile.get("panel_px")
+        if pixels:
+            return Fraction(*pixels)
+        # Some variants have different resolutions but share a screen shape.
+        sizes = re.findall(r"(\d+)\s*[×x]\s*(\d+)", profile.get("resolution") or "")
+        shapes = {Fraction(int(w), int(h)) for w, h in sizes if int(h) and int(w)}
+        return shapes.pop() if len(shapes) == 1 else None
+
+    entries = [(aspect(p), p["name"].casefold(), p["id"]) for p in profiles.values()]
+    entries.sort(key=lambda item: (item[0] is None, *item))
+    return [dict(label=f"{shape.numerator}:{shape.denominator}" if shape else "Varies / unknown",
+                 devices=[entry[2] for entry in members])
+            for shape, members in groupby(entries, key=lambda item: item[0])]
+
+
 def overview(report=None):
     devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
-    columns = {d["id"]: [] for d in devices}
+    inventory = {d["id"]: d for d in devices}
+    all_groups = handheld_groups(read_json("handheld-models.json")["models"],
+                                 [d for d in read_json("devices.json") if d["role"] in ("owned", "reference")])
+    visible_groups = [(g["label"], [key for key in g["devices"] if key in inventory]) for g in all_groups]
+    columns = {key: [] for _, members in visible_groups for key in members}
+    aspect_headers = "".join(f'<th scope="colgroup" colspan="{len(members)}">{escape(label)}</th>'
+                             for label, members in visible_groups if members)
+    colgroups = "".join(f'<colgroup span="{len(members)}"></colgroup>' for _, members in visible_groups if members)
     report = report if report is not None else mapping_review()
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
     facts = criteria_data(report)
@@ -37,7 +68,7 @@ def overview(report=None):
         scope = '<br/><small>Dual-screen only</small>' if device.get("dual_screen_only") else ""
         return f'<th scope="col" data-device="{escape(device["id"])}">{escape(device["name"])}{scope}</th>'
 
-    headers = "".join(device_header(d) for d in devices)
+    headers = "".join(device_header(inventory[key]) for key in columns)
     rows = []
     other_destinations = {}
     groups = set()
@@ -92,7 +123,7 @@ def overview(report=None):
                     f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
                     for outcome, items in sorted(other_destinations.items()))
     shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
-    payload = dict(models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
+    payload = dict(handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
                    performance=read_json("performance.json"))
     return (page_template("overview.html")
@@ -105,6 +136,8 @@ def overview(report=None):
             .replace("/* OVERVIEW_FILTER_CSS */", (WEB / "overview-filters.css").read_text())
             .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
             .replace("/* GROUP_FILTERS */", group_styles)
+            .replace("<!-- COLGROUPS -->", colgroups)
+            .replace("<!-- RATIO_HEADERS -->", aspect_headers)
             .replace("<!-- DEVICES -->", headers)
             .replace("<!-- NAMES -->", names)
             .replace("<!-- OUTSIDE -->", other)

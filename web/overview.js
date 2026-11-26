@@ -30,7 +30,7 @@
   $("placement").value = saved.placement === "single" ? "single" : "overlap";
   const columns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
   const devices = columns.map(column => column.dataset.device);
-  const defaults = [...devices];
+  const defaults = Object.keys(db.devices);
   const reserved = new Set(Array.from(document.querySelectorAll("#by-handheld thead th")).filter(th=>th.querySelector("small")).map(th=>th.dataset.device));
   const modelIndex = new Map(db.models.map(model => [model.id,model]));
   const originalFacts = Object.fromEntries(Object.entries(db.rows).map(([key,row])=>[key,row.devices]));
@@ -100,7 +100,7 @@
     }
     dialog.showModal();
   }
-  const displayLink = (key,id) => "display.html?" + new URLSearchParams({device:id,system:key,collection:JSON.stringify(devices)}) + "#system-" + key;
+  const displayLink = (key,id) => "display.html?" + new URLSearchParams({device:id,system:key,collection:JSON.stringify(selected)}) + "#system-" + key;
   function draw() {
     const active = criteria.filter(c => c.checked).map(c => c.value);
     if (!active.length) {
@@ -249,18 +249,41 @@
           if (f) row.devices[id] = f;
         }
       }
-      const headers = ids.map(id => {
+      const included = new Set(ids);
+      const groups = db.handheld_groups.map(g => ({
+        label: g.label, members: g.devices.filter(id => included.has(id))
+      })).filter(g => g.members.length);
+      const displayOrder = groups.flatMap(g => g.members);
+      const headers = displayOrder.map(id => {
         const th = element("th",deviceName(id)); th.scope="col"; th.dataset.device=id;
         if (extra.get(id)?.device.dual_screen_only || reserved.has(id)) th.append(element("br"),element("small","Dual-screen only"));
         return th;
       });
-      const heading = document.querySelector("#matrix thead tr");
-      heading.replaceChildren(heading.firstElementChild,...headers.map(th=>th.cloneNode(true)));
-      document.querySelector("#by-handheld thead tr").replaceChildren(...headers);
-      const cells = ids.map(id => { const cell=element("td"); cell.dataset.device=id; return cell; });
+      for (const section of ["by-handheld", "matrix"]) {
+        const grid = document.querySelector("#" + section + " table");
+        grid.querySelectorAll("colgroup").forEach(group => group.remove());
+        const ratioRow = grid.tHead.rows[0];
+        const systemHeader = ratioRow.querySelector("[rowspan]");
+        ratioRow.replaceChildren();
+        if (systemHeader) {
+          ratioRow.append(systemHeader);
+          grid.insertBefore(element("colgroup"),grid.tHead);
+        }
+        for (const group of groups) {
+          const colgroup = element("colgroup");
+          colgroup.span = group.members.length;
+          grid.insertBefore(colgroup,grid.tHead);
+          const th = element("th",group.label);
+          th.scope = "colgroup";
+          th.colSpan = group.members.length;
+          ratioRow.append(th);
+        }
+        grid.tHead.rows[1].replaceChildren(...headers.map(th => th.cloneNode(true)));
+      }
+      const cells = displayOrder.map(id => { const cell=element("td"); cell.dataset.device=id; return cell; });
       document.querySelector("#by-handheld tbody tr").replaceChildren(...cells);
       columns.splice(0,columns.length,...cells);
-      devices.splice(0,devices.length,...ids);
+      devices.splice(0,devices.length,...displayOrder);
       selected = [...ids];
       document.querySelector('.mast nav a[href^="display.html"]').href = "display.html?" + new URLSearchParams({collection:JSON.stringify(ids)});
       const owned = ids.map(id => {
