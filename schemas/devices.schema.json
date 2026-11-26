@@ -49,6 +49,10 @@
           "null"
         ]
       },
+      "dual_screen_only": {
+        "type": "boolean",
+        "description": "Collection preference reserving this device for originals with two required physical screens."
+      },
       "physical_screens": {
         "type": [
           "integer",

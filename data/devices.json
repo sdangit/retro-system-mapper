@@ -164,6 +164,7 @@
   {
     "id": "rg-ds",
     "name": "Anbernic RG DS",
+    "dual_screen_only": true,
     "role": "owned",
     "os": "Android",
     "os_build": null,

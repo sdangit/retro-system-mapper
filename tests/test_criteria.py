@@ -31,6 +31,15 @@ class CriteriaTests(unittest.TestCase):
         self.assertEqual(ds["states"]["odin-3"], "excluded")
         self.assertFalse(self.rank("microsoft.xbox", ["display"])["first"])
 
+    def test_dual_screen_reservation_applies_before_ranking(self):
+        eligible = {e["id"] for e in read_json("catalog.json") if e.get("required_physical_screens") == 2}
+        self.assertEqual({key for key, row in self.rows.items() if "rg-ds" in row["devices"]}, eligible)
+        self.assertTrue(all("Dual screen" in self.rows[key]["shapes"] for key in eligible))
+        for row in mapping_review()["records"]:
+            if row["entity"] not in eligible:
+                self.assertFalse(any(p["device"] == "rg-ds" for p in row["proposals"]))
+        self.assertEqual(self.rank("nintendo.ds", ["display","performance","support"])["first"], "rg-ds")
+
     def test_lighter_workload_uses_the_less_powerful_equally_good_screen(self):
         def device(tier):
             return dict(limit="", display=[["4:3", 100, 100]], tier=tier, support=[4,"Run on device."], rating=None)

@@ -32,8 +32,11 @@ def overview(report=None):
     def system_name(key):
         return display_name(key, reviews[key]["name"])
 
-    headers = "".join(f'<th scope="col" data-device="{escape(d["id"])}">{escape(d["name"])}</th>'
-                      for d in devices)
+    def device_header(device):
+        scope = '<br/><small>Dual-screen only</small>' if device.get("dual_screen_only") else ""
+        return f'<th scope="col" data-device="{escape(device["id"])}">{escape(device["name"])}{scope}</th>'
+
+    headers = "".join(device_header(d) for d in devices)
     rows = []
     other_destinations = {}
     groups = set()

@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 import json
 import unicodedata
 
+from .policy import in_placement_scope
 from .catalog import ROOT, read_json
 
 
@@ -172,6 +173,8 @@ def build_audit():
                     outcome, devices = "try_device", eligible
             elif domain == "console":
                 devices = [d["id"] for d in owned if d["os"] == "Android" and d["controls"].get("sticks", 0) >= 2]
+            outside = {d["id"] for d in owned if not in_placement_scope(d, 2 if domain == "dual" else None)}
+            devices = [key for key in devices if key not in outside]
             identity = {"status": "related_only" if related else "discovery_lead", "canonical_ids": related}
             attempt = {"outcome": outcome, "test_destinations": devices, "next_check": check}
             if reason:

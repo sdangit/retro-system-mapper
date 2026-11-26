@@ -11,3 +11,8 @@ def display_gate(system_screens, device_screens, *, title_screens=None, per_titl
     if device_screens is None or not known or (per_title and title_screens is None):
         return "unknown"
     return "pass"
+
+
+def in_placement_scope(device, required_screens):
+    """A dedicated dual-screen device needs a confirmed two-screen original."""
+    return not device.get("dual_screen_only") or required_screens == 2

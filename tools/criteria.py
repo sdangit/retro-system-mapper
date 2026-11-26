@@ -119,7 +119,7 @@ def criteria_data(report):
         key = row["entity"]
         entity, obs = entities[key], observations.get(key, {})
         shapes = list(dict.fromkeys(ratio(m["display_dar"]) for m in modes[key]))
-        if obs.get("screen_pixels"):
+        if entity.get("required_physical_screens") == 2:
             shapes = ["Dual screen"]
         elif not shapes and obs.get("frame_dar"):
             shapes = [ratio(obs["frame_dar"])]
@@ -127,6 +127,8 @@ def criteria_data(report):
         data = {}
         for d in devices:
             ident = d["id"]
+            if row["owned_checks"][ident].get("placement_scope") == "outside":
+                continue
             p = proposals.get(ident, {})
             model = performance["devices"].get(ident, {})
             observed = model.get("systems", {}).get(key, {})

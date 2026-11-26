@@ -11,7 +11,7 @@ The master inventory is independent of this owner's collection. Evaluate a canon
 | Retroid Pocket Classic, six face buttons | Android with ES-DE | Fighting layouts, digital games and original near-square handheld displays. |
 | Retroid Pocket Nova | Android with ES-DE | Horizontal 4:3 alternative, analog sticks and analog triggers. |
 | Anbernic RG CubeXX | Stock Linux | Square libraries and vertical arcade titles where the image and controls fit. |
-| Anbernic RG DS | Android assumed from retail hardware, frontend unknown | Two independent 640 × 480 panels with touch. Nintendo DS gameplay is demonstrated. |
+| Anbernic RG DS | Android assumed from retail hardware, frontend unknown | Reserved for originals requiring two independent screens. The two 640 × 480 panels support touch. Nintendo DS gameplay is demonstrated. |
 | Future two-screen handheld | Model and OS open | Reserve independent-screen experiences. Check screen sizes, positioning, touch and emulator output routing. |
 | Future 16:9 handheld | Model and OS open | Native widescreen experiences, including PSP candidates. |
 | Possible 16:10 handheld | Purchase and role open | Evaluate its incremental coverage with the gap analyzer. A 320 × 200 framebuffer alone gives no preference. |

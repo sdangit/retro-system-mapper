@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import json
 
 from .catalog import read_json
-from .policy import display_gate
+from .policy import display_gate, in_placement_scope
 from .recommendations import choose_default
 from .handheld_evidence import attach_evidence, recommendation_review
 
@@ -57,6 +57,8 @@ def mapping_review(*, apply_research=True):
                 raise ValueError(f"Screen rule conflicts with proposal: {key}, {d['id']}")
             checks[d["id"]] = dict(screen_gate=gate, decision=by_device.get(
                 d["id"], "excluded" if gate == "excluded" else "no_proposal"))
+            if not in_placement_scope(d, entity.get("required_physical_screens")):
+                checks[d["id"]]["placement_scope"] = "outside"
         if entity["kind"] in REFERENCE_KINDS and proposals:
             raise ValueError(f"Aggregate assigned directly: {key}")
         results.append(dict(entity=key, name=entity["name"], kind=entity["kind"],
@@ -78,7 +80,17 @@ def mapping_review(*, apply_research=True):
     owned_by_id = {d["id"]: d for d in owned}
     for row in results:
         recommendation_review(row, owned_by_id, decisions)
-        proposals = row["proposals"]
+        outside = {key for key, check in row["owned_checks"].items() if check.get("placement_scope") == "outside"}
+        proposals = []
+        for p in row["proposals"]:
+            if p["device"] in outside:
+                if p["proposed_state"] in {"primary", "equivalent"}:
+                    removed_leaders.add(row["entity"])
+            else:
+                proposals.append(p)
+        row["proposals"] = proposals
+        for key in outside:
+            row["owned_checks"][key]["decision"] = "outside_scope"
         if sum(p["proposed_state"] == "primary" for p in proposals) > 1:
             raise ValueError(f"Multiple primary placements for {row['entity']}")
         current = [p for p in proposals if p["device"] in owned_by_id]
