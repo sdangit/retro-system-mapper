@@ -1,6 +1,7 @@
 """Export the handheld display explorer as a self-contained, offline HTML file."""
 import argparse
 from fractions import Fraction
+from html import escape
 import json
 from pathlib import Path
 
@@ -71,10 +72,73 @@ def build_data():
                 sources={i: refs[i] for i in sorted(evidence)})
 
 
+def pixels(size):
+    return " × ".join(str(v) for v in size) + " px"
+
+
+def comparison_row(device, result):
+    panel = device["panel_px"]
+    measurements = []
+    for label, view in result["views"].items():
+        active = pixels(view["active"])
+        frame = f' · {pixels(view["frame"])} CRT frame' if view.get("frame") else ""
+        scale = f' ({view["scale"]}×)' if "scale" in view else ""
+        measurements.append(f'<strong>{escape(label)}{scale}</strong> · {active} active{frame}')
+    if measurements:
+        view = next(iter(result["views"].values()))
+        w, h = view["active"]
+        miniature = (f'<span class="report-panel" aria-hidden="true" '
+                     f'style="aspect-ratio:{panel[0]}/{panel[1]}">'
+                     f'<i style="width:{100*w/panel[0]:.3f}%;height:{100*h/panel[1]:.3f}%"></i></span>')
+        outcome = "<br>".join(measurements)
+    else:
+        miniature = ""
+        outcome = {"excluded": "Excluded · too few physical screens",
+                   "pass": "Screen count passes · display geometry unaudited"}.get(
+                       result["gate"], "Screen count unknown")
+    return (f'<tr><th scope="row">{escape(device["name"])}</th>'
+            f'<td>{miniature}{pixels(panel) if panel else "Unknown"}</td><td>{outcome}</td></tr>')
+
+
+def comparison_report(data):
+    systems, devices = data["systems"], data["devices"]
+    links = " · ".join(f'<a href="#system-{escape(s["id"])}">{escape(s["name"])}</a>' for s in systems)
+    parts = ['<div id="comparison-report"><div class="page-head"><div><h1>Display explorer</h1>',
+             f'<p>{len(devices)} owned handhelds · {len(systems)} system and game comparisons</p>',
+             '</div></div>', f'<p class="report-index">{links}</p>']
+    for s in systems:
+        mode = s["mode"]
+        if mode:
+            description = f'{escape(mode["mode"])} · {pixels(mode["raster_px"])} source raster'
+            if mode.get("reference_height_lines"):
+                description += " · " + ":".join(map(str, mode["display_dar"])) + " CRT reference frame"
+        else:
+            count = s["screens"]
+            description = f'{count} physical screen{"s" if count != 1 else ""} required'
+        parts.extend([f'<section class="report-section" id="system-{escape(s["id"])}">',
+                      f'<h2>{escape(s["name"])}</h2><p>{description}</p>',
+                      '<table><thead><tr><th scope="col">Handheld</th><th scope="col">Panel</th>'
+                      '<th scope="col">Display result</th></tr></thead><tbody>'])
+        parts.extend(comparison_row(d, s["results"][d["id"]]) for d in devices)
+        parts.append('</tbody></table></section>')
+    parts.append('<section id="comparison-sources" class="report-section"><h2>Evidence</h2>'
+                 '<p>ES-DE profiles record launcher configuration. Gameplay performance on the owned devices is untested.</p><ul>')
+    for key, source in data["sources"].items():
+        label = escape(source.get("description") or source.get("path") or key)
+        url = source.get("url") or ""
+        if url.startswith(("https://", "http://")):
+            label = f'<a href="{escape(url)}">{label}</a>'
+        parts.append(f'<li>{label}</li>')
+    parts.append('</ul></section></div>')
+    return "\n".join(parts)
+
+
 def render():
     template = (WEB / "explorer.html").read_text(encoding="utf-8")
-    data = json.dumps(build_data(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return template.replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8")).replace(
+    snapshot = build_data()
+    data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return template.replace("<!-- COMPARISON_REPORT -->", comparison_report(snapshot)).replace(
+        "/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8")).replace(
         "/* EXPLORER_JS */", (WEB / "explorer.js").read_text(encoding="utf-8")).replace("EXPLORER_DATA", data)
 
 

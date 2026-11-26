@@ -1,6 +1,7 @@
 import json
 from html.parser import HTMLParser
 import unittest
+from xml.etree import ElementTree
 
 from tools.explorer import build_data, render
 
@@ -63,3 +64,24 @@ class ExplorerTests(unittest.TestCase):
         routes = [r for r in payload["routes"] if r["entity"] == "nintendo.snes" and r["frontend_profile"] == "esde-android"]
         self.assertEqual(len(routes), 11)
         self.assertTrue(all(r["performance"] == "untested" for r in routes))
+
+    def test_comparisons_are_readable_before_scripts_run(self):
+        # Parse only the initial main element, excluding scripts and inert template content.
+        markup = render().split('<main id="explorer">', 1)[1].split('</main>', 1)[0]
+        report = ElementTree.fromstring(markup.replace('<br>', '<br/>'))
+        for system in self.systems.values():
+            section = report.find(f'section[@id="system-{system["id"]}"]')
+            self.assertEqual(section.findtext("h2"), system["name"])
+            rows = section.findall("table/tbody/tr")
+            self.assertEqual(len(rows), len(self.snapshot["devices"]))
+            for device, row in zip(self.snapshot["devices"], rows):
+                self.assertEqual(row.findtext("th"), device["name"])
+                result = system["results"][device["id"]]
+                content = "".join(row.findall("td")[1].itertext())
+                if result["gate"] == "excluded":
+                    self.assertIn("Excluded", content)
+                elif not result["views"]:
+                    self.assertIn("unaudited", content)
+                for label, view in result["views"].items():
+                    self.assertIn(label, content)
+                    self.assertIn(" × ".join(map(str, view["active"])) + " px active", content)

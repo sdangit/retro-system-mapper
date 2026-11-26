@@ -10,3 +10,13 @@ main{padding-bottom:50px}.page-head{display:flex;align-items:flex-end;justify-co
 @media(max-width:720px){.mast-in{height:53px}.brand{font-size:16px;gap:7px}.mark{width:24px;height:24px;font-size:19px}nav{gap:12px}nav a{font-size:12px}.page-head{display:grid;align-items:start;gap:16px;margin:23px 0 15px}.field select{width:100%}.inspector,.evidence-grid{grid-template-columns:1fr}.preview-head,.preview-foot{padding:12px 15px}.stage{height:215px;min-height:215px;flex:none}.details{padding:18px}.metrics{margin:13px 0}.details h2{margin-top:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{flex-wrap:wrap;gap:3px 12px}.evidence-grid{gap:10px}.fleet,#evidence{margin-top:22px}.section-head h2{font-size:22px}.page-head p{font-size:13px}.preview-foot{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .route-field{margin:12px 0 8px}.route-field select{font-size:13px;width:min(100%,240px)}
+.report-index{line-height:2;color:var(--pine)}
+.report-section{margin-top:28px;overflow-wrap:anywhere}
+.report-section h2{font-size:1.55rem;letter-spacing:-.04em}
+.report-section p{color:var(--muted);margin:.25rem 0 .8rem}
+.report-section table{border-collapse:collapse;width:100%;background:#fffef7}
+.report-section td,.report-section th{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--hair)}
+.report-section thead{background:var(--pine);color:#fff}
+.report-panel{display:inline-grid;vertical-align:middle;place-items:center;width:2.3rem;margin-right:.6rem;background:#1d302c}
+.report-panel i{background:#a3c38d}
+@media(max-width:600px){.report-section td,.report-section th{padding:.4rem;font-size:.85rem}.report-panel{display:grid;margin:0 0 .25rem}}

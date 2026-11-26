@@ -1,6 +1,9 @@
 "use strict";
 const db = JSON.parse(document.getElementById("catalog-data").textContent);
-const $ = (id) => document.getElementById(id);
+// Build the controls off-screen so a failed startup leaves the readable report in place.
+const explorer = document.createElement("div");
+explorer.append(document.getElementById("interactive-template").content.cloneNode(true));
+const $ = (id) => explorer.querySelector("#" + id);
 const el = (tag, text) => {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -197,3 +200,5 @@ function render(){
   renderFleet(s);renderEvidence(s,d);
 }
 render();
+document.getElementById("explorer").replaceChildren(explorer);
+document.getElementById("evidence-link").href = "#evidence";

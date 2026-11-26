@@ -4,8 +4,11 @@
 <meta name="color-scheme" content="light"><title>Display explorer · Retro System Mapper</title>
 <style>/* EXPLORER_CSS */</style></head>
 <body><header class="mast"><div class="mast-in"><div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div>
-<nav aria-label="Page navigation"><a href="#explorer">Explorer</a><a href="#evidence">Evidence</a></nav></div></header>
+<nav aria-label="Page navigation"><a href="#explorer">Explorer</a> <a id="evidence-link" href="#comparison-sources">Evidence</a></nav></div></header>
 <main id="explorer">
+<!-- COMPARISON_REPORT -->
+</main>
+<template id="interactive-template">
 <div class="page-head"><div><h1>Display explorer</h1><p id="scope"></p></div><label class="field">Original system or game<select id="system"></select></label></div>
 <section class="inspector" aria-label="Selected handheld">
 <div class="preview"><div class="preview-head"><strong>Viewport preview</strong><button type="button" id="pattern" aria-pressed="false">Test grid</button></div>
@@ -20,5 +23,4 @@
 <section id="evidence" aria-labelledby="evidence-heading"><div class="section-head"><h2 id="evidence-heading">Evidence</h2><span id="evidence-context"></span></div>
 <div class="evidence-grid"><article><h3>Emulator routes</h3><p id="routes-note"></p><div id="routes"></div></article>
 <article><h3>Sources &amp; checks</h3><p id="checks"></p><ul id="sources"></ul></article></div></section>
-<noscript><p>Enable JavaScript to change systems and compare viewports.</p></noscript>
-</main><script type="application/json" id="catalog-data">EXPLORER_DATA</script><script>/* EXPLORER_JS */</script></body></html>
+</template><script type="application/json" id="catalog-data">EXPLORER_DATA</script><script>/* EXPLORER_JS */</script></body></html>
