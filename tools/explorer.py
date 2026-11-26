@@ -107,7 +107,7 @@ def build_data():
                       folder_aliases=sorted(aliases[key]), screens=entity.get("required_physical_screens"),
                       per_title=entity.get("screen_rule") == "per-title", mode=available[0] if available else None,
                       screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
-                      frame_dar=row.get("frame_dar"), screen_pixels=row.get("screen_pixels"), display_note=note, raster_example=observation_text(row),
+                      frame_dar=row.get("frame_dar"), frame_label=row.get("frame_label"), screen_pixels=row.get("screen_pixels"), display_note=note, raster_example=observation_text(row),
                       driver_url=("https://github.com/mamedev/mame/blob/mame0289/src/mame/" + row["sample"]["driver"]
                                   if row.get("sample") else None),
                       evidence=list(dict.fromkeys(evidence)))
@@ -201,7 +201,8 @@ def comparison_report(data):
             if s["screen_count_is_policy"]:
                 description += " by collection policy"
         if s["frame_dar"] and not mode:
-            description += " · Monitor reference " + ":".join(map(str, s["frame_dar"])) + " (active crop and PAR unverified)"
+            label = escape(s["frame_label"] or "Monitor reference")
+            description += " · " + label + " " + ":".join(map(str, s["frame_dar"]))
         if s["raster_example"]:
             description += f' · <a href="{escape(s["driver_url"])}">MAME driver example</a> · ' + escape(s["raster_example"])
         if s["display_note"] or (mode and mode.get("note")):

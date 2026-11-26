@@ -103,6 +103,14 @@ class ExplorerTests(unittest.TestCase):
         self.assertTrue(c64["results"]["pocket-nova"]["views"]["Monitor fit"]["frame_only"])
         self.assertIn("403 × 284", c64["raster_example"])
 
+    def test_switch_modes_preserve_their_distinct_output_grids(self):
+        switch = self.systems["nintendo.switch"]
+        variants = [switch, *switch["alternate_modes"]]
+        self.assertEqual([v["mode"]["raster_px"] for v in variants], [[1280, 720], [1920, 1080]])
+        for v in variants:
+            self.assertEqual(v["mode"]["basis"], "output")
+            self.assertEqual(v["results"]["odin-3"]["views"]["Aspect fit"]["active"], [1920, 1080])
+
     def test_regions_and_scan_modes_do_not_imply_game_pixel_dimensions(self):
         xbox = self.systems["microsoft.xbox"]
         variants = {v["mode"]["mode"]: v for v in [xbox, *xbox["alternate_modes"]]}

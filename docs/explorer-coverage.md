@@ -8,7 +8,7 @@ The picker covers every entry in the system matrix, grouped by kind. The Explore
 
 Each device card compares aspect-fit coverage with exact integer coverage where the raster is known. For non-square pixels the integer fit uses whole target pixels on both axes. A 6:5 source pixel first fits as a 6 × 5 block. A small panel can still display a faithful proportional fit when no whole block fits.
 
- Collections and emulator sets lead to their member systems in Mapping Review. All six owned devices have one physical screen. Assignment candidates, launcher listings and on-device test results have their own records.
+Collections and emulator sets lead to their member systems in Mapping Review. The RG DS is reserved for systems that require two physical screens. Assignment candidates, launcher listings and on-device test results have their own records.
 
 | Original system | Selected presentation examples |
 | --- | --- |

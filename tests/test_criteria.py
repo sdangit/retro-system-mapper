@@ -29,7 +29,27 @@ class CriteriaTests(unittest.TestCase):
         ds = self.rank("nintendo.ds", ["display"])
         self.assertEqual(ds["first"], "rg-ds")
         self.assertEqual(ds["states"]["odin-3"], "excluded")
-        self.assertFalse(self.rank("microsoft.xbox", ["display"])["first"])
+
+    def test_output_frames_choose_devices_by_distinct_aspect(self):
+        for key in ("microsoft.xbox", "microsoft.xbox-360", "sony.ps3"):
+            with self.subTest(system=key):
+                self.assertEqual(set(self.rows[key]["shapes"]), {"4:3", "16:9"})
+                ranked = self.rank(key, ["display"])
+                self.assertEqual({k for k, v in ranked["states"].items() if v == "mode"},
+                                 {"pocket-nova", "odin-3"})
+                self.assertEqual(ranked["states"], self.rank(key, ["display"], "integer")["states"])
+
+    def test_panel_output_and_vector_references_do_not_invent_a_game_grid(self):
+        for key, shape, winner in (
+                ("nintendo.switch", "16:9", "odin-3"), ("sony.vita", "30:17", "odin-3"),
+                ("microsoft.xbox-one", "16:9", "odin-3"), ("sony.ps4", "16:9", "odin-3"),
+                ("nokia.n-gage", "11:13", "cube-xx"), ("gce.vectrex", "33:41", "cube-xx")):
+            with self.subTest(system=key):
+                self.assertEqual(self.rows[key]["shapes"], [shape])
+                self.assertEqual(self.rank(key, ["display"], "integer")["first"], winner)
+                measures = self.rows[key]["devices"][winner]["display"]
+                self.assertEqual(len(measures), 1)
+                self.assertIsNone(measures[0][2])
 
     def test_dual_screen_reservation_applies_before_ranking(self):
         eligible = {e["id"] for e in read_json("catalog.json") if e.get("required_physical_screens") == 2}

@@ -287,7 +287,7 @@ function render(){
   $("pattern").hidden=!view || (boundary && !picture);
   const screenRequirement=s.screens==null?"Unknown":s.screens+" physical screen"+(s.screens===1?"":"s");
   const ruleLabel=s.screen_count_is_policy?"Collection rule · ":"";
-  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":boundary?(picture?"Dashed outline · output frame; picture shown inside":output?"Output frame · game picture unknown":"Example monitor frame"):view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid":"Illustrative image"):"Display geometry unknown";
+  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":boundary?(picture?"Dashed outline · output frame; picture shown inside":output?"Output frame · game picture unknown":s.frame_label || "Example monitor frame"):view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid":"Illustrative image"):"Display geometry unknown";
   $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+(boundary?" display frame.":" active image."):$("diagram-caption").textContent));
   $("metric-a").textContent=view?pc(fillPct(view,d)):(d.physical_screens ?? "Unknown");
   $("metric-a-label").textContent=view?(boundary?"Panel used by frame":"Panel area used"):"Physical screens available";

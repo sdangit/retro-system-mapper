@@ -44,6 +44,8 @@ Select a source mode before comparing devices. For example, 1280 × 720 and 1920
 
 For a TV mode, fit the transmitted frame to the target panel first. A game can fill that frame, place a 4:3 picture inside a 16:9 frame with side bars, or place a widescreen picture inside a 4:3 frame with top and bottom bars. The picture selector illustrates these scenarios. It defaults to unknown. A game-specific finding must identify the render grid, intended picture aspect and in-signal crop before a game-pixel scale or a placement based on that crop can be inferred. Cropping bars in an emulator is a different presentation.
 
+The overview uses source picture geometry when available. With only published panel or signal dimensions it compares proportional coverage of the full output frame, including when the user selects integer scaling. Each distinct output aspect gets one comparison. A 720p and a 1080p 16:9 frame therefore yield the same display-fit recommendation. With both 4:3 and 16:9 outputs, the overview can recommend different handhelds for each. The Explorer retains the individual modes. For Vectrex the comparison uses the VecX core’s 33:41 viewport. Integer scaling of the original vector image is undefined. [VecX geometry implementation](https://github.com/libretro/libretro-vecx/blob/dccff5402a16d1ea7c112095a8e42632bf149506/libretro.c)
+
 ## Independent LCDs
 
 DS and DSi have two 256 × 192 source pictures. In the standard 2D layout the 3DS uses a 400 × 240 upper picture and a 320 × 240 lower touch picture. Its stereoscopic upper panel allocates 400 columns to each eye. [Nintendo 3DS specifications](https://www.nintendo.co.jp/hardware/3dsseries/specs/index.html)

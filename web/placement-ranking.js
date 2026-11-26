@@ -19,9 +19,10 @@ function rankPlacements(row, criteria, scaling) {
         const whole = scaling === "integer" && integer !== null;
         const score = whole ? integer : aspect;
         notes.push(name + " · " + score + "% " + (whole ? "whole-step" : "proportional") + " panel coverage.");
-        if (scaling === "integer" && integer === null) notes.push("Native grid unknown; using proportional fit.");
+        if (scaling === "integer" && integer === null && !row.output_only) notes.push("No source pixel grid for this comparison. Using proportional fit.");
         return score;
       });
+      if (row.output_only && picture.length) notes.push("Coverage uses the full output. Game rendering size and borders depend on the title.");
     }
     let comfort = 0, spare = Infinity;
     if (usePerf) {
@@ -76,7 +77,13 @@ function rankPlacements(row, criteria, scaling) {
   function dominates(a, b) {
     return a.picture.every((v,i) => v >= b.picture[i]) && a.picture.some((v,i) => v > b.picture[i]);
   }
-  const front = options.filter(x => !options.some(y => dominates(y,x)));
+  // Alternative output shapes are independent choices. Recommend the best panel for each.
+  const bestPerShape = useDisplay && row.output_only && options[0].picture.length > 1
+    ? options[0].picture.map((_, i) => Math.max(...options.map(x => x.picture[i])))
+    : null;
+  const front = bestPerShape
+    ? options.filter(x => x.picture.some((v,i) => v === bestPerShape[i]))
+    : options.filter(x => !options.some(y => dominates(y,x)));
   let winners = front;
   if (useSupport) winners = keepBest(winners, x => x.support);
   if (usePerf && winners.some(x => Number.isFinite(x.spare))) {

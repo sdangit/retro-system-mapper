@@ -401,8 +401,10 @@
     "kind": "handheld",
     "name": "Nokia N-Gage",
     "evidence": [
-      "esde-linux#ngage"
-    ]
+      "esde-linux#ngage",
+      "reglinux-ngage"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "runtime.java-me",
@@ -795,8 +797,10 @@
     "kind": "console",
     "name": "GCE Vectrex",
     "evidence": [
-      "esde-linux#vectrex"
-    ]
+      "esde-linux#vectrex",
+      "mame-display-0289"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "vtech.vsmile",

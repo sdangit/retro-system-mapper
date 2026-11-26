@@ -235,8 +235,8 @@
   },
   {
     "id": "switch-panel",
-    "url": "https://www.nintendo.com/sg/hardware/switch/modal/specs/body.html",
-    "description": "Nintendo documents the original Switch 1280 × 720 handheld LCD.",
+    "url": "https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-Family/Nintendo-Switch/Nintendo-Switch-1148779.html",
+    "description": "Nintendo Original Switch panel and maximum TV-mode output dimensions and rate.",
     "accessed": "2026-11-26"
   },
   {
@@ -453,6 +453,18 @@
     "id": "anbernic-rg-ds",
     "description": "Anbernic RG DS specifications. Both 4-inch touch panels are 640 × 480. RK3568 and Android 14.",
     "url": "https://win.anbernic.com/product/637.html",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "vecx-viewport",
+    "url": "https://github.com/libretro/libretro-vecx/blob/dccff5402a16d1ea7c112095a8e42632bf149506/libretro.c",
+    "description": "VecX retro_get_system_av_info declares a 33:41 frontend presentation aspect for Vectrex.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "reglinux-ngage",
+    "url": "https://reglinux.org/wiki/systems/ngage/",
+    "description": "REG Linux N-Gage system documentation specifies the 176 × 208 LCD and EKA2L1 emulator.",
     "accessed": "2026-11-26"
   }
 ]

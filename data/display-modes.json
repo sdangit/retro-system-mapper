@@ -763,6 +763,41 @@
     "basis": "output"
   },
   {
+    "entity": "nintendo.switch",
+    "mode": "Original Switch · docked HDMI maximum",
+    "region": null,
+    "basis": "output",
+    "display_dar": [
+      16,
+      9
+    ],
+    "output_lines": 1080,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "evidence": [
+      "switch-panel"
+    ],
+    "note": "TV mode supports up to 1920 × 1080 at 60 fps. The game determines its internal render size and any borders.",
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "active_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full HDMI frame",
+    "raster_kind": "Output raster"
+  },
+  {
     "entity": "fantasy.wasm4",
     "mode": "Standard game canvas",
     "region": null,
@@ -2028,5 +2063,38 @@
       "dosbox-vga-modes"
     ],
     "note": "Full-frame 4:3 reference for this graphics mode. The selected software determines the actual mode."
+  },
+  {
+    "entity": "nokia.n-gage",
+    "mode": "Original N-Gage · portrait LCD",
+    "region": null,
+    "raster_px": [
+      176,
+      208
+    ],
+    "active_px": [
+      176,
+      208
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      11,
+      13
+    ],
+    "display_dar": [
+      11,
+      13
+    ],
+    "overscan": "Full panel",
+    "evidence": [
+      "ngage-launch-display",
+      "reglinux-ngage"
+    ],
+    "raster_kind": "Panel raster",
+    "basis": "output",
+    "note": "Full 176 × 208 panel. The comparison assumes square pixels. A title can use a smaller area."
   }
 ]

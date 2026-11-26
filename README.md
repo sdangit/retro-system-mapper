@@ -18,7 +18,7 @@ The Game Boy Advance is a useful first example. Its 240 × 160 LCD image fits th
 
 ## Open the handheld overview
 
-Run `make build` with Python 3 and Node.js on your path, then open [dist/index.html](dist/index.html). The generated site works offline. It opens in **Display fit** with proportional scaling and the full active collection. Switch to **Prefer integer** to compare whole-pixel or CRT scanline coverage. For monitor references with an unknown native grid, the overview compares the reference shape and explains the missing scale in the matrix cell.
+Run `make build` with Python 3 and Node.js on your path, then open [dist/index.html](dist/index.html). The generated site works offline. It opens in **Display fit** with proportional scaling and the full active collection. Switch to **Prefer integer** to compare whole-pixel or CRT scanline coverage. When only a panel, output frame or monitor shape is known, the overview compares its proportional fit. Open a matrix cell to see the coverage for each shape. The Explorer can also compare whole-pixel scaling of a documented output grid.
 
 Select **Performance**, **Emulator support**, or any combination of the three criteria. Click a marked matrix cell to see what decided the placement and follow links to the underlying evidence. Use **Show placements → Only** for a single role. Hovering or focusing a system highlights each occurrence of that exact system. The group and picture-shape pickers narrow both tables. Single-device preferences live under **Assignment preferences**. The reviewed emulator and gameplay assessments remain available on the separate Review page. [Performance research](docs/performance.md) · [System-demand estimates](docs/system-demand.md)
 

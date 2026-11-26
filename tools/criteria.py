@@ -17,7 +17,7 @@ def coverage(size, panel):
     return round(100 * size[0] * size[1] / (panel[0] * panel[1]), 1)
 
 
-def display_facts(device, modes, observation):
+def display_facts(device, modes, observation, output_frames):
     measures = []
     panel = device.get("panel_px")
     if observation.get("screen_pixels"):
@@ -38,7 +38,11 @@ def display_facts(device, modes, observation):
                          coverage(whole["active"], panel) if whole else 0])
     if not measures and observation.get("frame_dar"):
         frame = aspect_fit(observation["frame_dar"], panel)
-        measures.append(["Monitor reference", coverage(frame, panel), None])
+        measures.append([observation.get("frame_label", "Monitor reference"), coverage(frame, panel), None])
+    if not measures:
+        for shape, label in output_frames.items():
+            frame = aspect_fit(shape, panel)
+            measures.append([f"{ratio(shape)} {label}", coverage(frame, panel), None])
     return measures
 
 
@@ -104,8 +108,16 @@ def criteria_data(report):
     performance = read_json("performance.json")
     demand = read_json("system-demand.json")["systems"]
     modes = defaultdict(list)
+    output_frames = defaultdict(dict)
     for mode in read_json("display-modes.json"):
-        if mode.get("basis") != "output" and mode.get("mode_type") != "output_frame":
+        if mode.get("basis") == "output" or mode.get("mode_type") == "output_frame":
+            shape = Fraction(*mode["display_dar"]).as_integer_ratio()
+            frames = output_frames[mode["entity"]]
+            label = {"Panel raster": "panel", "Core output raster": "emulator output"}.get(mode.get("raster_kind"), "output frame")
+            if shape in frames and frames[shape] != label:
+                label = "output frame"
+            frames[shape] = label
+        else:
             modes[mode["entity"]].append(mode)
     rows = {}
     context = {
@@ -123,6 +135,9 @@ def criteria_data(report):
             shapes = ["Dual screen"]
         elif not shapes and obs.get("frame_dar"):
             shapes = [ratio(obs["frame_dar"])]
+        frames = output_frames[key] if not shapes else {}
+        if frames:
+            shapes = [ratio(shape) for shape in frames]
         proposals = {p["device"]: p for p in row["proposals"]}
         data = {}
         for d in devices:
@@ -133,9 +148,9 @@ def criteria_data(report):
             model = performance["devices"].get(ident, {})
             observed = model.get("systems", {}).get(key, {})
             data[ident] = dict(limit=hardware_limit(entity, d, row["owned_checks"][ident], p),
-                               display=display_facts(d, modes[key], obs),
+                               display=display_facts(d, modes[key], obs, frames),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"))
-        rows[key] = dict(devices=data, shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
+        rows[key] = dict(devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
                          kind=row["kind"], fallback=row["outcome"], context=context.get(row["kind"], ""))
     return rows

@@ -1081,10 +1081,16 @@
           }
         ]
       },
-      "note": "The original vector monitor draws lines directly. It has no native pixel resolution.",
+      "note": "The original vector monitor draws lines without a pixel grid. The comparison uses the 33:41 viewport reported by the VecX core.",
       "evidence": [
-        "mame-display-0289"
-      ]
+        "mame-display-0289",
+        "vecx-viewport"
+      ],
+      "frame_dar": [
+        33,
+        41
+      ],
+      "frame_label": "VecX vector viewport"
     },
     "hartung.game-master": {
       "sample": {
