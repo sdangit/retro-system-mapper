@@ -54,6 +54,12 @@
           "per-title",
           "collection-policy"
         ]
+      },
+      "input_requirement": {
+        "enum": [
+          "typed_commands"
+        ],
+        "description": "System-wide default for practical command entry. Individual stories can use other inputs."
       }
     },
     "required": [

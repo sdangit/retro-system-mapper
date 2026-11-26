@@ -1,4 +1,5 @@
 import json
+from itertools import combinations
 from pathlib import Path
 import subprocess
 import unittest
@@ -70,6 +71,67 @@ class CriteriaTests(unittest.TestCase):
         self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "newer")
         row["demand"]["tier"] = 6
         self.assertFalse(self.rank("", ["performance"], row=row)["first"])
+
+    def test_every_selected_criterion_has_evidence_on_the_placed_device(self):
+        # One Node process exercises the browser ranker for the complete catalog.
+        criteria = ["display", "performance", "support"]
+        selections = [list(c) for count in (1, 2, 3) for c in combinations(criteria, count)]
+        script = """const {rankPlacements} = require('./web/placement-ranking.js');
+                    const [rows, selections] = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+                    const out = [];
+                    for (const c of selections) for (const s of ['aspect','integer']) {
+                      const results = Object.entries(rows).map(([key,row]) => {
+                        const r = rankPlacements(row,c,s);
+                        return [key, r.first, r.states, r.outside];
+                      });
+                      out.push([c,s,results]);
+                    }
+                    console.log(JSON.stringify(out));"""
+        result = subprocess.run(["node", "-e", script], cwd=Path(__file__).resolve().parents[1],
+                                input=json.dumps([self.rows, selections]), capture_output=True, text=True, check=True)
+        for selected, scaling, results in json.loads(result.stdout):
+            for key, first, states, outside in results:
+                with self.subTest(system=key, criteria=selected, scaling=scaling):
+                    row = self.rows[key]
+                    placed = {k:v for k,v in states.items() if v != "excluded"}
+                    self.assertEqual(bool(first), bool(placed))
+                    self.assertEqual(bool(outside), not placed)
+                    if first:
+                        self.assertIn(first, placed)
+                    if key == "runtime.z-machine":
+                        self.assertIn("Command entry unverified", outside)
+                        self.assertIn("computer fallback", outside)
+                    for device, role in placed.items():
+                        fact = row["devices"][device]
+                        self.assertFalse(fact["limit"] or fact["input_pending"])
+                        if "display" in selected:
+                            self.assertTrue(fact["display"])
+                        else:
+                            self.assertNotEqual(role, "secondary")
+                        if "support" in selected:
+                            self.assertGreater(fact["support"][0], 0)
+                            if fact["support"][0] == 1:
+                                self.assertEqual(role, "lead")
+                        if "performance" in selected:
+                            if fact["rating"]:
+                                self.assertIn(fact["rating"], ("comfortable","mixed"))
+                            else:
+                                self.assertIsNotNone(row["demand"]["tier"])
+                                self.assertGreaterEqual(fact["tier"], row["demand"]["tier"])
+
+    def test_adding_performance_preserves_best_viable_display_and_requires_joint_evidence(self):
+        def device(display, tier):
+            return dict(display=display, tier=tier, rating=None, support=[2, "Documented route."], limit="")
+        row = dict(demand=dict(tier=2, note="Test"), devices={
+            "best_screen": device([["16:9", 100, 100]], 4),
+            "closest_tier": device([["16:9", 75, 75]], 2)})
+        self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "best_screen")
+        self.assertEqual(self.rank("", ["performance"], row=row)["states"], {"closest_tier": "primary"})
+        row["devices"]["best_screen"]["rating"] = "poor"
+        self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "closest_tier")
+        row["devices"]["closest_tier"]["display"] = []
+        self.assertFalse(self.rank("", ["display","performance"], row=row)["first"])
+        self.assertEqual(self.rank("", ["performance"], row=row)["first"], "closest_tier")
 
     def test_performance_provenance_and_catalog_coverage(self):
         data = read_json("performance.json")

@@ -2340,6 +2340,12 @@
           }
         ]
       }
+    },
+    "runtime.z-machine": {
+      "note": "The interpreter and story determine the text layout and available graphics. There is no single system-wide picture aspect.",
+      "evidence": [
+        "zmachine-screen"
+      ]
     }
   }
 }

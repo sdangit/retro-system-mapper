@@ -147,7 +147,8 @@ def criteria_data(report):
             p = proposals.get(ident, {})
             model = performance["devices"].get(ident, {})
             observed = model.get("systems", {}).get(key, {})
-            data[ident] = dict(limit=hardware_limit(entity, d, row["owned_checks"][ident], p),
+            needs_text_entry = entity.get("input_requirement") == "typed_commands" and not d.get("controls", {}).get("text_entry")
+            data[ident] = dict(input_pending=needs_text_entry, limit=hardware_limit(entity, d, row["owned_checks"][ident], p),
                                display=display_facts(d, modes[key], obs, frames),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"))

@@ -466,5 +466,11 @@
     "url": "https://reglinux.org/wiki/systems/ngage/",
     "description": "REG Linux N-Gage system documentation specifies the 176 × 208 LCD and EKA2L1 emulator.",
     "accessed": "2026-11-26"
+  },
+  {
+    "id": "zmachine-screen",
+    "url": "https://inform-fiction.org/zmachine/standards/z1point1/sect08.html",
+    "description": "Z-Machine Standard 1.1, section 8. Screen dimensions and fonts depend on the interpreter and story version.",
+    "accessed": "2026-11-26"
   }
 ]

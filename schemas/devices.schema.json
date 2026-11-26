@@ -100,6 +100,10 @@
           },
           "analog_triggers": {
             "type": "boolean"
+          },
+          "text_entry": {
+            "type": "boolean",
+            "description": "A practical way to type repeated commands is documented for the owned setup, such as a configured keyboard."
           }
         },
         "required": [],

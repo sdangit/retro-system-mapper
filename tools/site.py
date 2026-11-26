@@ -13,8 +13,8 @@ from .review_page import discovery_page, review_page
 
 
 STATE_LABELS = {"primary": "Best fit", "secondary": "Other fit", "equivalent": "Equal fit",
-                "mode": "Varies by mode", "limited": "Title-dependent", "selected": "Selected", "excluded": "Excluded"}
-MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "selected": "✓"}
+                "mode": "Varies by mode", "limited": "Title-dependent", "lead": "Emulator lead", "selected": "Selected", "excluded": "Excluded"}
+MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "lead": "?", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_board": "Arcade boards"}

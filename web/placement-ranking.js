@@ -4,12 +4,18 @@
 function rankPlacements(row, criteria, scaling) {
   const states = {}, reasons = {};
   let options = [];
+  let pendingInput = false;
   const useDisplay = criteria.includes("display"), usePerf = criteria.includes("performance");
   const useSupport = criteria.includes("support");
   for (const [id, f] of Object.entries(row.devices)) {
     if (f.limit) {
       states[id] = "excluded";
       reasons[id] = f.limit;
+      continue;
+    }
+    if (f.input_pending) {
+      pendingInput = true;
+      reasons[id] = "A practical way to type repeated commands has yet to be recorded.";
       continue;
     }
     const notes = [];
@@ -41,7 +47,6 @@ function rankPlacements(row, criteria, scaling) {
     if (useDisplay && !picture.length) notes.push("Source picture geometry is unknown or title-specific.");
     if (row.context) notes.push(row.context);
     reasons[id] = notes.join(" ");
-    if (comfort < 0 || (useSupport && f.support[0] === 0)) continue;
     options.push({id, picture, comfort, spare, support:f.support[0]});
   }
 
@@ -49,23 +54,29 @@ function rankPlacements(row, criteria, scaling) {
     const best = Math.max(...pool.map(value));
     return pool.filter(x => value(x) === best);
   }
+  // Eligibility is the intersection of the selected criteria on the same device.
+  // Keep the first unmet criterion so the overview can explain the fallback.
   let outside = "";
-  if (!options.length) outside = "No handheld meets the selected criteria";
-  else if (usePerf && options.every(x => x.comfort < 2)) {
-    outside = options.some(x => x.comfort === 0) ? "Performance not established" : "Beyond researched performance range";
+  if (!options.length) outside = pendingInput ? "Command entry unverified" : "No handheld meets the hardware requirements";
+  if (!outside && useDisplay) {
+    options = options.filter(x => x.picture.length);
+    if (!options.length) outside = "Picture geometry unknown";
   }
-  else if (useDisplay && options.every(x => !x.picture.length) && !usePerf && !useSupport) outside = "Picture geometry unknown";
+  if (!outside && usePerf) {
+    const pending = options.some(x => x.comfort === 0);
+    options = options.filter(x => x.comfort >= 2);
+    if (!options.length) outside = pending ? "Performance not established" : "Beyond researched performance range";
+  }
+  if (!outside && useSupport) {
+    options = options.filter(x => x.support > 0);
+    if (!options.length) outside = "Emulator support not established";
+  }
   if (outside) {
     if (row.fallback === "reserved") outside += " · future device";
     if (row.fallback === "computer_candidate") outside += " · computer fallback";
     return {states, reasons, outside, first:""};
   }
 
-  // A mixed result can supply a title-specific choice when no comfortable option is available.
-  // With no direct observation, the projected hardware tier stays an estimate.
-  if (usePerf) options = keepBest(options, x => x.comfort);
-  if (useSupport && options.some(x => x.support >= 2)) options = options.filter(x => x.support >= 2);
-  if (useDisplay && options.some(x => x.picture.length)) options = options.filter(x => x.picture.length);
   if (useDisplay && options.length && options[0].picture.length && scaling === "integer" &&
       options.every(x => x.picture.every(n => n === 0))) {
     // If no eligible panel fits the native grid, compare proportional fit explicitly.
@@ -77,27 +88,45 @@ function rankPlacements(row, criteria, scaling) {
   function dominates(a, b) {
     return a.picture.every((v,i) => v >= b.picture[i]) && a.picture.some((v,i) => v > b.picture[i]);
   }
-  // Alternative output shapes are independent choices. Recommend the best panel for each.
-  const bestPerShape = useDisplay && row.output_only && options[0].picture.length > 1
-    ? options[0].picture.map((_, i) => Math.max(...options.map(x => x.picture[i])))
-    : null;
-  const front = bestPerShape
-    ? options.filter(x => x.picture.some((v,i) => v === bestPerShape[i]))
-    : options.filter(x => !options.some(y => dominates(y,x)));
-  let winners = front;
-  if (useSupport) winners = keepBest(winners, x => x.support);
-  if (usePerf && winners.some(x => Number.isFinite(x.spare))) {
-    const min = Math.min(...winners.map(x => x.spare));
-    winners = winners.filter(x => x.spare === min);
-    if (winners.length < front.length) for (const x of winners) reasons[x.id] += " Uses the closest performance tier among the remaining fits.";
+  function breakTies(peers) {
+    if (usePerf) peers = keepBest(peers, x => x.comfort);
+    if (useSupport) peers = keepBest(peers, x => x.support);
+    if (usePerf && peers.some(x => Number.isFinite(x.spare))) {
+      const closest = keepBest(peers, x => -x.spare);
+      if (closest.length < peers.length) {
+        for (const x of closest) reasons[x.id] += " Uses the closest performance tier among the remaining fits.";
+      }
+      return closest;
+    }
+    return peers;
   }
+
+  let winners;
+  if (useDisplay && row.output_only && options[0].picture.length > 1) {
+    // Each alternative output aspect can have a different best panel.
+    const leaders = new Set();
+    for (let i = 0; i < options[0].picture.length; i++) {
+      for (const x of breakTies(keepBest(options, d => d.picture[i]))) leaders.add(x);
+    }
+    winners = options.filter(x => leaders.has(x));
+  } else {
+    const peers = useDisplay ? options.filter(x => !options.some(y => dominates(y,x))) : options;
+    winners = breakTies(peers);
+  }
+
   const differentModes = winners.some(x => x.picture.some((v,i) => v !== winners[0].picture[i]));
-  const tag = usePerf && winners[0].comfort === 2 ? "limited" : winners.length === 1 ? "primary" : differentModes ? "mode" : "equivalent";
-  for (const x of winners) states[x.id] = tag;
-  // Only show meaningful overlaps. Five percentage points is the screen-area allowance.
-  for (const x of options) {
-    if (usePerf && x.comfort === 2) continue;
-    if (!(x.id in states) && winners.some(w => x.picture.every((v,i) => v >= w.picture[i] - 5))) states[x.id] = "secondary";
+  for (const x of winners) {
+    if (useSupport && x.support === 1) states[x.id] = "lead";
+    else if (usePerf && x.comfort === 2) states[x.id] = "limited";
+    else states[x.id] = winners.length === 1 ? "primary" : differentModes ? "mode" : "equivalent";
+  }
+  // Overlap is a measured display fit within five percentage points of a winner.
+  if (useDisplay) {
+    for (const x of options) {
+      if (x.id in states || (usePerf && x.comfort < 3) || (useSupport && x.support < 2)) continue;
+      if (winners.some(w => (!useSupport || x.support >= w.support) &&
+          x.picture.every((v,i) => v >= w.picture[i] - 5))) states[x.id] = "secondary";
+    }
   }
   return {states, reasons, first:winners[0].id, outside:""};
 }

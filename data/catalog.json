@@ -1404,8 +1404,10 @@
     "kind": "runtime",
     "name": "Infocom Z-machine",
     "evidence": [
-      "esde-linux#zmachine"
-    ]
+      "esde-linux#zmachine",
+      "zmachine-screen"
+    ],
+    "input_requirement": "typed_commands"
   },
   {
     "id": "fantasy.lowres-nx",
