@@ -68,7 +68,7 @@ From the repository root, substitute the paths to your own folders. These tools 
 python3 -m tools.inventory /path/to/ROMs > .cache/inventory.json
 python3 -m tools.staging_report .cache/inventory.json > .cache/inventory.html
 python3 -m tools.gba_preview /path/to/ROMs/gba > .cache/gba-preview.json
-python3 -m tools.gba_preview /path/to/ROMs/gba --target-gba-directory /path/to/card/GBA
+python3 -m tools.gba_preview /path/to/ROMs/gba --target-rom-root /path/to/card/ROMS
 ```
 
 Inventory uses the pinned macOS ES-DE profile from the source cache. Local systeminfo.txt can supply the folder's identity and extension list. The scanner reports untested folders under __UNUSED separately and checks local M3U/CUE references. It counts matching files independently of title identity, playability and archive contents. Two folders sharing a canonical ID keep separate counts. The HTML report and private filenames belong outside version control.

@@ -87,9 +87,17 @@ def preview(source, target=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source_gba_directory", type=Path)
-    parser.add_argument("--target-gba-directory", type=Path)
+    targets = parser.add_mutually_exclusive_group()
+    targets.add_argument("--target-gba-directory", type=Path)
+    targets.add_argument("--target-rom-root", type=Path, help="RG SP ROM root containing the observed GBA folder")
     args = parser.parse_args()
     try:
-        print(json.dumps(preview(args.source_gba_directory, args.target_gba_directory), indent=2, ensure_ascii=False))
+        target = args.target_gba_directory
+        if args.target_rom_root is not None:
+            if args.target_rom_root.is_symlink() or not args.target_rom_root.is_dir():
+                raise ValueError(f"Expected a real ROM root: {args.target_rom_root}")
+            device = next(d for d in read_json("devices.json") if d["id"] == "rg-sp")
+            target = args.target_rom_root / device["rom_folders"]["nintendo.game-boy-advance"]
+        print(json.dumps(preview(args.source_gba_directory, target), indent=2, ensure_ascii=False))
     except (OSError, ValueError) as e:
         parser.exit(1, f"{e}\n")

@@ -18,8 +18,12 @@
     },
     "evidence": [
       "owner",
-      "anbernic-sp"
-    ]
+      "anbernic-sp",
+      "owner-rg-sp-card"
+    ],
+    "rom_folders": {
+      "nintendo.game-boy-advance": "GBA"
+    }
   },
   {
     "id": "rg477v",

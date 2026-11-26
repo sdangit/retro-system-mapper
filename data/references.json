@@ -64,5 +64,11 @@
     "url": "https://snes.nesdev.org/wiki/PPU_registers",
     "description": "Low-resolution 256-pixel output and 224/239-line modes. See NESdev overscan for shared NTSC low-resolution pixel timing.",
     "accessed": "2026-11-25"
+  },
+  {
+    "id": "owner-rg-sp-card",
+    "url": null,
+    "description": "Read-only observation of the owned RG SP microSD. Its ROM root contains the GBA system directory. This observation applies to this card layout.",
+    "accessed": "2026-11-25"
   }
 ]
