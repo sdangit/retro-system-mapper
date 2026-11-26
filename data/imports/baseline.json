@@ -447,6 +447,676 @@
       "upstream_experimental": false
     }
   },
+  "crt_frontend_routes": {
+    "esde-android": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "QuickNES"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "RustyNES"
+          },
+          {
+            "form": "standalone",
+            "label": "NES.emu (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "iNES (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "Nesoid (Standalone)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2010"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2005 Plus"
+          },
+          {
+            "form": "standalone",
+            "label": "Snes9x EX+ (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-hd"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-jg"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-mercury Accuracy"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Beetle Supafaust"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen-S"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          }
+        ],
+        "source_key": "snes"
+      }
+    },
+    "esde-linux": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "standalone",
+            "label": "Nestopia UE (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "QuickNES"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "RustyNES"
+          },
+          {
+            "form": "standalone",
+            "label": "puNES (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares FDS (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "jgenesis (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "Plastic (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "3dSen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "host": "Wine",
+            "label": "3dSen (Wine)"
+          },
+          {
+            "form": "standalone",
+            "host": "Proton",
+            "label": "3dSen (Proton)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2010"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2005 Plus"
+          },
+          {
+            "form": "standalone",
+            "label": "Snes9x (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-hd"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-jg"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-mercury Accuracy"
+          },
+          {
+            "form": "standalone",
+            "label": "bsnes (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Beetle Supafaust"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen-S"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "jgenesis (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "SUPER ZSNES (Standalone)"
+          }
+        ],
+        "source_key": "snes"
+      }
+    },
+    "esde-linuxarm": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "standalone",
+            "label": "Nestopia UE (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "QuickNES"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "RustyNES"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares FDS (Standalone)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2010"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2005 Plus"
+          },
+          {
+            "form": "standalone",
+            "label": "Snes9x (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-jg"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-mercury Accuracy"
+          },
+          {
+            "form": "standalone",
+            "label": "bsnes (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Beetle Supafaust"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen-S"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          }
+        ],
+        "source_key": "snes"
+      }
+    },
+    "esde-macos": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "QuickNES"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "RustyNES"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares FDS (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "3dSen (Standalone)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2010"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2005 Plus"
+          },
+          {
+            "form": "standalone",
+            "label": "Snes9x (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-hd"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-jg"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-mercury Accuracy"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen-S"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "SUPER ZSNES (Standalone)"
+          }
+        ],
+        "source_key": "snes"
+      }
+    },
+    "esde-windows": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "QuickNES"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "RustyNES"
+          },
+          {
+            "form": "standalone",
+            "label": "puNES (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares FDS (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "jgenesis (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "3dSen (Standalone)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2010"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2005 Plus"
+          },
+          {
+            "form": "standalone",
+            "label": "Snes9x (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-hd"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-jg"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-mercury Accuracy"
+          },
+          {
+            "form": "standalone",
+            "label": "bsnes (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Beetle Supafaust"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen-S"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "jgenesis (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "SUPER ZSNES (Standalone)"
+          }
+        ],
+        "source_key": "snes"
+      }
+    }
+  },
   "emudeck-nintendo": [
     {
       "bios": "Not Required",

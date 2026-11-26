@@ -66,6 +66,65 @@ def es_records(raw, source, aliases):
                    candidates=aliases.get(key, []))
 
 
+# ES-DE's linuxarm configuration explicitly targets AArch64. Other profile
+# names specify an OS without guaranteeing an installed binary or architecture.
+ES_PLATFORMS = {
+    "esde-android": ("Android", None),
+    "esde-linux": ("Linux", None),
+    "esde-linuxarm": ("Linux", "aarch64"),
+    "esde-macos": ("macOS", None),
+    "esde-windows": ("Windows", None),
+}
+
+
+def launch_option(launcher):
+    """Interpret packaging and compatibility layer, keeping the upstream route label."""
+    label = launcher["label"]
+    tokens = (launcher["command"] or "").split()
+    form, host = "unknown", None
+    if not launcher["placeholder"]:
+        if "%EMULATOR_RETROARCH%" in tokens and ("-L" in tokens or any(
+                token.startswith("%EXTRA_LIBRETRO%=") for token in tokens)):
+            form, host = "libretro_core", "RetroArch"
+        elif "%PRECOMMAND_WINE%" in tokens:
+            form, host = "standalone", "Wine"
+        elif "%PRECOMMAND_PROTON%" in tokens:
+            form, host = "standalone", "Proton"
+        elif label and label.endswith(" (Standalone)"):
+            form = "standalone"
+    option = dict(label=label, form=form)
+    if host:
+        option["host"] = host
+    if launcher["placeholder"]:
+        option["placeholder"] = True
+    return option
+
+
+def crt_route_observations(report):
+    """Expand the compact, profile-scoped NES/SNES index into compatibility observations."""
+    observations = []
+    for profile, systems in report["crt_frontend_routes"].items():
+        os_name, architecture = ES_PLATFORMS[profile]
+        for entity, system in systems.items():
+            key = system["source_key"]
+            for option in system["options"]:
+                label = option["label"]
+                emulator = (label or "").removesuffix(" (Standalone)")
+                if option.get("host") in ("Wine", "Proton"):
+                    emulator = emulator.removesuffix(f" ({option['host']})")
+                observations.append(dict(
+                    entity=entity, emulator=emulator,
+                    form=option["form"], host=option.get("host"), frontend="ES-DE",
+                    frontend_profile=profile, os=os_name, architecture=architecture,
+                    device=None, os_build=None, emulator_build=None, title=None, renderer=None,
+                    launcher_label=label, lookup_label=label, source_key=key,
+                    frontend_route="placeholder" if option.get("placeholder") else "listed",
+                    binary_availability="unknown", port_maturity="unknown", performance="untested",
+                    evidence=[f"{profile}#{key}"],
+                ))
+    return observations
+
+
 def core_record(raw):
     fields = {}
     for line in raw.decode().splitlines():
@@ -118,12 +177,22 @@ def software_list(raw):
 
 def summarize(sources, aliases, cache, verbose=False):
     """Rebuild the compact evidence index. Raw ES-DE records are opt-in."""
-    report = dict(profiles={}, review_queue={}, ambiguous={}, cores={})
+    report = dict(profiles={}, review_queue={}, ambiguous={}, cores={}, crt_frontend_routes={})
     for s in sources:
         key = s["id"]
         raw = verified(s, cache)
         if key.startswith("esde-"):
             records = list(es_records(raw, key, aliases))
+            # Index the two standard folders only. Regional folder aliases would
+            # duplicate the same launch options in the five current profiles.
+            crt_routes = {}
+            for row in records:
+                if row["key"] in ("nes", "snes"):
+                    if len(row["candidates"]) != 1:
+                        raise ValueError(f"Unresolved CRT catalog identity for {key} / {row['key']}")
+                    crt_routes[row["candidates"][0]] = dict(
+                        source_key=row["key"], options=[launch_option(x) for x in row["launchers"]])
+            report["crt_frontend_routes"][key] = crt_routes
             buckets = [0, 0, 0]
             for row in records:
                 size = len(row["candidates"])
