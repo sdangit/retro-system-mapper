@@ -188,7 +188,7 @@ def main():
         if report != read_json("imports/baseline.json"):
             raise ValueError("Import results differ from the committed baseline")
         check_routes(read_json("compatibility.json"), args.cache)
-        print("Verified all locked inputs, the baseline and the mGBA route matrix.")
+        print("Verified all locked inputs, the baseline and the frontend route observations.")
     else:
         print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
 

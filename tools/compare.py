@@ -1,0 +1,68 @@
+"""Compare GBA and Nintendo DS across the owner's handhelds using committed evidence."""
+from argparse import ArgumentParser
+from fractions import Fraction
+
+from .catalog import read_json
+from .policy import display_gate
+
+
+def integer_fit(active_px, par, panel_px):
+    """Largest exact, aspect-correct pixel blocks on a square-pixel panel."""
+    width, height = active_px
+    panel_width, panel_height = panel_px
+    aspect = Fraction(*par)
+    block_width = width * aspect.numerator
+    block_height = height * aspect.denominator
+    scale = min(panel_width // block_width, panel_height // block_height)
+    if scale < 1:
+        return "No integer fit"
+    w, h = scale * block_width, scale * block_height
+    return f"{scale}× · {w} × {h} · {w * h / (panel_width * panel_height):.1%}"
+
+
+def compare(entity_id):
+    entity = next(row for row in read_json("catalog.json") if row["id"] == entity_id)
+    mode = next((m for m in read_json("display-modes.json") if m["entity"] == entity_id), None)
+    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    observations = [r for r in read_json("compatibility.json") if r["entity"] == entity_id]
+    lines = [f"## {entity['name']} on owned handhelds", "",
+             "| Handheld | Physical screens | Integer fit · image · panel area | Upstream routes |",
+             "| --- | --- | --- | --- |"]
+    listed = {}
+    for d in devices:
+        required = entity["required_physical_screens"]
+        count = d["physical_screens"]
+        gate = display_gate(required, count)
+        fit = "—"
+        routes = "—"
+        if gate == "excluded":
+            screens = f"Excluded ({count} of {required})"
+        elif gate == "unknown":
+            screens = "Unknown"
+        else:
+            screens = f"Pass ({count} of {required})"
+            fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and d["panel_px"] else "Unknown"
+            # Only this specific upstream profile has been audited for the owned devices.
+            if d["frontend"] == "ES-DE" and d["os"] == "Android":
+                candidates = [r for r in observations if r["frontend_profile"] == "esde-android"
+                              and r["device"] is None and r["frontend_route"] == "listed"]
+                listed = {r["launcher_label"]: r["form"] for r in candidates}
+                routes = f"Android ES-DE ({len(listed)} listed)" if listed else "Unaudited"
+            else:
+                routes = f"{d['os']}, unaudited"
+        lines.append(f"| {d['name']} | {screens} | {fit} | {routes} |")
+    if listed:
+        for form, name in [("libretro_core", "RetroArch cores"), ("standalone", "Standalone apps")]:
+            labels = [label.removesuffix(" (Standalone)") for label, kind in listed.items() if kind == form]
+            lines.extend(["", f"{name} in the pinned Android ES-DE profile: {', '.join(labels)}."])
+    if entity_id == "nintendo.game-boy-advance":
+        lines.extend(["", "Integer fit assumes the full panel is available with no overlay or crop.",
+                      "Installed emulator, button bindings and on-device gameplay are unverified on all six."])
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("system", choices=["gba", "ds"])
+    system = parser.parse_args().system
+    print(compare({"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds"}[system]))

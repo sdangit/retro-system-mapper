@@ -8,6 +8,7 @@ import unittest
 from jsonschema import Draft202012Validator, FormatChecker
 from tools.catalog import ROOT, core_record, es_records, machines, read_json, verified
 from tools.policy import display_gate
+from tools.compare import compare, integer_fit
 
 
 class CatalogTests(unittest.TestCase):
@@ -108,8 +109,10 @@ class CatalogTests(unittest.TestCase):
 
     def test_scoped_compatibility(self):
         rows = read_json("compatibility.json")
-        routes = {(row["frontend_profile"], row["form"]): row for row in rows}
-        self.assertEqual(len(routes), len(rows))
+        routes = {(row["frontend_profile"], row["form"]): row for row in rows if row["emulator"] == "mGBA"}
+        self.assertEqual(len(routes), 10)
+        identities = {(r["frontend_profile"], r["source_key"], r["lookup_label"]) for r in rows}
+        self.assertEqual(len(identities), len(rows))
         self.assertEqual(routes["esde-android", "standalone"]["frontend_route"], "unlisted")
         self.assertEqual(routes["esde-linux", "standalone"]["frontend_route"], "listed")
         self.assertEqual(routes["esde-linuxarm", "libretro_core"]["architecture"], "aarch64")
@@ -118,3 +121,14 @@ class CatalogTests(unittest.TestCase):
         self.assertIs(cores["core-parallel-xbox"]["experimental"], True)
         self.assertIsNone(cores["core-piece"]["experimental"])
         self.assertIs(cores["core-mgba"]["experimental"], False)
+
+    def test_owned_comparisons(self):
+        gba = compare("nintendo.game-boy-advance")
+        self.assertIn("3× · 720 × 480 · 100.0%", gba)
+        self.assertIn("2× · 480 × 320 · 50.0%", gba)
+        self.assertEqual(gba.count("Android ES-DE (13 listed)"), 3)
+        self.assertEqual(gba.count("Linux, unaudited"), 3)
+        self.assertEqual(compare("nintendo.ds").count("Excluded (1 of 2) | — | —"), 6)
+
+    def test_small_panel(self):
+        self.assertEqual(integer_fit([240, 160], [1, 1], [160, 144]), "No integer fit")

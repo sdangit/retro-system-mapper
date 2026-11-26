@@ -11,10 +11,21 @@ The Game Boy Advance is a useful first example. Its 240 × 160 LCD image fits th
 | [Canonical catalog](data/catalog.json) and [aliases](data/aliases.json) | 62 reviewed identities spanning hardware, engines, runtimes, sets, services and collections. A source key can resolve to several candidates. |
 | [Devices](data/devices.json) and [candidate assignments](data/assignment-candidates.json) | Six owned devices, three prospective hardware profiles, one computer fallback and provisional roles. |
 | [Display modes](data/display-modes.json) | Two sourced examples with separate active image, PAR and intended display geometry. |
-| [Compatibility](data/compatibility.json) | Ten mGBA route observations across five ES-DE configurations. Every performance result is still untested. |
+| [Compatibility](data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |
 | [Source lock](data/sources.lock.json), [references](data/references.json) and [reviewed source relationships](data/source-links.json) | Source revisions, content digests, field evidence and typed links across projects. |
 | [Import baseline](data/imports/baseline.json) | Per-profile coverage, unresolved keys, core metadata and firmware references, sample arcade games and a Pokémon mini software list. |
 | [Schemas](schemas/) and [tests](tests/test_catalog.py) | Data contracts, joins, geometry, physical-screen eligibility, import integrity and platform scoping. |
+
+## Compare the owned handhelds
+
+From the repository root, run either comparison offline with Python 3.9 or newer.
+
+```sh
+python3 -m tools.compare gba
+python3 -m tools.compare ds
+```
+
+The GBA report shows the largest exact integer image on each full panel, the percentage of panel area it uses, and the upstream Android launcher choices. The DS report checks the independent-display requirement before considering scaling or emulator routes. Installed software and gameplay still need observation on each owned unit.
 
 ## How to inspect or reproduce the data
 

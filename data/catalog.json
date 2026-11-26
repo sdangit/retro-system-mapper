@@ -99,8 +99,10 @@
     "name": "Game Boy Advance",
     "evidence": [
       "esde-linux#gba",
-      "core-mgba"
-    ]
+      "core-mgba",
+      "nintendo-gba"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.pokemon-mini",
