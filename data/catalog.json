@@ -13,9 +13,11 @@
     "kind": "expansion",
     "name": "Family Computer Disk System",
     "evidence": [
-      "esde-linux#fds"
+      "esde-linux#fds",
+      "fceumm-fds"
     ],
-    "requires_base": "nintendo.nes"
+    "requires_base": "nintendo.nes",
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.snes",
@@ -31,17 +33,21 @@
     "kind": "expansion",
     "name": "Satellaview",
     "evidence": [
-      "esde-linux#satellaview"
+      "esde-linux#satellaview",
+      "bsnes-expansion-video"
     ],
-    "requires_base": "nintendo.snes"
+    "requires_base": "nintendo.snes",
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.n64",
     "kind": "console",
     "name": "Nintendo 64",
     "evidence": [
-      "esde-linux#n64"
-    ]
+      "esde-linux#n64",
+      "libdragon-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.64dd",
@@ -57,8 +63,10 @@
     "kind": "console",
     "name": "Nintendo GameCube",
     "evidence": [
-      "esde-linux#gc"
-    ]
+      "esde-linux#gc",
+      "gamecube-video"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.wii",
@@ -118,8 +126,11 @@
     "kind": "handheld",
     "name": "Pokémon mini",
     "evidence": [
-      "esde-linux#pokemini"
-    ]
+      "esde-linux#pokemini",
+      "mame-display-0289",
+      "pokemini-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.ds",
@@ -190,9 +201,11 @@
     "kind": "expansion",
     "name": "Mega-CD / Sega CD",
     "evidence": [
-      "esde-linux#megacd"
+      "esde-linux#megacd",
+      "genplus-cd"
     ],
-    "requires_base": "sega.mega-drive"
+    "requires_base": "sega.mega-drive",
+    "required_physical_screens": 1
   },
   {
     "id": "sega.32x",
@@ -216,8 +229,10 @@
     "kind": "console",
     "name": "Dreamcast",
     "evidence": [
-      "esde-linux#dreamcast"
-    ]
+      "esde-linux#dreamcast",
+      "flycast-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sega.game-gear",
@@ -225,7 +240,8 @@
     "name": "Game Gear",
     "evidence": [
       "esde-linux#gamegear",
-      "sega-game-gear-display"
+      "sega-game-gear-display",
+      "gg-lcd-par"
     ],
     "required_physical_screens": 1
   },
@@ -250,8 +266,11 @@
     "kind": "handheld",
     "name": "Neo Geo Pocket Color",
     "evidence": [
-      "esde-linux#ngpc"
-    ]
+      "esde-linux#ngpc",
+      "mame-ngp-lcd",
+      "neopop-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sony.playstation",
@@ -284,16 +303,22 @@
     "kind": "handheld",
     "name": "WonderSwan",
     "evidence": [
-      "esde-linux#wonderswan"
-    ]
+      "esde-linux#wonderswan",
+      "beetle-wswan-display",
+      "mame-display-0289"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "watara.supervision",
     "kind": "handheld",
     "name": "Supervision",
     "evidence": [
-      "esde-linux#supervision"
-    ]
+      "esde-linux#supervision",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "epoch.super-cassette-vision",
@@ -308,8 +333,10 @@
     "kind": "handheld",
     "name": "Arduboy",
     "evidence": [
-      "esde-linux#arduboy"
-    ]
+      "esde-linux#arduboy",
+      "arduboy-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.c64",
@@ -390,8 +417,10 @@
     "kind": "runtime",
     "name": "DOS gaming environment",
     "evidence": [
-      "esde-linux#dos"
-    ]
+      "esde-linux#dos",
+      "dosbox-vga-par"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fantasy.pico-8",
@@ -408,8 +437,10 @@
     "kind": "fantasy_console",
     "name": "TIC-80",
     "evidence": [
-      "esde-linux#tic80"
-    ]
+      "esde-linux#tic80",
+      "fantasy-tic-80-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.scummvm",
@@ -424,8 +455,10 @@
     "kind": "engine",
     "name": "EasyRPG",
     "evidence": [
-      "esde-linux#easyrpg"
-    ]
+      "esde-linux#easyrpg",
+      "easyrpg-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "collection.arcade",
@@ -496,24 +529,31 @@
     "kind": "console",
     "name": "HyperScan",
     "evidence": [
-      "core-hyperscanemu"
-    ]
+      "core-hyperscanemu",
+      "hyperscan-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "aquaplus.piece",
     "kind": "handheld",
     "name": "P/ECE",
     "evidence": [
-      "core-piece"
-    ]
+      "core-piece",
+      "piece-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sony.pocketstation",
     "kind": "handheld",
     "name": "PocketStation",
     "evidence": [
-      "core-pokket"
-    ]
+      "core-pokket",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "bbk.dictionary",
@@ -536,8 +576,10 @@
     "kind": "console",
     "name": "3DO Interactive Multiplayer",
     "evidence": [
-      "esde-linux#3do"
-    ]
+      "esde-linux#3do",
+      "opera-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "emerson.arcadia-2001",
@@ -691,16 +733,20 @@
     "kind": "console",
     "name": "Sony PlayStation 3",
     "evidence": [
-      "esde-linux#ps3"
-    ]
+      "esde-linux#ps3",
+      "ps3-output"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sony.ps4",
     "kind": "console",
     "name": "Sony PlayStation 4",
     "evidence": [
-      "esde-linux#ps4"
-    ]
+      "esde-linux#ps4",
+      "ps4-output"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "casio.pv1000",
@@ -731,8 +777,10 @@
     "kind": "console",
     "name": "Nintendo Switch",
     "evidence": [
-      "esde-linux#switch"
-    ]
+      "esde-linux#switch",
+      "switch-panel"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "uzebox.uzebox",
@@ -763,48 +811,63 @@
     "kind": "console",
     "name": "Microsoft Xbox",
     "evidence": [
-      "esde-linux#xbox"
-    ]
+      "esde-linux#xbox",
+      "xbox-nxdk-frame",
+      "xbox-hd-pack"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "microsoft.xbox-360",
     "kind": "console",
     "name": "Microsoft Xbox 360",
     "evidence": [
-      "esde-linux#xbox360"
-    ]
+      "esde-linux#xbox360",
+      "xbox360-video"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "microsoft.xbox-one",
     "kind": "console",
     "name": "Microsoft Xbox One",
     "evidence": [
-      "esde-linux#xboxone"
-    ]
+      "esde-linux#xboxone",
+      "xboxone-video"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.lynx",
     "kind": "handheld",
     "name": "Atari Lynx",
     "evidence": [
-      "esde-linux#atarilynx"
-    ]
+      "esde-linux#atarilynx",
+      "handy-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "bitcorp.gamate",
     "kind": "handheld",
     "name": "Bit Corporation Gamate",
     "evidence": [
-      "esde-linux#gamate"
-    ]
+      "esde-linux#gamate",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "tiger.game-com",
     "kind": "handheld",
     "name": "Tiger Electronics Game.com",
     "evidence": [
-      "esde-linux#gamecom"
-    ]
+      "esde-linux#gamecom",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "hartung.game-master",
@@ -819,16 +882,22 @@
     "kind": "handheld",
     "name": "Creatronic Mega Duck",
     "evidence": [
-      "esde-linux#megaduck"
-    ]
+      "esde-linux#megaduck",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "snk.pocket",
     "kind": "handheld",
     "name": "SNK Neo Geo Pocket",
     "evidence": [
-      "esde-linux#ngp"
-    ]
+      "esde-linux#ngp",
+      "mame-ngp-lcd",
+      "neopop-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sony.vita",
@@ -836,7 +905,8 @@
     "name": "Sony PlayStation Vita",
     "evidence": [
       "esde-linux#psvita",
-      "sony-vita-display"
+      "sony-vita-display",
+      "vita-panel-spec"
     ],
     "required_physical_screens": 1
   },
@@ -845,8 +915,11 @@
     "kind": "handheld",
     "name": "Bandai WonderSwan Color",
     "evidence": [
-      "esde-linux#wonderswancolor"
-    ]
+      "esde-linux#wonderswancolor",
+      "beetle-wswan-display",
+      "mame-display-0289"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "coleco.adam",
@@ -1189,8 +1262,10 @@
     "kind": "engine",
     "name": "Solarus Game Engine",
     "evidence": [
-      "esde-linux#solarus"
-    ]
+      "esde-linux#solarus",
+      "solarus-quest"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.visual-pinball",
@@ -1333,24 +1408,30 @@
     "kind": "fantasy_console",
     "name": "LowRes NX Fantasy Console",
     "evidence": [
-      "esde-linux#lowresnx"
-    ]
+      "esde-linux#lowresnx",
+      "fantasy-lowres-nx-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fantasy.vircon32",
     "kind": "fantasy_console",
     "name": "Vircon32 Virtual Console",
     "evidence": [
-      "esde-linux#vircon32"
-    ]
+      "esde-linux#vircon32",
+      "fantasy-vircon32-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fantasy.wasm4",
     "kind": "fantasy_console",
     "name": "WASM-4 Fantasy Console",
     "evidence": [
-      "esde-linux#wasm4"
-    ]
+      "esde-linux#wasm4",
+      "fantasy-wasm4-geometry"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "set.daphne",
@@ -1408,9 +1489,11 @@
     "kind": "expansion",
     "name": "Bandai SuFami Turbo",
     "evidence": [
-      "esde-linux#sufami"
+      "esde-linux#sufami",
+      "bsnes-expansion-video"
     ],
-    "requires_base": "nintendo.snes"
+    "requires_base": "nintendo.snes",
+    "required_physical_screens": 1
   },
   {
     "id": "sega.naomi-gd",
@@ -1450,8 +1533,11 @@
     "kind": "handheld",
     "name": "GP32",
     "evidence": [
-      "batocera#gp32"
-    ]
+      "batocera#gp32",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "philips.videopac-plus",

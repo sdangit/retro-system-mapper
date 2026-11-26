@@ -23,7 +23,8 @@ def integer_fit(active_px, par, panel_px):
     if scale < 1:
         return "No integer fit"
     panel_width, panel_height = panel_px
-    return f"{scale}× · {w} × {h} · {w * h / (panel_width * panel_height):.1%}"
+    factor = f"{scale}×" if par[0] == par[1] else f"{scale * par[0]} × {scale * par[1]} px per source pixel"
+    return f"{factor} · {w} × {h} · {w * h / (panel_width * panel_height):.1%}"
 
 
 def compare(entity_id):

@@ -70,8 +70,14 @@ class CatalogTests(unittest.TestCase):
 
     def test_display_geometry(self):
         catalog = {r["id"] for r in read_json("catalog.json")}
-        for row in read_json("display-modes.json"):
+        rows = read_json("display-modes.json")
+        self.assertEqual(len(rows), len({(r["entity"], r["mode"]) for r in rows}))
+        for row in rows:
             self.assertIn(row["entity"], catalog)
+            if row.get("mode_type") == "output_frame":
+                self.assertGreater(row["output_lines"], 0)
+                self.assertNotIn("active_px", row)
+                continue
             self.assertEqual(Fraction(*row["active_px"]) * Fraction(*row["par"]), Fraction(*row["active_dar"]))
         nes = next(r for r in read_json("display-modes.json") if r["entity"] == "nintendo.nes")
         self.assertNotEqual(Fraction(*nes["active_dar"]), Fraction(*nes["display_dar"]))

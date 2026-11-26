@@ -166,5 +166,281 @@
     "url": "https://win.anbernic.com/product/486.html",
     "description": "Anbernic RG CubeXX specifications and manufacturer-listed game formats on Linux. Firmware build and on-device behavior remain unverified.",
     "accessed": "2026-11-25"
+  },
+  {
+    "id": "mame-display-0289",
+    "url": "https://github.com/mamedev/mame/tree/mame0289/src/mame",
+    "description": "MAME 0.289 machine and cabinet display definitions. The selected machine and driver are recorded with each raster observation.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "mame-screen-aspect",
+    "url": "https://github.com/mamedev/mame/blob/mame0289/src/emu/screen.cpp#L683-L721",
+    "description": "MAME rendering defaults for CRT monitors and LCDs when a machine supplies no physical pixel aspect override.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "mame-ngp-lcd",
+    "url": "https://github.com/mamedev/mame/blob/mame0289/src/mame/snk/ngp.cpp#L804-L854",
+    "description": "MAME 0.289 defines one 160 × 152 visible LCD for the Neo Geo Pocket and Neo Geo Pocket Color.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "neopop-aspect",
+    "url": "https://docs.libretro.com/library/beetle_neopop/",
+    "description": "Beetle NeoPop uses a 20:19 display aspect for Neo Geo Pocket and Pocket Color.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "gg-lcd-par",
+    "url": "https://www.smspower.org/Development/PixelAspectRatio",
+    "description": "SMS Power hardware research on Game Gear pixel pitch and the visible 160 × 144 image.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "vita-panel-spec",
+    "url": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/psvita-docs/PCH-1001_1101-1.6_2.pdf",
+    "description": "Sony specifies a 960 × 544 OLED panel in the nominal 16:9 class.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "beetle-wswan-display",
+    "url": "https://github.com/libretro/beetle-wswan-libretro/blob/master/libretro.c",
+    "description": "Beetle WonderSwan video geometry and rotation handling.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "handy-geometry",
+    "url": "https://github.com/libretro/libretro-handy/blob/master/libretro/libretro.cpp",
+    "description": "Handy defines 160 × 102 and exchanges the dimensions for rotated games.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "pokemini-aspect",
+    "url": "https://docs.libretro.com/library/pokemini/",
+    "description": "PokeMini documents 3:2 presentation and optional software scaling.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "piece-geometry",
+    "url": "https://docs.libretro.com/library/piece/",
+    "description": "P/ECE hardware and emulator LCD resolution.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "arduboy-display",
+    "url": "https://www.arduboy.com/shop/p/arduboy-fx-c",
+    "description": "Arduboy hardware specifications for its 128 × 64 OLED display.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "switch-panel",
+    "url": "https://www.nintendo.com/sg/hardware/switch/modal/specs/body.html",
+    "description": "Nintendo documents the original Switch 1280 × 720 handheld LCD.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "fantasy-wasm4-geometry",
+    "url": "https://wasm4.org/docs/",
+    "description": "WASM-4 Fantasy Console game canvas dimensions.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "fantasy-lowres-nx-geometry",
+    "url": "https://lowresnx.inutilis.com/docs/manual.html",
+    "description": "LowRes NX Fantasy Console game canvas dimensions.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "fantasy-tic-80-geometry",
+    "url": "https://tic80.com/learn",
+    "description": "TIC-80 game canvas dimensions.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "fantasy-vircon32-geometry",
+    "url": "https://docs.libretro.com/library/vircon32/",
+    "description": "Vircon32 Virtual Console game canvas dimensions.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "easyrpg-geometry",
+    "url": "https://easyrpg.org/player/manual/",
+    "description": "EasyRPG documents its original 320 × 240, 4:3 video mode.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "dosbox-vga-par",
+    "url": "https://www.dosbox-staging.org/preview/dev/0.83/manual/graphics/rendering/aspect-ratios-and-scaling/",
+    "description": "DOSBox Staging documents the 5:6 pixel aspect of 320 × 200 VGA on a 4:3 display.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "xbox-nxdk-frame",
+    "url": "https://github.com/XboxDev/nxdk/blob/master/samples/triangle/main.c",
+    "description": "The nxdk triangle sample explicitly selects 640 × 480 on the original Xbox.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "xbox-hd-pack",
+    "url": "https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/817146",
+    "description": "Archived Microsoft KB 817146 on original Xbox component video and supported TV modes.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "xbox360-video",
+    "url": "https://download.microsoft.com/download/2/8/C/28CDBB94-1C41-4131-8E03-1B91765D382E/emeaconsolefullEnDaSwNoFi.pdf",
+    "description": "Microsoft Xbox 360 console manual, HDTV settings and progressive output.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "xboxone-video",
+    "url": "https://news.xbox.com/en-us/wp-content/uploads/sites/2/Xbox_One_Spec_Sheet.pdf",
+    "description": "Microsoft Xbox One family specifications, HDMI modes by model.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "ps3-output",
+    "url": "https://manuals.playstation.net/document/en/ps3/current/settings/videooutput.html",
+    "description": "Sony PS3 video output settings by cable and display.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "ps4-output",
+    "url": "https://blog.playstation.com/?p=118289",
+    "description": "Sony PS4 technical FAQ, supported output resolutions.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "opera-geometry",
+    "url": "https://docs.libretro.com/library/opera/",
+    "description": "Opera documents a default internal 320 × 240 image and 640 × 480 output at 4:3.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "flycast-geometry",
+    "url": "https://docs.libretro.com/library/flycast/",
+    "description": "Flycast 640 × 480 base resolution and original aspect options.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "libdragon-display",
+    "url": "https://libdragon.dev/ref/group__display.html",
+    "description": "libdragon N64 display API, standard resolution choices.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "gamecube-video",
+    "url": "https://db.hfsplay.fr/files/2019/07/04/Architecture_Guide_SCQNknY.pdf",
+    "description": "Nintendo GameCube Architecture Guide, frame buffer example and video formats.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "fceumm-fds",
+    "url": "https://docs.libretro.com/library/fceumm/",
+    "description": "FCEUmm Famicom Disk System support and region timings.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "bsnes-expansion-video",
+    "url": "https://docs.libretro.com/library/bsnes-jg/",
+    "description": "bsnes documents BS-X and Sufami Turbo as Super Famicom subsystems.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "genplus-cd",
+    "url": "https://docs.libretro.com/library/genesis_plus_gx/",
+    "description": "Genesis Plus GX documents Sega CD and the 320 × 224 field mode.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "dsi-pixels",
+    "url": "https://assets.nintendo.eu/image/upload/v1635390257/NAL/Support/DSiOperationsManual.pdf",
+    "description": "Nintendo DSi operations manual, technical specifications.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "3ds-pixels",
+    "url": "https://www.nintendo.com/eu/media/downloads/systems_7/nintendo_3ds_24/3DS_Family_PDF_table_enGB.pdf",
+    "description": "Nintendo comparison sheet, separate upper and lower panels and per-eye resolution.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "wiiu-gamepad-display",
+    "url": "https://support.nintendo.com/jp/wiiu/pdf/wiiu_emanual.pdf",
+    "description": "Nintendo Wii U GamePad LCD specifications.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "wiiu-tv",
+    "url": "https://www.nintendo.com/en-gb/Wii-U/Hardware-Features/Specifications/Specifications-664742.html",
+    "description": "Nintendo Wii U supported TV output modes.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "wii-video",
+    "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/2687/p/50/c/898",
+    "description": "Nintendo Wii TV resolution settings and progressive scan support.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "ngage-device-spec",
+    "url": "https://www.sec.gov/Archives/edgar/data/924613/000110465903003294/j8023_6k.htm",
+    "description": "Nokia N-Gage announcement filed with the SEC, colour display specifications.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "nxdk-video-modes",
+    "url": "https://github.com/XboxDev/nxdk/blob/master/lib/hal/video.c",
+    "description": "Original Xbox video mode table by AV region, frequency class, framebuffer and AV pack.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "xbox-dashboard-modes",
+    "url": "https://consolemods.org/wiki/Xbox:Microsoft_Dashboard",
+    "description": "Dashboard hardware research: PAL50/60 and NTSC-region HDTV controls on stock consoles.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "solarus-quest",
+    "url": "https://docs.solarus-games.org/files-specs/properties-file/",
+    "description": "Solarus quest properties define the usual, minimum and maximum quest size.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "hyperscan-display",
+    "url": "https://docs.libretro.com/library/hyperscanemu/",
+    "description": "HyperScanEmu base video geometry.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "ags-display",
+    "url": "https://adventuregamestudio.github.io/ags-manual/GeneralSettings.html",
+    "description": "AGS project resolution and letterbox behavior.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "playdia-tv",
+    "url": "https://retrogamebm.com/how-to-play-playdia/",
+    "description": "Playdia hardware setup and original TV aspect setting.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "taito-type-x-manual",
+    "url": "https://files.stardustarcade.com/PDF_Arcade_Manuals_and_Schematics/TaitoTypeX_Manual_%28Japanese%29.pdf",
+    "description": "Taito Type X motherboard manual and monitor connection.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "ngage-launch-display",
+    "url": "https://game.watch.impress.co.jp/docs/20030206/nokia.htm",
+    "description": "N-Gage launch report specifying the 176 × 208 portrait display.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "dosbox-vga-modes",
+    "url": "https://www.dosbox-staging.org/0.83/manual/graphics/adapters/",
+    "description": "DOSBox Staging graphics adapter modes including VGA.",
+    "accessed": "2026-11-26"
   }
 ]

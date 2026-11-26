@@ -1,0 +1,2309 @@
+{
+  "mame_build": "0.289 (unknown)",
+  "systems": {
+    "acorn.archimedes": {
+      "sample": {
+        "machine": "aa310",
+        "name": "Archimedes 310",
+        "driver": "acorn/aa310.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "735",
+            "height": "292",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "acorn.atom": {
+      "sample": {
+        "machine": "atom",
+        "name": "Atom",
+        "driver": "acorn/atom.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "372",
+            "height": "243",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "acorn.bbc-micro": {
+      "sample": {
+        "machine": "bbcb",
+        "name": "BBC Micro Model B",
+        "driver": "acorn/bbcb.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "256",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "acorn.electron": {
+      "sample": {
+        "machine": "electron",
+        "name": "Acorn Electron",
+        "driver": "acorn/electron.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "256",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "amstrad.cpc": {
+      "sample": {
+        "machine": "cpc464",
+        "name": "Amstrad CPC464",
+        "driver": "amstrad/amstrad.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "704",
+            "height": "144",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "amstrad.gx4000": {
+      "sample": {
+        "machine": "gx4000",
+        "name": "Amstrad GX4000",
+        "driver": "amstrad/amstrad.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "704",
+            "height": "144",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "apple.ii": {
+      "sample": {
+        "machine": "apple2",
+        "name": "Apple ][",
+        "driver": "apple/apple2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "560",
+            "height": "192",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "apple.iigs": {
+      "sample": {
+        "machine": "apple2gs",
+        "name": "Apple IIgs (ROM03)",
+        "driver": "apple/apple2gs.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "704",
+            "height": "231",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "apple.macintosh-family": {
+      "sample": {
+        "machine": "macplus",
+        "name": "Macintosh Plus",
+        "driver": "apple/mac128.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "512",
+            "height": "342",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "arcade.triforce": {
+      "sample": {
+        "machine": "fzeroax",
+        "name": "F-Zero AX (Rev E) (GDT-0004E)",
+        "driver": "sega/triforce.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "atari.2600": {
+      "sample": {
+        "machine": "a2600",
+        "name": "Atari 2600 (NTSC)",
+        "driver": "atari/a2600.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "176",
+            "height": "223",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.5200": {
+      "sample": {
+        "machine": "a5200",
+        "name": "Atari 5200",
+        "driver": "atari/atari400.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "335",
+            "height": "239",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.7800": {
+      "sample": {
+        "machine": "a7800",
+        "name": "Atari 7800 (NTSC)",
+        "driver": "atari/a7800.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.800": {
+      "sample": {
+        "machine": "a800",
+        "name": "Atari 800 (NTSC)",
+        "driver": "atari/atari400.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "335",
+            "height": "239",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.jaguar": {
+      "sample": {
+        "machine": "jaguar",
+        "name": "Jaguar (NTSC)",
+        "driver": "atari/jaguar.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "229",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.jaguar-cd": {
+      "sample": {
+        "machine": "jaguarcd",
+        "name": "Jaguar CD (NTSC)",
+        "driver": "atari/jaguar.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "229",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.lynx": {
+      "sample": {
+        "machine": "lynx",
+        "name": "Lynx",
+        "driver": "atari/lynx.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "102",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "atari.st": {
+      "sample": {
+        "machine": "st",
+        "name": "ST (USA)",
+        "driver": "atari/atarist.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "844",
+            "height": "258",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "atari.xe": {
+      "sample": {
+        "machine": "a65xe",
+        "name": "Atari 65XE",
+        "driver": "atari/atari400.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "335",
+            "height": "239",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "bally.astrocade": {
+      "sample": {
+        "machine": "astrocde",
+        "name": "Bally Professional Arcade",
+        "driver": "bally/astrohome.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "352",
+            "height": "240",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "bandai.playdia": {
+      "frame_dar": [
+        4,
+        3
+      ],
+      "note": "Standard 4:3 TV comparison. The original game raster remains unverified.",
+      "evidence": [
+        "playdia-tv"
+      ]
+    },
+    "bandai.wonderswan": {
+      "sample": {
+        "machine": "wswan",
+        "name": "WonderSwan",
+        "driver": "bandai/wswan.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "224",
+            "height": "144",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "bandai.wonderswan-color": {
+      "sample": {
+        "machine": "wscolor",
+        "name": "WonderSwan Color",
+        "driver": "bandai/wswan.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "224",
+            "height": "144",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "bitcorp.gamate": {
+      "sample": {
+        "machine": "gamate",
+        "name": "Gamate",
+        "driver": "bitcorp/gamate.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "video:screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "150",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "capcom.cps1": {
+      "sample": {
+        "machine": "sf2",
+        "name": "Street Fighter II: The World Warrior (World 910522)",
+        "driver": "capcom/cps1.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "384",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "capcom.cps2": {
+      "sample": {
+        "machine": "ssf2",
+        "name": "Super Street Fighter II: The New Challengers (World 931005)",
+        "driver": "capcom/cps2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "384",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "capcom.cps3": {
+      "sample": {
+        "machine": "sfiii3",
+        "name": "Street Fighter III 3rd Strike: Fight for the Future (Europe 990608)",
+        "driver": "capcom/cps3.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "384",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "casio.loopy": {
+      "sample": {
+        "machine": "casloopy",
+        "name": "Loopy",
+        "driver": "casio/casloopy.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "256",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "casio.pv1000": {
+      "sample": {
+        "machine": "pv1000",
+        "name": "PV-1000",
+        "driver": "casio/pv1000.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "224",
+            "height": "244",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "cave.cv1000": {
+      "sample": {
+        "machine": "mushisam",
+        "name": "Mushihime-Sama (Japan, 2004/10/12.MASTER VER.)",
+        "driver": "cave/cv1k.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "240",
+            "rotate": "270"
+          }
+        ]
+      },
+      "frame_dar": [
+        3,
+        4
+      ]
+    },
+    "coleco.adam": {
+      "sample": {
+        "machine": "adam",
+        "name": "Adam",
+        "driver": "coleco/adam.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "coleco.colecovision": {
+      "sample": {
+        "machine": "coleco",
+        "name": "ColecoVision (NTSC)",
+        "driver": "coleco/coleco.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.amiga-1200": {
+      "sample": {
+        "machine": "a1200",
+        "name": "Amiga 1200 (PAL)",
+        "driver": "amiga/amiga.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "724",
+            "height": "567",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.amiga-600": {
+      "sample": {
+        "machine": "a600",
+        "name": "Amiga 600 (PAL)",
+        "driver": "amiga/amiga.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "724",
+            "height": "567",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.amiga-family": {
+      "sample": {
+        "machine": "a500",
+        "name": "Amiga 500 (PAL)",
+        "driver": "amiga/amiga.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "724",
+            "height": "567",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.c128": {
+      "sample": {
+        "machine": "c128",
+        "name": "Commodore 128 (NTSC)",
+        "driver": "commodore/c128.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen80",
+            "type": "raster",
+            "width": "640",
+            "height": "200",
+            "rotate": "0"
+          },
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "418",
+            "height": "235",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.c64": {
+      "sample": {
+        "machine": "c64p",
+        "name": "Commodore 64 (PAL)",
+        "driver": "commodore/c64.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "403",
+            "height": "284",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.cd32": {
+      "sample": {
+        "machine": "cd32",
+        "name": "Amiga CD32 (PAL)",
+        "driver": "amiga/amiga.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "724",
+            "height": "567",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.cdtv": {
+      "sample": {
+        "machine": "cdtv",
+        "name": "CDTV (PAL)",
+        "driver": "amiga/amiga.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "724",
+            "height": "567",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.pet": {
+      "sample": {
+        "machine": "pet2001",
+        "name": "PET 2001-4",
+        "driver": "commodore/pet.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "200",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.plus4": {
+      "sample": {
+        "machine": "plus4",
+        "name": "Plus/4 (NTSC)",
+        "driver": "commodore/plus4.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "336",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "commodore.vic20": {
+      "sample": {
+        "machine": "vic20",
+        "name": "VIC-20 (NTSC)",
+        "driver": "commodore/vic20.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "200",
+            "height": "248",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "creatronic.mega-duck": {
+      "sample": {
+        "machine": "megaduck",
+        "name": "Mega Duck / Cougar Boy",
+        "driver": "nintendo/gb.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "144",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "dragon-data.dragon-32": {
+      "sample": {
+        "machine": "dragon32",
+        "name": "Dragon 32",
+        "driver": "trs/dragon.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "372",
+            "height": "293",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "emerson.arcadia-2001": {
+      "sample": {
+        "machine": "arcadia",
+        "name": "Arcadia 2001",
+        "driver": "arcadia/arcadia.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "192",
+            "height": "262",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "engine.ags": {
+      "note": "The game project chooses its resolution. For example, AGS can letterbox a 320 × 200 room inside a 320 × 240 game frame.",
+      "evidence": [
+        "ags-display"
+      ]
+    },
+    "epoch.cassette-vision": {
+      "sample": {
+        "machine": "cassvisn",
+        "name": "Cassette Vision",
+        "driver": "epoch/cassvisn.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "maincpu:screen",
+            "type": "raster",
+            "width": "512",
+            "height": "256",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "epoch.super-cassette-vision": {
+      "sample": {
+        "machine": "scv",
+        "name": "Super Cassette Vision",
+        "driver": "epoch/scv.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "192",
+            "height": "222",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "fairchild.channel-f": {
+      "sample": {
+        "machine": "channelf",
+        "name": "Channel F",
+        "driver": "fairchild/channelf.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "204",
+            "height": "232",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "fujitsu.fm-towns": {
+      "sample": {
+        "machine": "fmtowns",
+        "name": "FM-Towns (Model 1 / 2)",
+        "driver": "fujitsu/fmtowns.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "768",
+            "height": "512",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "fujitsu.fm7": {
+      "sample": {
+        "machine": "fm7",
+        "name": "FM-7",
+        "driver": "fujitsu/fm7.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "200",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "funtech.super-acan": {
+      "sample": {
+        "machine": "supracan",
+        "name": "Super A'Can",
+        "driver": "umc/supracan.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "256",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "gamepark.gp32": {
+      "sample": {
+        "machine": "gp32",
+        "name": "GP32",
+        "driver": "gamepark/gp32.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "240",
+            "height": "320",
+            "rotate": "270"
+          }
+        ]
+      }
+    },
+    "gce.vectrex": {
+      "sample": {
+        "machine": "vectrex",
+        "name": "Vectrex",
+        "driver": "miltonbradley/vectrex.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "vector",
+            "rotate": "270"
+          }
+        ]
+      },
+      "note": "The original vector monitor draws lines directly. It has no native pixel resolution.",
+      "evidence": [
+        "mame-display-0289"
+      ]
+    },
+    "hartung.game-master": {
+      "sample": {
+        "machine": "gmaster",
+        "name": "Game Master",
+        "driver": "handheld/gmaster.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "61",
+            "height": "64",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "magnavox.odyssey2": {
+      "sample": {
+        "machine": "odyssey2",
+        "name": "Odyssey 2 (US)",
+        "driver": "philips/odyssey2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "360",
+            "height": "243",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "mattel.intellivision": {
+      "sample": {
+        "machine": "intv",
+        "name": "Intellivision",
+        "driver": "mattel/intv.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "189",
+            "height": "240",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "mgt.sam-coupe": {
+      "sample": {
+        "machine": "samcoupe",
+        "name": "SAM Coupé",
+        "driver": "samcoupe/samcoupe.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "576",
+            "height": "275",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "msx.msx1": {
+      "sample": {
+        "machine": "hx10",
+        "name": "HX-10AA (MSX1, Europe)",
+        "driver": "msx/msx1.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "msx.msx2": {
+      "sample": {
+        "machine": "hbf1",
+        "name": "HB-F1 (MSX2, Japan)",
+        "driver": "msx/msx2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "543",
+            "height": "465",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "msx.msx2-plus": {
+      "sample": {
+        "machine": "hbf1xdj",
+        "name": "HB-F1XDJ (MSX2+, Japan)",
+        "driver": "msx/msx2p.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "543",
+            "height": "465",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "msx.turbo-r": {
+      "sample": {
+        "machine": "fsa1st",
+        "name": "FS-A1ST (MSX Turbo-R, Japan)",
+        "driver": "msx/msxtr.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "543",
+            "height": "465",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nec.pc-8800": {
+      "sample": {
+        "machine": "pc8801",
+        "name": "PC-8801",
+        "driver": "nec/pc8801.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "200",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nec.pc-9800": {
+      "sample": {
+        "machine": "pc9801",
+        "name": "PC-9801",
+        "driver": "nec/pc9801.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "400",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nec.pc-engine": {
+      "sample": {
+        "machine": "pce",
+        "name": "PC Engine",
+        "driver": "nec/pce.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "1088",
+            "height": "242",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nec.pc-engine-cd": {
+      "note": "CD software uses the PC Engine video hardware. Active width and borders depend on the game.",
+      "evidence": [
+        "esde-linux#pcenginecd"
+      ],
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nec.pc-fx": {
+      "sample": {
+        "machine": "pcfx",
+        "name": "PC-FX",
+        "driver": "nec/pcfx.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "1088",
+            "height": "242",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nec.supergrafx": {
+      "sample": {
+        "machine": "sgx",
+        "name": "SuperGrafx",
+        "driver": "nec/pce.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "1088",
+            "height": "242",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nintendo.3ds": {
+      "note": "Upper LCD: 800 × 240 physical columns, 400 × 240 per eye in 3D. Lower LCD: 320 × 240.",
+      "evidence": [
+        "3ds-pixels"
+      ]
+    },
+    "nintendo.64dd": {
+      "note": "The 64DD uses Nintendo 64 video hardware. One available framebuffer mode is 320 × 240. The game controls the VI output and borders.",
+      "evidence": [
+        "libdragon-display"
+      ],
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nintendo.ds": {
+      "note": "Upper and lower LCDs each display 256 × 192 pixels.",
+      "evidence": [
+        "nintendo-ds-displays"
+      ]
+    },
+    "nintendo.dsi": {
+      "note": "Upper and lower LCDs each display 256 × 192 pixels.",
+      "evidence": [
+        "dsi-pixels"
+      ]
+    },
+    "nintendo.fds": {
+      "sample": {
+        "machine": "famitwin",
+        "name": "Twin Famicom",
+        "driver": "nintendo/nes.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "256",
+            "height": "240",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "nintendo.game-and-watch": {
+      "note": "The screen layout depends on the specific unit. Segmented LCD artwork and dual-screen models need a per-title comparison.",
+      "evidence": [
+        "esde-linux#gameandwatch"
+      ]
+    },
+    "nintendo.pokemon-mini": {
+      "sample": {
+        "machine": "pokemini",
+        "name": "Pokemon Mini",
+        "driver": "nintendo/pokemini.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "96",
+            "height": "64",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "nintendo.super-game-boy": {
+      "note": "The adapter embeds a 160 × 144 Game Boy picture in the Super NES video frame. Border artwork and CRT geometry affect the final presentation.",
+      "evidence": [
+        "nintendo-gb-displays",
+        "snesdev-ppu"
+      ],
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nintendo.virtual-boy": {
+      "sample": {
+        "machine": "vboy",
+        "name": "Virtual Boy",
+        "driver": "nintendo/vboy.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "3dleft",
+            "type": "lcd",
+            "width": "384",
+            "height": "224",
+            "rotate": "0"
+          },
+          {
+            "tag": "3dright",
+            "type": "lcd",
+            "width": "384",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "note": "Two eye views at 384 × 224 each. The viewport requires a separate stereoscopic assessment.",
+      "evidence": [
+        "mame-display-0289"
+      ]
+    },
+    "nintendo.wii": {
+      "note": "480i and 480p are supported TV modes. Progressive output depends on the cable and game; widescreen software can use 16:9.",
+      "evidence": [
+        "wii-video"
+      ],
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "nintendo.wii-u": {
+      "note": "GamePad: 854 × 480. TV output includes 480i/p, 720p and 1080i/p.",
+      "evidence": [
+        "wiiu-gamepad-display",
+        "wiiu-tv"
+      ]
+    },
+    "nokia.n-gage": {
+      "note": "Original N-Gage portrait display: 176 × 208 pixels.",
+      "evidence": [
+        "ngage-device-spec",
+        "ngage-launch-display"
+      ]
+    },
+    "oric.atmos": {
+      "sample": {
+        "machine": "orica",
+        "name": "Oric Atmos",
+        "driver": "tangerine/oric.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "240",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "philips.cd-i": {
+      "sample": {
+        "machine": "cdimono1",
+        "name": "CD-i (Mono-I) (PAL)",
+        "driver": "philips/cdi.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "768",
+            "height": "560",
+            "rotate": "0"
+          },
+          {
+            "tag": "lcd",
+            "type": "raster",
+            "width": "192",
+            "height": "22",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "philips.videopac-plus": {
+      "sample": {
+        "machine": "videopacp",
+        "name": "Videopac+ G7400 (Europe)",
+        "driver": "philips/odyssey2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "360",
+            "height": "243",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sammy.atomiswave": {
+      "sample": {
+        "machine": "fotns",
+        "name": "Fist Of The North Star / Hokuto no Ken",
+        "driver": "sega/dc_atomiswave.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.32x": {
+      "sample": {
+        "machine": "32x",
+        "name": "Genesis with 32X (USA, NTSC)",
+        "driver": "sega/mdconsole.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "megadriv",
+            "type": "raster",
+            "width": "256",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.chihiro": {
+      "sample": {
+        "machine": "outr2",
+        "name": "OutRun 2 (Rev A) (GDX-0004A)",
+        "driver": "sega/chihiro.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.game-gear": {
+      "sample": {
+        "machine": "gamegear",
+        "name": "Game Gear (Europe/America)",
+        "driver": "sega/sms.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "144",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.hikaru": {
+      "sample": {
+        "machine": "swracer",
+        "name": "Star Wars: Racer Arcade",
+        "driver": "sega/hikaru.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.master-system": {
+      "sample": {
+        "machine": "sms1",
+        "name": "Master System",
+        "driver": "sega/sms.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "268",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.mega-cd": {
+      "sample": {
+        "machine": "segacd",
+        "name": "Sega CD (USA, NTSC)",
+        "driver": "sega/mdconsole.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "megadriv",
+            "type": "raster",
+            "width": "256",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.model1": {
+      "sample": {
+        "machine": "vr",
+        "name": "Virtua Racing",
+        "driver": "sega/model1.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "496",
+            "height": "384",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.model2": {
+      "sample": {
+        "machine": "daytona",
+        "name": "Daytona USA (Revision A)",
+        "driver": "sega/model2.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "496",
+            "height": "384",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.model3": {
+      "sample": {
+        "machine": "scud",
+        "name": "Scud Race / Sega Super GT - Twin/DX",
+        "driver": "sega/model3.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "496",
+            "height": "384",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.naomi": {
+      "sample": {
+        "machine": "csmash",
+        "name": "Cosmic Smash (Rev A)",
+        "driver": "sega/naomi.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.naomi-gd": {
+      "sample": {
+        "machine": "ikaruga",
+        "name": "Ikaruga (GDL-0010)",
+        "driver": "sega/naomi.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "270"
+          }
+        ]
+      },
+      "frame_dar": [
+        3,
+        4
+      ]
+    },
+    "sega.naomi2": {
+      "sample": {
+        "machine": "vf4",
+        "name": "Virtua Fighter 4 Version C (GDS-0012C)",
+        "driver": "sega/naomi.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.pico": {
+      "sample": {
+        "machine": "pico",
+        "name": "Pico (Europe, PAL)",
+        "driver": "sega/segapico.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "megadriv",
+            "type": "raster",
+            "width": "256",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.saturn": {
+      "sample": {
+        "machine": "saturn",
+        "name": "Saturn (USA)",
+        "driver": "sega/saturn.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.sg-1000": {
+      "sample": {
+        "machine": "sg1000",
+        "name": "SG-1000",
+        "driver": "sega/sg1000.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.st-v": {
+      "sample": {
+        "machine": "diehard",
+        "name": "Die Hard Arcade (UET 960515 V1.000)",
+        "driver": "sega/stv.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "352",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sega.system-sp": {
+      "sample": {
+        "machine": "lovebery",
+        "name": "Love And Berry - 1st-2nd Collection (Export, Ver 2.000)",
+        "driver": "sega/segasp.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sharp.x1": {
+      "sample": {
+        "machine": "x1",
+        "name": "X1 (CZ-800C)",
+        "driver": "sharp/x1.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sharp.x68000": {
+      "sample": {
+        "machine": "x68000",
+        "name": "X68000",
+        "driver": "sharp/x68k.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "768",
+            "height": "512",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sinclair.zx-spectrum": {
+      "sample": {
+        "machine": "spectrum",
+        "name": "ZX Spectrum",
+        "driver": "sinclair/spectrum.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "352",
+            "height": "296",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sinclair.zx-spectrum-next": {
+      "sample": {
+        "machine": "specnext_ks1",
+        "name": "ZX Spectrum Next: KS1",
+        "driver": "sinclair/next/specnext.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "720",
+            "height": "288",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sinclair.zx81": {
+      "sample": {
+        "machine": "zx81",
+        "name": "ZX-81",
+        "driver": "sinclair/zx.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "384",
+            "height": "311",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "snk.neo-geo-cd": {
+      "sample": {
+        "machine": "neocd",
+        "name": "Neo-Geo CD (NTSC?)",
+        "driver": "snk/neogeocd.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "snk.pocket": {
+      "sample": {
+        "machine": "ngp",
+        "name": "NeoGeo Pocket",
+        "driver": "snk/ngp.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "152",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "snk.pocket-color": {
+      "sample": {
+        "machine": "ngpc",
+        "name": "NeoGeo Pocket Color",
+        "driver": "snk/ngp.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "152",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sony.playstation": {
+      "sample": {
+        "machine": "psj",
+        "name": "Sony PlayStation (Japan)",
+        "driver": "sony/psx.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "sony.pocketstation": {
+      "sample": {
+        "machine": "pockstat",
+        "name": "Sony PocketStation",
+        "driver": "sony/pockstat.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "32",
+            "height": "32",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sony.ps2": {
+      "sample": {
+        "machine": "ps2",
+        "name": "PlayStation 2",
+        "driver": "sony/ps2sony.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "640",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "taito.type-x": {
+      "note": "Choose the arcade game and cabinet monitor. The Type X family uses game-specific video output.",
+      "evidence": [
+        "taito-type-x-manual"
+      ]
+    },
+    "tandy.color-computer": {
+      "sample": {
+        "machine": "coco",
+        "name": "Color Computer 1/2",
+        "driver": "trs/coco12.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "372",
+            "height": "243",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "thomson.to8": {
+      "sample": {
+        "machine": "to8",
+        "name": "TO8",
+        "driver": "thomson/thomson.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "864",
+            "height": "294",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "tiger.game-com": {
+      "sample": {
+        "machine": "gamecom",
+        "name": "Game.com",
+        "driver": "tiger/gamecom.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "200",
+            "height": "160",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "tsukuda.multivision": {
+      "sample": {
+        "machine": "omv1000",
+        "name": "Othello Multivision FG-1000",
+        "driver": "sega/sg1000.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "uzebox.uzebox": {
+      "sample": {
+        "machine": "uzebox",
+        "name": "Uzebox",
+        "driver": "homebrew/uzebox.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "720",
+            "height": "448",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "vtech.creativision": {
+      "sample": {
+        "machine": "crvision",
+        "name": "CreatiVision",
+        "driver": "vtech/crvision.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "vtech.vsmile": {
+      "sample": {
+        "machine": "vsmile",
+        "name": "V.Smile",
+        "driver": "vtech/vsmile.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "240",
+            "rotate": "0"
+          }
+        ]
+      },
+      "frame_dar": [
+        4,
+        3
+      ]
+    },
+    "watara.supervision": {
+      "sample": {
+        "machine": "svision",
+        "name": "Super Vision",
+        "driver": "svision/svision.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "160",
+            "height": "160",
+            "rotate": "0"
+          }
+        ]
+      }
+    }
+  }
+}

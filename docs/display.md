@@ -37,3 +37,9 @@ For a square-pixel target of W × H and an active image of w × h at PAR p:q, co
 | Exact corrected integer axes | Reduce p:q. A source pixel occupies kp × kq target pixels. Use k = floor(min(W/(wp), H/(hq))). |
 
 A zero integer factor means the chosen mode cannot fit at native size. At 8:7 PAR, exact blocks for a 256 × 224 image start at 2048 × 1568. Show fractional correction as a viable presentation when exact blocks cannot fit. Track image area, physical diagonal and pixel consistency separately. Do not silently crop gameplay to improve utilization.
+
+## Game rendering, output and target fit
+
+Select a source mode before comparing devices. For example, 1280 × 720 and 1920 × 1080 have the same 16:9 shape but different integer fits. A sampled output can be scaled by a whole number even if the game was rendered internally at a lower or changing resolution. The Explorer labels that calculation as output scaling.
+
+For a TV mode, fit the transmitted frame to the target panel first. A game can fill that frame, place a 4:3 picture inside a 16:9 frame with side bars, or place a widescreen picture inside a 4:3 frame with top and bottom bars. The picture selector illustrates these scenarios. It defaults to unknown. A game-specific finding must identify the render grid, intended picture aspect and in-signal crop before a game-pixel scale or a placement based on that crop can be inferred. Cropping bars in an emulator is a different presentation.

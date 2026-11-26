@@ -80,20 +80,97 @@
       "reference_height_lines": {
         "type": "integer",
         "minimum": 1
+      },
+      "raster_kind": {
+        "type": "string",
+        "minLength": 1
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "mode_type": {
+        "const": "output_frame"
+      },
+      "scan": {
+        "enum": [
+          "interlaced",
+          "progressive"
+        ]
+      },
+      "rate_class_hz": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "output_lines": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "basis": {
+        "enum": [
+          "output"
+        ],
+        "description": "The sampled grid or timing describes the panel or signal. Native game rendering and bars are unknown."
       }
     },
     "required": [
       "entity",
       "mode",
       "region",
-      "raster_px",
-      "active_px",
-      "par",
-      "active_dar",
       "display_dar",
-      "overscan",
       "evidence"
     ],
-    "additionalProperties": false
+    "additionalProperties": false,
+    "if": {
+      "required": [
+        "mode_type"
+      ]
+    },
+    "then": {
+      "required": [
+        "output_lines",
+        "scan",
+        "rate_class_hz",
+        "note"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "active_px"
+            ]
+          },
+          {
+            "required": [
+              "par"
+            ]
+          },
+          {
+            "required": [
+              "raster_px"
+            ]
+          },
+          {
+            "required": [
+              "active_dar"
+            ]
+          },
+          {
+            "required": [
+              "reference_height_lines"
+            ]
+          }
+        ]
+      }
+    },
+    "else": {
+      "required": [
+        "raster_px",
+        "active_px",
+        "par",
+        "active_dar",
+        "overscan"
+      ]
+    }
   }
 }

@@ -64,3 +64,7 @@ body:has(#matrix:target) .view-links a:first-child{background:transparent;color:
 .picker-popup [role="option"]:hover,.picker-popup [aria-selected="true"] { background:var(--selected,#e6eedf) }
 .picker-popup [aria-selected="true"] { outline:2px solid var(--selected-border,#356445); outline-offset:-2px }
 .picker-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+
+#gate-icon.text-label {font-size:clamp(14px,5cqw,23px);text-align:center}
+#source-mode-field,#content-field {margin:.65rem 0;max-width:100%}
+#source-mode-field select,#content-field select {max-width:100%}

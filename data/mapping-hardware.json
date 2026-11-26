@@ -430,7 +430,7 @@
   },
   {
     "entity": "sega.game-gear",
-    "assessment": "The Game Gear display has a small native raster. Its LCD pixel shape has not been modeled here, so raw integer fill is insufficient to choose a primary. ES-DE lists Genesis Plus GX for Android.",
+    "assessment": "The Game Gear display has a small native raster. The native-mode comparison uses 6:5 source pixels on a 4:3 active image. ES-DE lists Genesis Plus GX for Android.",
     "evidence": [
       "esde-linux#gamegear",
       "sega-game-gear-display",
@@ -515,7 +515,7 @@
   },
   {
     "entity": "snk.pocket-color",
-    "assessment": "The Pocket Classic's stickless layout is a candidate for the Neo Geo Pocket Color's digital controls. LCD geometry is still unmodeled. ES-DE lists Beetle NeoPop for Android.",
+    "assessment": "The Pocket Classic's stickless layout is a candidate for the Neo Geo Pocket Color's digital controls. The modeled 160 × 152 LCD has a 20:19 active picture. ES-DE lists Beetle NeoPop for Android.",
     "evidence": [
       "esde-linux#ngpc",
       "esde-android#ngpc",

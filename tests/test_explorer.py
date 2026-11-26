@@ -91,10 +91,32 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(psp["Integer scale"]["active"], [960, 544])
         genesis = self.systems["sega.mega-drive"]["results"]["rg477v"]["views"]["Reference fit"]
         self.assertEqual(genesis, dict(active=(1170, 896), frame=(1280, 960)))
-        for key in ("sega.game-gear", "commodore.c64", "sony.vita"):
-            self.assertIsNone(self.systems[key]["mode"])
-            for result in self.systems[key]["results"].values():
-                self.assertEqual(result, dict(gate="pass", views={}))
+        gg = self.systems["sega.game-gear"]
+        self.assertEqual(gg["mode"]["par"], [6, 5])
+        self.assertEqual(gg["results"]["g350"]["views"], {"Aspect fit": {"active": [640, 480]}})
+        for key in ("snk.pocket", "snk.pocket-color"):
+            system = self.systems[key]
+            self.assertEqual(system["mode"]["raster_px"], [160, 152])
+            self.assertEqual(system["results"]["cube-xx"]["views"]["Integer scale"]["active"], [640, 608])
+        c64 = self.systems["commodore.c64"]
+        self.assertIsNone(c64["mode"])
+        self.assertTrue(c64["results"]["rg477v"]["views"]["Monitor fit"]["frame_only"])
+        self.assertIn("403 × 284", c64["raster_example"])
+
+    def test_regions_and_scan_modes_do_not_imply_game_pixel_dimensions(self):
+        xbox = self.systems["microsoft.xbox"]
+        variants = {v["mode"]["mode"]: v for v in [xbox, *xbox["alternate_modes"]]}
+        pal = variants["PAL · 576i · 4:3"]
+        self.assertEqual(pal["mode"]["rate_class_hz"], 50)
+        self.assertEqual(pal["results"]["rg477v"]["views"], {"Output frame": {"active": [1280, 960], "frame_only": True, "basis": "output"}})
+        for label in ("NTSC · 720p · 16:9", "NTSC · 1080i · 16:9"):
+            views = variants[label]["results"]["rg477v"]["views"]
+            self.assertEqual(views["Aspect fit"]["active"], [1280, 720])
+            self.assertEqual("Integer scale" in views, label.startswith("NTSC · 720p"))
+            self.assertEqual(views["Aspect fit"]["basis"], "output")
+        self.assertNotIn("basis", self.systems["snk.pocket"]["results"]["rg477v"]["views"]["Aspect fit"])
+        self.assertEqual(self.systems["bandai.wonderswan"]["alternate_modes"][0]["mode"]["raster_px"], [144, 224])
+        self.assertIn("256 × 192", self.systems["nintendo.ds"]["display_note"])
 
     def test_overview_tables_agree_without_scripts(self):
         main = ElementTree.fromstring("<main>" + overview().split("<main>", 1)[1].split("</main>", 1)[0] + "</main>")
@@ -163,4 +185,4 @@ class ExplorerTests(unittest.TestCase):
                     self.assertIn("unaudited", content)
                 for label, view in result["views"].items():
                     self.assertIn(label, content)
-                    self.assertIn(" × ".join(map(str, view["active"])) + " px active", content)
+                    self.assertIn(" × ".join(map(str, view["active"])) + (" px frame" if view.get("frame_only") or view.get("basis")=="output" else " px active"), content)

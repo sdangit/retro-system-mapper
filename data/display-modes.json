@@ -239,5 +239,1794 @@
       "genesis-h40-timing",
       "nesdev-overscan"
     ]
+  },
+  {
+    "entity": "snk.pocket",
+    "mode": "Built-in LCD · Beetle NeoPop",
+    "region": null,
+    "raster_px": [
+      160,
+      152
+    ],
+    "active_px": [
+      160,
+      152
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      20,
+      19
+    ],
+    "display_dar": [
+      20,
+      19
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-ngp-lcd",
+      "neopop-aspect"
+    ]
+  },
+  {
+    "entity": "snk.pocket-color",
+    "mode": "Built-in LCD · Beetle NeoPop",
+    "region": null,
+    "raster_px": [
+      160,
+      152
+    ],
+    "active_px": [
+      160,
+      152
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      20,
+      19
+    ],
+    "display_dar": [
+      20,
+      19
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-ngp-lcd",
+      "neopop-aspect"
+    ]
+  },
+  {
+    "entity": "sega.game-gear",
+    "mode": "Native Game Gear LCD",
+    "region": null,
+    "raster_px": [
+      160,
+      144
+    ],
+    "active_px": [
+      160,
+      144
+    ],
+    "par": [
+      6,
+      5
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "gg-lcd-par",
+      "sega-game-gear-display"
+    ],
+    "note": "Native Game Gear software. Master System compatibility mode uses different scaling."
+  },
+  {
+    "entity": "sony.vita",
+    "mode": "Full-panel pixel mapping",
+    "region": null,
+    "raster_px": [
+      960,
+      544
+    ],
+    "active_px": [
+      960,
+      544
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      30,
+      17
+    ],
+    "display_dar": [
+      30,
+      17
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "sony-vita-display",
+      "vita-panel-spec"
+    ],
+    "raster_kind": "Panel raster",
+    "note": "The full pixel grid is 30:17. Sony describes the panel as 16:9. Games can render internally at a lower resolution.",
+    "basis": "output"
+  },
+  {
+    "entity": "bandai.wonderswan",
+    "mode": "Landscape LCD · Beetle WonderSwan",
+    "region": null,
+    "raster_px": [
+      224,
+      144
+    ],
+    "active_px": [
+      224,
+      144
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      14,
+      9
+    ],
+    "display_dar": [
+      14,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "beetle-wswan-display",
+      "mame-display-0289"
+    ],
+    "note": "Portrait titles turn the display through 90° and use 144 × 224."
+  },
+  {
+    "entity": "bandai.wonderswan-color",
+    "mode": "Landscape LCD · Beetle WonderSwan",
+    "region": null,
+    "raster_px": [
+      224,
+      144
+    ],
+    "active_px": [
+      224,
+      144
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      14,
+      9
+    ],
+    "display_dar": [
+      14,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "beetle-wswan-display",
+      "mame-display-0289"
+    ],
+    "note": "Portrait titles turn the display through 90° and use 144 × 224."
+  },
+  {
+    "entity": "atari.lynx",
+    "mode": "Landscape LCD · Handy",
+    "region": null,
+    "raster_px": [
+      160,
+      102
+    ],
+    "active_px": [
+      160,
+      102
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      80,
+      51
+    ],
+    "display_dar": [
+      80,
+      51
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "handy-geometry"
+    ],
+    "note": "Portrait titles use 102 × 160."
+  },
+  {
+    "entity": "nintendo.pokemon-mini",
+    "mode": "Original LCD · PokeMini 1×",
+    "region": null,
+    "raster_px": [
+      96,
+      64
+    ],
+    "active_px": [
+      96,
+      64
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      2
+    ],
+    "display_dar": [
+      3,
+      2
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "pokemini-aspect"
+    ]
+  },
+  {
+    "entity": "aquaplus.piece",
+    "mode": "Native LCD raster · piece-emu",
+    "region": null,
+    "raster_px": [
+      128,
+      88
+    ],
+    "active_px": [
+      128,
+      88
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      11
+    ],
+    "display_dar": [
+      16,
+      11
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "piece-geometry"
+    ]
+  },
+  {
+    "entity": "arduboy.arduboy",
+    "mode": "OLED pixel grid",
+    "region": null,
+    "raster_px": [
+      128,
+      64
+    ],
+    "active_px": [
+      128,
+      64
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      2,
+      1
+    ],
+    "display_dar": [
+      2,
+      1
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "arduboy-display"
+    ]
+  },
+  {
+    "entity": "watara.supervision",
+    "mode": "LCD pixel grid · square-pixel reference",
+    "region": null,
+    "raster_px": [
+      160,
+      160
+    ],
+    "active_px": [
+      160,
+      160
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "Comparison uses the oriented emulator pixel grid. The original LCD pixel pitch has not been measured here."
+  },
+  {
+    "entity": "sony.pocketstation",
+    "mode": "LCD pixel grid · square-pixel reference",
+    "region": null,
+    "raster_px": [
+      32,
+      32
+    ],
+    "active_px": [
+      32,
+      32
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "Comparison uses the oriented emulator pixel grid. The original LCD pixel pitch has not been measured here."
+  },
+  {
+    "entity": "bitcorp.gamate",
+    "mode": "LCD pixel grid · square-pixel reference",
+    "region": null,
+    "raster_px": [
+      160,
+      150
+    ],
+    "active_px": [
+      160,
+      150
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      15
+    ],
+    "display_dar": [
+      16,
+      15
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "Comparison uses the oriented emulator pixel grid. The original LCD pixel pitch has not been measured here."
+  },
+  {
+    "entity": "tiger.game-com",
+    "mode": "LCD pixel grid · square-pixel reference",
+    "region": null,
+    "raster_px": [
+      200,
+      160
+    ],
+    "active_px": [
+      200,
+      160
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      5,
+      4
+    ],
+    "display_dar": [
+      5,
+      4
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "Comparison uses the oriented emulator pixel grid. The original LCD pixel pitch has not been measured here."
+  },
+  {
+    "entity": "creatronic.mega-duck",
+    "mode": "LCD pixel grid · square-pixel reference",
+    "region": null,
+    "raster_px": [
+      160,
+      144
+    ],
+    "active_px": [
+      160,
+      144
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      10,
+      9
+    ],
+    "display_dar": [
+      10,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "Comparison uses the oriented emulator pixel grid. The original LCD pixel pitch has not been measured here."
+  },
+  {
+    "entity": "gamepark.gp32",
+    "mode": "LCD pixel grid · square-pixel reference",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "Comparison uses the oriented emulator pixel grid. The original LCD pixel pitch has not been measured here."
+  },
+  {
+    "entity": "nintendo.switch",
+    "mode": "Original Switch · handheld LCD",
+    "region": null,
+    "raster_px": [
+      1280,
+      720
+    ],
+    "active_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "switch-panel"
+    ],
+    "raster_kind": "Panel raster",
+    "note": "Handheld output. A game’s rendering resolution and docked TV output can differ.",
+    "basis": "output"
+  },
+  {
+    "entity": "fantasy.wasm4",
+    "mode": "Standard game canvas",
+    "region": null,
+    "raster_px": [
+      160,
+      160
+    ],
+    "active_px": [
+      160,
+      160
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "fantasy-wasm4-geometry"
+    ]
+  },
+  {
+    "entity": "fantasy.lowres-nx",
+    "mode": "Standard game canvas",
+    "region": null,
+    "raster_px": [
+      160,
+      128
+    ],
+    "active_px": [
+      160,
+      128
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      5,
+      4
+    ],
+    "display_dar": [
+      5,
+      4
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "fantasy-lowres-nx-geometry"
+    ]
+  },
+  {
+    "entity": "fantasy.tic-80",
+    "mode": "Standard game canvas",
+    "region": null,
+    "raster_px": [
+      240,
+      136
+    ],
+    "active_px": [
+      240,
+      136
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      30,
+      17
+    ],
+    "display_dar": [
+      30,
+      17
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "fantasy-tic-80-geometry"
+    ]
+  },
+  {
+    "entity": "fantasy.vircon32",
+    "mode": "Standard game canvas",
+    "region": null,
+    "raster_px": [
+      640,
+      360
+    ],
+    "active_px": [
+      640,
+      360
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "fantasy-vircon32-geometry"
+    ]
+  },
+  {
+    "entity": "engine.easyrpg",
+    "mode": "RPG Maker 2000/2003 · original mode",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "easyrpg-geometry"
+    ]
+  },
+  {
+    "entity": "runtime.dos",
+    "mode": "VGA Mode 13h · 4:3 monitor",
+    "region": null,
+    "raster_px": [
+      320,
+      200
+    ],
+    "active_px": [
+      320,
+      200
+    ],
+    "par": [
+      5,
+      6
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "dosbox-vga-par"
+    ],
+    "note": "One common DOS graphics mode. Text, EGA, VGA and SVGA modes differ."
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "NTSC · 480i · 4:3",
+    "region": "NTSC",
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "xbox-nxdk-frame",
+      "xbox-hd-pack",
+      "nxdk-video-modes",
+      "xbox-dashboard-modes"
+    ],
+    "raster_kind": "Output raster",
+    "note": "Reference 640 × 480 output grid using the nxdk example. 480i sends alternating fields. A game may render at another resolution or include bars.",
+    "scan": "interlaced",
+    "output_lines": 480,
+    "rate_class_hz": 60,
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox-360",
+    "mode": "720p HDTV output",
+    "region": null,
+    "raster_px": [
+      1280,
+      720
+    ],
+    "active_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "xbox360-video"
+    ],
+    "raster_kind": "Output raster",
+    "note": "A selected HDTV output mode. Internal rendering varies by title.",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox-one",
+    "mode": "1080p HDMI output",
+    "region": null,
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "active_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "xboxone-video"
+    ],
+    "raster_kind": "Output raster",
+    "note": "A selected HDMI output mode. Console variants and games can use different resolutions.",
+    "basis": "output"
+  },
+  {
+    "entity": "sony.ps3",
+    "mode": "720p HDTV output",
+    "region": null,
+    "raster_px": [
+      1280,
+      720
+    ],
+    "active_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "ps3-output"
+    ],
+    "raster_kind": "Output raster",
+    "note": "Output timing is distinct from the game framebuffer.",
+    "basis": "output"
+  },
+  {
+    "entity": "sony.ps4",
+    "mode": "1080p HDMI output",
+    "region": null,
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "active_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "ps4-output"
+    ],
+    "raster_kind": "Output raster",
+    "note": "Output timing is distinct from the game framebuffer.",
+    "basis": "output"
+  },
+  {
+    "entity": "platform.3do",
+    "mode": "Opera · default internal raster",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "opera-geometry"
+    ],
+    "note": "The core outputs a doubled 640 × 480 frame."
+  },
+  {
+    "entity": "sega.dreamcast",
+    "mode": "Flycast · standard 4:3 VGA mode",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "flycast-geometry"
+    ],
+    "note": "VGA example. Some games use other video modes."
+  },
+  {
+    "entity": "nintendo.n64",
+    "mode": "NTSC · 320 × 240, full 4:3 reference",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "libdragon-display"
+    ],
+    "raster_kind": "Example framebuffer",
+    "note": "Full-frame reference for this VI mode. Viewport, VI scaling, borders and overscan vary by game."
+  },
+  {
+    "entity": "nintendo.gamecube",
+    "mode": "NTSC · 640 × 480, full 4:3 reference",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "gamecube-video"
+    ],
+    "raster_kind": "Example framebuffer",
+    "note": "4:3 full-frame example. The game can choose another framebuffer or video interface scaling."
+  },
+  {
+    "entity": "nintendo.fds",
+    "mode": "NTSC 256-wide picture",
+    "region": "NTSC",
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      8,
+      7
+    ],
+    "active_dar": [
+      128,
+      105
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "CRT-dependent; side borders in the reference frame, visible crop varies",
+    "evidence": [
+      "nesdev-overscan",
+      "fceumm-fds"
+    ],
+    "reference_height_lines": 240,
+    "note": "Example using the base console’s selected NTSC video mode. Other modes vary by software."
+  },
+  {
+    "entity": "nintendo.satellaview",
+    "mode": "NTSC low-resolution 224-line picture",
+    "region": "NTSC",
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      8,
+      7
+    ],
+    "active_dar": [
+      64,
+      49
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "reference_height_lines": 240,
+    "overscan": "Model uses the 240-line reference aperture; actual CRT crop varies by set and game.",
+    "evidence": [
+      "snesdev-ppu",
+      "nesdev-overscan",
+      "bsnes-expansion-video"
+    ],
+    "note": "Example using the base console’s selected NTSC video mode. Other modes vary by software."
+  },
+  {
+    "entity": "bandai.sufami-turbo",
+    "mode": "NTSC low-resolution 224-line picture",
+    "region": "NTSC",
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      8,
+      7
+    ],
+    "active_dar": [
+      64,
+      49
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "reference_height_lines": 240,
+    "overscan": "Model uses the 240-line reference aperture; actual CRT crop varies by set and game.",
+    "evidence": [
+      "snesdev-ppu",
+      "nesdev-overscan",
+      "bsnes-expansion-video"
+    ],
+    "note": "Example using the base console’s selected NTSC video mode. Other modes vary by software."
+  },
+  {
+    "entity": "sega.mega-cd",
+    "mode": "NTSC H40, 224 active lines",
+    "region": "NTSC",
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      32,
+      35
+    ],
+    "active_dar": [
+      64,
+      49
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "reference_height_lines": 240,
+    "overscan": "240-line CRT reference aperture. Visible crop depends on the television.",
+    "evidence": [
+      "genesis-software-manual",
+      "genesis-h40-timing",
+      "nesdev-overscan",
+      "genplus-cd"
+    ],
+    "note": "Example using the base console’s selected NTSC video mode. Other modes vary by software."
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "NTSC · 480i · 16:9",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "Standard-definition output. Actual presentation depends on the game. Select this for widescreen-compatible content. Spatial fit uses a full frame after deinterlacing.",
+    "active_px": [
+      720,
+      480
+    ],
+    "raster_px": [
+      720,
+      480
+    ],
+    "par": [
+      32,
+      27
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "PAL · 576i · 4:3",
+    "region": "PAL",
+    "output_lines": 576,
+    "scan": "interlaced",
+    "rate_class_hz": 50,
+    "display_dar": [
+      4,
+      3
+    ],
+    "mode_type": "output_frame",
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "PAL50 television output. The game can render a different framebuffer.",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "PAL · 576i · 16:9",
+    "region": "PAL",
+    "output_lines": 576,
+    "scan": "interlaced",
+    "rate_class_hz": 50,
+    "display_dar": [
+      16,
+      9
+    ],
+    "mode_type": "output_frame",
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "PAL50 television output. The game can render a different framebuffer. Select this for widescreen-compatible content.",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "PAL60 · 480i · 4:3",
+    "region": "PAL60",
+    "output_lines": 480,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      4,
+      3
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "60 Hz option on a compatible PAL setup and game. Spatial fit uses a full frame after deinterlacing.",
+    "active_px": [
+      640,
+      480
+    ],
+    "raster_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "PAL60 · 480i · 16:9",
+    "region": "PAL60",
+    "output_lines": 480,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "60 Hz option on a compatible PAL setup and game. Select this for widescreen-compatible content. Spatial fit uses a full frame after deinterlacing.",
+    "active_px": [
+      720,
+      480
+    ],
+    "raster_px": [
+      720,
+      480
+    ],
+    "par": [
+      32,
+      27
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "NTSC · 480p · 4:3",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      4,
+      3
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "Requires a compatible game, enabled dashboard mode and HDTV-capable component connection.",
+    "active_px": [
+      640,
+      480
+    ],
+    "raster_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "NTSC · 480p · 16:9",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "Requires a compatible game, enabled dashboard mode and HDTV-capable component connection. Select this for widescreen-compatible content.",
+    "active_px": [
+      720,
+      480
+    ],
+    "raster_px": [
+      720,
+      480
+    ],
+    "par": [
+      32,
+      27
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "NTSC · 720p · 16:9",
+    "region": "NTSC",
+    "output_lines": 720,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "Requires a compatible game, enabled dashboard mode and HDTV-capable component connection.",
+    "active_px": [
+      1280,
+      720
+    ],
+    "raster_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox",
+    "mode": "NTSC · 1080i · 16:9",
+    "region": "NTSC",
+    "output_lines": 1080,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "nxdk-video-modes",
+      "xbox-dashboard-modes",
+      "xbox-hd-pack"
+    ],
+    "note": "Requires a compatible game, enabled dashboard mode and HDTV-capable component connection. Spatial fit uses a full frame after deinterlacing.",
+    "active_px": [
+      1920,
+      1080
+    ],
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox-360",
+    "mode": "480p · 4:3",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      4,
+      3
+    ],
+    "mode_type": "output_frame",
+    "evidence": [
+      "xbox360-video"
+    ],
+    "note": "TV output example. Available settings depend on the connection, display and software.",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox-360",
+    "mode": "1080i · 16:9",
+    "region": null,
+    "output_lines": 1080,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "xbox360-video"
+    ],
+    "note": "TV output example. Available settings depend on the connection, display and software. Spatial fit uses a full frame after deinterlacing.",
+    "active_px": [
+      1920,
+      1080
+    ],
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "sony.ps3",
+    "mode": "480i · 4:3",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      4,
+      3
+    ],
+    "mode_type": "output_frame",
+    "evidence": [
+      "ps3-output"
+    ],
+    "note": "TV output example. Available settings depend on the connection, display and software.",
+    "basis": "output"
+  },
+  {
+    "entity": "sony.ps3",
+    "mode": "576p · 4:3",
+    "region": "PAL",
+    "output_lines": 576,
+    "scan": "progressive",
+    "rate_class_hz": 50,
+    "display_dar": [
+      4,
+      3
+    ],
+    "mode_type": "output_frame",
+    "evidence": [
+      "ps3-output"
+    ],
+    "note": "TV output example. Available settings depend on the connection, display and software.",
+    "basis": "output"
+  },
+  {
+    "entity": "sony.ps3",
+    "mode": "1080i · 16:9",
+    "region": null,
+    "output_lines": 1080,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "ps3-output"
+    ],
+    "note": "TV output example. Available settings depend on the connection, display and software. Spatial fit uses a full frame after deinterlacing.",
+    "active_px": [
+      1920,
+      1080
+    ],
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "sony.ps3",
+    "mode": "1080p · 16:9",
+    "region": null,
+    "output_lines": 1080,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "evidence": [
+      "ps3-output"
+    ],
+    "note": "TV output example. Available settings depend on the connection, display and software.",
+    "active_px": [
+      1920,
+      1080
+    ],
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full output frame for this comparison",
+    "raster_kind": "Output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "bandai.wonderswan",
+    "mode": "Portrait LCD · Beetle WonderSwan",
+    "region": null,
+    "raster_px": [
+      144,
+      224
+    ],
+    "active_px": [
+      144,
+      224
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      9,
+      14
+    ],
+    "display_dar": [
+      9,
+      14
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "beetle-wswan-display",
+      "mame-display-0289"
+    ],
+    "note": "Rotated games shown in portrait orientation."
+  },
+  {
+    "entity": "bandai.wonderswan-color",
+    "mode": "Portrait LCD · Beetle WonderSwan",
+    "region": null,
+    "raster_px": [
+      144,
+      224
+    ],
+    "active_px": [
+      144,
+      224
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      9,
+      14
+    ],
+    "display_dar": [
+      9,
+      14
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "beetle-wswan-display",
+      "mame-display-0289"
+    ],
+    "note": "Rotated games shown in portrait orientation."
+  },
+  {
+    "entity": "atari.lynx",
+    "mode": "Portrait LCD · Handy",
+    "region": null,
+    "raster_px": [
+      102,
+      160
+    ],
+    "active_px": [
+      102,
+      160
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      51,
+      80
+    ],
+    "display_dar": [
+      51,
+      80
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "handy-geometry"
+    ],
+    "note": "Rotated games shown in portrait orientation."
+  },
+  {
+    "entity": "engine.solarus",
+    "mode": "Default quest canvas",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped example",
+    "evidence": [
+      "solarus-quest"
+    ]
+  },
+  {
+    "entity": "mattel.hyperscan",
+    "mode": "HyperScanEmu base output",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped example",
+    "evidence": [
+      "hyperscan-display"
+    ],
+    "raster_kind": "Core output raster",
+    "basis": "output"
+  },
+  {
+    "entity": "nintendo.n64",
+    "mode": "NTSC · 640 × 480, full 4:3 reference",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "libdragon-display"
+    ],
+    "raster_kind": "Example framebuffer",
+    "note": "Full-frame 4:3 reference for this graphics mode. The selected software determines the actual mode."
+  },
+  {
+    "entity": "runtime.dos",
+    "mode": "VGA Mode 12h · 640 × 480",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "dosbox-vga-par",
+      "dosbox-vga-modes"
+    ],
+    "note": "Full-frame 4:3 reference for this graphics mode. The selected software determines the actual mode."
   }
 ]

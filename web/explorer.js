@@ -16,7 +16,7 @@ const ratio = ([w,h]) => {
   return (w/a)+":"+(h/a);
 };
 const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"").replace(" (six-button)","");
-const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, view:null, profile:null};
+const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, view:null, profile:null, sourceMode:0, contentAspect:""};
 const query = new URLSearchParams(location.search);
 if(db.systems.some(s=>s.id===query.get("system")))pick.system=query.get("system");
 if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device");
@@ -24,7 +24,7 @@ const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
   computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
   runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
 setupSystemPicker();
-$("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with modeled geometry · "+db.devices.length+" owned handhelds";
+$("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with source modes · "+db.systems.filter(s=>s.frame_dar && !s.mode).length+" with monitor references · "+db.devices.length+" owned handhelds";
 
 $("pattern").onclick=()=>{
   const on=$("pattern").getAttribute("aria-pressed")!=="true";
@@ -96,21 +96,40 @@ function fillPct(view,d){
   return 100*view.active[0]*view.active[1]/(d.panel_px[0]*d.panel_px[1]);
 }
 function pc(n){return Number(n.toFixed(1))+"%";}
+// Preserve any in-signal bars before positioning the output on the target panel.
+function pictureInFrame(frame, aspect) {
+  const [w,h]=aspect.split(":").map(Number);
+  const height=Math.min(frame[1], frame[0]*h/w);
+  return [Math.round(height*w/h),Math.round(height)];
+}
 const gateLabels={pass:"Screen count passes",excluded:"Screen excluded",unknown:"Screen count unknown"};
 function renderFleet(s){
   const oldFocus=document.activeElement?.dataset.device;
   $("devices").replaceChildren();
   for(const d of db.devices){
-    const r=s.results[d.id], v=r.views[pick.view], selected=pick.device===d.id;
+    const r=s.results[d.id], v=r.views[pick.view] || r.views["Aspect fit"], selected=pick.device===d.id;
     const b=actionButton("",selected,()=>{
       pick.device=d.id;pick.profile=null;render();
     });b.className="card";b.dataset.device=d.id;
     const wrap=el("span"),mini=el("span"),picture=el("i");
     wrap.className="mini-wrap";mini.className="mini";
     mini.style.setProperty("--ratio",d.panel_px[0]/d.panel_px[1]);
-    if(v){position(picture,v.active,d.panel_px);} else {picture.hidden=true;}
+    if(v){position(picture,s.mode?.basis==="output" && pick.contentAspect ? pictureInFrame(v.active,pick.contentAspect) : v.active,d.panel_px);} else {picture.hidden=true;}
     mini.append(picture);wrap.append(mini);
-    const info=v?pc(fillPct(v,d))+" panel area":gateLabels[r.gate];
+    const fit=r.views["Aspect fit"] || r.views["Reference fit"];
+    const integer=r.views["Integer scale"] || r.views["Whole scanlines"];
+    let info=v ? pc(fillPct(v,d))+" panel area" : gateLabels[r.gate];
+    if (s.mode?.basis === "output" && v) {
+      if (pick.contentAspect) {
+        const picture=pictureInFrame(v.active,pick.contentAspect);
+        info=pc(fillPct({active:picture},d))+" picture · "+pc(fillPct(v,d))+" output";
+      } else {
+        info=pc(fillPct(v,d))+" output · "+(integer?"whole-pixel fit available":fit?"no output integer fit":"raster unknown");
+      }
+    } else if (fit) {
+      info=pc(fillPct(fit,d))+" fit · "+(integer ? pc(fillPct(integer,d))+
+        (integer.frame ? " whole scanlines" : " integer") : "no integer fit");
+    }
     b.append(wrap,el("b",nameOf(d)),el("small",info));$("devices").append(b);
     if(oldFocus===d.id)b.focus({preventScroll:true});
   }
@@ -145,6 +164,10 @@ function renderEvidence(s,d){
   $("checks").textContent="The manufacturer or board definition supplies the panel dimensions. On-device controls and performance still need a gameplay test.";
   const ids=[...new Set([...s.evidence,...d.evidence,...(pick.profile?[pick.profile]:[])].map(x=>x.split("#")[0]))];
   $("sources").replaceChildren();
+  if (s.driver_url) {
+    const link=el("a","MAME machine definition"); link.href=s.driver_url;
+    const li=el("li");li.append(link);$("sources").append(li);
+  }
   for(const key of ids){
     const ref=db.sources[key]; if(!ref)continue;
     const li=el("li"),desc=ref.description || (profileNames[key]?"ES-DE · "+profileNames[key]:"") || ref.path || key;
@@ -155,15 +178,44 @@ function renderEvidence(s,d){
   }
 }
 function render(){
-  const s=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
+  const base=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
+  const variants=[base,...base.alternate_modes];
+  const selected=variants[pick.sourceMode] || base;
+  const s={...base,mode:selected.mode,results:selected.results};
+  const sourceSelect=$("source-mode");
+  if (sourceSelect.dataset.system !== s.id) {
+    sourceSelect.replaceChildren();
+    if (variants.length > 1) {
+      const groups=new Map();
+      variants.forEach(({mode},i)=>{
+        const aspect=mode.display_dar.join(":");
+        if (!groups.has(aspect)) {
+          const group=el("optgroup"); group.label=aspect+" display";
+          groups.set(aspect,group); sourceSelect.append(group);
+        }
+        groups.get(aspect).append(new Option(mode.mode,String(i)));
+      });
+    }
+    sourceSelect.dataset.system=s.id;
+  }
+  $("source-mode-field").hidden=variants.length < 2;
+  sourceSelect.value=String(pick.sourceMode);
+  sourceSelect.onchange=()=>{pick.sourceMode=Number(sourceSelect.value);pick.view=null;render();};
   const r=s.results[d.id],vkeys=Object.keys(r.views);
   if(!vkeys.includes(pick.view))pick.view=vkeys[0]||null;
-  const view=r.views[pick.view],excluded=r.gate==="excluded",panel=d.panel_px;
+  const view=r.views[pick.view],frameOnly=!!view?.frame_only,excluded=r.gate==="excluded",panel=d.panel_px;
+  const output=s.mode?.basis==="output";
+  const boundary=output || frameOnly;
+  const contentSelect=$("content-aspect");
+  $("content-field").hidden=!output || !view;
+  contentSelect.value=pick.contentAspect;
+  contentSelect.onchange=()=>{pick.contentAspect=contentSelect.value;render();};
+  const picture=output && view && pick.contentAspect ? pictureInFrame(view.active,pick.contentAspect) : null;
   const assignment=db.assignments.find(a=>a.entity===s.id&&a.device===d.id);
   const researchLink = $("system-research");
   if (researchLink) researchLink.hash = s.id;
   $("device-name").textContent=d.name;$("device-os").textContent=d.os+(d.frontend?" · "+d.frontend:"");
-  $("mode").textContent=s.name+(s.mode?" · "+s.mode.mode:"");
+  $("mode").textContent=s.name+(s.mode && variants.length === 1?" · "+s.mode.mode:"");
   const candidateLabels={primary:"Primary",secondary:"Overlap",conditional:"Conditional",unranked:"Candidate · primary open",equivalent:"Equal fit",test_lead:"To test"};
   $("status").textContent=gateLabels[r.gate];
   if(!excluded && candidateLabels[assignment?.proposed_state]){
@@ -173,25 +225,44 @@ function render(){
   $("assignment").hidden=!assignment;
   $("assignment-reason").textContent=assignment?.review_reason || assignment?.rationale || "";
   $("panel").style.setProperty("--ratio",panel[0]/panel[1]);$("panel-aspect").textContent=ratio(panel)+" panel";
-  position($("aperture"),view?.frame,panel);position($("active"),view?.active,panel);
-  $("gate-icon").hidden=!!view;$("gate-icon").textContent=excluded?"×":"?";
-  $("pattern").hidden=!view;
+  position($("aperture"),boundary?view?.active:view?.frame,panel);
+  position($("active"),boundary?picture:view?.active,panel);
+  $("gate-icon").hidden=!!view;$("gate-icon").textContent=excluded?"×":s.raster_example?"Raster known":s.kind==="runtime"||s.kind==="engine"||s.kind==="interpreter"?"By game":s.per_title?"By title":"See details";
+  $("gate-icon").classList.toggle("text-label",!excluded);
+  $("pattern").hidden=!view || (boundary && !picture);
   const screenRequirement=s.screens==null?"Unknown":s.screens+" physical screen"+(s.screens===1?"":"s");
   const ruleLabel=s.screen_count_is_policy?"Collection rule · ":"";
-  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid":"Illustrative image"):"Display geometry unknown";
-  $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+" active image.":$("diagram-caption").textContent));
+  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":boundary?(picture?"Dashed outline · output frame; picture shown inside":output?"Output frame · game picture unknown":"Example monitor frame"):view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid":"Illustrative image"):"Display geometry unknown";
+  $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+(boundary?" display frame.":" active image."):$("diagram-caption").textContent));
   $("metric-a").textContent=view?pc(fillPct(view,d)):(d.physical_screens ?? "Unknown");
-  $("metric-a-label").textContent=view?"Panel area used":"Physical screens available";
-  $("metric-b").textContent=view?(view.scale!=null?view.scale+"×":(view.frame?ratio(s.mode.display_dar):ratio(s.mode.active_dar))):(s.per_title ? "Varies by title" : (s.screens ?? "Unknown"));
-  $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":"Integer scale"):(view.frame?"Reference frame":"Active aspect")):"Physical screens required";
+  $("metric-a-label").textContent=view?(boundary?"Panel used by frame":"Panel area used"):"Physical screens available";
+  $("metric-b").textContent=view?(view.scale!=null?(view.pixel_block?view.pixel_block.join(" × "):view.scale+"×"):(view.frame?ratio(s.mode.display_dar):ratio(s.mode?.active_dar || s.mode?.display_dar || s.frame_dar))):(s.per_title ? "Varies by title" : (s.screens ?? "Unknown"));
+  $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":view.pixel_block?"Target pixels per source pixel":output?"Output integer scale":"Integer scale"):(view.frame||boundary?"Frame aspect":"Active aspect")):"Physical screens required";
   $("detail-list").replaceChildren();fact("Device panel",px(panel)+" px");
   if(view){
-    fact("Active image",px(view.active)+" px");
+    fact(boundary?"Display frame":"Active image",px(view.active)+" px");
     if(view.frame)fact("CRT reference frame",px(view.frame)+" px");
-    fact("Original raster",px(s.mode.raster_px)+" px");
-    if(view.frame)fact("Pixel aspect · active aspect",s.mode.par.join(":")+" PAR · "+s.mode.active_dar.join(":")+" DAR");
+    if (s.mode?.raster_px) fact(s.mode.raster_kind || "Original raster",px(s.mode.raster_px)+" px");
+    if (s.mode?.scan) fact("Output timing",s.mode.output_lines+" lines · "+s.mode.scan+" · "+s.mode.rate_class_hz+" Hz class");
+    if(s.mode?.par)fact(output?"Output pixel aspect · frame aspect":"Pixel aspect · active aspect",s.mode.par.join(":")+" PAR · "+s.mode.active_dar.join(":")+" DAR");
+    const proportional=r.views["Aspect fit"];
+    const integral=r.views["Integer scale"];
+    if (proportional && !integral) fact("Exact integer fit","Does not fit this panel");
+    if (proportional) {
+      const factors=proportional.active.map((n,i)=>Number((n/s.mode.active_px[i]).toFixed(3))+"×");
+      fact(output?"Aspect-fit output scale":"Aspect-fit scale",factors[0]===factors[1]?factors[0]:factors.join(" horizontally · ")+" vertically");
+    }
+    if (output) {
+      fact("Game rendering and pixel scale","Unknown for this title");
+      if (picture) {
+        const bars=picture[0]<view.active[0]?"pillarboxed":picture[1]<view.active[1]?"letterboxed":"fills frame";
+        fact("Example game picture",px(picture)+" px · "+bars+" · "+pc(fillPct({active:picture},d))+" of panel");
+      }
+    }
     if(r.same_geometry_as?.length)fact("Same pixel geometry",db.devices.filter(other=>r.same_geometry_as.includes(other.id)).map(nameOf).join(", "));
   }else fact(s.screen_count_is_policy?"Collection rule":"Screen check",gateLabels[r.gate]);
+  if (s.raster_example && !s.mode) fact("MAME driver example",s.raster_example);
+  if (s.display_note) fact("Original display",s.display_note);
   const oldView=document.activeElement?.dataset.view;
   $("views").replaceChildren();
   for(const key of vkeys){
@@ -199,6 +270,8 @@ function render(){
     b.dataset.view=key;$("views").append(b);if(oldView===key)b.focus({preventScroll:true});
   }
   $("result-note").textContent=excluded?"This handheld has too few physical displays for the selected system.":
+    s.mode?.note?s.mode.note:
+    frameOnly?"Fit of the selected monitor shape. Active picture, pixel aspect and overscan depend on the source mode.":
     !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
     (pick.view==="Integer scale"?"Whole source pixels, centered with no crop.":"Proportional scaling fills the largest available rectangle.");
@@ -315,6 +388,8 @@ function setupSystemPicker() {
   function choose(id) {
     if (id !== pick.system) {
       pick.system = id;
+      pick.sourceMode = 0;
+      pick.contentAspect = "";
       pick.view = null;
       pick.profile = null;
       render();
