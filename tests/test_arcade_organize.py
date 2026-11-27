@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import tempfile
 import unittest
 from xml.etree import ElementTree as XML
@@ -5,7 +7,7 @@ from zipfile import ZipFile
 from zlib import crc32
 from pathlib import Path
 
-from tools.arcade_organize import apply, matches_machine, plan, rename_exclusive, reservation
+from tools.arcade_organize import apply, export_parents, matches_machine, plan, rename_exclusive, reservation
 
 
 class ArcadeOrganizerTests(unittest.TestCase):
@@ -99,3 +101,38 @@ class ArcadeOrganizerTests(unittest.TestCase):
         self.assertIn(["parent.zip", "vertical/parent.zip"], manifest["moves"])
         self.assertIn(["unknown.zip", "horizontal/unknown.zip"], manifest["moves"])
         self.assertEqual(manifest["historical_matches"], {"unknown": "historical"})
+
+    def test_parent_export_from_sorted_collection_preserves_source_and_resumes(self):
+        apply(self.root, self.manifest())
+        self.snapshot["parent_sets"] = ["parent", "ambiguous"]
+        with tempfile.TemporaryDirectory() as output:
+            dest = Path(output)
+            manifest = plan(self.root, self.snapshot, "fbneo", parents_only=True)
+            self.assertEqual(manifest["selected"], {"parent": "horizontal"})
+            self.assertEqual(manifest["skipped_clones"], ["clone"])
+            self.assertEqual(export_parents(self.root, dest, manifest), 2)
+            self.assertEqual(export_parents(self.root, dest, manifest), 0)
+            self.assertEqual({p.name for p in dest.rglob("*.zip")}, {"parent.zip", "bios.zip"})
+            self.assertEqual((self.root / "vertical/clone.zip").read_bytes(), b"clone")
+            (dest / "horizontal/bios.zip").write_bytes(b"other")
+            with self.assertRaisesRegex(ValueError, "different archive"):
+                export_parents(self.root, dest, manifest)
+
+    def test_cli_parent_export_uses_cloneof_and_handles_missing_parent(self):
+        dat = self.root / "test.dat"
+        dat.write_text("""<datafile><header><version>test</version></header>
+            <game name="bios" isbios="yes"/>
+            <game name="parent" romof="bios"><video type="raster" orientation="horizontal"/></game>
+            <game name="clone" cloneof="parent"><video type="raster" orientation="vertical"/></game>
+            </datafile>""")
+        with tempfile.TemporaryDirectory() as output:
+            dest = Path(output)/"selected"
+            command = [sys.executable, "-m", "tools.arcade_organize", str(self.root), "--catalog", "fbneo",
+                       "--dat", str(dat), "--copy-parents-to", str(dest)]
+            subprocess.run(command, check=True, capture_output=True)
+            self.assertFalse(dest.exists())
+            subprocess.run(command + ["--apply"], check=True, capture_output=True)
+            self.assertEqual(sorted(p.name for p in dest.rglob("*.zip")), ["bios.zip", "parent.zip"])
+            (self.root/"parent.zip").unlink()
+            result = subprocess.run(command, check=True, capture_output=True, text=True)
+            self.assertIn("0 archive placements", result.stdout)

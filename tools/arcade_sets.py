@@ -76,6 +76,7 @@ def inventory(path, fbneo):
     shapes, orientations, skipped = Counter(), Counter(), Counter()
     links = {}
     bios, device_roms, extra_media = set(), set(), set()
+    parent_sets = []
     count = clones = 0
     version = None
     entry = "game" if fbneo else "machine"
@@ -124,7 +125,10 @@ def inventory(path, fbneo):
             key = (node.get("sourcefile", "unknown"), json.dumps(displays, separators=(",", ":")))
             groups[key].append(name)
             count += 1
-            clones += int(bool(node.get("cloneof")))
+            if node.get("cloneof"):
+                clones += 1
+            else:
+                parent_sets.append(name)
         root.remove(node)
     if not count or not version:
         raise ValueError(f"No version or usable sets in {path}")
@@ -134,7 +138,7 @@ def inventory(path, fbneo):
             digest.update(block)
     playable = (name for sets in groups.values() for name in sets)
     return dict(**dependency_index(playable, links, bios, device_roms, extra_media),
-                version=version, sha256=digest.hexdigest(), sets=count, clones=clones,
+                version=version, sha256=digest.hexdigest(), sets=count, clones=clones, parent_sets=sorted(parent_sets),
                 skipped=dict(skipped), orientations=dict(orientations), aspects=dict(shapes),
                 groups=[dict(driver=driver, displays=json.loads(displays), sets=sorted(sets))
                         for (driver, displays), sets in sorted(groups.items())])

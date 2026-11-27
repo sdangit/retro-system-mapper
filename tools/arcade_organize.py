@@ -121,9 +121,10 @@ def mame_matches(root, files, candidates, mame):
     return result
 
 
-def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame=None):
+def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame=None, parents_only=False):
     files, companions = scan(root)
     layouts = {key: orientation(group["displays"]) for group in snapshot["groups"] for key in group["sets"]}
+    parents = set(snapshot["parent_sets"]) if parents_only else set()
     support = set(snapshot["bios_sets"]) | set(snapshot["device_sets"])
     external = set(snapshot["unresolved_dependencies"])
     dependencies = dict(snapshot["dependencies"])
@@ -133,6 +134,8 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
             layouts[key] = orientation(record["displays"])
             dependencies[key] = record["dependencies"]
             historical[key] = record["source"]
+            if record.get("is_parent"):
+                parents.add(key)
             if record["external"]:
                 external.add(key)
     verified = {}
@@ -141,10 +144,16 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
         for key, displays in verified.items():
             layouts[key] = orientation(displays)
             dependencies[key] = mame["dependencies"].get(key, [])
+        if parents_only:
+            parents.update(verified.keys() & set(mame["parent_sets"]))
         external.update(set(verified) & set(mame["unresolved_dependencies"]))
     needed = defaultdict(set)
     ready, review, warnings = {}, {}, {}
+    skipped_clones = []
     for key in sorted(files.keys() - support):
+        if parents_only and key in layouts and key not in parents:
+            skipped_clones.append(key)
+            continue
         deps = closure(key, dependencies) - {key}
         reason = ""
         if key not in layouts:
@@ -156,8 +165,12 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
             reason = "Ambiguous or multiple displays"
         elif ({key} | deps) & companions or (({key} | deps) & external and companions & {"samples", "chd", "chds", "roms"}):
             reason = "Companion directory or linked path needs review"
+        if parents_only and not reason and (absent := deps.difference(files)):
+            reason = "Missing dependency: " + ", ".join(sorted(absent))
         if reason:
             review[key] = reason
+            if parents_only:
+                continue
             for folder in files[key]:
                 for dep in deps & files.keys():
                     needed[dep].add(folder)
@@ -174,6 +187,19 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
         ready[key] = folder
         for member in deps | {key}:
             needed[member].add(folder)
+
+    if parents_only:
+        copies = []
+        for key, folders in sorted(needed.items()):
+            locations = files[key]
+            for folder in sorted(folders):
+                origin = folder if folder in locations else next(iter(sorted(locations)))
+                name = locations[origin]
+                copies.append([(Path(origin) / name).as_posix(), f"{folder}/{name}"])
+        return dict(root=str(root), catalog=catalog, version=snapshot["version"], dat_sha256=snapshot["sha256"],
+                    selection="DAT parents only", games=dict(Counter(ready.values())), selected=ready,
+                    skipped_clones=skipped_clones, review=review, warnings=warnings, copies=copies,
+                    historical_matches=historical, mame_matches=sorted(verified))
 
     moves, copies, verify = [], [], []
     for key, locations in sorted(files.items()):
@@ -247,6 +273,44 @@ def check_file(path):
         raise ValueError(f"Expected a regular archive: {path}")
 
 
+def copy_verified(a, b):
+    with NamedTemporaryFile(dir=b.parent, prefix=".arcade-copy-", delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        shutil.copy2(a, tmp)
+        if digest(a) != digest(tmp):
+            raise OSError(f"Copy verification failed: {b}")
+        rename_exclusive(tmp, b)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def export_parents(root, destination, manifest):
+    # Review all existing archives before copying, including leftovers from a full set.
+    expected = {relative for _, relative in manifest["copies"]}
+    existing, _ = scan(destination)
+    for locations in existing.values():
+        for folder, filename in locations.items():
+            relative = (Path(folder) / filename).as_posix()
+            if relative not in expected:
+                raise ValueError(f"Unexpected archive in parent-only destination: {relative}")
+    for folder in LAYOUTS:
+        (destination / folder).mkdir(exist_ok=True)
+    pending = []
+    for source, target in manifest["copies"]:
+        a, b = root / source, destination / target
+        check_file(a)
+        if os.path.lexists(b) and not is_reservation(b):
+            check_file(b)
+            if digest(a) != digest(b):
+                raise ValueError(f"Export destination contains a different archive: {b}")
+        else:
+            pending.append((a, b))
+    for a, b in pending:
+        copy_verified(a, b)
+    return len(pending)
+
+
 def apply(root, manifest):
     def paths(pair):
         return root / pair[0], root / pair[1]
@@ -270,19 +334,17 @@ def apply(root, manifest):
     # Complete all replicated dependencies before moving their source archives.
     for pair in manifest["copies"]:
         a, b = paths(pair)
-        with NamedTemporaryFile(dir=b.parent, prefix=".arcade-copy-", delete=False) as f:
-            tmp = Path(f.name)
-        try:
-            shutil.copy2(a, tmp)
-            if digest(a) != digest(tmp):
-                raise OSError(f"Copy verification failed: {b}")
-            rename_exclusive(tmp, b)
-        finally:
-            tmp.unlink(missing_ok=True)
+        copy_verified(a, b)
     for count, (a, b) in enumerate(manifest["moves"], 1):
         rename_exclusive(root / a, root / b)
         if count % 1000 == 0:
             print(f"Moved {count}/{len(manifest['moves'])} archives.", flush=True)
+
+
+def write_manifest(path, manifest):
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+        f.write("\n")
 
 
 def main():
@@ -292,6 +354,8 @@ def main():
     parser.add_argument("--dat", type=Path, help="Matching FBNeo arcade DAT or MAME listxml instead of the pinned snapshot")
     parser.add_argument("--manifest", type=Path, help="Write the exact planned paths to a new JSON file")
     parser.add_argument("--verify-mame", action="store_true", help="For FBNeo shortnames missing from its DATs, check ZIP member CRCs and sizes against the pinned MAME version installed locally")
+    parser.add_argument("--copy-parents-to", type=Path, metavar="DIR",
+                        help="Export only DAT parent games and required archives to a separate directory")
     parser.add_argument("--apply", action="store_true", help="Perform the plan and verify the resulting inventory")
     args = parser.parse_args()
     root = args.folder.expanduser().absolute()
@@ -305,15 +369,30 @@ def main():
         fallback = catalogs["mame"] if args.verify_mame else None
         if root.is_symlink() or not root.is_dir():
             raise ValueError(f"Expected a local directory: {root}")
+        if args.copy_parents_to:
+            destination = args.copy_parents_to.expanduser().resolve()
+            source = root.resolve()
+            if source == destination or source in destination.parents or destination in source.parents:
+                raise ValueError("Parent export and source must be separate directories")
+            manifest = plan(root, snapshot, args.catalog, alternate, legacy, fallback, parents_only=True)
+            manifest["destination"] = str(destination)
+            print(f"Parent games by orientation {manifest['games']}; {len(manifest['skipped_clones'])} clones skipped; "
+                  f"{len(manifest['copies'])} archive placements including dependencies; {len(manifest['review'])} for review.")
+            if args.manifest:
+                write_manifest(args.manifest, manifest)
+            if args.apply:
+                destination.mkdir(parents=True, exist_ok=True)
+                with writer_lock(destination):
+                    copied = export_parents(root, destination, manifest)
+                print(f"Copied {copied} archives. Verified {len(manifest['copies']) - copied} existing copies.")
+            return
         with writer_lock(root) if args.apply else nullcontext():
             manifest = plan(root, snapshot, args.catalog, alternate, legacy, fallback)
             print(f"{manifest['scanned_archives']} archives; games by orientation {manifest['games']}; "
                   f"{len(manifest['moves'])} moves, {len(manifest['copies'])} dependency copies, "
                   f"{len(manifest['review'])} unplaced, {len(manifest['warnings'])} placed with media notes.", flush=True)
             if args.manifest:
-                with args.manifest.open("x", encoding="utf-8") as f:
-                    json.dump(manifest, f, indent=2)
-                    f.write("\n")
+                write_manifest(args.manifest, manifest)
             if args.apply:
                 apply(root, manifest)
                 after = plan(root, snapshot, args.catalog, alternate, legacy, fallback)

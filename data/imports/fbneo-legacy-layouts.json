@@ -32,7 +32,8 @@
         }
       ],
       "dependencies": [],
-      "external": false
+      "external": false,
+      "is_parent": true
     },
     "alienaru": {
       "source": "60d812a5a25b7f6cc7df2842264b67847e51122b",
@@ -51,7 +52,8 @@
       "dependencies": [
         "alienar"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "arkanoidjbla": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -70,7 +72,8 @@
       "dependencies": [
         "arkanoid"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "cobracomja": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -89,7 +92,8 @@
       "dependencies": [
         "cobracom"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "cobracomjb": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -108,7 +112,8 @@
       "dependencies": [
         "cobracom"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "gradiusb": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -127,7 +132,8 @@
       "dependencies": [
         "bubsys"
       ],
-      "external": false
+      "external": false,
+      "is_parent": true
     },
     "karnova": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -146,7 +152,8 @@
       "dependencies": [
         "karnov"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "kinst13": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -165,7 +172,8 @@
       "dependencies": [
         "kinst"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinst14": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -184,7 +192,8 @@
       "dependencies": [
         "kinst"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinst15ai": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -203,7 +212,8 @@
       "dependencies": [
         "kinst"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinst210": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -222,7 +232,8 @@
       "dependencies": [
         "kinst2"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinst211": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -241,7 +252,8 @@
       "dependencies": [
         "kinst2"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinst213": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -260,7 +272,8 @@
       "dependencies": [
         "kinst2"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinst214ai": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -279,7 +292,8 @@
       "dependencies": [
         "kinst2"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kinstp47": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -298,7 +312,8 @@
       "dependencies": [
         "kinst"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "kovassg": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -318,7 +333,8 @@
         "kovshp",
         "pgm"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "marioe": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -337,7 +353,8 @@
       "dependencies": [
         "mario"
       ],
-      "external": true
+      "external": true,
+      "is_parent": false
     },
     "sailormnj": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -356,7 +373,8 @@
       "dependencies": [
         "sailormn"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "sailormnn": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -375,7 +393,8 @@
       "dependencies": [
         "sailormn"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "sailormno": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -394,7 +413,8 @@
       "dependencies": [
         "sailormn"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "tigeroadb2": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -413,7 +433,8 @@
       "dependencies": [
         "tigeroad"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "tst_galx": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -432,7 +453,8 @@
       "dependencies": [
         "galaxian"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "twinbeeb": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -449,7 +471,8 @@
         }
       ],
       "dependencies": [],
-      "external": false
+      "external": false,
+      "is_parent": true
     },
     "wjammlmpl": {
       "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
@@ -469,7 +492,8 @@
         "neogeo",
         "wjammers"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "yiear2": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -488,7 +512,8 @@
       "dependencies": [
         "yiear"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     },
     "zeroteamsr": {
       "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
@@ -507,7 +532,8 @@
       "dependencies": [
         "zeroteam"
       ],
-      "external": false
+      "external": false,
+      "is_parent": false
     }
   }
 }

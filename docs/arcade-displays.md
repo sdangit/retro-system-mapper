@@ -80,3 +80,13 @@ For a MAME collection use `--catalog mame`. Supply `--dat PATH` to use an FBNeo 
 The organizer scans top-level ZIP and 7z files and its own `horizontal/` and `vertical/` directories. Each clone follows its own display. Differently oriented clones receive copies of required parent archives. Shared BIOS originals stay at the root, with copies in each folder that needs them. Dependency copies are byte-verified. Merged archives stay intact. An embedded clone cannot be moved independently. The organizer uses the recorded orientation for a single display, including vector displays and widescreen games. Conflicting aspect and orientation, multiple displays, unmatched names and companion directories are recorded for review. The manifest distinguishes absent dependencies and external-media notes from orientation. A game can have a known orientation and still require samples, a CHD, or an emulator-specific ROM path.
 
 Existing metadata, saves, media directories and frontend configuration stay in place. A frontend that scans only the top level needs both subfolders added to its game paths. After an interruption, rerun with the same catalog and options. The organizer checks existing shared copies and refuses conflicting destinations.
+
+### Copy one parent set per game
+
+Use `--copy-parents-to DIR` to build a smaller collection alongside the full set. The export selects the DAT parent (a playable entry without `cloneof`) and includes its available required BIOS and device archives. A missing parent has no automatic regional substitute. The parent's display determines the destination even when a clone has a different orientation. Merged ZIPs stay intact and may contain clone data internally.
+
+```sh
+python3 -m tools.arcade_organize /path/to/ROMs/fbneo_full --catalog fbneo --verify-mame --copy-parents-to /path/to/ROMs/fbneo_parents
+```
+
+The command previews the export. Add `--apply` to copy and verify the archives. An existing parent-only export can be resumed. Use `--manifest FILE` for the selected games, skipped clones, required archives and review notes.
