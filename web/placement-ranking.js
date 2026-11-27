@@ -48,6 +48,7 @@ function rankPlacements(row, criteria, scaling) {
         notes.push("Estimated from device tier " + f.tier + " and system tier " + row.demand.tier + ". " + row.demand.note);
       } else notes.push("Performance estimate unavailable. " + row.demand.note);
       if (f.catalog_score != null) notes.push("RetroCatalog system score · " + f.catalog_score + "/100 (editorial estimate).");
+      if (f.catalog_upcoming) notes.push("RetroCatalog lists this model as upcoming. Its scores are pre-release estimates.");
       if (gap !== null) spare = Math.abs(gap);
     }
     if (useSupport) notes.push(f.support[1]);
@@ -101,7 +102,14 @@ function rankPlacements(row, criteria, scaling) {
       peers = keepBest(peers, x => x.proxy ? 0 : 1);
     }
     if (useSupport) peers = keepBest(peers, x => x.support);
-    if (usePerf && peers.every(x => Number.isFinite(x.score))) peers = keepBest(peers, x => x.score);
+    if (usePerf) {
+      // An unscored peer has no numeric comparison. It cannot erase comparisons between scored peers.
+      const scored = peers.filter(x => Number.isFinite(x.score));
+      if (scored.length > 1) {
+        const highest = Math.max(...scored.map(x => x.score));
+        peers = peers.filter(x => !Number.isFinite(x.score) || x.score === highest);
+      }
+    }
     if (usePerf && peers.some(x => Number.isFinite(x.spare))) {
       const closest = keepBest(peers, x => -x.spare);
       if (closest.length < peers.length) {
@@ -111,14 +119,19 @@ function rankPlacements(row, criteria, scaling) {
     }
     // For an easier workload, preserve headroom only when the same published
     // comparison places a device at least as high on every demanding anchor.
-    if (usePerf && peers.length > 1 && row.demand.tier != null && peers.every(x =>
-        x.comfort === 3 && row.demand.tier < x.tier && x.headroom?.length === 4 && x.headroom.every(Number.isFinite))) {
-      const stronger = (a,b) => a.headroom.every((v,i)=>v >= b.headroom[i]) && a.headroom.some((v,i)=>v > b.headroom[i]);
-      const adequate = peers.filter(x => !peers.some(y => stronger(x,y)));
-      if (adequate.length < peers.length) {
-        for (const x of adequate) reasons[x.id] += " This lighter workload fits here. The other device has more published performance headroom for demanding systems.";
+    if (usePerf && peers.length > 1 && row.demand.tier != null) {
+      const comparable = peers.filter(x => x.comfort === 3 && row.demand.tier < x.tier &&
+        x.headroom?.length === 4 && x.headroom.every(Number.isFinite));
+      const stronger = (a,b) => a.headroom.every((v,i) => v >= b.headroom[i]) && a.headroom.some((v,i) => v > b.headroom[i]);
+      const reserve = new Set(comparable.filter(x => comparable.some(y => stronger(x,y))));
+      if (reserve.size) {
+        for (const x of comparable) {
+          if (!reserve.has(x) && comparable.some(y => stronger(y,x))) {
+            reasons[x.id] += " This lighter workload fits here. Another device has more published performance headroom for demanding systems.";
+          }
+        }
+        peers = peers.filter(x => !reserve.has(x));
       }
-      peers = adequate;
     }
     return peers;
   }

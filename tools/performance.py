@@ -37,7 +37,7 @@ def model_performance(ids):
     snapshot = read_json("handheld-models.json")
     for model in snapshot["models"]:
         ident = model["id"]
-        if ident not in ids or model["upcoming"]:
+        if ident not in ids:
             continue
         scores = model["performance_scores"]
         source = "score-" + model["source_id"]
@@ -50,6 +50,7 @@ def model_performance(ids):
                    if scores.get(code) == 100 and demand[system]["tier"] is not None and demand[system]["tier"] < 5]
         profile = reviewed["devices"].setdefault(ident, dict(comfortable_tier=max(anchors, default=None),
                                                            systems={}, sources=[source]))
+        profile["catalog_upcoming"] = model["upcoming"]
         profile["score_source"] = source
         profile["anchor_scores"] = {code: scores[code] for code, _ in GENERATION_ANCHORS.values() if code in scores}
         profile["headroom_scores"] = [scores.get(code) for code in ("ps2", "wiiu", "switch", "ps3")]

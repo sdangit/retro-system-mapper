@@ -58,6 +58,7 @@
       return;
     }
     const lead = element("p",profile.comfortable_tier == null ? "System-specific estimates" : "Estimated comfortable range · " + tierNames[profile.comfortable_tier]);
+    if (profile.catalog_upcoming) lead.append(" · RetroCatalog lists this model as upcoming. Its scores are pre-release estimates.");
     sourceLinks(lead, profile.sources || []);
     const observations = element("ul");
     for (const [key, entry] of Object.entries(profile.systems).sort(([a],[b]) => names.get(a).localeCompare(names.get(b)))) {

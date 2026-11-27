@@ -163,7 +163,8 @@ def criteria_data(report, devices=None, performance=None):
                                display=display_facts(d, modes[key], obs, frames),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"),
-                               catalog_score=observed.get("catalog_score"), proxy=proxy, headroom=model.get("headroom_scores"))
+                               catalog_score=observed.get("catalog_score"), catalog_upcoming=model.get("catalog_upcoming", False),
+                               proxy=proxy, headroom=model.get("headroom_scores"))
         rows[key] = dict(devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
                          history=historical, kind=row["kind"], fallback=row["outcome"], context=context.get(row["kind"], ""))
     return rows

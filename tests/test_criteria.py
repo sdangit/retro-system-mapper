@@ -172,6 +172,20 @@ class CriteriaTests(unittest.TestCase):
             self.assertEqual(self.rank("", ["performance"], row=row)["first"], expected)
             self.assertFalse(self.rank("", ["performance", "support"], row=row)["first"])
 
+    def test_third_model_cannot_erase_known_score_comparisons(self):
+        devices = {k: dict(limit="", display=[["4:3", 100, 100]], rating="mixed", support=[0, ""],
+                           note="Test", tier=4, catalog_score=v)
+                   for k, v in [("lower", 20), ("higher", 88), ("ungraded", None)]}
+        row = dict(devices=devices, demand=dict(tier=3, note=""))
+        result = self.rank("", ["display", "performance"], row=row)
+        self.assertNotIn("lower", result["states"])
+        self.assertEqual(result["states"]["ungraded"], "limited")
+        for k, scores in [("lower", [90, 30, 60, 10]), ("higher", [98, 60, 88, 40]),
+                          ("ungraded", [100, 60, 80, None])]:
+            devices[k].update(rating="comfortable", catalog_score=100, headroom=scores)
+        self.assertEqual(self.rank("", ["performance"], row=row)["states"],
+                         {"lower": "equivalent", "ungraded": "equivalent"})
+
     def test_original_system_chronology(self):
         history = read_json("system-history.json")
         upstream = {s["key"]: s for s in read_json("imports/batocera.json")}
