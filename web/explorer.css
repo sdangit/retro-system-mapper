@@ -99,3 +99,5 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
 .collection-edit label{display:grid;gap:.25rem}.collection-edit input,.collection-edit select{width:100%}
 .collection-edit button{justify-self:start}.collection-edit p,.collection-edit ul{margin:0}
 .collection-edit li{margin:.3rem 0}.collection-edit li button{margin-inline-start:.3rem}
+
+@media(max-width:720px){.mast-in{height:auto;min-height:53px;flex-wrap:wrap;gap:.45rem;padding-block:.6rem}.mast-in nav{flex-wrap:wrap;align-items:center;row-gap:.5rem}}

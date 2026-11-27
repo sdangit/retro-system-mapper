@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from .catalog import read_json
 from .performance import generation_estimate, model_performance
-from .display_geometry import aspect_fit, geometry, paired_fit
+from .display_geometry import aspect_fit, coverage, geometry, paired_measures
 from .handheld_evidence import compatible_os
 from .mapping import REFERENCE_KINDS
 from .policy import display_gate, in_placement_scope
@@ -15,21 +15,11 @@ def ratio(size):
     return f"{value.numerator}:{value.denominator}"
 
 
-def coverage(size, panel):
-    return round(100 * size[0] * size[1] / (panel[0] * panel[1]), 1)
-
-
 def display_facts(device, modes, observation, output_frames):
     measures = []
     panel = device.get("panel_px")
     if observation.get("screen_pixels"):
-        source = observation["screen_pixels"]
-        fits = paired_fit(source, device)
-        if fits.keys() == source.keys():
-            for side, f in fits.items():
-                measures.append([side.title(), coverage(f["aspect"], f["panel"]),
-                                 coverage(f["integer"] or [0, 0], f["panel"])])
-        return measures
+        return paired_measures(observation, device, output_frames)
     if not panel:
         return measures
     for mode in modes:
@@ -98,7 +88,7 @@ def hardware_limit(entity, device, check, proposal):
     sticks = device.get("controls", {}).get("sticks")
     if sticks is not None and sticks < required:
         return f"The standard system layout calls for {required} analog stick(s). A title-specific remap needs review."
-    if entity["id"] in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds") and device.get("panels", {}).get("lower", {}).get("touch") is False:
+    if entity["id"] in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u") and device.get("panels", {}).get("lower", {}).get("touch") is False:
         return "The lower panel lacks touch input."
     return ""
 
@@ -128,6 +118,7 @@ def criteria_data(report, devices=None, performance=None):
     context = {
         "computer": "Handheld play depends on the title’s keyboard, pointer or joystick bindings.",
         "computer_family": "Verify the original machine model and the title’s keyboard or pointer controls.",
+        "arcade_layout": "Single-screen CRT reference. Cabinet geometry, controls and emulator speed depend on the game.",
         "arcade_board": "The cabinet release determines orientation, controls and monitor layout.",
     }
     for row in report["records"]:
@@ -160,11 +151,11 @@ def criteria_data(report, devices=None, performance=None):
             proxy = None if observed else generation_estimate(entity["kind"], historical.get("generation"), demand[key]["tier"], model)
             needs_text_entry = entity.get("input_requirement") == "typed_commands" and not d.get("controls", {}).get("text_entry")
             data[ident] = dict(input_pending=needs_text_entry, limit=hardware_limit(entity, d, check, p),
-                               display=display_facts(d, modes[key], obs, frames),
+                               display=display_facts(d, modes[key], obs, output_frames[key] if obs.get("tv_output_panel") else frames),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"),
                                catalog_score=observed.get("catalog_score"), catalog_upcoming=model.get("catalog_upcoming", False),
                                proxy=proxy, headroom=model.get("headroom_scores"))
         rows[key] = dict(devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
-                         history=historical, kind=row["kind"], fallback=row["outcome"], context=context.get(row["kind"], ""))
+                         history=historical, kind=row["kind"], fallback=row["outcome"], context=obs["note"] if obs.get("tv_output_panel") else context.get(row["kind"], ""))
     return rows

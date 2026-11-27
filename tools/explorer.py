@@ -28,6 +28,8 @@ DISPLAY_LABELS = {
     "sony.psp": ("PlayStation Portable", "Sony"),
     "sony.vita": ("PlayStation Vita", "Sony"),
     "fantasy.pico-8": ("PICO-8", "Lexaloffle"),
+    "arcade.fbneo-horizontal": ("FBNeo · Horizontal (4:3)", None),
+    "arcade.fbneo-vertical": ("FBNeo · Vertical (3:4 · TATE)", None),
 }
 
 
@@ -105,7 +107,7 @@ def build_data():
                 note = "Select a specific hardware model to identify its display."
         system = dict(id=key, name=name, canonical_name=entity["name"], maker=maker, kind=entity["kind"],
                       folder_aliases=sorted(aliases[key]), screens=entity.get("required_physical_screens"),
-                      per_title=entity.get("screen_rule") == "per-title", mode=available[0] if available else None,
+                      tv_output_panel=row.get("tv_output_panel"), per_title=entity.get("screen_rule") == "per-title", mode=available[0] if available else None,
                       screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
                       frame_dar=row.get("frame_dar"), frame_label=row.get("frame_label"), screen_pixels=row.get("screen_pixels"), display_note=note, raster_example=observation_text(row),
                       driver_url=("https://github.com/mamedev/mame/blob/mame0289/src/mame/" + row["sample"]["driver"]
@@ -147,8 +149,13 @@ def comparison_row(device, result, names):
             if not fit:
                 lines.append(side.title() + " panel dimensions unknown")
                 continue
+            if fit.get("output_dar"):
+                dar = ":".join(map(str, fit["output_dar"]))
+                lines.append(f'{side.title()} TV · {dar} output · {pixels(fit["aspect"])} aspect fit · game raster varies')
+                continue
             integral = f'{fit["scale"]}× · {pixels(fit["integer"])}' if fit["scale"] else "no integer fit"
-            lines.append(f'{side.title()} · {pixels(fit["source"])} source · {pixels(fit["aspect"])} aspect fit · {integral}')
+            label = "GamePad (lower)" if result["screen_fits"].get("upper", {}).get("output_dar") else side.title()
+            lines.append(f'{label} · {pixels(fit["source"])} source · {pixels(fit["aspect"])} aspect fit · {integral}')
         miniature, outcome = "", "<br>".join(lines)
     elif measurements:
         view = next(iter(result["views"].values()))

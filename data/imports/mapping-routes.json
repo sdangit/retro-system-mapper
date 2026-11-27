@@ -11,6 +11,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "archimedes": {
+        "listed": [
+          "MAME [Model A440/1] (Standalone)",
+          "MAME [Model A3000] (Standalone)",
+          "MAME [Model A310] (Standalone)",
+          "MAME [Model A540] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "archimedes": {
         "listed": [
@@ -34,6 +45,17 @@
       }
     },
     "esde-macos": {
+      "archimedes": {
+        "listed": [
+          "MAME [Model A440/1] (Standalone)",
+          "MAME [Model A3000] (Standalone)",
+          "MAME [Model A310] (Standalone)",
+          "MAME [Model A540] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "archimedes": {
         "listed": [
           "MAME [Model A440/1] (Standalone)",
@@ -66,6 +88,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "bbcmicro": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "bbcmicro": {
         "listed": [
@@ -84,6 +114,15 @@
       }
     },
     "esde-macos": {
+      "bbcmicro": {
+        "listed": [
+          "MAME (Standalone)",
+          "b2"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "bbcmicro": {
         "listed": [
           "MAME (Standalone)",
@@ -114,6 +153,16 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "electron": {
+        "listed": [
+          "MAME [Tape] (Standalone)",
+          "MAME [Diskette DFS] (Standalone)",
+          "MAME [Diskette ADFS] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "electron": {
         "listed": [
@@ -135,6 +184,16 @@
       }
     },
     "esde-macos": {
+      "electron": {
+        "listed": [
+          "MAME [Tape] (Standalone)",
+          "MAME [Diskette DFS] (Standalone)",
+          "MAME [Diskette ADFS] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "electron": {
         "listed": [
           "MAME [Tape] (Standalone)",
@@ -166,6 +225,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "amstradcpc": {
+        "listed": [
+          "Caprice32",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "amstradcpc": {
         "listed": [
@@ -197,6 +265,17 @@
           "CrocoDS",
           "CPCemu (Standalone)",
           "ACE-DL (Standalone)",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "amstradcpc": {
+        "listed": [
+          "Caprice32",
+          "CrocoDS",
+          "CPCemu (Standalone)",
           "MAME (Standalone)"
         ],
         "placeholders": []
@@ -226,6 +305,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gx4000": {
+        "listed": [
+          "Caprice32",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "gx4000": {
         "listed": [
@@ -256,6 +344,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "gx4000": {
+        "listed": [
+          "Caprice32",
+          "CrocoDS",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "gx4000": {
         "listed": [
@@ -273,6 +371,15 @@
         "listed": [
           "AppleWin",
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "apple2": {
+        "listed": [
+          "Mednafen (Standalone)",
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -313,6 +420,19 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "apple2": {
+        "listed": [
+          "AppleWin",
+          "LinApple (Standalone)",
+          "Mednafen (Standalone)",
+          "MAME - Current",
+          "MAME (Standalone)",
+          "izapple2 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "apple2": {
         "listed": [
@@ -333,6 +453,15 @@
         "listed": [
           "MAME4droid Current (Standalone)",
           "MAME4droid Current [Software list] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "apple2gs": {
+        "listed": [
+          "MAME (Standalone)",
+          "MAME [Software list] (Standalone)"
         ],
         "placeholders": []
       }
@@ -372,6 +501,18 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "apple2gs": {
+        "listed": [
+          "MAME - Current",
+          "MAME - Current [Software list]",
+          "MAME (Standalone)",
+          "MAME [Software list] (Standalone)",
+          "KEGS (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "apple2gs": {
         "listed": [
@@ -394,6 +535,17 @@
           "MAME4droid Current Mac Plus Bootable (Standalone)",
           "MAME4droid Current Mac Plus Boot Disk (Standalone)",
           "Mini vMac"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "macintosh": {
+        "listed": [
+          "MAME Mac SE Bootable (Standalone)",
+          "MAME Mac SE Boot Disk (Standalone)",
+          "MAME Mac Plus Bootable (Standalone)",
+          "MAME Mac Plus Boot Disk (Standalone)"
         ],
         "placeholders": []
       }
@@ -425,6 +577,20 @@
       }
     },
     "esde-macos": {
+      "macintosh": {
+        "listed": [
+          "MAME Mac SE Bootable (Standalone)",
+          "MAME Mac SE Boot Disk (Standalone)",
+          "MAME Mac Plus Bootable (Standalone)",
+          "MAME Mac Plus Boot Disk (Standalone)",
+          "Basilisk II (Standalone)",
+          "SheepShaver (Standalone)",
+          "Mini vMac"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "macintosh": {
         "listed": [
           "MAME Mac SE Bootable (Standalone)",
@@ -463,6 +629,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "triforce": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "triforce": {
         "listed": [
@@ -491,6 +665,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "triforce": {
+        "listed": [
+          "Dolphin",
+          "Dolphin (Standalone)",
+          "Triforce (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "triforce": {
         "listed": [
@@ -510,6 +694,14 @@
           "Ardens"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "arduboy": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -538,6 +730,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "arduboy": {
+        "listed": [
+          "Arduous",
+          "Ardens"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "arduboy": {
         "listed": [
@@ -557,6 +758,15 @@
           "Stella 2023",
           "Tia",
           "2600.emu (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "atari2600": {
+        "listed": [
+          "Stella",
+          "Stella 2014"
         ],
         "placeholders": []
       }
@@ -591,6 +801,19 @@
       }
     },
     "esde-macos": {
+      "atari2600": {
+        "listed": [
+          "Stella",
+          "Stella 2014",
+          "Stella 2023",
+          "Stella (Standalone)",
+          "Tia",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "atari2600": {
         "listed": [
           "Stella",
@@ -628,6 +851,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "atari5200": {
+        "listed": [
+          "Atari800"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "atari5200": {
         "listed": [
@@ -649,6 +880,16 @@
       }
     },
     "esde-macos": {
+      "atari5200": {
+        "listed": [
+          "a5200",
+          "Atari800",
+          "Atari800 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "atari5200": {
         "listed": [
           "a5200",
@@ -680,6 +921,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "atari7800": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "atari7800": {
         "listed": [
@@ -711,6 +960,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "atari7800": {
+        "listed": [
+          "ProSystem",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "atari7800": {
         "listed": [
@@ -725,6 +984,14 @@
   },
   "atari.800": {
     "esde-android": {
+      "atari800": {
+        "listed": [
+          "Atari800"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "atari800": {
         "listed": [
           "Atari800"
@@ -759,6 +1026,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "atari800": {
+        "listed": [
+          "Atari800",
+          "Atari800 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "atari800": {
         "listed": [
@@ -777,6 +1053,15 @@
           "Virtual Jaguar",
           "IrataJaguar (Standalone)",
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "atarijaguar": {
+        "listed": [
+          "Virtual Jaguar",
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -812,6 +1097,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "atarijaguar": {
+        "listed": [
+          "Virtual Jaguar",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "atarijaguar": {
         "listed": [
@@ -830,6 +1124,14 @@
           "Virtual Jaguar"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "atarijaguarcd": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -860,6 +1162,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "atarijaguarcd": {
+        "listed": [
+          "Virtual Jaguar"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "atarijaguarcd": {
         "listed": [
@@ -879,6 +1189,16 @@
           "Gearlynx",
           "Holani",
           "Lynx.emu (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "atarilynx": {
+        "listed": [
+          "Handy",
+          "Beetle Lynx",
+          "Mednafen (Standalone)"
         ],
         "placeholders": []
       }
@@ -908,6 +1228,18 @@
       }
     },
     "esde-macos": {
+      "atarilynx": {
+        "listed": [
+          "Handy",
+          "Beetle Lynx",
+          "Mednafen (Standalone)",
+          "Gearlynx",
+          "Holani"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "atarilynx": {
         "listed": [
           "Handy",
@@ -942,6 +1274,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "atarist": {
+        "listed": [
+          "Hatari"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "atarist": {
         "listed": [
@@ -971,6 +1311,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "atarist": {
+        "listed": [
+          "Hatari",
+          "Hatari 2014",
+          "Hatari (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "atarist": {
         "listed": [
@@ -984,6 +1334,14 @@
   },
   "atari.xe": {
     "esde-android": {
+      "atarixe": {
+        "listed": [
+          "Atari800"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "atarixe": {
         "listed": [
           "Atari800"
@@ -1018,6 +1376,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "atarixe": {
+        "listed": [
+          "Atari800",
+          "Atari800 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "atarixe": {
         "listed": [
@@ -1034,6 +1401,14 @@
       "astrocde": {
         "listed": [
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "astrocde": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -1057,6 +1432,15 @@
       }
     },
     "esde-macos": {
+      "astrocde": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "astrocde": {
         "listed": [
           "MAME - Current",
@@ -1091,6 +1475,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "sufami": {
+        "listed": [
+          "Snes9x - Current",
+          "bsnes"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "sufami": {
         "listed": [
@@ -1135,6 +1528,23 @@
           "bsnes-hd",
           "bsnes-jg",
           "bsnes-mercury Accuracy",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "sufami": {
+        "listed": [
+          "Snes9x - Current",
+          "Snes9x 2010",
+          "Snes9x 2005 Plus",
+          "Snes9x (Standalone)",
+          "bsnes",
+          "bsnes-hd",
+          "bsnes-jg",
+          "bsnes-mercury Accuracy",
+          "bsnes (Standalone)",
           "ares (Standalone)"
         ],
         "placeholders": []
@@ -1169,6 +1579,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "wonderswan": {
+        "listed": [
+          "Beetle Cygne",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "wonderswan": {
         "listed": [
@@ -1202,6 +1621,19 @@
           "Mednafen (Standalone)",
           "ares (Standalone)",
           "ares [Benesse Pocket Challenge V2] (Standalone)",
+          "MesenCE"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "wonderswan": {
+        "listed": [
+          "Beetle Cygne",
+          "Mednafen (Standalone)",
+          "ares (Standalone)",
+          "ares [Benesse Pocket Challenge V2] (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE"
         ],
         "placeholders": []
@@ -1232,6 +1664,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "wonderswancolor": {
+        "listed": [
+          "Beetle Cygne",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "wonderswancolor": {
         "listed": [
@@ -1262,6 +1703,18 @@
           "Beetle Cygne",
           "Mednafen (Standalone)",
           "ares (Standalone)",
+          "MesenCE"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "wonderswancolor": {
+        "listed": [
+          "Beetle Cygne",
+          "Mednafen (Standalone)",
+          "ares (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE"
         ],
         "placeholders": []
@@ -1289,6 +1742,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gamate": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "gamate": {
         "listed": [
@@ -1308,6 +1769,15 @@
       }
     },
     "esde-macos": {
+      "gamate": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "gamate": {
         "listed": [
           "MAME - Current",
@@ -1340,6 +1810,17 @@
           "FinalBurn Neo",
           "FB Alpha 2012",
           "FB Alpha 2012 CPS-1"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "cps1": {
+        "listed": [
+          "MAME 2003-Plus",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)"
         ],
         "placeholders": []
       }
@@ -1387,6 +1868,23 @@
           "MAME 2000",
           "MAME (Standalone)",
           "FinalBurn Neo",
+          "FB Alpha 2012",
+          "FB Alpha 2012 CPS-1"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "cps1": {
+        "listed": [
+          "MAME - Current",
+          "MAME 2010",
+          "MAME 2003-Plus",
+          "MAME 2003",
+          "MAME 2000",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
           "FB Alpha 2012",
           "FB Alpha 2012 CPS-1"
         ],
@@ -1429,6 +1927,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "cps2": {
+        "listed": [
+          "MAME 2003-Plus",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "cps2": {
         "listed": [
@@ -1472,6 +1981,23 @@
           "MAME 2000",
           "MAME (Standalone)",
           "FinalBurn Neo",
+          "FB Alpha 2012",
+          "FB Alpha 2012 CPS-2"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "cps2": {
+        "listed": [
+          "MAME - Current",
+          "MAME 2010",
+          "MAME 2003-Plus",
+          "MAME 2003",
+          "MAME 2000",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
           "FB Alpha 2012",
           "FB Alpha 2012 CPS-2"
         ],
@@ -1514,6 +2040,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "cps3": {
+        "listed": [
+          "MAME 2003-Plus",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "cps3": {
         "listed": [
@@ -1557,6 +2094,23 @@
           "MAME 2000",
           "MAME (Standalone)",
           "FinalBurn Neo",
+          "FB Alpha 2012",
+          "FB Alpha 2012 CPS-3"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "cps3": {
+        "listed": [
+          "MAME - Current",
+          "MAME 2010",
+          "MAME 2003-Plus",
+          "MAME 2003",
+          "MAME 2000",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
           "FB Alpha 2012",
           "FB Alpha 2012 CPS-3"
         ],
@@ -1590,6 +2144,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pv1000": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "pv1000": {
         "listed": [
@@ -1609,6 +2171,15 @@
       }
     },
     "esde-macos": {
+      "pv1000": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pv1000": {
         "listed": [
           "MAME - Current",
@@ -1640,6 +2211,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "adam": {
+        "listed": [
+          "MAME [Diskette] (Standalone)",
+          "MAME [Tape] (Standalone)",
+          "MAME [Cartridge] (Standalone)",
+          "MAME [Software list] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "adam": {
         "listed": [
@@ -1664,6 +2246,17 @@
       }
     },
     "esde-macos": {
+      "adam": {
+        "listed": [
+          "MAME [Diskette] (Standalone)",
+          "MAME [Tape] (Standalone)",
+          "MAME [Cartridge] (Standalone)",
+          "MAME [Software list] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "adam": {
         "listed": [
           "MAME [Diskette] (Standalone)",
@@ -1697,6 +2290,15 @@
           "BlastEm",
           "MSX.emu (Standalone)",
           "ColEm (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "colecovision": {
+        "listed": [
+          "blueMSX",
+          "Gearcoleco"
         ],
         "placeholders": []
       }
@@ -1746,6 +2348,21 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "colecovision": {
+        "listed": [
+          "blueMSX",
+          "Gearcoleco",
+          "JollyCV",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "openMSX (Standalone)",
+          "ares (Standalone)",
+          "Mesen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "colecovision": {
         "listed": [
@@ -1772,6 +2389,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "androidapps": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "androidapps": {
         "listed": [],
@@ -1789,6 +2414,14 @@
       }
     },
     "esde-macos": {
+      "androidapps": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-unix": {
       "androidapps": {
         "listed": [],
         "placeholders": [
@@ -1814,6 +2447,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "androidgames": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "androidgames": {
         "listed": [],
@@ -1831,6 +2472,14 @@
       }
     },
     "esde-macos": {
+      "androidgames": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-unix": {
       "androidgames": {
         "listed": [],
         "placeholders": [
@@ -1868,6 +2517,20 @@
           "DICE",
           "Supermodel",
           "SUPER3 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "arcade": {
+        "listed": [
+          "MAME 2003-Plus",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "Geolith",
+          "Flycast",
+          "Script"
         ],
         "placeholders": []
       }
@@ -1958,6 +2621,32 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "arcade": {
+        "listed": [
+          "MAME - Current",
+          "MAME 2010",
+          "MAME 2003-Plus",
+          "MAME 2003",
+          "MAME 2000",
+          "HBMAME",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "FB Alpha 2012",
+          "Geolith",
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)",
+          "Kronos",
+          "DICE",
+          "Supermodel",
+          "Supermodel (Standalone)",
+          "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "arcade": {
         "listed": [
@@ -2015,6 +2704,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "consolearcade": {
+        "listed": [
+          "MAME (Standalone)",
+          "Flycast",
+          "Mednafen [Sega Saturn] (Standalone)",
+          "Script"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "consolearcade": {
         "listed": [
@@ -2079,6 +2779,28 @@
           "RPCS3 ISO (Standalone)",
           "Dolphin",
           "Dolphin (Standalone)",
+          "xemu (Standalone)",
+          "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "consolearcade": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)",
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)",
+          "Kronos",
+          "Mednafen [Sega Saturn] (Standalone)",
+          "RPCS3 Shortcut (Standalone)",
+          "RPCS3 Game Serial (Standalone)",
+          "RPCS3 ISO (Standalone)",
+          "Dolphin",
+          "Dolphin (Standalone)",
+          "Triforce (Standalone)",
           "xemu (Standalone)",
           "Shortcut or script"
         ],
@@ -2122,6 +2844,15 @@
         ]
       }
     },
+    "esde-haiku": {
+      "desktop": {
+        "listed": [
+          "Suspend ES-DE",
+          "Keep ES-DE running"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "desktop": {
         "listed": [
@@ -2145,6 +2876,15 @@
       }
     },
     "esde-macos": {
+      "desktop": {
+        "listed": [
+          "Suspend ES-DE",
+          "Keep ES-DE running"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "desktop": {
         "listed": [
           "Suspend ES-DE",
@@ -2172,6 +2912,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "emulators": {
+        "listed": [
+          "Suspend ES-DE",
+          "Keep ES-DE running"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "emulators": {
         "listed": [
@@ -2203,6 +2952,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "emulators": {
+        "listed": [
+          "Suspend ES-DE",
+          "Keep ES-DE running"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "emulators": {
         "listed": [
@@ -2219,6 +2977,14 @@
         "listed": [
           "MAME4droid Current (Standalone)",
           "DirkSimple"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "laserdisc": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -2249,6 +3015,20 @@
       }
     },
     "esde-macos": {
+      "laserdisc": {
+        "listed": [
+          "Hypseus [Daphne] (Standalone)",
+          "Hypseus [Singe] (Standalone)",
+          "Hypseus [Singe ZLUA] (Standalone)",
+          "MAME - Current",
+          "MAME (Standalone)",
+          "DirkSimple",
+          "ares [Mega LD] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "laserdisc": {
         "listed": [
           "Hypseus [Daphne] (Standalone)",
@@ -2289,6 +3069,16 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "lcdgames": {
+        "listed": [
+          "MAME Local Artwork (Standalone)",
+          "MAME (Standalone)",
+          "Handheld Electronic (GW)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "lcdgames": {
         "listed": [
@@ -2312,6 +3102,17 @@
       }
     },
     "esde-macos": {
+      "lcdgames": {
+        "listed": [
+          "MAME - Current",
+          "MAME Local Artwork (Standalone)",
+          "MAME (Standalone)",
+          "Handheld Electronic (GW)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "lcdgames": {
         "listed": [
           "MAME - Current",
@@ -2346,6 +3147,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pcarcade": {
+        "listed": [
+          "Script"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "pcarcade": {
         "listed": [
@@ -2370,6 +3179,14 @@
       }
     },
     "esde-macos": {
+      "pcarcade": {
+        "listed": [
+          "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pcarcade": {
         "listed": [
           "Shortcut or script"
@@ -2406,6 +3223,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "ports": {
+        "listed": [
+          "Script",
+          "OpenLara (Tomb Raider)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "ports": {
         "listed": [
@@ -2449,6 +3275,22 @@
           "Mr.Boom (Bomberman)",
           "NXEngine (Cave Story)",
           "drs (Cave Story)",
+          "Super Bros War"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "ports": {
+        "listed": [
+          "Shortcut or script",
+          "ECWolf (Wolfenstein 3D)",
+          "CannonBall (OutRun)",
+          "Craft (Minecraft)",
+          "Mr.Boom (Bomberman)",
+          "NXEngine (Cave Story)",
+          "drs (Cave Story)",
+          "OpenLara (Tomb Raider)",
           "Super Bros War"
         ],
         "placeholders": []
@@ -2482,6 +3324,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "amiga1200": {
+        "listed": [
+          "PUAE",
+          "FS-UAE (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "amiga1200": {
         "listed": [
@@ -2509,6 +3360,18 @@
       }
     },
     "esde-macos": {
+      "amiga1200": {
+        "listed": [
+          "PUAE",
+          "PUAE 2021",
+          "FS-UAE (Standalone)",
+          "Amiberry",
+          "Amiberry (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "amiga1200": {
         "listed": [
           "PUAE",
@@ -2544,6 +3407,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "amiga600": {
+        "listed": [
+          "PUAE",
+          "FS-UAE (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "amiga600": {
         "listed": [
@@ -2571,6 +3443,18 @@
       }
     },
     "esde-macos": {
+      "amiga600": {
+        "listed": [
+          "PUAE",
+          "PUAE 2021",
+          "FS-UAE (Standalone)",
+          "Amiberry",
+          "Amiberry (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "amiga600": {
         "listed": [
           "PUAE",
@@ -2606,6 +3490,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "amiga": {
+        "listed": [
+          "PUAE",
+          "FS-UAE (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "amiga": {
         "listed": [
@@ -2644,6 +3537,18 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "amiga": {
+        "listed": [
+          "PUAE",
+          "PUAE 2021",
+          "FS-UAE (Standalone)",
+          "Amiberry",
+          "Amiberry (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "amiga": {
         "listed": [
@@ -2666,6 +3571,17 @@
           "VICE x64 SuperCPU",
           "VICE x128",
           "C64.emu (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "c64": {
+        "listed": [
+          "VICE x64sc Accurate",
+          "VICE x64 Fast",
+          "VICE x64 SuperCPU",
+          "VICE x128"
         ],
         "placeholders": []
       }
@@ -2708,6 +3624,19 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "c64": {
+        "listed": [
+          "VICE x64sc Accurate",
+          "VICE x64sc Accurate (Standalone)",
+          "VICE x64 Fast",
+          "VICE x64 SuperCPU",
+          "VICE x128",
+          "Frodo"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "c64": {
         "listed": [
@@ -2729,6 +3658,15 @@
           "PUAE",
           "PUAE 2021",
           "Amiberry"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "amigacd32": {
+        "listed": [
+          "PUAE",
+          "FS-UAE (Standalone)"
         ],
         "placeholders": []
       }
@@ -2758,6 +3696,18 @@
       }
     },
     "esde-macos": {
+      "amigacd32": {
+        "listed": [
+          "PUAE",
+          "PUAE 2021",
+          "FS-UAE (Standalone)",
+          "Amiberry",
+          "Amiberry (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "amigacd32": {
         "listed": [
           "PUAE",
@@ -2793,6 +3743,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "cdtv": {
+        "listed": [
+          "PUAE",
+          "FS-UAE (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "cdtv": {
         "listed": [
@@ -2829,6 +3788,18 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "cdtv": {
+        "listed": [
+          "PUAE",
+          "PUAE 2021",
+          "FS-UAE (Standalone)",
+          "Amiberry",
+          "Amiberry (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "cdtv": {
         "listed": [
@@ -2844,6 +3815,14 @@
   },
   "commodore.plus4": {
     "esde-android": {
+      "plus4": {
+        "listed": [
+          "VICE xplus4"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "plus4": {
         "listed": [
           "VICE xplus4"
@@ -2878,6 +3857,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "plus4": {
+        "listed": [
+          "VICE xplus4",
+          "VICE xplus4 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "plus4": {
         "listed": [
@@ -2890,6 +3878,14 @@
   },
   "commodore.vic20": {
     "esde-android": {
+      "vic20": {
+        "listed": [
+          "VICE xvic"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "vic20": {
         "listed": [
           "VICE xvic"
@@ -2924,6 +3920,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "vic20": {
+        "listed": [
+          "VICE xvic",
+          "VICE xvic (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "vic20": {
         "listed": [
@@ -2942,6 +3947,14 @@
           "MAME4droid Current (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "megaduck": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -2974,6 +3987,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "megaduck": {
+        "listed": [
+          "SameDuck",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "megaduck": {
         "listed": [
@@ -2993,6 +4016,17 @@
           "MAME4droid Current Dragon 32 [Cartridge] (Standalone)",
           "MAME4droid Current Dragon 64 [Tape] (Standalone)",
           "MAME4droid Current Dragon 64 [Cartridge] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "dragon32": {
+        "listed": [
+          "MAME Dragon 32 [Tape] (Standalone)",
+          "MAME Dragon 32 [Cartridge] (Standalone)",
+          "MAME Dragon 64 [Tape] (Standalone)",
+          "MAME Dragon 64 [Cartridge] (Standalone)"
         ],
         "placeholders": []
       }
@@ -3034,6 +4068,19 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "dragon32": {
+        "listed": [
+          "MAME Dragon 32 [Tape] (Standalone)",
+          "MAME Dragon 32 [Cartridge] (Standalone)",
+          "MAME Dragon 64 [Tape] (Standalone)",
+          "MAME Dragon 64 [Cartridge] (Standalone)",
+          "XRoar Dragon 32 (Standalone)",
+          "XRoar Dragon 64 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "dragon32": {
         "listed": [
@@ -3055,6 +4102,14 @@
           "AmiArcadia",
           "DroidArcadia",
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "arcadia": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -3089,6 +4144,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "arcadia": {
+        "listed": [
+          "AmiArcadia",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "arcadia": {
         "listed": [
@@ -3103,6 +4168,14 @@
   },
   "engine.ags": {
     "esde-android": {
+      "ags": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-haiku": {
       "ags": {
         "listed": [],
         "placeholders": [
@@ -3134,6 +4207,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "ags": {
+        "listed": [
+          "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "ags": {
         "listed": [
@@ -3150,6 +4231,14 @@
           "ChaiLove"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "chailove": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -3176,6 +4265,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "chailove": {
+        "listed": [
+          "ChaiLove"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "chailove": {
         "listed": [
@@ -3187,6 +4284,14 @@
   },
   "engine.easyrpg": {
     "esde-android": {
+      "easyrpg": {
+        "listed": [
+          "EasyRPG"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "easyrpg": {
         "listed": [
           "EasyRPG"
@@ -3221,6 +4326,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "easyrpg": {
+        "listed": [
+          "EasyRPG",
+          "EasyRPG Player (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "easyrpg": {
         "listed": [
@@ -3233,6 +4347,14 @@
   },
   "engine.future-pinball": {
     "esde-android": {
+      "fpinball": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-haiku": {
       "fpinball": {
         "listed": [],
         "placeholders": [
@@ -3257,6 +4379,14 @@
       }
     },
     "esde-macos": {
+      "fpinball": {
+        "listed": [],
+        "placeholders": [
+          "Future Pinball (Standalone)"
+        ]
+      }
+    },
+    "esde-unix": {
       "fpinball": {
         "listed": [],
         "placeholders": [
@@ -3283,6 +4413,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "lutro": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "lutro": {
         "listed": [
@@ -3300,6 +4438,14 @@
       }
     },
     "esde-macos": {
+      "lutro": {
+        "listed": [
+          "Lutro"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "lutro": {
         "listed": [
           "Lutro"
@@ -3325,6 +4471,14 @@
         ]
       }
     },
+    "esde-haiku": {
+      "mugen": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "mugen": {
         "listed": [
@@ -3349,6 +4503,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "mugen": {
+        "listed": [
+          "Ikemen GO (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "mugen": {
         "listed": [
@@ -3365,6 +4527,14 @@
           "OpenBOR (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "openbor": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -3391,6 +4561,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "openbor": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-windows": {
       "openbor": {
         "listed": [
@@ -3402,6 +4580,15 @@
   },
   "engine.scummvm": {
     "esde-android": {
+      "scummvm": {
+        "listed": [
+          "ScummVM",
+          "ScummVM (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "scummvm": {
         "listed": [
           "ScummVM",
@@ -3440,6 +4627,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "scummvm": {
+        "listed": [
+          "ScummVM",
+          "ScummVM (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "scummvm": {
         "listed": [
@@ -3460,6 +4656,14 @@
         ]
       }
     },
+    "esde-haiku": {
+      "solarus": {
+        "listed": [
+          "Solarus (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "solarus": {
         "listed": [
@@ -3477,6 +4681,14 @@
       }
     },
     "esde-macos": {
+      "solarus": {
+        "listed": [
+          "Solarus (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "solarus": {
         "listed": [
           "Solarus (Standalone)"
@@ -3502,6 +4714,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "vpinball": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "vpinball": {
         "listed": [
@@ -3519,6 +4739,14 @@
       }
     },
     "esde-macos": {
+      "vpinball": {
+        "listed": [
+          "Visual Pinball (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "vpinball": {
         "listed": [
           "Visual Pinball (Standalone)"
@@ -3544,6 +4772,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "scv": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "scv": {
         "listed": [
@@ -3563,6 +4799,15 @@
       }
     },
     "esde-macos": {
+      "scv": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "scv": {
         "listed": [
           "MAME - Current",
@@ -3591,6 +4836,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "channelf": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "channelf": {
         "listed": [
@@ -3612,6 +4865,16 @@
       }
     },
     "esde-macos": {
+      "channelf": {
+        "listed": [
+          "FreeChaF",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "channelf": {
         "listed": [
           "FreeChaF",
@@ -3641,6 +4904,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "lowresnx": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "lowresnx": {
         "listed": [
@@ -3658,6 +4929,14 @@
       }
     },
     "esde-macos": {
+      "lowresnx": {
+        "listed": [
+          "LowRes NX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "lowresnx": {
         "listed": [
           "LowRes NX"
@@ -3687,6 +4966,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pico8": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "pico8": {
         "listed": [
@@ -3708,6 +4995,16 @@
       }
     },
     "esde-macos": {
+      "pico8": {
+        "listed": [
+          "PICO-8 (Standalone)",
+          "PICO-8 Splore (Standalone)",
+          "Retro8"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pico8": {
         "listed": [
           "PICO-8 (Standalone)",
@@ -3737,6 +5034,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "tic80": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "tic80": {
         "listed": [
@@ -3756,6 +5061,15 @@
       }
     },
     "esde-macos": {
+      "tic80": {
+        "listed": [
+          "TIC-80",
+          "TIC-80 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "tic80": {
         "listed": [
           "TIC-80",
@@ -3808,6 +5122,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "vircon32": {
+        "listed": [
+          "Vircon32",
+          "Vircon32 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "vircon32": {
         "listed": [
@@ -3825,6 +5148,14 @@
           "WASM-4"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "wasm4": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -3851,6 +5182,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "wasm4": {
+        "listed": [
+          "WASM-4"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "wasm4": {
         "listed": [
@@ -3865,6 +5204,14 @@
       "fmtowns": {
         "listed": [
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "fmtowns": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -3893,6 +5240,16 @@
         "listed": [
           "MAME - Current",
           "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "fmtowns": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)",
+          "Tsugaru (Standalone)"
         ],
         "placeholders": []
       }
@@ -3922,6 +5279,19 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "fm7": {
+        "listed": [
+          "MAME [FM-7 Diskette] (Standalone)",
+          "MAME [FM-7 Tape] (Standalone)",
+          "MAME [FM-7 Software list] (Standalone)",
+          "MAME [FM77AV Diskette] (Standalone)",
+          "MAME [FM77AV Tape] (Standalone)",
+          "MAME [FM77AV Software list] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "fm7": {
         "listed": [
@@ -3949,6 +5319,19 @@
       }
     },
     "esde-macos": {
+      "fm7": {
+        "listed": [
+          "MAME [FM-7 Diskette] (Standalone)",
+          "MAME [FM-7 Tape] (Standalone)",
+          "MAME [FM-7 Software list] (Standalone)",
+          "MAME [FM77AV Diskette] (Standalone)",
+          "MAME [FM77AV Tape] (Standalone)",
+          "MAME [FM77AV Software list] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "fm7": {
         "listed": [
           "MAME [FM-7 Diskette] (Standalone)",
@@ -3984,6 +5367,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "supracan": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "supracan": {
         "listed": [
@@ -4003,6 +5394,15 @@
       }
     },
     "esde-macos": {
+      "supracan": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "supracan": {
         "listed": [
           "MAME - Current",
@@ -4031,6 +5431,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "vectrex": {
+        "listed": [
+          "vecx",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "vectrex": {
         "listed": [
@@ -4052,6 +5461,16 @@
       }
     },
     "esde-macos": {
+      "vectrex": {
+        "listed": [
+          "vecx",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "vectrex": {
         "listed": [
           "vecx",
@@ -4081,6 +5500,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gmaster": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "gmaster": {
         "listed": [
@@ -4100,6 +5527,15 @@
       }
     },
     "esde-macos": {
+      "gmaster": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "gmaster": {
         "listed": [
           "MAME - Current",
@@ -4135,6 +5571,22 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "odyssey2": {
+        "listed": [
+          "O2EM",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "videopac": {
+        "listed": [
+          "O2EM",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "odyssey2": {
         "listed": [
@@ -4172,6 +5624,24 @@
       }
     },
     "esde-macos": {
+      "odyssey2": {
+        "listed": [
+          "O2EM",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "videopac": {
+        "listed": [
+          "O2EM",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "odyssey2": {
         "listed": [
           "O2EM",
@@ -4218,6 +5688,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "intellivision": {
+        "listed": [
+          "FreeIntv",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "intellivision": {
         "listed": [
@@ -4239,6 +5718,16 @@
       }
     },
     "esde-macos": {
+      "intellivision": {
+        "listed": [
+          "FreeIntv",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "intellivision": {
         "listed": [
           "FreeIntv",
@@ -4268,6 +5757,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "samcoupe": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "samcoupe": {
         "listed": [
@@ -4285,6 +5782,14 @@
       }
     },
     "esde-macos": {
+      "samcoupe": {
+        "listed": [
+          "SimCoupé (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "samcoupe": {
         "listed": [
           "SimCoupé (Standalone)"
@@ -4312,6 +5817,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "xbox": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "xbox": {
         "listed": [
@@ -4329,6 +5842,14 @@
       }
     },
     "esde-macos": {
+      "xbox": {
+        "listed": [
+          "xemu (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "xbox": {
         "listed": [
           "xemu (Standalone)"
@@ -4356,6 +5877,14 @@
           "Xenra (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "xbox360": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -4386,6 +5915,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "xbox360": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-windows": {
       "xbox360": {
         "listed": [
@@ -4399,6 +5936,14 @@
   },
   "microsoft.xbox-one": {
     "esde-android": {
+      "xboxone": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-haiku": {
       "xboxone": {
         "listed": [],
         "placeholders": [
@@ -4423,6 +5968,14 @@
       }
     },
     "esde-macos": {
+      "xboxone": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-unix": {
       "xboxone": {
         "listed": [],
         "placeholders": [
@@ -4451,6 +6004,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "msx1": {
+        "listed": [
+          "blueMSX",
+          "fMSX"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "msx1": {
         "listed": [
@@ -4478,6 +6040,18 @@
       }
     },
     "esde-macos": {
+      "msx1": {
+        "listed": [
+          "blueMSX",
+          "fMSX",
+          "openMSX (Standalone)",
+          "openMSX No Machine (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "msx1": {
         "listed": [
           "blueMSX",
@@ -4515,6 +6089,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "msx2": {
+        "listed": [
+          "blueMSX",
+          "fMSX"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "msx2": {
         "listed": [
@@ -4553,6 +6136,18 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "msx2": {
+        "listed": [
+          "blueMSX",
+          "fMSX",
+          "openMSX (Standalone)",
+          "openMSX No Machine (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "msx2": {
         "listed": [
@@ -4573,6 +6168,14 @@
         "listed": [
           "blueMSX",
           "MSX.emu (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "msxturbor": {
+        "listed": [
+          "blueMSX"
         ],
         "placeholders": []
       }
@@ -4598,6 +6201,16 @@
       }
     },
     "esde-macos": {
+      "msxturbor": {
+        "listed": [
+          "blueMSX",
+          "openMSX (Standalone)",
+          "openMSX No Machine (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "msxturbor": {
         "listed": [
           "blueMSX",
@@ -4627,6 +6240,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pc88": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "pc88": {
         "listed": [
@@ -4645,6 +6266,15 @@
       }
     },
     "esde-macos": {
+      "pc88": {
+        "listed": [
+          "QUASI88",
+          "QUASI88 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pc88": {
         "listed": [
           "QUASI88",
@@ -4673,6 +6303,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pc98": {
+        "listed": [
+          "Neko Project II"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "pc98": {
         "listed": [
@@ -4692,6 +6330,15 @@
       }
     },
     "esde-macos": {
+      "pc98": {
+        "listed": [
+          "Neko Project II Kai",
+          "Neko Project II"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pc98": {
         "listed": [
           "Neko Project II Kai",
@@ -4735,6 +6382,26 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pcengine": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "tg16": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "pcengine": {
         "listed": [
@@ -4817,6 +6484,36 @@
           "Geargrafx",
           "Geargrafx (Standalone)",
           "Mednafen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "pcengine": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Geargrafx",
+          "Geargrafx (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "tg16": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Geargrafx",
+          "Geargrafx (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE",
           "ares (Standalone)"
         ],
@@ -4879,6 +6576,26 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pcenginecd": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "tg-cd": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "pcenginecd": {
         "listed": [
@@ -4961,6 +6678,36 @@
           "Geargrafx",
           "Geargrafx (Standalone)",
           "Mednafen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "pcenginecd": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Geargrafx",
+          "Geargrafx (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "tg-cd": {
+        "listed": [
+          "Beetle PCE",
+          "Beetle PCE FAST",
+          "Beetle SuperGrafx",
+          "Geargrafx",
+          "Geargrafx (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE",
           "ares (Standalone)"
         ],
@@ -5007,6 +6754,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pcfx": {
+        "listed": [
+          "Beetle PC-FX",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "pcfx": {
         "listed": [
@@ -5026,6 +6782,15 @@
       }
     },
     "esde-macos": {
+      "pcfx": {
+        "listed": [
+          "Beetle PC-FX",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pcfx": {
         "listed": [
           "Beetle PC-FX",
@@ -5057,6 +6822,16 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "supergrafx": {
+        "listed": [
+          "Beetle SuperGrafx",
+          "Beetle PCE",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "supergrafx": {
         "listed": [
@@ -5095,6 +6870,21 @@
           "Geargrafx",
           "Geargrafx (Standalone)",
           "Mednafen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "supergrafx": {
+        "listed": [
+          "Beetle SuperGrafx",
+          "Beetle PCE",
+          "Geargrafx",
+          "Geargrafx (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE",
           "ares (Standalone)"
         ],
@@ -5134,6 +6924,14 @@
           "Panda3DS (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "n3ds": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -5179,6 +6977,20 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "n3ds": {
+        "listed": [
+          "Azahar",
+          "Citra",
+          "Citra 2018",
+          "Citra (Standalone)",
+          "Mandarine (Standalone)",
+          "Lime3DS (Standalone)",
+          "Panda3DS (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "n3ds": {
         "listed": [
@@ -5209,6 +7021,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "n64dd": {
+        "listed": [
+          "ParaLLEl N64",
+          "Mupen64Plus-Next"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "n64dd": {
         "listed": [
@@ -5235,6 +7056,17 @@
         "listed": [
           "Mupen64Plus-Next",
           "ParaLLEl N64",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "n64dd": {
+        "listed": [
+          "ParaLLEl N64",
+          "Mupen64Plus-Next",
+          "Rosalie's Mupen GUI (Standalone)",
           "ares (Standalone)"
         ],
         "placeholders": []
@@ -5268,6 +7100,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "fds": {
+        "listed": [
+          "Mesen",
+          "Nestopia UE",
+          "FCEUmm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "fds": {
         "listed": [
@@ -5306,6 +7149,22 @@
           "Mesen",
           "MesenCE",
           "Nestopia UE",
+          "FCEUmm",
+          "RustyNES",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "fds": {
+        "listed": [
+          "Mesen",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "Nestopia UE",
+          "Nestopia UE (Standalone)",
           "FCEUmm",
           "RustyNES",
           "Mednafen (Standalone)",
@@ -5342,6 +7201,16 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gameandwatch": {
+        "listed": [
+          "MAME Local Artwork (Standalone)",
+          "MAME (Standalone)",
+          "Handheld Electronic (GW)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "gameandwatch": {
         "listed": [
@@ -5365,6 +7234,17 @@
       }
     },
     "esde-macos": {
+      "gameandwatch": {
+        "listed": [
+          "MAME - Current",
+          "MAME Local Artwork (Standalone)",
+          "MAME (Standalone)",
+          "Handheld Electronic (GW)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "gameandwatch": {
         "listed": [
           "MAME - Current",
@@ -5408,6 +7288,19 @@
           "My OldBoy! (Standalone)",
           "Linkboy (Standalone)",
           "Pizza Boy GBC (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "gb": {
+        "listed": [
+          "Gambatte",
+          "SameBoy",
+          "Gearboy",
+          "mGBA",
+          "mGBA (Standalone)",
+          "Mednafen (Standalone)"
         ],
         "placeholders": []
       }
@@ -5487,6 +7380,32 @@
           "SkyEmu",
           "SkyEmu (Standalone)",
           "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "gb": {
+        "listed": [
+          "Gambatte",
+          "SameBoy",
+          "SameBoy (Standalone)",
+          "Gearboy",
+          "Gearboy (Standalone)",
+          "TGB Dual",
+          "DoubleCherryGB",
+          "IroGB",
+          "Mesen-S",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "bsnes",
+          "mGBA",
+          "mGBA (Standalone)",
+          "VBA-M",
+          "VBA-M (Standalone)",
+          "SkyEmu",
+          "SkyEmu (Standalone)",
           "ares (Standalone)"
         ],
         "placeholders": []
@@ -5543,6 +7462,18 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gba": {
+        "listed": [
+          "mGBA",
+          "mGBA (Standalone)",
+          "VBA Next",
+          "gpSP",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "gba": {
         "listed": [
@@ -5601,6 +7532,26 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "gba": {
+        "listed": [
+          "mGBA",
+          "mGBA (Standalone)",
+          "VBA-M",
+          "VBA-M (Standalone)",
+          "VBA Next",
+          "gpSP",
+          "NooDS",
+          "NooDS (Standalone)",
+          "SkyEmu",
+          "SkyEmu (Standalone)",
+          "ares (Standalone)",
+          "Mesen (Standalone)",
+          "MesenCE"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "gba": {
         "listed": [
@@ -5644,6 +7595,19 @@
           "My OldBoy! (Standalone)",
           "Linkboy (Standalone)",
           "Pizza Boy GBC (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "gbc": {
+        "listed": [
+          "Gambatte",
+          "SameBoy",
+          "Gearboy",
+          "mGBA",
+          "mGBA (Standalone)",
+          "Mednafen (Standalone)"
         ],
         "placeholders": []
       }
@@ -5728,6 +7692,32 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "gbc": {
+        "listed": [
+          "Gambatte",
+          "SameBoy",
+          "Sameboy (Standalone)",
+          "Gearboy",
+          "Gearboy (Standalone)",
+          "TGB Dual",
+          "DoubleCherryGB",
+          "IroGB",
+          "Mesen-S",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "bsnes",
+          "mGBA",
+          "mGBA (Standalone)",
+          "VBA-M",
+          "VBA-M (Standalone)",
+          "SkyEmu",
+          "SkyEmu (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "gbc": {
         "listed": [
@@ -5770,6 +7760,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gc": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "gc": {
         "listed": [
@@ -5800,6 +7798,17 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "gc": {
+        "listed": [
+          "Dolphin",
+          "Dolphin (Standalone)",
+          "PrimeHack (Standalone)",
+          "Triforce (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "gc": {
         "listed": [
@@ -5821,6 +7830,16 @@
           "Mupen64Plus AE (Standalone)",
           "ParaLLEl N64",
           "Native port"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "n64": {
+        "listed": [
+          "Mupen64Plus-Next",
+          "Mupen64Plus (Standalone)",
+          "ParaLLEl N64"
         ],
         "placeholders": []
       }
@@ -5867,6 +7886,20 @@
           "sixtyforce (Standalone)",
           "Native port",
           "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "n64": {
+        "listed": [
+          "Mupen64Plus-Next",
+          "Mupen64Plus (Standalone)",
+          "ParaLLEl N64",
+          "Parallel Launcher (Standalone)",
+          "simple64 (Standalone)",
+          "Rosalie's Mupen GUI (Standalone)",
+          "ares (Standalone)"
         ],
         "placeholders": []
       }
@@ -5921,6 +7954,26 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "famicom": {
+        "listed": [
+          "Mesen",
+          "Nestopia UE",
+          "FCEUmm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "nes": {
+        "listed": [
+          "Mesen",
+          "Nestopia UE",
+          "FCEUmm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "famicom": {
         "listed": [
@@ -6029,6 +8082,42 @@
           "ares (Standalone)",
           "ares FDS (Standalone)",
           "3dSen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "famicom": {
+        "listed": [
+          "Mesen",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "Nestopia UE",
+          "Nestopia UE (Standalone)",
+          "FCEUmm",
+          "QuickNES",
+          "RustyNES",
+          "puNES (Standalone)",
+          "Mednafen (Standalone)",
+          "ares (Standalone)",
+          "ares FDS (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "nes": {
+        "listed": [
+          "Mesen",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "Nestopia UE",
+          "Nestopia UE (Standalone)",
+          "FCEUmm",
+          "QuickNES",
+          "RustyNES",
+          "puNES (Standalone)",
+          "Mednafen (Standalone)",
+          "ares (Standalone)",
+          "ares FDS (Standalone)"
         ],
         "placeholders": []
       }
@@ -6081,6 +8170,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "pokemini": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "pokemini": {
         "listed": [
@@ -6098,6 +8195,14 @@
       }
     },
     "esde-macos": {
+      "pokemini": {
+        "listed": [
+          "PokeMini"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "pokemini": {
         "listed": [
           "PokeMini"
@@ -6132,6 +8237,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "satellaview": {
+        "listed": [
+          "Snes9x - Current",
+          "bsnes"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "satellaview": {
         "listed": [
@@ -6183,6 +8297,26 @@
           "bsnes-jg",
           "bsnes-mercury Accuracy",
           "Mesen-S",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "satellaview": {
+        "listed": [
+          "Snes9x - Current",
+          "Snes9x 2010",
+          "Snes9x 2005 Plus",
+          "Snes9x (Standalone)",
+          "bsnes",
+          "bsnes-hd",
+          "bsnes-jg",
+          "bsnes-mercury Accuracy",
+          "bsnes (Standalone)",
+          "Mesen-S",
+          "Mesen (Standalone)",
           "MesenCE",
           "ares (Standalone)"
         ],
@@ -6261,6 +8395,32 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "sfc": {
+        "listed": [
+          "Snes9x - Current",
+          "bsnes",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "snes": {
+        "listed": [
+          "Snes9x - Current",
+          "bsnes",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "snesna": {
+        "listed": [
+          "Snes9x - Current",
+          "bsnes",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "sfc": {
         "listed": [
@@ -6440,6 +8600,68 @@
           "Mednafen (Standalone)",
           "ares (Standalone)",
           "SUPER ZSNES (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "sfc": {
+        "listed": [
+          "Snes9x - Current",
+          "Snes9x 2010",
+          "Snes9x 2005 Plus",
+          "Snes9x (Standalone)",
+          "bsnes",
+          "bsnes-hd",
+          "bsnes-jg",
+          "bsnes-mercury Accuracy",
+          "bsnes (Standalone)",
+          "Beetle Supafaust",
+          "Mesen-S",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "snes": {
+        "listed": [
+          "Snes9x - Current",
+          "Snes9x 2010",
+          "Snes9x 2005 Plus",
+          "Snes9x (Standalone)",
+          "bsnes",
+          "bsnes-hd",
+          "bsnes-jg",
+          "bsnes-mercury Accuracy",
+          "bsnes (Standalone)",
+          "Beetle Supafaust",
+          "Mesen-S",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "snesna": {
+        "listed": [
+          "Snes9x - Current",
+          "Snes9x 2010",
+          "Snes9x 2005 Plus",
+          "Snes9x (Standalone)",
+          "bsnes",
+          "bsnes-hd",
+          "bsnes-jg",
+          "bsnes-mercury Accuracy",
+          "bsnes (Standalone)",
+          "Beetle Supafaust",
+          "Mesen-S",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
         ],
         "placeholders": []
       }
@@ -6525,6 +8747,16 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "sgb": {
+        "listed": [
+          "SameBoy",
+          "mGBA",
+          "mGBA (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "sgb": {
         "listed": [
@@ -6554,6 +8786,19 @@
       "sgb": {
         "listed": [
           "Mesen-S",
+          "MesenCE",
+          "SameBoy",
+          "mGBA",
+          "mGBA (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "sgb": {
+        "listed": [
+          "Mesen-S",
+          "Mesen (Standalone)",
           "MesenCE",
           "SameBoy",
           "mGBA",
@@ -6588,6 +8833,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "switch": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "switch": {
         "listed": [
@@ -6610,6 +8863,14 @@
       "switch": {
         "listed": [
           "Eden (Standalone)",
+          "Ryujinx (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "switch": {
+        "listed": [
           "Ryujinx (Standalone)"
         ],
         "placeholders": []
@@ -6636,6 +8897,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "virtualboy": {
+        "listed": [
+          "Beetle VB",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "virtualboy": {
         "listed": [
@@ -6655,6 +8925,15 @@
       }
     },
     "esde-macos": {
+      "virtualboy": {
+        "listed": [
+          "Beetle VB",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "virtualboy": {
         "listed": [
           "Beetle VB",
@@ -6683,6 +8962,14 @@
           "Dolphin MMJR2 (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "wii": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -6714,6 +9001,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "wii": {
+        "listed": [
+          "Dolphin",
+          "Dolphin (Standalone)",
+          "PrimeHack (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "wii": {
         "listed": [
@@ -6733,6 +9030,14 @@
           "Cemu"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "wiiu": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -6761,6 +9066,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "wiiu": {
+        "listed": [
+          "Cemu (Standalone)",
+          "Cemu"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "wiiu": {
         "listed": [
@@ -6778,6 +9092,14 @@
           "EKA2L1 (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "ngage": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -6808,6 +9130,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "ngage": {
+        "listed": [
+          "EKA2L1 [Mounted] (Standalone)",
+          "EKA2L1 [Installed] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "ngage": {
         "listed": [
@@ -6824,6 +9155,14 @@
         "listed": [
           "SAME CDi",
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "cdimono1": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -6849,6 +9188,16 @@
       }
     },
     "esde-macos": {
+      "cdimono1": {
+        "listed": [
+          "SAME CDi",
+          "CDi 2015",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "cdimono1": {
         "listed": [
           "SAME CDi",
@@ -6879,6 +9228,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "3do": {
+        "listed": [
+          "Opera"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "3do": {
         "listed": [
@@ -6896,6 +9253,14 @@
       }
     },
     "esde-macos": {
+      "3do": {
+        "listed": [
+          "Opera"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "3do": {
         "listed": [
           "Opera"
@@ -6921,6 +9286,14 @@
         ]
       }
     },
+    "esde-haiku": {
+      "android": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "android": {
         "listed": [],
@@ -6938,6 +9311,14 @@
       }
     },
     "esde-macos": {
+      "android": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
+    "esde-unix": {
       "android": {
         "listed": [],
         "placeholders": [
@@ -6966,6 +9347,16 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "dos": {
+        "listed": [
+          "DOSBox-Pure",
+          "DOSBox",
+          "DOSBox-X (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "dos": {
         "listed": [
@@ -7006,6 +9397,19 @@
           "DOSBox-X (Standalone)",
           "DOSBox Staging (Standalone)",
           "DREAMM (Standalone)",
+          "VirtualXT"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "dos": {
+        "listed": [
+          "DOSBox-Pure",
+          "DOSBox-Core",
+          "DOSBox-SVN",
+          "DOSBox-X (Standalone)",
+          "DOSBox Staging (Standalone)",
           "VirtualXT"
         ],
         "placeholders": []
@@ -7037,6 +9441,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "flash": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "flash": {
         "listed": [
@@ -7062,6 +9474,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "flash": {
+        "listed": [
+          "Ruffle (Standalone)",
+          "Lightspark (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "flash": {
         "listed": [
@@ -7083,6 +9504,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "j2me": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "j2me": {
         "listed": [
@@ -7100,6 +9529,14 @@
       }
     },
     "esde-macos": {
+      "j2me": {
+        "listed": [
+          "SquirrelJME"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "j2me": {
         "listed": [
           "SquirrelJME"
@@ -7126,6 +9563,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "palm": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "palm": {
         "listed": [
@@ -7143,6 +9588,14 @@
       }
     },
     "esde-macos": {
+      "palm": {
+        "listed": [
+          "Mu"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "palm": {
         "listed": [
           "Mu"
@@ -7168,6 +9621,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "symbian": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "symbian": {
         "listed": [
@@ -7188,6 +9649,17 @@
       }
     },
     "esde-macos": {
+      "symbian": {
+        "listed": [
+          "EKA2L1 [Nokia N-Gage] (Standalone)",
+          "EKA2L1 [Nokia N70] (Standalone)",
+          "EKA2L1 [Nokia N97] (Standalone)",
+          "EKA2L1 [Custom device] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "symbian": {
         "listed": [
           "EKA2L1 [Nokia N-Gage] (Standalone)",
@@ -7229,6 +9701,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "windows": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "windows": {
         "listed": [
@@ -7252,6 +9732,15 @@
       }
     },
     "esde-macos": {
+      "windows": {
+        "listed": [
+          "Suspend ES-DE",
+          "Keep ES-DE running"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "windows": {
         "listed": [
           "Suspend ES-DE",
@@ -7279,6 +9768,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "windows3x": {
+        "listed": [
+          "DOSBox-X (Standalone)",
+          "DOSBox-Pure",
+          "Script (Suspend ES-DE)",
+          "Script (Keep ES-DE running)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "windows3x": {
         "listed": [
@@ -7313,6 +9813,17 @@
           "DOSBox-X (Standalone)",
           "DOSBox-Pure",
           "DOSBox Pure Unleashed (Standalone)",
+          "Shortcut or script (Suspend ES-DE)",
+          "Shortcut or script (Keep ES-DE running)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "windows3x": {
+        "listed": [
+          "DOSBox-X (Standalone)",
+          "DOSBox-Pure",
           "Shortcut or script (Suspend ES-DE)",
           "Shortcut or script (Keep ES-DE running)"
         ],
@@ -7341,6 +9852,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "windows9x": {
+        "listed": [
+          "DOSBox-X (Standalone)",
+          "DOSBox-Pure",
+          "Script (Suspend ES-DE)",
+          "Script (Keep ES-DE running)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "windows9x": {
         "listed": [
@@ -7375,6 +9897,17 @@
           "DOSBox-X (Standalone)",
           "DOSBox-Pure",
           "DOSBox Pure Unleashed (Standalone)",
+          "Shortcut or script (Suspend ES-DE)",
+          "Shortcut or script (Keep ES-DE running)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "windows9x": {
+        "listed": [
+          "DOSBox-X (Standalone)",
+          "DOSBox-Pure",
           "Shortcut or script (Suspend ES-DE)",
           "Shortcut or script (Keep ES-DE running)"
         ],
@@ -7403,6 +9936,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "zmachine": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "zmachine": {
         "listed": [
@@ -7422,6 +9963,15 @@
       }
     },
     "esde-macos": {
+      "zmachine": {
+        "listed": [
+          "MojoZork",
+          "Gargoyle (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "zmachine": {
         "listed": [
           "MojoZork",
@@ -7450,6 +10000,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "atomiswave": {
+        "listed": [
+          "Flycast"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "atomiswave": {
         "listed": [
@@ -7470,6 +10028,16 @@
       }
     },
     "esde-macos": {
+      "atomiswave": {
+        "listed": [
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "atomiswave": {
         "listed": [
           "Flycast",
@@ -7515,6 +10083,29 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "sega32x": {
+        "listed": [
+          "PicoDrive",
+          "BlastEm"
+        ],
+        "placeholders": []
+      },
+      "sega32xjp": {
+        "listed": [
+          "PicoDrive",
+          "BlastEm"
+        ],
+        "placeholders": []
+      },
+      "sega32xna": {
+        "listed": [
+          "PicoDrive",
+          "BlastEm"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "sega32x": {
         "listed": [
@@ -7574,6 +10165,35 @@
       }
     },
     "esde-macos": {
+      "sega32x": {
+        "listed": [
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "sega32xjp": {
+        "listed": [
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "sega32xna": {
+        "listed": [
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "sega32x": {
         "listed": [
           "PicoDrive",
@@ -7643,6 +10263,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "dreamcast": {
+        "listed": [
+          "Flycast"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "dreamcast": {
         "listed": [
@@ -7664,6 +10292,17 @@
       }
     },
     "esde-macos": {
+      "dreamcast": {
+        "listed": [
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)",
+          "Redream (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "dreamcast": {
         "listed": [
           "Flycast",
@@ -7700,6 +10339,19 @@
           "MesenCE",
           "Pizza Boy SC (Standalone)",
           "MasterGear (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "gamegear": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "Gearsystem",
+          "PicoDrive",
+          "BlastEm",
+          "Mednafen (Standalone)"
         ],
         "placeholders": []
       }
@@ -7754,6 +10406,24 @@
           "BlastEm",
           "BlastEm (Standalone)",
           "Mednafen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "gamegear": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "Gearsystem",
+          "SMS Plus GX",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE",
           "ares (Standalone)"
         ],
@@ -7814,6 +10484,30 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "mark3": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "Gearsystem",
+          "PicoDrive",
+          "BlastEm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "mastersystem": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "Gearsystem",
+          "PicoDrive",
+          "BlastEm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "mark3": {
         "listed": [
@@ -7914,6 +10608,40 @@
           "BlastEm",
           "BlastEm (Standalone)",
           "Mednafen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "mark3": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "SMS Plus GX",
+          "Gearsystem",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
+          "MesenCE",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "mastersystem": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "SMS Plus GX",
+          "Gearsystem",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "Mednafen (Standalone)",
+          "Mesen (Standalone)",
           "MesenCE",
           "ares (Standalone)"
         ],
@@ -7998,6 +10726,35 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "megacd": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm"
+        ],
+        "placeholders": []
+      },
+      "megacdjp": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm"
+        ],
+        "placeholders": []
+      },
+      "segacd": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "megacd": {
         "listed": [
@@ -8078,6 +10835,44 @@
       }
     },
     "esde-macos": {
+      "megacd": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ClownMDEmu",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "megacdjp": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ClownMDEmu",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "segacd": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ClownMDEmu",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "megacd": {
         "listed": [
           "Genesis Plus GX",
@@ -8196,6 +10991,38 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "genesis": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "megadrive": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "megadrivejp": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "genesis": {
         "listed": [
@@ -8282,6 +11109,47 @@
       }
     },
     "esde-macos": {
+      "genesis": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ClownMDEmu",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "megadrive": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ClownMDEmu",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "megadrivejp": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "PicoDrive",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "ClownMDEmu",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "genesis": {
         "listed": [
           "Genesis Plus GX",
@@ -8377,6 +11245,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "model2": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "model2": {
         "listed": [
@@ -8400,6 +11276,15 @@
       }
     },
     "esde-macos": {
+      "model2": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "model2": {
         "listed": [
           "MAME - Current",
@@ -8432,6 +11317,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "model3": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "model3": {
         "listed": [
@@ -8455,6 +11348,17 @@
       }
     },
     "esde-macos": {
+      "model3": {
+        "listed": [
+          "Supermodel",
+          "Supermodel (Standalone)",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "model3": {
         "listed": [
           "Supermodel",
@@ -8488,6 +11392,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "naomi": {
+        "listed": [
+          "Flycast"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "naomi": {
         "listed": [
@@ -8508,6 +11420,16 @@
       }
     },
     "esde-macos": {
+      "naomi": {
+        "listed": [
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "naomi": {
         "listed": [
           "Flycast",
@@ -8539,6 +11461,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "naomigd": {
+        "listed": [
+          "Flycast"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "naomigd": {
         "listed": [
@@ -8559,6 +11489,16 @@
       }
     },
     "esde-macos": {
+      "naomigd": {
+        "listed": [
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "naomigd": {
         "listed": [
           "Flycast",
@@ -8589,6 +11529,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "naomi2": {
+        "listed": [
+          "Flycast"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "naomi2": {
         "listed": [
@@ -8609,6 +11557,16 @@
       }
     },
     "esde-macos": {
+      "naomi2": {
+        "listed": [
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "naomi2": {
         "listed": [
           "Flycast",
@@ -8653,6 +11611,24 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "saturn": {
+        "listed": [
+          "Beetle Saturn",
+          "Yabause",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "saturnjp": {
+        "listed": [
+          "Beetle Saturn",
+          "Yabause",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "saturn": {
         "listed": [
@@ -8720,6 +11696,28 @@
           "YabaSanshiro",
           "Yabause",
           "Ymir (Standalone)",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "saturn": {
+        "listed": [
+          "Beetle Saturn",
+          "Kronos",
+          "YabaSanshiro",
+          "Yabause",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "saturnjp": {
+        "listed": [
+          "Beetle Saturn",
+          "Kronos",
+          "YabaSanshiro",
+          "Yabause",
           "Mednafen (Standalone)"
         ],
         "placeholders": []
@@ -8770,6 +11768,18 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "sg-1000": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "Gearsystem",
+          "BlastEm",
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "sg-1000": {
         "listed": [
@@ -8809,6 +11819,21 @@
           "BlastEm",
           "BlastEm (Standalone)",
           "blueMSX",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "sg-1000": {
+        "listed": [
+          "Genesis Plus GX",
+          "Genesis Plus GX Wide",
+          "Gearsystem",
+          "BlastEm",
+          "BlastEm (Standalone)",
+          "blueMSX",
+          "Mesen (Standalone)",
           "ares (Standalone)"
         ],
         "placeholders": []
@@ -8841,6 +11866,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "stv": {
+        "listed": [
+          "MAME (Standalone)",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "stv": {
         "listed": [
@@ -8866,6 +11900,17 @@
     "esde-macos": {
       "stv": {
         "listed": [
+          "MAME - Current",
+          "MAME (Standalone)",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "stv": {
+        "listed": [
+          "Kronos",
           "MAME - Current",
           "MAME (Standalone)",
           "Mednafen (Standalone)"
@@ -8896,6 +11941,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "epic": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "epic": {
         "listed": [
@@ -8913,6 +11966,14 @@
       }
     },
     "esde-macos": {
+      "epic": {
+        "listed": [
+          "Epic Games Store (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "epic": {
         "listed": [
           "Epic Games Store (Standalone)"
@@ -8941,6 +12002,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "steam": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "steam": {
         "listed": [
@@ -8958,6 +12027,14 @@
       }
     },
     "esde-macos": {
+      "steam": {
+        "listed": [
+          "Steam (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "steam": {
         "listed": [
           "Steam (Standalone)"
@@ -8983,6 +12060,14 @@
         ]
       }
     },
+    "esde-haiku": {
+      "mame-advmame": {
+        "listed": [
+          "AdvanceMAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "mame-advmame": {
         "listed": [
@@ -9007,6 +12092,14 @@
         ]
       }
     },
+    "esde-unix": {
+      "mame-advmame": {
+        "listed": [
+          "AdvanceMAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "mame-advmame": {
         "listed": [
@@ -9022,6 +12115,14 @@
         "listed": [
           "MAME4droid Current (Standalone)",
           "DirkSimple"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "daphne": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -9052,6 +12153,20 @@
       }
     },
     "esde-macos": {
+      "daphne": {
+        "listed": [
+          "Hypseus [Daphne] (Standalone)",
+          "Hypseus [Singe] (Standalone)",
+          "Hypseus [Singe ZLUA] (Standalone)",
+          "MAME - Current",
+          "MAME (Standalone)",
+          "DirkSimple",
+          "ares [Mega LD] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "daphne": {
         "listed": [
           "Hypseus [Daphne] (Standalone)",
@@ -9093,6 +12208,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "fba": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "fba": {
         "listed": [
@@ -9118,6 +12241,18 @@
       }
     },
     "esde-macos": {
+      "fba": {
+        "listed": [
+          "FB Alpha 2012",
+          "FB Alpha 2012 Neo Geo",
+          "FB Alpha 2012 CPS-1",
+          "FB Alpha 2012 CPS-2",
+          "FB Alpha 2012 CPS-3"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "fba": {
         "listed": [
           "FB Alpha 2012",
@@ -9151,6 +12286,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "fbneo": {
+        "listed": [
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "fbneo": {
         "listed": [
@@ -9172,6 +12316,15 @@
       "fbneo": {
         "listed": [
           "FinalBurn Neo"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "fbneo": {
+        "listed": [
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)"
         ],
         "placeholders": []
       }
@@ -9207,6 +12360,20 @@
           "DICE",
           "Supermodel",
           "SUPER3 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "mame": {
+        "listed": [
+          "MAME 2003-Plus",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "Geolith",
+          "Flycast",
+          "Script"
         ],
         "placeholders": []
       }
@@ -9297,6 +12464,32 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "mame": {
+        "listed": [
+          "MAME - Current",
+          "MAME 2010",
+          "MAME 2003-Plus",
+          "MAME 2003",
+          "MAME 2000",
+          "HBMAME",
+          "MAME (Standalone)",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "FB Alpha 2012",
+          "Geolith",
+          "Flycast",
+          "Flycast (Standalone)",
+          "Flycast Dojo (Standalone)",
+          "Kronos",
+          "DICE",
+          "Supermodel",
+          "Supermodel (Standalone)",
+          "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "mame": {
         "listed": [
@@ -9342,6 +12535,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "mess": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "mess": {
         "listed": [
@@ -9359,6 +12560,14 @@
       }
     },
     "esde-macos": {
+      "mess": {
+        "listed": [
+          "MESS 2015"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "mess": {
         "listed": [
           "MESS 2015"
@@ -9386,6 +12595,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "x1": {
+        "listed": [
+          "MAME [Diskette] (Standalone)",
+          "MAME [Tape] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "x1": {
         "listed": [
@@ -9416,6 +12634,16 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "x1": {
+        "listed": [
+          "X Millennium",
+          "MAME [Diskette] (Standalone)",
+          "MAME [Tape] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "x1": {
         "listed": [
@@ -9433,6 +12661,14 @@
         "listed": [
           "PX68k",
           "MAME4droid Current (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "x68000": {
+        "listed": [
+          "MAME (Standalone)"
         ],
         "placeholders": []
       }
@@ -9468,6 +12704,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "x68000": {
+        "listed": [
+          "PX68k",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "x68000": {
         "listed": [
@@ -9486,6 +12731,15 @@
         "listed": [
           "Fuse",
           "Speccy (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "zxspectrum": {
+        "listed": [
+          "Fuse",
+          "Fuse (Standalone)"
         ],
         "placeholders": []
       }
@@ -9509,6 +12763,15 @@
       }
     },
     "esde-macos": {
+      "zxspectrum": {
+        "listed": [
+          "Fuse",
+          "Fuse (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "zxspectrum": {
         "listed": [
           "Fuse",
@@ -9536,6 +12799,14 @@
         ]
       }
     },
+    "esde-haiku": {
+      "zxnext": {
+        "listed": [
+          "ZEsarUX (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "zxnext": {
         "listed": [
@@ -9561,6 +12832,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "zxnext": {
+        "listed": [
+          "#CSpect (Standalone)",
+          "ZEsarUX (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "zxnext": {
         "listed": [
@@ -9573,6 +12853,14 @@
   },
   "sinclair.zx81": {
     "esde-android": {
+      "zx81": {
+        "listed": [
+          "EightyOne"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
       "zx81": {
         "listed": [
           "EightyOne"
@@ -9597,6 +12885,14 @@
       }
     },
     "esde-macos": {
+      "zx81": {
+        "listed": [
+          "EightyOne"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "zx81": {
         "listed": [
           "EightyOne"
@@ -9632,6 +12928,28 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "neogeocd": {
+        "listed": [
+          "NeoCD",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "Geolith",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "neogeocdjp": {
+        "listed": [
+          "NeoCD",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "Geolith",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "neogeocd": {
         "listed": [
@@ -9688,6 +13006,28 @@
         "listed": [
           "NeoCD",
           "FinalBurn Neo",
+          "Geolith",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "neogeocd": {
+        "listed": [
+          "NeoCD",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
+          "Geolith",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      },
+      "neogeocdjp": {
+        "listed": [
+          "NeoCD",
+          "FinalBurn Neo",
+          "FinalBurn Neo (Standalone)",
           "Geolith",
           "MAME (Standalone)"
         ],
@@ -9728,6 +13068,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "ngp": {
+        "listed": [
+          "Beetle NeoPop",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "ngp": {
         "listed": [
@@ -9751,6 +13100,17 @@
       }
     },
     "esde-macos": {
+      "ngp": {
+        "listed": [
+          "Beetle NeoPop",
+          "RACE",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "ngp": {
         "listed": [
           "Beetle NeoPop",
@@ -9784,6 +13144,15 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "ngpc": {
+        "listed": [
+          "Beetle NeoPop",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "ngpc": {
         "listed": [
@@ -9807,6 +13176,17 @@
       }
     },
     "esde-macos": {
+      "ngpc": {
+        "listed": [
+          "Beetle NeoPop",
+          "RACE",
+          "Mednafen (Standalone)",
+          "ares (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "ngpc": {
         "listed": [
           "Beetle NeoPop",
@@ -9846,6 +13226,17 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "psx": {
+        "listed": [
+          "Beetle PSX",
+          "Beetle PSX HW",
+          "PCSX ReARMed",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "psx": {
         "listed": [
@@ -9875,6 +13266,20 @@
       }
     },
     "esde-macos": {
+      "psx": {
+        "listed": [
+          "Beetle PSX",
+          "Beetle PSX HW",
+          "PCSX ReARMed",
+          "SwanStation",
+          "DuckStation (Standalone)",
+          "ares (Standalone)",
+          "Mednafen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "psx": {
         "listed": [
           "Beetle PSX",
@@ -9920,6 +13325,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "ps2": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "ps2": {
         "listed": [
@@ -9960,6 +13373,17 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "ps2": {
+        "listed": [
+          "PCEE2",
+          "LRPS2",
+          "PCSX2",
+          "PCSX2 (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "ps2": {
         "listed": [
@@ -9987,6 +13411,14 @@
           "EmuCoreC Directory or ISO (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "ps3": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -10022,6 +13454,17 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "ps3": {
+        "listed": [
+          "RPCS3 Shortcut (Standalone)",
+          "RPCS3 Game Serial (Standalone)",
+          "RPCS3 Directory (Standalone)",
+          "RPCS3 ISO (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "ps3": {
         "listed": [
@@ -10041,6 +13484,14 @@
           "BachataS4 (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "ps4": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -10074,6 +13525,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "ps4": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-windows": {
       "ps4": {
         "listed": [
@@ -10092,6 +13551,14 @@
       "psp": {
         "listed": [
           "PPSSPP",
+          "PPSSPP (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "psp": {
+        "listed": [
           "PPSSPP (Standalone)"
         ],
         "placeholders": []
@@ -10116,6 +13583,15 @@
       }
     },
     "esde-macos": {
+      "psp": {
+        "listed": [
+          "PPSSPP",
+          "PPSSPP (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "psp": {
         "listed": [
           "PPSSPP",
@@ -10144,6 +13620,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "psvita": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "psvita": {
         "listed": [
@@ -10161,6 +13645,14 @@
       }
     },
     "esde-macos": {
+      "psvita": {
+        "listed": [
+          "Vita3K (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "psvita": {
         "listed": [
           "Vita3K (Standalone)"
@@ -10187,6 +13679,14 @@
           "WinNative (Standalone)"
         ],
         "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "type-x": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
       }
     },
     "esde-linux": {
@@ -10218,6 +13718,14 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "type-x": {
+        "listed": [
+          "Shortcut or script"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "type-x": {
         "listed": [
@@ -10233,6 +13741,15 @@
         "listed": [
           "MAME4droid Current [Cartridge] (Standalone)",
           "MAME4droid Current [Tape] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "coco": {
+        "listed": [
+          "MAME [Cartridge] (Standalone)",
+          "MAME [Tape] (Standalone)"
         ],
         "placeholders": []
       }
@@ -10258,6 +13775,17 @@
       }
     },
     "esde-macos": {
+      "coco": {
+        "listed": [
+          "XRoar CoCo 2 NTSC (Standalone)",
+          "XRoar CoCo 2 PAL (Standalone)",
+          "MAME [Cartridge] (Standalone)",
+          "MAME [Tape] (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "coco": {
         "listed": [
           "XRoar CoCo 2 NTSC (Standalone)",
@@ -10289,6 +13817,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "to8": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "to8": {
         "listed": [
@@ -10306,6 +13842,14 @@
       }
     },
     "esde-macos": {
+      "to8": {
+        "listed": [
+          "Theodore"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "to8": {
         "listed": [
           "Theodore"
@@ -10331,6 +13875,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "gamecom": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "gamecom": {
         "listed": [
@@ -10358,6 +13910,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "gamecom": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "gamecom": {
         "listed": [
@@ -10374,6 +13935,14 @@
         "listed": [
           "Gearsystem",
           "MasterGear (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "multivision": {
+        "listed": [
+          "Gearsystem"
         ],
         "placeholders": []
       }
@@ -10404,6 +13973,15 @@
         "placeholders": []
       }
     },
+    "esde-unix": {
+      "multivision": {
+        "listed": [
+          "Gearsystem",
+          "Mesen (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-windows": {
       "multivision": {
         "listed": [
@@ -10423,6 +14001,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "uzebox": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "uzebox": {
         "listed": [
@@ -10440,6 +14026,14 @@
       }
     },
     "esde-macos": {
+      "uzebox": {
+        "listed": [
+          "Uzem"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "uzebox": {
         "listed": [
           "Uzem"
@@ -10466,6 +14060,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "crvision": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "crvision": {
         "listed": [
@@ -10487,6 +14089,16 @@
       }
     },
     "esde-macos": {
+      "crvision": {
+        "listed": [
+          "JollyCV",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "crvision": {
         "listed": [
           "JollyCV",
@@ -10517,6 +14129,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "vsmile": {
+        "listed": [
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
     "esde-linux": {
       "vsmile": {
         "listed": [
@@ -10537,6 +14157,15 @@
       }
     },
     "esde-macos": {
+      "vsmile": {
+        "listed": [
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "vsmile": {
         "listed": [
           "MAME - Current",
@@ -10566,6 +14195,14 @@
         "placeholders": []
       }
     },
+    "esde-haiku": {
+      "supervision": {
+        "listed": [],
+        "placeholders": [
+          "(unlabelled command)"
+        ]
+      }
+    },
     "esde-linux": {
       "supervision": {
         "listed": [
@@ -10587,6 +14224,16 @@
       }
     },
     "esde-macos": {
+      "supervision": {
+        "listed": [
+          "Potator",
+          "MAME - Current",
+          "MAME (Standalone)"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
       "supervision": {
         "listed": [
           "Potator",

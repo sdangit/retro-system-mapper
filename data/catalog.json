@@ -1177,8 +1177,11 @@
     "id": "sega.model3",
     "kind": "arcade_board",
     "name": "Sega Model 3",
+    "required_physical_screens": 1,
     "evidence": [
-      "esde-linux#model3"
+      "esde-linux#model3",
+      "mame-display-0289",
+      "supermodel-geometry"
     ]
   },
   {
@@ -1639,6 +1642,54 @@
     "name": "Apple Macintosh family",
     "evidence": [
       "esde-linux#macintosh"
+    ]
+  },
+  {
+    "id": "arcade.mame-horizontal",
+    "kind": "arcade_layout",
+    "name": "MAME · Horizontal (4:3)",
+    "required_physical_screens": 1,
+    "presentation_of": "set.mame",
+    "evidence": [
+      "esde-linux#mame",
+      "mame-machines",
+      "mame-screen-aspect"
+    ]
+  },
+  {
+    "id": "arcade.mame-vertical",
+    "kind": "arcade_layout",
+    "name": "MAME · Vertical (3:4 · TATE)",
+    "required_physical_screens": 1,
+    "presentation_of": "set.mame",
+    "evidence": [
+      "esde-linux#mame",
+      "mame-machines",
+      "mame-screen-aspect"
+    ]
+  },
+  {
+    "id": "arcade.fbneo-horizontal",
+    "kind": "arcade_layout",
+    "name": "FinalBurn Neo (FBNeo) · Horizontal (4:3)",
+    "required_physical_screens": 1,
+    "presentation_of": "set.fbneo",
+    "evidence": [
+      "esde-linux#fbneo",
+      "fbneo-arcade-dat",
+      "mame-screen-aspect"
+    ]
+  },
+  {
+    "id": "arcade.fbneo-vertical",
+    "kind": "arcade_layout",
+    "name": "FinalBurn Neo (FBNeo) · Vertical (3:4 · TATE)",
+    "required_physical_screens": 1,
+    "presentation_of": "set.fbneo",
+    "evidence": [
+      "esde-linux#fbneo",
+      "fbneo-arcade-dat",
+      "mame-screen-aspect"
     ]
   }
 ]

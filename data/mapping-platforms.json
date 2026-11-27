@@ -1304,5 +1304,45 @@
         "rationale": "Mac ES-DE lists Theodore. Use a keyboard and test an appropriate pointing device for light-pen software."
       }
     ]
+  },
+  {
+    "entity": "arcade.mame-horizontal",
+    "assessment": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+    "evidence": [
+      "esde-linux#mame",
+      "mame-machines",
+      "mame-screen-aspect"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "arcade.mame-vertical",
+    "assessment": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+    "evidence": [
+      "esde-linux#mame",
+      "mame-machines",
+      "mame-screen-aspect"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "arcade.fbneo-horizontal",
+    "assessment": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+    "evidence": [
+      "esde-linux#fbneo",
+      "fbneo-arcade-dat",
+      "mame-screen-aspect"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "arcade.fbneo-vertical",
+    "assessment": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+    "evidence": [
+      "esde-linux#fbneo",
+      "fbneo-arcade-dat",
+      "mame-screen-aspect"
+    ],
+    "proposals": []
   }
 ]

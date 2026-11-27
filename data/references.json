@@ -472,5 +472,17 @@
     "url": "https://inform-fiction.org/zmachine/standards/z1point1/sect08.html",
     "description": "Z-Machine Standard 1.1, section 8. Screen dimensions and fonts depend on the interpreter and story version.",
     "accessed": "2026-11-26"
+  },
+  {
+    "id": "supermodel-geometry",
+    "url": "https://docs.libretro.com/library/supermodel/",
+    "description": "Supermodel core native 496 × 384 render setting and 4:3 presentation.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "wiiu-tv-aspect",
+    "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/1711/~/how-to-configure-the-tv-aspect-ratio/1000",
+    "description": "Nintendo Wii U TV aspect setting for 480i and 480p.",
+    "accessed": "2026-11-26"
   }
 ]

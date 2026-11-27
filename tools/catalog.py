@@ -71,6 +71,8 @@ def es_records(raw, source, aliases):
 ES_PLATFORMS = {
     "esde-android": ("Android", None),
     "esde-linux": ("Linux", None),
+    "esde-haiku": ("Haiku", None),
+    "esde-unix": ("FreeBSD", None),
     "esde-linuxarm": ("Linux", "aarch64"),
     "esde-macos": ("macOS", None),
     "esde-windows": ("Windows", None),

@@ -9,7 +9,7 @@ class CrtRouteTests(unittest.TestCase):
         rows = crt_route_observations(read_json("imports/baseline.json"))
         counts = Counter((r["frontend_profile"], r["source_key"]) for r in rows)
         expected = {
-            "esde-android": (9, 11), "esde-linux": (17, 17),
+            "esde-haiku": (4, 3), "esde-unix": (12, 15), "esde-android": (9, 11), "esde-linux": (17, 17),
             "esde-linuxarm": (11, 14), "esde-macos": (10, 13), "esde-windows": (13, 17),
         }
         self.assertEqual(set(counts), {(p, key) for p in expected for key in ("nes", "snes")})

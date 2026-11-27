@@ -25,7 +25,8 @@
           "collection",
           "emulator_set",
           "distribution",
-          "computer_family"
+          "computer_family",
+          "arcade_layout"
         ]
       },
       "name": {
@@ -60,6 +61,10 @@
           "typed_commands"
         ],
         "description": "System-wide default for practical command entry. Individual stories can use other inputs."
+      },
+      "presentation_of": {
+        "type": "string",
+        "description": "Emulator set represented by a display-layout comparison."
       }
     },
     "required": [

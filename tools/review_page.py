@@ -16,7 +16,7 @@ OUTCOMES = {
     "resolve_member_system": "Resolve the underlying system",
 }
 PROFILES = {"esde-android": "Android", "esde-linux": "Linux desktop", "esde-linuxarm": "Linux AArch64",
-            "esde-macos": "macOS", "esde-windows": "Windows"}
+            "esde-haiku":"Haiku", "esde-unix":"FreeBSD", "esde-macos": "macOS", "esde-windows": "Windows"}
 
 
 def finding_label(finding):
@@ -117,7 +117,7 @@ def review_page(report):
         if comparisons:
             fits = []
             for mode in comparisons:
-                cells = ", ".join(f'{escape(devices[d])} {aspect:g}% / {whole:g}%'
+                cells = ", ".join(f'{escape(devices[d])} {aspect:g}%' + (f' / {whole:g}%' if whole is not None else " frame fit")
                                   for d, (aspect, whole) in mode["coverage"].items())
                 fits.append(f'<li>{escape(mode["mode"])} · {cells}</li>')
             section.append('<details><summary>Picture fit used for placement</summary>'
@@ -134,6 +134,8 @@ def review_page(report):
             for finding in research["findings"]:
                 label = finding_label(finding)
                 model_index[finding["model_label"]][label].add((name, key))
+        if r["kind"] == "arcade_layout" or key in {"set.mame", "set.fbneo", "collection.arcade"}:
+            section.append('<p><a href="arcade.html">Look up arcade sets and cabinet displays</a></p>')
         if r["kind"] not in REFERENCE_KINDS:
             section.append(f'<p><a href="display.html?system={key}#system-{key}">Compare displays</a></p>')
         section.append(f'<details><summary>Initial assessment</summary><p>{escape(r["assessment"])}</p></details>')

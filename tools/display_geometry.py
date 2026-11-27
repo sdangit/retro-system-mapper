@@ -44,8 +44,8 @@ def geometry(mode, panel):
     return views
 
 
-def paired_fit(source, device):
-    """Each native LCD maps to its corresponding physical panel in the standard 2D layout."""
+def paired_fit(source, device, output_panel=None, output_dar=None):
+    """Map each original display to its physical target. A TV output has only a frame aspect."""
     fits = {}
     for side, native in source.items():
         panel = device.get("panels", {}).get(side, {}).get("px")
@@ -53,7 +53,40 @@ def paired_fit(source, device):
             k, w, h = integer_geometry(native, [1, 1], panel)
             fits[side] = dict(source=native, panel=panel, aspect=aspect_fit(native, panel),
                               integer=[w, h] if k else None, scale=k)
+    if output_panel and output_dar:
+        panel = device.get("panels", {}).get(output_panel, {}).get("px")
+        if panel:
+            fits[output_panel] = dict(panel=panel, source=None, output_dar=output_dar,
+                                      aspect=aspect_fit(output_dar, panel), integer=None, scale=None)
     return fits
+
+
+def coverage(size, panel):
+    return round(100 * size[0] * size[1] / (panel[0] * panel[1]), 1)
+
+
+def paired_measures(observation, device, output_shapes):
+    """Return comparable percentages only when both target panels have known geometry."""
+    source = observation["screen_pixels"]
+    tv_side = observation.get("tv_output_panel")
+    measures = []
+    if tv_side:
+        if not output_shapes:
+            return []
+        for dar in output_shapes:
+            tv = paired_fit({}, device, tv_side, dar).get(tv_side)
+            if not tv:
+                return []
+            label = f"TV output {dar[0]}:{dar[1]}"
+            measures.append([label, coverage(tv["aspect"], tv["panel"]), None])
+    fits = paired_fit(source, device)
+    if fits.keys() != source.keys():
+        return []
+    for side, fit in fits.items():
+        label = "GamePad panel" if tv_side else side.title()
+        measures.append([label, coverage(fit["aspect"], fit["panel"]),
+                         coverage(fit["integer"] or [0, 0], fit["panel"])])
+    return measures
 
 
 def device_results(system, mode, devices):
@@ -73,7 +106,7 @@ def device_results(system, mode, devices):
                 view["basis"] = "output"
         results[d["id"]] = dict(gate=gate, views=views)
         if system.get("screen_pixels") and gate == "pass":
-            results[d["id"]]["screen_fits"] = paired_fit(system["screen_pixels"], d)
+            results[d["id"]]["screen_fits"] = paired_fit(system["screen_pixels"], d, system.get("tv_output_panel"), (mode or {}).get("display_dar"))
     for d in devices:
         result = results[d["id"]]
         if result["views"]:

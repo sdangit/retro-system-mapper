@@ -6,6 +6,12 @@
         "nintendo.dsi"
       ]
     },
+    "esde-haiku": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    },
     "esde-linux": {
       "nds": [
         "nintendo.ds",
@@ -19,6 +25,12 @@
       ]
     },
     "esde-macos": {
+      "nds": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ]
+    },
+    "esde-unix": {
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
@@ -556,6 +568,51 @@
         "source_key": "snes"
       }
     },
+    "esde-haiku": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          }
+        ],
+        "source_key": "snes"
+      }
+    },
     "esde-linux": {
       "nintendo.nes": {
         "options": [
@@ -968,6 +1025,142 @@
         "source_key": "snes"
       }
     },
+    "esde-unix": {
+      "nintendo.nes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Nestopia UE"
+          },
+          {
+            "form": "standalone",
+            "label": "Nestopia UE (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "FCEUmm"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "QuickNES"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "RustyNES"
+          },
+          {
+            "form": "standalone",
+            "label": "puNES (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares FDS (Standalone)"
+          }
+        ],
+        "source_key": "nes"
+      },
+      "nintendo.snes": {
+        "options": [
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x - Current"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2010"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Snes9x 2005 Plus"
+          },
+          {
+            "form": "standalone",
+            "label": "Snes9x (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-hd"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-jg"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "bsnes-mercury Accuracy"
+          },
+          {
+            "form": "standalone",
+            "label": "bsnes (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Beetle Supafaust"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "Mesen-S"
+          },
+          {
+            "form": "standalone",
+            "label": "Mesen (Standalone)"
+          },
+          {
+            "form": "libretro_core",
+            "host": "RetroArch",
+            "label": "MesenCE"
+          },
+          {
+            "form": "standalone",
+            "label": "Mednafen (Standalone)"
+          },
+          {
+            "form": "standalone",
+            "label": "ares (Standalone)"
+          }
+        ],
+        "source_key": "snes"
+      }
+    },
     "esde-windows": {
       "nintendo.nes": {
         "options": [
@@ -1346,6 +1539,12 @@
       "resolved": 180,
       "total": 195
     },
+    "esde-haiku": {
+      "ambiguous": 1,
+      "pending": 14,
+      "resolved": 179,
+      "total": 194
+    },
     "esde-linux": {
       "ambiguous": 1,
       "pending": 14,
@@ -1359,6 +1558,12 @@
       "total": 195
     },
     "esde-macos": {
+      "ambiguous": 1,
+      "pending": 14,
+      "resolved": 180,
+      "total": 195
+    },
+    "esde-unix": {
       "ambiguous": 1,
       "pending": 14,
       "resolved": 180,
@@ -1382,100 +1587,128 @@
   "review_queue": {
     "cps": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "doom": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "kodi": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "lutris": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "moto": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "msx": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "neogeo": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "oric": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "pc": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "quake": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "spectravideo": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "tanodragon": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "ti99": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ],
     "trs-80": [
       "esde-android",
+      "esde-haiku",
       "esde-linux",
       "esde-linuxarm",
       "esde-macos",
+      "esde-unix",
       "esde-windows"
     ]
   },

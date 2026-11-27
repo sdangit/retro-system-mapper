@@ -4,6 +4,7 @@ from html import escape
 from itertools import groupby
 import json
 import re
+from shutil import copyfile
 import subprocess
 from urllib.parse import urlencode
 
@@ -22,7 +23,7 @@ STATE_LABELS = {"primary": "Best fit", "secondary": "Other fit", "equivalent": "
 MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "inferred": "~", "lead": "?", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
-                "arcade_board": "Arcade boards"}
+                "arcade_layout": "Arcade layouts", "arcade_board": "Arcade boards"}
 
 
 def handheld_groups(models, inventory):
@@ -152,6 +153,8 @@ def overview(report=None):
 
 
 if __name__ == "__main__":
+    from .arcade_page import arcade_page
+    from .directories import directories_page
     from .discovery_audit import build_audit
 
     dist = ROOT / "dist"
@@ -164,6 +167,10 @@ if __name__ == "__main__":
     (dist / "display.html").write_text(render(include_overview=True), encoding="utf-8")
     (dist / "review.html").write_text(review_page(report), encoding="utf-8")
     (dist / "discovery.html").write_text(discovery_page(discovery), encoding="utf-8")
+    (dist / "arcade.html").write_text(arcade_page(), encoding="utf-8")
+    (dist / "directories.html").write_text(directories_page(), encoding="utf-8")
+    for filename in ("arcade-displays.json", "esde-directories.json"):
+        copyfile(ROOT / "data" / "imports" / filename, dist / filename)
     for name, data in [("mapping-review", report), ("discovery-review", discovery),
                        ("extra-platform-leads", read_json("imports/extra-platform-leads.json"))]:
         (dist / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

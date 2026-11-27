@@ -1519,11 +1519,19 @@
       ]
     },
     "nintendo.wii-u": {
-      "note": "GamePad: 854 × 480. TV output includes 480i/p, 720p and 1080i/p.",
+      "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title.",
       "evidence": [
         "wiiu-gamepad-display",
-        "wiiu-tv"
-      ]
+        "wiiu-tv",
+        "wiiu-tv-aspect"
+      ],
+      "screen_pixels": {
+        "lower": [
+          854,
+          480
+        ]
+      },
+      "tv_output_panel": "upper"
     },
     "nokia.n-gage": {
       "note": "Original N-Gage portrait display: 176 × 208 pixels.",
@@ -1790,7 +1798,16 @@
             "rotate": "0"
           }
         ]
-      }
+      },
+      "frame_dar": [
+        4,
+        3
+      ],
+      "note": "All 62 sets in MAME 0.289’s Model 3 driver report one horizontal 496 × 384 screen. The Supermodel core presents it at 4:3. Cabinet adjustments and renderer settings can differ.",
+      "evidence": [
+        "supermodel-geometry",
+        "mame-display-0289"
+      ]
     },
     "sega.naomi": {
       "sample": {
@@ -2345,6 +2362,58 @@
       "note": "The interpreter and story determine the text layout and available graphics. There is no single system-wide picture aspect.",
       "evidence": [
         "zmachine-screen"
+      ]
+    },
+    "arcade.mame-horizontal": {
+      "frame_dar": [
+        4,
+        3
+      ],
+      "frame_label": "Single-screen CRT reference",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+      "evidence": [
+        "esde-linux#mame",
+        "mame-machines",
+        "mame-screen-aspect"
+      ]
+    },
+    "arcade.mame-vertical": {
+      "frame_dar": [
+        3,
+        4
+      ],
+      "frame_label": "Single-screen CRT reference",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+      "evidence": [
+        "esde-linux#mame",
+        "mame-machines",
+        "mame-screen-aspect"
+      ]
+    },
+    "arcade.fbneo-horizontal": {
+      "frame_dar": [
+        4,
+        3
+      ],
+      "frame_label": "Single-screen CRT reference",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+      "evidence": [
+        "esde-linux#fbneo",
+        "fbneo-arcade-dat",
+        "mame-screen-aspect"
+      ]
+    },
+    "arcade.fbneo-vertical": {
+      "frame_dar": [
+        3,
+        4
+      ],
+      "frame_label": "Single-screen CRT reference",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game.",
+      "evidence": [
+        "esde-linux#fbneo",
+        "fbneo-arcade-dat",
+        "mame-screen-aspect"
       ]
     }
   }

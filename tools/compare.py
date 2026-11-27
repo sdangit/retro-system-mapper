@@ -22,7 +22,8 @@ def compare(entity_id):
         machines = read_json("imports/baseline.json")["mame-machines"]["machines"]
         return compare_arcade(entity_id.split(":", 1)[1], devices, machines)
     entity = next(row for row in read_json("catalog.json") if row["id"] == entity_id)
-    source_screens = read_json("display-observations.json")["systems"].get(entity_id, {}).get("screen_pixels")
+    observation = read_json("display-observations.json")["systems"].get(entity_id, {})
+    source_screens = observation.get("screen_pixels")
     mode = next((m for m in read_json("display-modes.json") if m["entity"] == entity_id), None)
     if mode and "reference_height_lines" in mode:
         return compare_crt(entity, mode, devices)
@@ -32,7 +33,7 @@ def compare(entity_id):
              "| --- | --- | --- | --- |"]
     listed = {}
     for d in devices:
-        required = entity["required_physical_screens"]
+        required = entity.get("required_physical_screens")
         count = d["physical_screens"]
         gate = display_gate(required, count)
         fit = "—"
@@ -43,17 +44,23 @@ def compare(entity_id):
             screens = "Unknown"
         else:
             screens = f"Pass ({count} of {required})"
-            fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and d["panel_px"] else "Unknown"
+            fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and mode.get("active_px") and d["panel_px"] else "Unknown"
             if source_screens:
-                fits = paired_fit(source_screens, d)
+                fits = paired_fit(source_screens, d, observation.get("tv_output_panel"), (mode or {}).get("display_dar"))
                 rows = []
-                for side in source_screens:
+                for side in ("upper", "lower"):
                     measure = fits.get(side)
                     if measure is None:
                         rows.append(side.title() + " unknown")
                         continue
                     w, h = measure["aspect"]
-                    rows.append(f'{side.title()} {measure["scale"]}× integer · {w} × {h} aspect fit')
+                    if measure.get("output_dar"):
+                        dar = ":".join(map(str, measure["output_dar"]))
+                        rows.append(f'TV · {dar} output · {w} × {h} aspect fit')
+                    else:
+                        label = "GamePad" if observation.get("tv_output_panel") else side.title()
+                        scale = f'{measure["scale"]}× integer' if measure["scale"] else "no integer fit"
+                        rows.append(f'{label} · {scale} · {w} × {h} aspect fit')
                 fit = "<br>".join(rows)
             # Only this specific upstream profile has been audited for the owned devices.
             if d["frontend"] == "ES-DE" and d["os"] == "Android":
@@ -76,7 +83,7 @@ def compare(entity_id):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    systems = {"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds", "dsi": "nintendo.dsi", "3ds": "nintendo.3ds", "nes": "nintendo.nes", "snes": "nintendo.snes"}
+    systems = {"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds", "dsi": "nintendo.dsi", "3ds": "nintendo.3ds", "wiiu": "nintendo.wii-u", "model3": "sega.model3", "nes": "nintendo.nes", "snes": "nintendo.snes"}
     for machine in read_json("imports/baseline.json")["mame-machines"]["machines"]:
         systems[machine["key"]] = "mame:" + machine["key"]
     parser.add_argument("system", choices=systems)

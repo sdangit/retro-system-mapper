@@ -20,6 +20,7 @@ def mapping_review(*, apply_research=True):
     records = read_json("mapping-hardware.json") + read_json("mapping-platforms.json")
     reviews = {r["entity"]: r for r in records}
     catalog_ids = {e["id"] for e in catalog}
+    emulator_sets = {e["id"] for e in catalog if e["kind"] == "emulator_set"}
     if len(reviews) != len(records) or set(reviews) != catalog_ids:
         raise ValueError(f"Mapping reviews must cover each canonical ID exactly once: {set(reviews) ^ catalog_ids}")
     seeds = defaultdict(list)
@@ -33,6 +34,8 @@ def mapping_review(*, apply_research=True):
     results = []
     for entity in catalog:
         key = entity["id"]
+        if entity["kind"] == "arcade_layout" and entity.get("presentation_of") not in emulator_sets:
+            raise ValueError(f"Arcade layout {key} requires an emulator set")
         review = reviews[key]
         evidence = list(dict.fromkeys(entity["evidence"] + review["evidence"]))
         if not review["assessment"].strip() or not review["evidence"] or any(
@@ -63,7 +66,7 @@ def mapping_review(*, apply_research=True):
             raise ValueError(f"Aggregate assigned directly: {key}")
         results.append(dict(entity=key, name=entity["name"], kind=entity["kind"],
                             assessment=review["assessment"], evidence=evidence, proposals=proposals,
-                            owned_checks=checks, esde_profiles=routes.get(key, {})))
+                            owned_checks=checks, esde_profiles=routes.get(entity.get("presentation_of", key), {})))
 
     report = dict(records=results, sources=sources)
     if apply_research:
@@ -123,7 +126,7 @@ def mapping_review(*, apply_research=True):
             modes[mode["entity"]].append(mode)
         observations = read_json("display-observations.json")["systems"]
         for row, entity in zip(results, catalog):
-            geometry = dict(entity, screen_pixels=observations.get(entity["id"], {}).get("screen_pixels"))
+            geometry = {**entity, **observations.get(entity["id"], {})}
             choose_default(row, geometry, modes[entity["id"]], owned_by_id)
     if decisions:
         raise ValueError(f"Assignment reviews without a matching proposal: {sorted(decisions)}")

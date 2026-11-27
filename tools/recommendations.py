@@ -1,5 +1,5 @@
 """Choose an initial destination using reviewed routes, then comparable picture geometry."""
-from .display_geometry import device_results, paired_fit
+from .display_geometry import device_results, paired_measures
 from .handheld_evidence import compatible_os
 
 
@@ -29,19 +29,18 @@ def display_shortlist(entity, modes, devices):
                 scores[device].extend(measures)
 
     if entity.get("screen_pixels"):
-        fits = {d["id"]: paired_fit(entity["screen_pixels"], d) for d in devices}
-        for side in entity["screen_pixels"]:
-            if any(side not in fit for fit in fits.values()):
-                # A missing panel prevents comparing the complete two-screen experience.
-                return list(scores), []
-            coverage = {}
-            for key, panels in fits.items():
-                fit = panels[side]
-                w, h = fit["panel"]
-                coverage[key] = [round(100 * x * y / (w * h), 1)
-                                 for x, y in (fit["aspect"], fit["integer"] or [0, 0])]
-                scores[key].extend(coverage[key])
-            comparisons.append(dict(mode=side.title() + " LCD", coverage=coverage))
+        output_shapes = list(dict.fromkeys(tuple(m["display_dar"]) for m in modes if m.get("mode_type") == "output_frame"))
+        by_device = {d["id"]: paired_measures(entity, d, output_shapes) for d in devices}
+        if not all(by_device.values()):
+            return list(scores), []
+        by_label = {}
+        for device, measures in by_device.items():
+            for label, aspect, integer in measures:
+                by_label.setdefault(label, {})[device] = [aspect, integer]
+                scores[device].append(aspect)
+                if integer is not None:
+                    scores[device].append(integer)
+        comparisons.extend(dict(mode=label, coverage=coverage) for label, coverage in by_label.items())
 
     def dominates(other, target):
         return other != target and all(x >= y for x, y in zip(other, target))

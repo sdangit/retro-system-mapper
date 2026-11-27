@@ -849,6 +849,26 @@
       "tier": null,
       "basis": "varies",
       "note": "The catalog entry spans multiple machines or configurations. Identify the target model to estimate demand."
+    },
+    "arcade.mame-horizontal": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game."
+    },
+    "arcade.mame-vertical": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game."
+    },
+    "arcade.fbneo-horizontal": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game."
+    },
+    "arcade.fbneo-vertical": {
+      "tier": null,
+      "basis": "varies",
+      "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game."
     }
   }
 }

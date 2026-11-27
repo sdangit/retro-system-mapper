@@ -76,7 +76,7 @@ if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device"
 else preferPairedDevice();
 pick.panelScaling = "aspect";
 const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
-  computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
+  computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_layout:"Arcade layouts", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
   runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
 setupSystemPicker();
 $("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with source modes · "+db.systems.filter(s=>s.frame_dar && !s.mode).length+" with monitor references · "+db.devices.length+" owned handhelds";
@@ -190,7 +190,7 @@ function renderFleet(s){
     if(oldFocus===d.id)b.focus({preventScroll:true});
   }
 }
-const profileNames={"esde-android":"Android","esde-linux":"Linux desktop","esde-linuxarm":"Linux AArch64","esde-macos":"macOS","esde-windows":"Windows"};
+const profileNames={"esde-android":"Android","esde-linux":"Linux desktop","esde-linuxarm":"Linux AArch64","esde-haiku":"Haiku", "esde-unix":"FreeBSD", "esde-macos":"macOS","esde-windows":"Windows"};
 function renderEvidence(s,d){
   $("evidence-context").textContent=s.name+" · "+nameOf(d);
   const observations=db.routes.filter(r=>r.entity===s.id);
@@ -233,35 +233,44 @@ function renderEvidence(s,d){
     $("sources").append(li);
   }
 }
-function renderPaired(fits, d) {
+function renderPaired(fits, d, system) {
   const preview = $("paired-preview");
   preview.replaceChildren();
   $("detail-list").replaceChildren();
   $("views").replaceChildren();
   const descriptions = [];
-  for (const [side, label] of [["upper", "Upper"], ["lower", "Lower"]]) {
+  const labels = system.tv_output_panel ? {upper:"TV", lower:"GamePad"} : {upper:"Upper", lower:"Lower"};
+  for (const [side, label] of Object.entries(labels)) {
     const fit = fits[side];
+    const metric = side === "upper" ? "metric-a" : "metric-b";
+    $(metric + "-label").textContent = label + (fit?.output_dar ? " frame · px" : " picture · px");
     if (!fit) {
+      $(metric).textContent = "Unknown";
       fact(label + " panel", "Dimensions unknown");
       preview.append(el("span", label + " panel unknown"));
       continue;
     }
-    const image = fit[pick.panelScaling];
+    const image = fit.output_dar ? fit.aspect : fit[pick.panelScaling];
     const frame = el("span");
     frame.className = "paired-frame";
     frame.style.aspectRatio = fit.panel.join("/");
     const active = el("span", label);
     active.className = "paired-active";
     position(active, image, fit.panel);
+    $(metric).textContent = image ? px(image) : "No fit";
     frame.append(active);
     preview.append(frame);
     const bounds = image ? px(image) + " px" : "No integer fit";
     descriptions.push(label + " " + bounds);
+    if (fit.output_dar) {
+      fact(label + " output", fit.output_dar.join(":") + " → " + px(fit.aspect) + " px aspect fit");
+      continue;
+    }
     fact(label + " source → panel", px(fit.source) + " → " + px(fit.panel) + " px");
     fact(label + " aspect fit", px(fit.aspect) + " px");
     fact(label + " integer fit", fit.scale ? fit.scale + "× · " + px(fit.integer) + " px" : "No integer fit");
   }
-  for (const [key, label] of [["aspect", "Aspect fit"], ["integer", "Integer scale"]]) {
+  for (const [key, label] of [["aspect", "Aspect fit"], ["integer", system.tv_output_panel ? "GamePad integer scale" : "Integer scale"]]) {
     const button = actionButton(label, pick.panelScaling === key, () => {
       pick.panelScaling = key;
       render();
@@ -269,14 +278,10 @@ function renderPaired(fits, d) {
     });
     $("views").append(button);
   }
-  $("metric-a").textContent = fits.upper ? (fits.upper[pick.panelScaling] ? px(fits.upper[pick.panelScaling]) : "No fit") : "Unknown";
-  $("metric-b").textContent = fits.lower ? (fits.lower[pick.panelScaling] ? px(fits.lower[pick.panelScaling]) : "No fit") : "Unknown";
-  $("metric-a-label").textContent = "Upper picture · px";
-  $("metric-b-label").textContent = "Lower picture · px";
   $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
-  $("diagram-caption").textContent = "Upper and lower pictures in their physical panels";
+  $("diagram-caption").textContent = system.tv_output_panel ? "TV output frame above the GamePad screen" : "Upper and lower pictures in their physical panels";
   $("panel-aspect").textContent = "";
-  $("result-note").textContent = "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
+  $("result-note").textContent = system.tv_output_panel ? system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
 }
 function render(){
   const base=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
@@ -378,7 +383,7 @@ function render(){
     (pick.view==="Integer scale"?"Whole source pixels, centered with no crop.":"Proportional scaling fills the largest available rectangle.");
   $("panel").hidden = !!r.screen_fits;
   $("paired-preview").hidden = !r.screen_fits;
-  if (r.screen_fits) renderPaired(r.screen_fits, d);
+  if (r.screen_fits) renderPaired(r.screen_fits, d, s);
   renderFleet(s);renderEvidence(s,d);
 }
 render();

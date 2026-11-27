@@ -2096,5 +2096,176 @@
     "raster_kind": "Panel raster",
     "basis": "output",
     "note": "Full 176 × 208 panel. The comparison assumes square pixels. A title can use a smaller area."
+  },
+  {
+    "entity": "sega.model3",
+    "mode": "Model 3 · 4:3 CRT reference",
+    "region": null,
+    "raster_px": [
+      496,
+      384
+    ],
+    "active_px": [
+      496,
+      384
+    ],
+    "par": [
+      32,
+      31
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Cabinet adjustment varies.",
+    "evidence": [
+      "supermodel-geometry",
+      "mame-display-0289"
+    ],
+    "note": "All 62 sets in MAME 0.289’s Model 3 driver report one horizontal 496 × 384 screen. The Supermodel core presents it at 4:3. Cabinet adjustments and renderer settings can differ."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 720p · 16:9 + GamePad",
+    "region": "NTSC",
+    "output_lines": 720,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 1080p · 16:9 + GamePad",
+    "region": "NTSC",
+    "output_lines": 1080,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 1080i · 16:9 + GamePad",
+    "region": "NTSC",
+    "output_lines": 1080,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 480p · 16:9 + GamePad",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 480i · 16:9 + GamePad",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      16,
+      9
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 480p · 4:3 + GamePad",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "progressive",
+    "rate_class_hz": 60,
+    "display_dar": [
+      4,
+      3
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.wii-u",
+    "mode": "TV 480i · 4:3 + GamePad",
+    "region": "NTSC",
+    "output_lines": 480,
+    "scan": "interlaced",
+    "rate_class_hz": 60,
+    "display_dar": [
+      4,
+      3
+    ],
+    "mode_type": "output_frame",
+    "basis": "output",
+    "evidence": [
+      "wiiu-gamepad-display",
+      "wiiu-tv",
+      "wiiu-tv-aspect"
+    ],
+    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
   }
 ]

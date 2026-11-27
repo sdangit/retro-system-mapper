@@ -20,6 +20,8 @@ Collections and emulator sets lead to their member systems in Mapping Review. Th
 | Neo Geo Pocket and Pocket Color | Single 160 × 152 LCD, 20:19 active picture in Beetle NeoPop. [MAME 0.289 hardware definition](https://github.com/mamedev/mame/blob/mame0289/src/mame/snk/ngp.cpp#L804-L854) · [Beetle NeoPop](https://docs.libretro.com/library/beetle_neopop/) |
 | PICO-8 | Standard 128 × 128 square virtual display. The one-screen requirement applies to playback on the host handheld. [Lexaloffle manual, v0.2.7](https://www.lexaloffle.com/dl/docs/pico-8_manual.html) |
 
+Wii U compares the chosen TV output shape on the upper panel with the 854 × 480 GamePad on the lower panel. The television frame can represent a game rendered at a different resolution. Integer scaling is available for the GamePad pixels. The Sega Model 3 reference uses a 496 × 384 grid with 32:31 pixels to display a 4:3 picture. The four aggregate MAME and FBNeo rows compare landscape and portrait CRT frames. The [arcade inventory](arcade-displays.md) records the per-set evidence.
+
 ## Screen counts
 
 The Nintendo DS, DSi and 3DS each present an upper and lower screen. The owner also reserves Wii U for a two-screen device. Some Wii U software supports Off-TV Play. [Nintendo DS](https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-DS/Nintendo-DS-627143.html) · [Nintendo DSi manual](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DSi_English) · [Nintendo 3DS comparison sheet](https://www.nintendo.com/eu/media/downloads/systems_7/nintendo_3ds_24/3DS_Family_PDF_table_enGB.pdf) · [Nintendo on Off-TV Play](https://www.nintendo.com/en-gb/News/2013/February/Spotlight-on-Wii-U-Off-TV-Play-728535.html)

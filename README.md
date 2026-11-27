@@ -8,12 +8,12 @@ The Game Boy Advance is a useful first example. Its 240 × 160 LCD image fits th
 
 | File | Contents |
 | --- | --- |
-| [Canonical catalog](data/catalog.json) and [aliases](data/aliases.json) | 188 reviewed identities spanning hardware, engines, runtimes, sets, services and collections. A source key can resolve to several candidates. |
+| [Canonical catalog](data/catalog.json) and [aliases](data/aliases.json) | 192 reviewed entries spanning hardware, engines, runtimes, sets, services, collections and four arcade display layouts. A source key can resolve to several candidates. |
 | [Devices](data/devices.json) and [candidate assignments](data/assignment-candidates.json) | Six active devices, two reference models, three prospective hardware profiles, one computer fallback and provisional roles. |
 | [Display modes](data/display-modes.json) | GBA, NTSC NES and low-resolution NTSC SNES examples with separate active image, PAR and intended display geometry. |
 | [Compatibility](data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |
 | [Source lock](data/sources.lock.json), [references](data/references.json) and [reviewed source relationships](data/source-links.json) | Source revisions, content digests, field evidence and typed links across projects. |
-| [Import baseline](data/imports/baseline.json) | Per-profile coverage, unresolved keys, 132 NES and SNES launch options across five ES-DE profiles, core and firmware metadata, arcade games and a Pokémon mini software list. |
+| [Import baseline](data/imports/baseline.json) | Per-profile coverage, unresolved keys, 166 NES and SNES launch options across seven ES-DE profiles, core and firmware metadata, arcade games and a Pokémon mini software list. |
 | [Schemas](schemas/) and [tests](tests/test_catalog.py) | Data contracts, joins, geometry, physical-screen eligibility, import integrity and platform scoping. |
 
 ## Open the handheld overview
@@ -40,7 +40,9 @@ python3 -m tools.mapping_routes --check
 python3 -m tools.extra_platform_leads --check
 ```
 
-Open the [display explorer](dist/display.html) to inspect a specific pairing. The picker searches the full system matrix by system name, canonical ID and recorded frontend folder aliases. For example, `gba` finds Game Boy Advance and `nds` finds both Nintendo DS and Nintendo DSi. Use the arrow keys and Enter to select a result, or Escape to return to the current comparison. The [coverage notes](docs/explorer-coverage.md) distinguish measured pixel modes, TV output modes and monitor-only comparisons. Select a source video mode to compare panel usage at integer scale and aspect fit. The GBA preview compares integer scaling and aspect fit. For NTSC NES and SNES, compare the active picture inside its CRT reference frame. The Nintendo DS illustrates the two-screen requirement. Game-specific arcade evidence stays in the research catalog and CLI.
+Open the [display explorer](dist/display.html) to inspect a specific pairing. The picker searches the full system matrix by system name, canonical ID and recorded frontend folder aliases. For example, `gba` finds Game Boy Advance and `nds` finds both Nintendo DS and Nintendo DSi. Use the arrow keys and Enter to select a result, or Escape to return to the current comparison. The [coverage notes](docs/explorer-coverage.md) distinguish measured pixel modes, TV output modes and monitor-only comparisons. Select a source video mode to compare panel usage at integer scale and aspect fit. The GBA preview compares integer scaling and aspect fit. For NTSC NES and SNES, compare the active picture inside its CRT reference frame. The Nintendo DS illustrates the two-screen requirement. The [arcade inventory](dist/arcade.html) lets you look up individual drivers and sets.
+
+Use `python3 -m tools.arcade_plan /path/to/ROMs/mame --catalog mame` or substitute `fbneo` for both names to preview a split of your own archives and their dependencies. The overview has separate **Horizontal (4:3)** and **Vertical (3:4 · TATE)** rows for MAME and FBNeo. Select **Arcade layouts** to see all four together. The [ES-DE folder index](dist/directories.html) covers all 195 upstream names across the seven pinned profiles, including shared folders and OS-specific placeholders. [Arcade sources, counting rules and refresh commands](docs/arcade-displays.md)
 
 ## Compare the owned handhelds
 

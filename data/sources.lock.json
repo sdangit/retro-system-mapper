@@ -136,6 +136,14 @@
     "accessed": "2026-11-25"
   },
   {
+    "id": "esde-haiku",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/haiku/es_systems.xml",
+    "url": "https://git.es-de.org/application/es-de-frontend/raw/commit/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/haiku/es_systems.xml",
+    "sha256": "2f259b2a63bc34c752fb43d793a7c339e098e8ed938b08a3d0b7b834c05f0188",
+    "accessed": "2026-11-26"
+  },
+  {
     "id": "esde-linux",
     "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
     "path": "resources/systems/linux/es_systems.xml",
@@ -160,12 +168,28 @@
     "accessed": "2026-11-25"
   },
   {
+    "id": "esde-unix",
+    "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
+    "path": "resources/systems/unix/es_systems.xml",
+    "url": "https://git.es-de.org/application/es-de-frontend/raw/commit/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/unix/es_systems.xml",
+    "sha256": "4d210d4f3a53e203ccc129347dbc24b7627cc2c8c724f2e145512665276d0a62",
+    "accessed": "2026-11-26"
+  },
+  {
     "id": "esde-windows",
     "revision": "273f3c207f9c487281232006fd54c95bcf41c592",
     "path": "resources/systems/windows/es_systems.xml",
     "url": "https://gitlab.com/es-de/emulationstation-de/-/raw/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems/windows/es_systems.xml",
     "sha256": "d8d866c8d65efad5738f8b0b717111bf71fbb028b34d138d9b2be96e32d29d76",
     "accessed": "2026-11-25"
+  },
+  {
+    "id": "fbneo-arcade-dat",
+    "revision": "85c89235d5358aa3282d78d837e7682f77dee82f",
+    "path": "dats/FinalBurn Neo (ClrMame Pro XML, Arcade only).dat",
+    "url": "https://raw.githubusercontent.com/libretro/FBNeo/85c89235d5358aa3282d78d837e7682f77dee82f/dats/FinalBurn%20Neo%20%28ClrMame%20Pro%20XML%2C%20Arcade%20only%29.dat",
+    "sha256": "630c46b6661c4d46b15cb5da406892d7be92fca06d07244725e84d68a1f81e9a",
+    "accessed": "2026-11-26"
   },
   {
     "id": "g350-board",
