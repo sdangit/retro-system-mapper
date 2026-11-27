@@ -12,7 +12,7 @@ def model_inventory(devices):
     """Keep identity tied to the model. Devices may share an exact model reference."""
     inventory = {}
     for device in devices:
-        if device["role"] != "owned":
+        if device["role"] not in {"owned", "reference"}:
             continue
         for name in {device["id"], device["name"], device.get("research_model", device["name"])}:
             ids = inventory.setdefault(name.strip().casefold(), [])
@@ -24,6 +24,7 @@ def model_inventory(devices):
 def attach_evidence(report, devices):
     inventory = model_inventory(devices)
     models = {d["id"]: d["name"] for d in devices}
+    owned = {d["id"] for d in devices if d["role"] == "owned"}
     systems = {r["entity"]: r for r in report["records"]}
     sources = {}
     seen = set()
@@ -51,8 +52,9 @@ def attach_evidence(report, devices):
                 extra = [f"{domain}/{k}" for k in f.get("additional_sources", [])]
                 if not all(k in sources for k in extra):
                     raise ValueError(f"Unknown corroborating source for {entity}")
-                findings.append(dict(f, source=source, additional_sources=extra,
-                                     model_label=models.get(model, model), owned_devices=inventory.get(model.casefold(), [])))
+                model_ids = inventory.get(model.casefold(), [])
+                findings.append(dict(f, source=source, additional_sources=extra, model_ids=model_ids,
+                                     model_label=models.get(model, model), owned_devices=[i for i in model_ids if i in owned]))
             background = [f"{domain}/{key}" for key in record.get("background_sources", [])]
             if not all(key in sources for key in background):
                 raise ValueError(f"Unknown background source for {entity}")

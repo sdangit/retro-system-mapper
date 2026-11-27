@@ -59,6 +59,20 @@ class CriteriaTests(unittest.TestCase):
             self.assertIn("single-eye", vb["reasons"]["odin-3"])
             self.assertNotIn("rg-ds", vb["states"])
 
+    def test_readding_rg477v_preserves_saturn_test_without_changing_default_collection(self):
+        ids = {"rg477v", "pocket-nova", "cube-xx"}
+        devices = [d for d in read_json("devices.json") if d["id"] in ids]
+        row = criteria_data(mapping_review(), devices)["sega.saturn"]
+        self.assertNotIn("rg477v", self.rows["sega.saturn"]["devices"])
+        self.assertIn("Sega Rally", row["devices"]["rg477v"]["support"][1])
+        for ordered in (devices, list(reversed(devices))):
+            facts = dict(row, devices={d["id"]: row["devices"][d["id"]] for d in ordered})
+            self.assertEqual(self.rank("", ["display"], row=facts)["states"],
+                             {"rg477v": "equivalent", "pocket-nova": "equivalent"})
+            for criteria in (["support"], ["display", "support"], ["display", "performance", "support"]):
+                result = self.rank("", criteria, row=facts)
+                self.assertEqual(result["first"], "rg477v")
+
     def test_output_frames_choose_devices_by_distinct_aspect(self):
         for key in ("microsoft.xbox", "microsoft.xbox-360", "sony.ps3"):
             with self.subTest(system=key):

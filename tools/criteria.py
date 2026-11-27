@@ -42,7 +42,7 @@ def support_fact(row, device, proposal, observation):
     if proposal.get("trial_blocker"):
         return [0, proposal["trial_blocker"]]
     findings = [f for f in row.get("handheld_research", {}).get("findings", [])
-                if device["id"] in f["owned_devices"] and compatible_os(f, device)]
+                if device["id"] in f.get("model_ids", f["owned_devices"]) and compatible_os(f, device)]
     if proposal.get("proposed_state") == "test_lead" and "previous_state" in proposal and proposal.get("review_sources"):
         if not any(f.get("result") == "ran" or f["level"] == "documented_support" for f in findings):
             return [0, proposal.get("review_reason", proposal["rationale"])]
@@ -55,7 +55,10 @@ def support_fact(row, device, proposal, observation):
         else:
             score = 3 if f["level"] == "documented_support" else 1
         if score:
-            evidence.append((score, f["note"]))
+            note = f["note"]
+            if f["level"] == "observed_run" and f.get("game"):
+                note = f["game"] + ". " + note
+            evidence.append((score, note))
     if observation.get("route_os") == device["os"] and observation["rating"] != "poor":
         grade = 4 if observation["rating"] == "comfortable" else 2
         evidence.append((grade, "Published model and OS test. " + observation["note"]))
