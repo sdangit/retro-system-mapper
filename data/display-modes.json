@@ -2267,5 +2267,38 @@
       "wiiu-tv-aspect"
     ],
     "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+  },
+  {
+    "entity": "nintendo.virtual-boy",
+    "mode": "Flat view (one eye)",
+    "region": null,
+    "raster_px": [
+      384,
+      224
+    ],
+    "active_px": [
+      384,
+      224
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      12,
+      7
+    ],
+    "display_dar": [
+      12,
+      7
+    ],
+    "overscan": "none",
+    "raster_kind": "Per-eye raster",
+    "note": "Display fit uses the flat, single-eye picture at 384 × 224 (12:7). Stereoscopic depth requires a compatible viewing mode and setup. Games also use two directional pads. Check bindings on the target controller.",
+    "evidence": [
+      "mame-display-0289",
+      "libretro-beetle-vb",
+      "mednafen-vb-display"
+    ]
   }
 ]

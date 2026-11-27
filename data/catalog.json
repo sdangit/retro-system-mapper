@@ -176,7 +176,8 @@
     "name": "Virtual Boy",
     "evidence": [
       "esde-linux#virtualboy"
-    ]
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.super-game-boy",

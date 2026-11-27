@@ -84,10 +84,6 @@ def hardware_limit(entity, device, check, proposal):
         return "Too few independent physical screens."
     if proposal.get("proposed_state") == "excluded":
         return proposal["rationale"]
-    if entity.get("screen_rule") == "per-title":
-        return "Choose the original unit or title to establish its physical-screen requirements."
-    if entity["id"] == "nintendo.virtual-boy":
-        return "The collection has no reviewed stereoscopic presentation for this system."
     required = STICKS.get(entity["id"], 0)
     sticks = device.get("controls", {}).get("sticks")
     if sticks is not None and sticks < required:
@@ -161,5 +157,7 @@ def criteria_data(report, devices=None, performance=None):
                                catalog_score=observed.get("catalog_score"), catalog_upcoming=model.get("catalog_upcoming", False),
                                proxy=proxy, headroom=model.get("headroom_scores"))
         rows[key] = dict(devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
-                         history=historical, kind=row["kind"], fallback=row["outcome"], context=obs["note"] if obs.get("tv_output_panel") else context.get(row["kind"], ""))
+                         history=historical, kind=row["kind"], fallback=row["outcome"],
+                         per_title_layout=entity.get("screen_rule") == "per-title",
+                         context=obs["note"] if obs.get("tv_output_panel") or key == "nintendo.virtual-boy" else context.get(row["kind"], ""))
     return rows

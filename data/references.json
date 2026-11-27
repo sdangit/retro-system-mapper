@@ -484,5 +484,29 @@
     "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/1711/~/how-to-configure-the-tv-aspect-ratio/1000",
     "description": "Nintendo Wii U TV aspect setting for 480i and 480p.",
     "accessed": "2026-11-26"
+  },
+  {
+    "id": "mame-gw-layouts",
+    "url": "https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/hh_sm510.cpp",
+    "description": "MAME 0.289 Game & Watch hardware driver. gnw_ball has one artwork viewport and gnw_dkong has two vertical viewports.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "libretro-gw-display",
+    "url": "https://docs.libretro.com/library/gw/",
+    "description": "Handheld Electronic (GW) core documentation. Converted MADrigal simulations supply their own aspect ratio and controls.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "libretro-beetle-vb",
+    "url": "https://docs.libretro.com/library/beetle_vb/",
+    "description": "Beetle VB reports 12:7 display geometry, offers anaglyph presets and supports remapping the two directional pads.",
+    "accessed": "2026-11-26"
+  },
+  {
+    "id": "mednafen-vb-display",
+    "url": "https://mednafen.github.io/documentation/vb.html",
+    "description": "Mednafen 1.32.1 documents left-eye-only and right-eye-only display alongside stereo modes.",
+    "accessed": "2026-11-26"
   }
 ]

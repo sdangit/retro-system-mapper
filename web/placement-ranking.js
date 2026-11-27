@@ -3,6 +3,9 @@
 // Used both by the offline browser and by the build for its script-free first view.
 function rankPlacements(row, criteria, scaling) {
   const states = {}, reasons = {};
+  if (row.per_title_layout) {
+    return {states, reasons, outside:"Screen layout varies by model", first:""};
+  }
   let options = [];
   let pendingInput = false;
   const useDisplay = criteria.includes("display"), usePerf = criteria.includes("performance");

@@ -323,11 +323,15 @@
   },
   {
     "entity": "nintendo.game-and-watch",
-    "assessment": "Display count varies by unit. Retain a per-unit decision even when the family appears in one launcher directory. ES-DE lists Multi (MESS) for Android.",
+    "assessment": "Ball uses one LCD. Donkey Kong (DK-52) uses two stacked LCDs. MAME models each unit separately. The GW core runs .mgw simulations whose aspect and controls depend on the title. ES-DE lists MAME4droid on Android and MAME on Linux and Windows. Select the original model before assigning its screen layout.",
     "evidence": [
       "esde-linux#gameandwatch",
       "esde-android#gameandwatch",
-      "anbernic-477v"
+      "anbernic-477v",
+      "mame-gw-layouts",
+      "libretro-gw-display",
+      "esde-linuxarm#gameandwatch",
+      "esde-windows#gameandwatch"
     ],
     "proposals": [
       {
@@ -339,10 +343,14 @@
   },
   {
     "entity": "nintendo.virtual-boy",
-    "assessment": "The stereoscopic left and right eye views have a different role from independent playfields. No validated stereo viewing arrangement or explicit mono preference exists for the owned devices. Leave the home open.",
+    "assessment": "Display fit uses the flat, single-eye picture at 384 × 224 (12:7). Stereoscopic depth requires a compatible viewing mode and setup. Games also use two directional pads. Check bindings on the target controller. ES-DE lists Beetle VB and Virtual Virtual Boy on Android, and Beetle VB and Mednafen on Linux and Windows.",
     "evidence": [
       "esde-linux#virtualboy",
-      "esde-android#virtualboy"
+      "esde-android#virtualboy",
+      "mednafen-vb-display",
+      "libretro-beetle-vb",
+      "esde-linuxarm#virtualboy",
+      "esde-windows#virtualboy"
     ],
     "proposals": []
   },

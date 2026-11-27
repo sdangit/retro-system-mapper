@@ -48,6 +48,17 @@ class CriteriaTests(unittest.TestCase):
         self.assertEqual(ds["first"], "rg-ds")
         self.assertEqual(ds["states"]["odin-3"], "excluded")
 
+    def test_game_and_watch_needs_a_model_and_virtual_boy_has_a_flat_fit(self):
+        for criteria in (["display"], ["support"], ["display", "performance", "support"]):
+            family = self.rank("nintendo.game-and-watch", criteria)
+            self.assertEqual(family["outside"], "Screen layout varies by model")
+            self.assertEqual(family["states"], {})
+        for scaling in ("aspect", "integer"):
+            vb = self.rank("nintendo.virtual-boy", ["display"], scaling)
+            self.assertEqual(vb["first"], "odin-3")
+            self.assertIn("single-eye", vb["reasons"]["odin-3"])
+            self.assertNotIn("rg-ds", vb["states"])
+
     def test_output_frames_choose_devices_by_distinct_aspect(self):
         for key in ("microsoft.xbox", "microsoft.xbox-360", "sony.ps3"):
             with self.subTest(system=key):

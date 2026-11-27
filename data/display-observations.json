@@ -1447,9 +1447,11 @@
       }
     },
     "nintendo.game-and-watch": {
-      "note": "The screen layout depends on the specific unit. Segmented LCD artwork and dual-screen models need a per-title comparison.",
+      "note": "Ball uses one LCD. Donkey Kong (DK-52) uses two stacked LCDs. MAME models each unit separately. The GW core runs .mgw simulations whose aspect and controls depend on the title.",
       "evidence": [
-        "esde-linux#gameandwatch"
+        "esde-linux#gameandwatch",
+        "mame-gw-layouts",
+        "libretro-gw-display"
       ]
     },
     "nintendo.pokemon-mini": {
@@ -1503,9 +1505,11 @@
           }
         ]
       },
-      "note": "Two eye views at 384 × 224 each. The viewport requires a separate stereoscopic assessment.",
+      "note": "Display fit uses the flat, single-eye picture at 384 × 224 (12:7). Stereoscopic depth requires a compatible viewing mode and setup. Games also use two directional pads. Check bindings on the target controller.",
       "evidence": [
-        "mame-display-0289"
+        "mame-display-0289",
+        "mednafen-vb-display",
+        "libretro-beetle-vb"
       ]
     },
     "nintendo.wii": {

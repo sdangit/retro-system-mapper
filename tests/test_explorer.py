@@ -69,6 +69,18 @@ class ExplorerTests(unittest.TestCase):
                     self.assertEqual(r, {"gate": "excluded", "views": {}})
         self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
 
+    def test_handheld_emulator_evidence_across_hosts(self):
+        gw = self.systems["nintendo.game-and-watch"]["launchers"]
+        self.assertIn("MAME4droid Current (Standalone)", gw["esde-android"])
+        for host in ("esde-linuxarm", "esde-linux", "esde-windows"):
+            self.assertIn("MAME (Standalone)", gw[host])
+            self.assertIn("Handheld Electronic (GW)", gw[host])
+        vb = self.systems["nintendo.virtual-boy"]
+        self.assertIn("Beetle VB", vb["launchers"]["esde-android"])
+        self.assertIn("Mednafen (Standalone)", vb["launchers"]["esde-windows"])
+        self.assertEqual(vb["mode"]["raster_px"], [384, 224])
+        self.assertEqual(vb["results"]["odin-3"]["gate"], "pass")
+
     def test_picker_indexes_names_and_reviewed_folder_aliases(self):
         systems = self.systems
         self.assertEqual(systems["nintendo.nes"]["canonical_name"], "Nintendo Entertainment System / Family Computer")

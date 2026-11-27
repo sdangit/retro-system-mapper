@@ -194,7 +194,7 @@ const profileNames={"esde-android":"Android","esde-linux":"Linux desktop","esde-
 function renderEvidence(s,d){
   $("evidence-context").textContent=s.name+" · "+nameOf(d);
   const observations=db.routes.filter(r=>r.entity===s.id);
-  for (const [profile, labels] of Object.entries(s.arcade_launchers || {})) {
+  for (const [profile, labels] of Object.entries(s.launchers || s.arcade_launchers || {})) {
     for (const label of labels) {
       observations.push({
         frontend_profile: profile,

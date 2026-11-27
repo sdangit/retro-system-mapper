@@ -96,7 +96,7 @@ def build_data():
     devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     baseline = read_json("imports/baseline.json")
     aliases = system_folder_aliases(devices, baseline)
-    arcade_profiles = read_json("imports/mapping-routes.json")
+    launcher_profiles = read_json("imports/mapping-routes.json")
     systems = []
     for key, entity in entities.items():
         if entity["kind"] in REFERENCE_KINDS:
@@ -124,7 +124,10 @@ def build_data():
                                   if row.get("sample") else None),
                       evidence=list(dict.fromkeys(evidence)))
         if entity.get("presentation_of"):
-            system["arcade_launchers"] = arcade_launchers(arcade_profiles[entity["presentation_of"]], entity["presentation_of"])
+            system["arcade_launchers"] = arcade_launchers(launcher_profiles[entity["presentation_of"]], entity["presentation_of"])
+        elif key in {"nintendo.game-and-watch", "nintendo.virtual-boy"}:
+            system["launchers"] = {profile: list(dict.fromkeys(label for folder in folders.values() for label in folder["listed"]))
+                                   for profile, folders in launcher_profiles[key].items()}
         system["results"] = device_results(system, system["mode"], devices)
         system["alternate_modes"] = [dict(mode=m, results=device_results(system, m, devices)) for m in available[1:]]
         systems.append(system)
@@ -134,6 +137,7 @@ def build_data():
     evidence.update(r["frontend_profile"] for r in routes)
     for s in systems:
         evidence.update(s.get("arcade_launchers", {}))
+        evidence.update(s.get("launchers", {}))
     included = {s["id"] for s in systems}
     assignments = [a for r in mapping_review()["records"] if r["entity"] in included for a in r["proposals"]]
     return dict(devices=devices, systems=systems, routes=routes,

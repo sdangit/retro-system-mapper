@@ -58,7 +58,7 @@ for (const [key, row] of Object.entries(db.rows)) {
     for (const criteria of criteriaSets) {
       const display = criteria.includes("display"), performance = criteria.includes("performance");
       const support = criteria.includes("support");
-      const eligible = !f.limit && !f.input_pending && (!display || f.display.length > 0) &&
+      const eligible = originals.get(key).screen_rule !== "per-title" && !f.limit && !f.input_pending && (!display || f.display.length > 0) &&
         (!performance || perfEligible) && (!support || f.support[0] > 0);
       for (const scaling of display ? ["aspect","integer"] : ["aspect"]) {
         const actual = rankPlacements(one, criteria, scaling);
