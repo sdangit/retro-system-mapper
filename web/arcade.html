@@ -22,6 +22,31 @@ main{max-width:1100px}.report-section>p{max-width:78ch}.report-section th,.repor
 <div class="scroll"><table id="arcade-results" hidden><thead><tr><th scope="col">Driver</th><th scope="col">Recorded display</th><th scope="col">Matching sets</th></tr></thead><tbody></tbody></table></div>
 <p>FBNeo reports the displayed pixel dimensions and intended aspect. MAME reports the grid before cabinet rotation. A pair of dimensions alone cannot establish the intended aspect.</p>
 <noscript>The searchable lookup requires JavaScript. The full inventory is available as <a href="arcade-displays.json">JSON</a>.</noscript></section>
+<section class="report-section" aria-labelledby="emulator-routes">
+  <h2 id="emulator-routes">Emulator routes on handhelds</h2>
+  <p>Match the game's files to the emulator version installed on the handheld. This lookup uses MAME 0.289 and a pinned FBNeo arcade DAT. Routes checked <time datetime="2026-11-26">26 November 2026</time>.</p>
+  <div class="scroll">
+    <table aria-labelledby="emulator-routes">
+      <thead>
+        <tr><th scope="col">Emulator</th><th scope="col">RetroArch (libretro core)</th><th scope="col">Standalone app</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">MAME</th>
+          <td>Android ARM64 has current arcade MAME and MAME 2003-Plus. The lighter 2003-Plus core needs its own set definitions. <a href="https://docs.libretro.com/guides/arcade-getting-started/">Core and set guide</a> · <a href="https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/">Android builds</a></td>
+          <td>MAME builds on Linux. On Android, MAME4droid Current specifies 0.289 at this check. The separate 0.139u1 app uses 0.139 sets. <a href="https://docs.mamedev.org/initialsetup/compilingmame.html">Linux builds</a> · <a href="https://github.com/seleuco/MAME4droid-Current">Current port</a> · <a href="https://play.google.com/store/apps/details?id=com.seleuco.mame4droid">0.139u1 app</a></td>
+        </tr>
+        <tr>
+          <th scope="row">FBNeo</th>
+          <td>RetroArch has an Android ARM64 core. <a href="https://github.com/finalburnneo/FBNeo">Team FBNeo</a> · <a href="https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/">Android builds</a></td>
+          <td>Upstream publishes a Linux x86-64 SDL2 build and describes its Linux standalone port as lacking active maintenance. ARM handhelds need a compatible build. <a href="https://github.com/finalburnneo/FBNeo/releases">Upstream releases</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On stock Linux, check which emulator the firmware launches. Anbernic lists arcade and MAME support for the RG CubeXX without specifying emulator versions. FBNeo itself remains active, with CPU emulation changes on the date of this check. <a href="https://win.anbernic.com/product/486.html">RG CubeXX specifications</a> · <a href="https://github.com/finalburnneo/FBNeo/commit/b7a0816ec24f078f49a964b438a6dad8bbfabe5a">FBNeo development record</a></p>
+  <p>FBNeo focuses on 2D arcade games. MAME also covers polygon systems. Test the original board and its controls. A six-button fighter and a steering-wheel game make different demands on a handheld. Later CAVE shooters exercise different hardware from Pac-Man. FBNeo's rewind and runahead add load, and MAME4droid flags late-1990s polygon games as demanding on Android. <a href="https://docs.mamedev.org/usingmame/ui.html#configuring-inputs">MAME input mapping</a> · <a href="https://github.com/finalburnneo/FBNeo/blob/master/src/burn/drv/cave/d_cv1k.cpp">CAVE driver</a> · <a href="https://docs.libretro.com/library/fbneo/">FBNeo settings</a> · <a href="https://github.com/seleuco/MAME4droid-Current">MAME4droid hardware guidance</a></p>
+</section>
 <section class="report-section"><h2>Inventory totals</h2>
 <p>Each set short name counts once per emulator, including clones. MAME covers runnable, nonmechanical machines with coin inputs, which includes gambling machines. FBNeo uses the arcade-only DAT and omits BIOS entries.</p>
 <div class="tables"><div><h3>Display layout</h3><table><thead><tr><th scope="col">Source layout</th><th scope="col">MAME</th><th scope="col">FBNeo</th></tr></thead><tbody><!-- ORIENTATION_ROWS --></tbody>

@@ -35,6 +35,11 @@ def model_performance(ids):
     reviewed = read_json("performance.json")
     demand = read_json("system-demand.json")["systems"]
     snapshot = read_json("handheld-models.json")
+    arcade = read_json("arcade-performance.json")
+    for key, (title, url) in arcade["sources"].items():
+        reviewed["sources"][key] = dict(title=title, url=url, accessed=arcade["checked"])
+    layouts = [(d["id"], d["presentation_of"]) for d in read_json("catalog.json")
+               if d["kind"] == "arcade_layout"]
     for model in snapshot["models"]:
         ident = model["id"]
         if ident not in ids:
@@ -54,6 +59,21 @@ def model_performance(ids):
         profile["score_source"] = source
         profile["anchor_scores"] = {code: scores[code] for code, _ in GENERATION_ANCHORS.values() if code in scores}
         profile["headroom_scores"] = [scores.get(code) for code in ("ps2", "wiiu", "switch", "ps3")]
+        for layout, family in layouts:
+            assessment = arcade["devices"].get(ident, {}).get(family)
+            if not assessment:
+                continue
+            catalog = arcade["catalogs"][family]
+            refs = [*catalog["sources"], *assessment["sources"]]
+            support_os = assessment.get("target_os")
+            if support_os == "Android":
+                refs = [*refs, *catalog["android_sources"]]
+                support_note = catalog["android_route"]
+            else:
+                support_note = assessment.get("pending_route", "A source lists this emulator for a stock unit. The current device’s installed version is unknown.")
+            profile["systems"][layout] = dict(rating="mixed", note=assessment["note"], sources=refs,
+                                              support_os=support_os, support_note=support_note,
+                                              pending_route=assessment.get("pending_route"))
         for code, system in SCORE_SYSTEMS.items():
             score = scores.get(code)
             if score is None:

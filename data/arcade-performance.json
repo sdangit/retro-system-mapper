@@ -1,0 +1,152 @@
+{
+  "checked": "2026-11-26",
+  "sources": {
+    "arcade-cores": [
+      "Libretro · arcade hardware, core selection and target sets",
+      "https://docs.libretro.com/guides/arcade-getting-started/"
+    ],
+    "arcade-android": [
+      "Libretro · emulator binaries for Android ARM64",
+      "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/"
+    ],
+    "mame4droid": [
+      "MAME4droid 2D and 3D device guidance",
+      "https://github.com/seleuco/MAME4droid-Current"
+    ],
+    "fbneo-hardware": [
+      "Libretro · FBNeo driver performance and hardware requirements",
+      "https://docs.libretro.com/library/fbneo/"
+    ],
+    "cube-mame": [
+      "Anbernic · original game catalog and supported systems",
+      "https://win.anbernic.com/product/486.html"
+    ],
+    "cube-fbneo": [
+      "The Restart Point · DoDonPachi on RG CubeXX with ROCKNIX (3:56)",
+      "https://www.youtube.com/watch?v=M0C7ffI9CO4&t=236s"
+    ],
+    "fbneo-muchimuchi": [
+      "Pocket Classic owner · two 2D CAVE games in FBNeo",
+      "https://www.reddit.com/r/shmups/comments/1kjqr8e/retroid_pocket_classic_performance_on_later_cave/"
+    ]
+  },
+  "catalogs": {
+    "set.mame": {
+      "sources": [
+        "arcade-cores"
+      ],
+      "android_sources": [
+        "arcade-android",
+        "mame4droid"
+      ],
+      "android_route": "Android ARM64 has a current MAME core, a MAME 2003-Plus core and the MAME4droid standalone app."
+    },
+    "set.fbneo": {
+      "sources": [
+        "fbneo-hardware"
+      ],
+      "android_sources": [
+        "arcade-android"
+      ],
+      "android_route": "Libretro publishes an Android ARM64 FBNeo core for RetroArch."
+    }
+  },
+  "devices": {
+    "rg-sp": {
+      "set.mame": {
+        "note": "The review identifies MAME in the stock Linux game menu. MAME 2003-Plus is a reasonable 2D target if available in the installed build. Match the game set to the emulator.",
+        "sources": [
+          "sp-gba"
+        ],
+        "target_os": "stock Linux"
+      },
+      "set.fbneo": {
+        "note": "The reviewed game menu includes a dedicated FBNeo target. The H700 is a 2D-focused choice for classic 1990s arcade games. The installed FBNeo revision remains unknown.",
+        "sources": [
+          "sp-gba"
+        ],
+        "target_os": "stock Linux"
+      }
+    },
+    "cube-xx": {
+      "set.mame": {
+        "note": "Anbernic lists MAME for the stock CubeXX. Expect the supported 2D games to be a better fit for this H700 than demanding 3D games. The catalog does not identify the installed emulator build.",
+        "sources": [
+          "cube-mame"
+        ],
+        "target_os": "stock Linux"
+      },
+      "set.fbneo": {
+        "note": "DoDonPachi is shown running in the FBNeo core on this exact model with ROCKNIX. This supports a 2D hardware baseline. The stock core version is unknown.",
+        "sources": [
+          "cube-fbneo"
+        ],
+        "pending_route": "The tested handheld used ROCKNIX. Confirm the stock FBNeo build on the CubeXX."
+      }
+    },
+    "pocket-classic": {
+      "set.fbneo": {
+        "sources": [
+          "fbneo-muchimuchi"
+        ],
+        "note": "An owner reports about 60 FPS for Muchi Muchi Pork! and DoDonPachi Sai Dai Ou Jou in FBNeo. The source does not identify the 4- or 6-button variant, game build, or frame-skip settings.",
+        "target_os": "Android"
+      },
+      "set.mame": {
+        "sources": [
+          "classic-aa"
+        ],
+        "note": "Selected 2D games are expected to run using MAME 2003-Plus. This is an estimate from the core’s target hardware and the console’s emulator tests. Demanding 3D targets still need a focused test.",
+        "target_os": "Android"
+      }
+    },
+    "pocket-classic-4": {
+      "set.fbneo": {
+        "sources": [
+          "fbneo-muchimuchi"
+        ],
+        "note": "An owner reports about 60 FPS for Muchi Muchi Pork! and DoDonPachi Sai Dai Ou Jou in FBNeo. The source does not identify the 4- or 6-button variant, game build, or frame-skip settings.",
+        "target_os": "Android"
+      },
+      "set.mame": {
+        "sources": [
+          "classic-aa"
+        ],
+        "note": "Selected 2D games are expected to run using MAME 2003-Plus. This is an estimate from the core’s target hardware and the console’s emulator tests. Demanding 3D targets still need a focused test.",
+        "target_os": "Android"
+      }
+    },
+    "pocket-nova": {
+      "set.mame": {
+        "sources": [
+          "nova-te"
+        ],
+        "note": "We estimate that classic arcade games are a sensible target. This model is a candidate for testing 1990s 3D games with MAME4droid. A device-specific emulator benchmark is still needed.",
+        "target_os": "Android"
+      },
+      "set.fbneo": {
+        "sources": [
+          "nova-te"
+        ],
+        "note": "Selected arcade games should run well. This is a CPU-based estimate. A library-wide score is unavailable.",
+        "target_os": "Android"
+      }
+    },
+    "odin-3": {
+      "set.mame": {
+        "sources": [
+          "odin-rh"
+        ],
+        "note": "We estimate that classic arcade games are a sensible target. This model is a candidate for testing 1990s 3D games with MAME4droid. A device-specific emulator benchmark is still needed.",
+        "target_os": "Android"
+      },
+      "set.fbneo": {
+        "sources": [
+          "odin-rh"
+        ],
+        "note": "Selected arcade games should run well. This is a CPU-based estimate. A library-wide score is unavailable.",
+        "target_os": "Android"
+      }
+    }
+  }
+}

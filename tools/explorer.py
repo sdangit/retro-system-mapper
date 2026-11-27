@@ -75,6 +75,15 @@ def system_folder_aliases(devices, baseline):
     return aliases
 
 
+def arcade_launchers(profiles, source):
+    # ES-DE also lists unrelated emulator frontends under the MAME folder.
+    prefixes = ("MAME", "HBMAME", "GroovyMAME") if source == "set.mame" else ("FinalBurn Neo",)
+    return {
+        profile: [label for board in folders.values() for label in board["listed"] if label.startswith(prefixes)]
+        for profile, folders in profiles.items()
+    }
+
+
 def build_data():
     entities = {e["id"]: e for e in read_json("catalog.json")}
     modes = defaultdict(list)
@@ -87,6 +96,7 @@ def build_data():
     devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     baseline = read_json("imports/baseline.json")
     aliases = system_folder_aliases(devices, baseline)
+    arcade_profiles = read_json("imports/mapping-routes.json")
     systems = []
     for key, entity in entities.items():
         if entity["kind"] in REFERENCE_KINDS:
@@ -113,6 +123,8 @@ def build_data():
                       driver_url=("https://github.com/mamedev/mame/blob/mame0289/src/mame/" + row["sample"]["driver"]
                                   if row.get("sample") else None),
                       evidence=list(dict.fromkeys(evidence)))
+        if entity.get("presentation_of"):
+            system["arcade_launchers"] = arcade_launchers(arcade_profiles[entity["presentation_of"]], entity["presentation_of"])
         system["results"] = device_results(system, system["mode"], devices)
         system["alternate_modes"] = [dict(mode=m, results=device_results(system, m, devices)) for m in available[1:]]
         systems.append(system)
@@ -120,6 +132,8 @@ def build_data():
     evidence = {e.split("#")[0] for row in systems + devices for e in row["evidence"]}
     routes = read_json("compatibility.json") + crt_route_observations(baseline)
     evidence.update(r["frontend_profile"] for r in routes)
+    for s in systems:
+        evidence.update(s.get("arcade_launchers", {}))
     included = {s["id"] for s in systems}
     assignments = [a for r in mapping_review()["records"] if r["entity"] in included for a in r["proposals"]]
     return dict(devices=devices, systems=systems, routes=routes,

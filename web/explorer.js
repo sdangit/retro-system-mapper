@@ -194,6 +194,16 @@ const profileNames={"esde-android":"Android","esde-linux":"Linux desktop","esde-
 function renderEvidence(s,d){
   $("evidence-context").textContent=s.name+" · "+nameOf(d);
   const observations=db.routes.filter(r=>r.entity===s.id);
+  for (const [profile, labels] of Object.entries(s.arcade_launchers || {})) {
+    for (const label of labels) {
+      observations.push({
+        frontend_profile: profile,
+        frontend_route: "listed",
+        form: label.endsWith(" (Standalone)") ? "standalone" : "libretro_core",
+        launcher_label: label
+      });
+    }
+  }
   const profiles=[...new Set(observations.map(r=>r.frontend_profile))];
   if(pick.profile===null)pick.profile=d.frontend==="ES-DE"&&d.os==="Android"&&profiles.includes("esde-android")?"esde-android":"";
   const fromProfile=observations.filter(r=>r.frontend_profile===pick.profile);
@@ -216,6 +226,11 @@ function renderEvidence(s,d){
       if(other.length)details.append(el("p",other.map(r=>r.lookup_label+" ("+r.frontend_route+")").join(", ")));
       routeBox.append(details);
     }
+  }
+  if (s.arcade_launchers && db.editable_collection) {
+    const link = el("a", "Arcade emulation and set compatibility");
+    link.href = "arcade.html";
+    routeBox.append(link);
   }
   $("checks").textContent="The manufacturer or board definition supplies the panel dimensions. On-device controls and performance still need a gameplay test.";
   const ids=[...new Set([...s.evidence,...d.evidence,...(pick.profile?[pick.profile]:[])].map(x=>x.split("#")[0]))];

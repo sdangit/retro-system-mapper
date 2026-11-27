@@ -47,6 +47,8 @@ def support_fact(row, device, proposal, observation):
         if not any(f.get("result") == "ran" or f["level"] == "documented_support" for f in findings):
             return [0, proposal.get("review_reason", proposal["rationale"])]
     evidence = []
+    if observation.get("support_os") == device["os"] and observation.get("support_note"):
+        evidence.append((3, observation["support_note"]))
     for f in findings:
         if f["level"] == "observed_run":
             score = {"ran": 4, "limited": 2}.get(f.get("result"), 0)
@@ -66,6 +68,8 @@ def support_fact(row, device, proposal, observation):
         example = next((name for folder in launchers.values() for name in folder["listed"]), None)
         if example:
             return [1, f"Android launcher list includes {example}. Installation and gameplay on this model are unverified."]
+    if observation.get("pending_route"):
+        return [0, observation["pending_route"]]
     return [0, "No matching emulator evidence for this model and OS."]
 
 

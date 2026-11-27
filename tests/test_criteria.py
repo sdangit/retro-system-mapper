@@ -23,6 +23,23 @@ class CriteriaTests(unittest.TestCase):
                                 capture_output=True, check=True)
         return json.loads(result.stdout)
 
+    def test_arcade_models_have_title_dependent_performance_in_both_orientations(self):
+        for catalog in ("mame", "fbneo"):
+            for orientation, current in (("horizontal", "pocket-nova"), ("vertical", "cube-xx")):
+                group = "arcade." + catalog + "-" + orientation
+                got = self.rank(group, ["display", "performance"])
+                self.assertEqual(got["first"], current)
+                self.assertEqual(got["states"][current], "limited")
+                self.assertFalse(got["outside"])
+                self.assertNotIn("rg-ds", self.rows[group]["devices"])
+                for entry in self.rows[group]["devices"].values():
+                    self.assertIsNone(entry["catalog_score"])
+        fb = self.rows["arcade.fbneo-vertical"]["devices"]
+        self.assertEqual(fb["cube-xx"]["support"][0], 0)
+        self.assertIn("ROCKNIX", fb["cube-xx"]["note"])
+        self.assertIn("MAME", self.rows["arcade.mame-horizontal"]["devices"]["rg-sp"]["note"])
+        self.assertGreater(fb["pocket-classic"]["support"][0], 0)
+
     def test_scaling_and_screen_gates_are_independent_of_model_evidence(self):
         for key in ("snk.pocket", "snk.pocket-color"):
             self.assertEqual(self.rank(key, ["display"])["first"], "cube-xx")

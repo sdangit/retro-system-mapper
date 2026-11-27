@@ -80,6 +80,16 @@ class ExplorerTests(unittest.TestCase):
             with self.subTest(alias=alias):
                 self.assertEqual({key for key, row in systems.items() if alias in row["folder_aliases"]}, expected)
 
+    def test_arcade_routes_use_the_matching_set_and_frontend(self):
+        for layout in ("horizontal", "vertical"):
+            mame = self.systems["arcade.mame-" + layout]["arcade_launchers"]
+            self.assertIn("MAME4droid Current (Standalone)", mame["esde-android"])
+            self.assertIn("MAME 2003-Plus", mame["esde-android"])
+            self.assertNotIn("FinalBurn Neo", mame["esde-android"])
+            final = self.systems["arcade.fbneo-" + layout]["arcade_launchers"]
+            self.assertEqual(final["esde-android"], ["FinalBurn Neo"])
+            self.assertIn("FinalBurn Neo (Standalone)", final["esde-linux"])
+
     def test_expanded_system_display_modes(self):
         for key in ("nintendo.game-boy", "nintendo.game-boy-color"):
             views = self.systems[key]["results"]["pocket-nova"]["views"]

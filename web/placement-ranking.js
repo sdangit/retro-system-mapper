@@ -36,7 +36,7 @@ function rankPlacements(row, criteria, scaling) {
       const gap = estimated ? f.tier - row.demand.tier : null;
       if (f.rating) {
         comfort = {comfortable:3, mixed:2, poor:-1}[f.rating];
-        notes.push("Reported performance · " + f.rating + ". " + f.note);
+        notes.push((row.kind === "arcade_layout" ? "Arcade assessment" : "Reported performance") + " · " + f.rating + ". " + f.note);
       } else if (f.proxy) {
         comfort = f.proxy.score > 0 ? 2 : -1;
         notes.push("Generation " + f.proxy.generation + " estimate using RetroCatalog’s " + f.proxy.anchor +

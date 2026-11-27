@@ -108,7 +108,7 @@
     }
     const evidenceProfile = db.performance.devices[id];
     if (criteria.find(c => c.value === "performance").checked ||
-        (criteria.find(c => c.value === "support").checked && evidenceProfile?.systems[key]?.route_os)) {
+        (criteria.find(c => c.value === "support").checked && (evidenceProfile?.systems[key]?.route_os || evidenceProfile?.systems[key]?.support_note))) {
       const profile = db.performance.devices[id];
       const refs = profile?.systems[key]?.sources || profile?.sources || [];
       sourceLinks(links,new Set([...refs, ...(profile?.score_source ? [profile.score_source] : [])]));
