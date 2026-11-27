@@ -1,3 +1,5 @@
+#system-search-field[hidden]{display:none}
+#system-search{font:inherit;color:var(--ink);background:var(--surface,#fffef7);border:1px solid var(--control-border,#adbbad);border-radius:.3rem;padding:.3rem .55rem;width:13rem;max-width:100%}
 #placement-filter{margin:0 0 .9rem;max-width:52rem;font-size:.9rem}
 #placement-filter summary{width:fit-content;cursor:pointer}
 #placement-filter-summary{font-weight:500;color:var(--muted)}

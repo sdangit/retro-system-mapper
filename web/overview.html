@@ -32,6 +32,9 @@
       <nav class="view-links" aria-label="Table view">
         <a href="#by-handheld">By handheld</a> <a href="#matrix">System matrix</a>
       </nav>
+      <label class="group-filter" id="system-search-field" hidden="hidden">Filter systems
+        <input type="search" id="system-search" placeholder="Name or folder alias" autocomplete="off" aria-controls="by-handheld matrix" />
+      </label>
       <label class="group-filter" id="shape-field" hidden="hidden">Picture shape
         <select id="shape"><option value="">All shapes</option><!-- SHAPES --></select>
       </label>
@@ -74,6 +77,7 @@
     </div>
   </main>
   <dialog id="fit-info" aria-labelledby="fit-info-title"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="fit-info-title"></h2><p></p><div></div></dialog>
+  <script id="system-search-data" type="application/json">SYSTEM_SEARCH_DATA</script>
   <script id="criteria-data" type="application/json">CRITERIA_DATA</script>
   <script>/* COLLECTION_JS */</script>
   <script>/* RANKING_JS */</script>

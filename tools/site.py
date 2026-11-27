@@ -12,7 +12,7 @@ from .performance import model_performance
 from .criteria import criteria_data
 from .collection import index, build_profiles
 from .theme import page_template
-from .explorer import WEB, display_name, render
+from .explorer import WEB, display_name, render, system_folder_aliases
 from .mapping import REFERENCE_KINDS, mapping_review
 from .review_page import discovery_page, review_page
 
@@ -124,12 +124,15 @@ def overview(report=None):
     other = "".join(f'<details class="outside"><summary>{escape(outcome)} '
                     f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
                     for outcome, items in sorted(other_destinations.items()))
+    aliases = system_folder_aliases(devices, read_json("imports/baseline.json"))
+    search_terms = {key: sorted({key, system_name(key), reviews[key]["name"], *aliases[key]}) for key in facts}
     shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
     payload = dict(handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
                    history_sources=read_json("system-history.json")["sources"], performance=performance)
     return (page_template("overview.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
+            .replace("SYSTEM_SEARCH_DATA", json.dumps(search_terms, ensure_ascii=False).replace("<", "\\u003c"))
             .replace("CRITERIA_DATA", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
             .replace("<!-- SHAPES -->", "".join(f'<option>{escape(shape)}</option>' for shape in shapes))
             .replace("/* COLLECTION_JS */", (WEB / "collection.js").read_text())

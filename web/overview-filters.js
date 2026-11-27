@@ -3,6 +3,11 @@
   const viewLinks = document.querySelectorAll(".view-links a");
   const controls = document.getElementById("placement-filter");
   const options = controls.querySelector(".placement-filter-options");
+  const search = document.getElementById("system-search");
+  const normalize = text => text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+    .replace(/\+/g, "plus").replace(/[^\p{L}\p{N}]/gu, "");
+  const terms = new Map(Object.entries(JSON.parse(document.getElementById("system-search-data").textContent))
+    .map(([id, names]) => [id, names.map(normalize)]));
   const group = document.getElementById("group");
   const summary = document.getElementById("placement-filter-summary");
   const empty = document.getElementById("placement-filter-empty");
@@ -21,16 +26,35 @@
   const allows = role => allowed === null || allowed.has(role);
 
   function renderFilters() {
+    const query = normalize(search.value);
+    const matches = new Set();
+    for (const [id, names] of terms) {
+      if (!query || names.some(name => name.includes(query))) matches.add(id);
+    }
     let visible = 0;
     for (const item of list) {
-      const shown = allows(item.dataset.state);
+      const shown = matches.has(item.dataset.system) && allows(item.dataset.state);
       item.classList.toggle("placement-filter-hidden", !shown);
       if (!matrixView() && shown && !item.hidden && matchesGroup(item)) visible++;
     }
-    for (const section of outside) {
-      section.classList.toggle("placement-filter-hidden", !allows("unplaced"));
-      if (!matrixView() && allows("unplaced") &&
-          Array.from(section.querySelectorAll("li[data-system]")).some(matchesGroup)) visible++;
+    for (const {section, items, count} of outside) {
+      let total = 0;
+      for (const item of items) {
+        const match = matches.has(item.dataset.system) && matchesGroup(item);
+        item.classList.toggle("placement-filter-hidden", !match);
+        if (match) total++;
+      }
+      const shown = total > 0 && allows("unplaced");
+      count.textContent = "(" + total + ")";
+      section.classList.toggle("placement-filter-hidden", !shown);
+      if (query && shown && !section.hasAttribute("data-open-before-search")) {
+        section.dataset.openBeforeSearch = String(section.open);
+        section.open = true;
+      } else if (!query && section.hasAttribute("data-open-before-search")) {
+        section.open = section.dataset.openBeforeSearch === "true";
+        delete section.dataset.openBeforeSearch;
+      }
+      if (!matrixView() && shown) visible += total;
     }
     for (const {row, cells, other} of rows) {
       let shown = allowed === null || (other && allows("unplaced"));
@@ -39,6 +63,7 @@
         cell.classList.toggle("placement-filter-masked", !included);
         if (included) shown = true;
       }
+      shown = shown && matches.has(row.dataset.system);
       row.classList.toggle("placement-filter-hidden", !shown);
       if (matrixView() && shown && matchesGroup(row)) visible++;
     }
@@ -97,9 +122,10 @@
       systemNodes.get(id).push(node);
     }
     list = Array.from(views.querySelectorAll("#by-handheld td li[data-system][data-state]"));
-    outside = Array.from(views.querySelectorAll("#by-handheld .outside"));
-    const outsideSystems = new Set(outside.flatMap(section =>
-      Array.from(section.querySelectorAll("li[data-system]"), node => node.dataset.system)));
+    outside = Array.from(views.querySelectorAll("#by-handheld .outside"), section => ({
+      section, items:Array.from(section.querySelectorAll("li[data-system]")), count:section.querySelector(".total")
+    }));
+    const outsideSystems = new Set(outside.flatMap(({items}) => items.map(node => node.dataset.system)));
     const tableLabels = new Map();
     rows = Array.from(views.querySelectorAll("#matrix tbody tr[data-system]"), row => {
       const cells = [];
@@ -179,7 +205,9 @@
   }
   window.addEventListener("popstate", syncView);
   window.addEventListener("hashchange", syncView);
+  search.addEventListener("input", renderFilters);
   group.addEventListener("change", renderFilters);
   syncView();
   controls.hidden = false;
+  document.getElementById("system-search-field").hidden = false;
 })();
