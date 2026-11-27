@@ -84,7 +84,16 @@ def normalize(raw, sheet, checked):
             # The original slab has two viewing areas on one LCD. Preserve both viewport dimensions.
             model["physical_screens"] = 1
             model["hardware_source"] = "https://www.ifixit.com/Guide/Nintendo+2DS+Screen+Replacement/35845"
-        models.append(model)
+        if slug == "retroid-pocket-classic":
+            # One source listing covers two physical layouts. Keep the existing owned ID.
+            for ident, layout, count in (("pocket-classic", "six", 6), ("pocket-classic-4", "four", 4)):
+                models.append(dict(model, id=ident, name=f"{model['name']} ({layout}-button)",
+                                   source_name=model["name"], aliases=[f"RPC {count}-button", f"Pocket Classic {count}"],
+                                   controls={**model["controls"], "face_buttons": count},
+                                   hardware_source="https://www.goretroid.com/products/retroid-pocket-classic",
+                                   ram=None, ram_options=["4 GB", "6 GB"]))
+        else:
+            models.append(model)
     return dict(sources=dict(retrocatalog=dict(url=LIST,sha256=hashlib.sha256(raw).hexdigest()),
                              handhelds_sheet=dict(url=SHEET,sha256=hashlib.sha256(sheet).hexdigest())),
                 checked=checked, models=sorted(models,key=lambda m:m["id"]))

@@ -41,7 +41,7 @@ def model_performance(ids):
             continue
         scores = model["performance_scores"]
         source = "score-" + model["source_id"]
-        reviewed["sources"][source] = dict(title="RetroCatalog · " + model["name"],
+        reviewed["sources"][source] = dict(title="RetroCatalog · " + model.get("source_name", model["name"]),
                                             url=snapshot["sources"]["retrocatalog"]["url"] + "/" + model["source_id"],
                                             accessed=snapshot["checked"])
         # Only a fully scored anchor can establish a generic comfortable range.

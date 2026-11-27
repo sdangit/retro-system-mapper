@@ -169,14 +169,14 @@
     },
     {
       "id": "pocket-classic",
-      "name": "Retroid Pocket Classic",
+      "name": "Retroid Pocket Classic (six-button)",
       "brand": "Retroid",
       "source_id": "retroid-pocket-classic",
       "os_options": [
         "Android"
       ],
       "chip": "Qualcomm Snapdragon G1 Gen 2",
-      "ram": "4 GB",
+      "ram": null,
       "resolution": "1240 x 1080",
       "aspect": "31:27",
       "size": "3.92",
@@ -185,7 +185,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "face_buttons": 6
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -220,7 +221,83 @@
         "resolution": "1240 x 1080",
         "analogs": "❌",
         "face_buttons": "4 Buttons / \n6 Buttons"
-      }
+      },
+      "source_name": "Retroid Pocket Classic",
+      "aliases": [
+        "RPC 6-button",
+        "Pocket Classic 6"
+      ],
+      "hardware_source": "https://www.goretroid.com/products/retroid-pocket-classic",
+      "ram_options": [
+        "4 GB",
+        "6 GB"
+      ]
+    },
+    {
+      "id": "pocket-classic-4",
+      "name": "Retroid Pocket Classic (four-button)",
+      "brand": "Retroid",
+      "source_id": "retroid-pocket-classic",
+      "os_options": [
+        "Android"
+      ],
+      "chip": "Qualcomm Snapdragon G1 Gen 2",
+      "ram": null,
+      "resolution": "1240 x 1080",
+      "aspect": "31:27",
+      "size": "3.92",
+      "form": "Vertical",
+      "released": "2025 / 04",
+      "upcoming": false,
+      "controls": {
+        "sticks": 0,
+        "touch": true,
+        "face_buttons": 4
+      },
+      "physical_screens": 1,
+      "performance_ceiling": "ps2",
+      "performance_scores": {
+        "gb": 100,
+        "nes": 100,
+        "genesis": 100,
+        "gba": 100,
+        "snes": 100,
+        "ps": 100,
+        "ds": 100,
+        "n64": 100,
+        "dreamcast": 100,
+        "psp": 100,
+        "saturn": 80,
+        "gamecube": 85,
+        "3ds": 80,
+        "wii": 80,
+        "ps2": 76,
+        "switch": 10,
+        "wiiu": 20,
+        "ps3": 0,
+        "currentGen": 31
+      },
+      "panel_px": [
+        1240,
+        1080
+      ],
+      "sheet": {
+        "row": 80,
+        "name": "Retroid Pocket Classic",
+        "resolution": "1240 x 1080",
+        "analogs": "❌",
+        "face_buttons": "4 Buttons / \n6 Buttons"
+      },
+      "source_name": "Retroid Pocket Classic",
+      "aliases": [
+        "RPC 4-button",
+        "Pocket Classic 4"
+      ],
+      "hardware_source": "https://www.goretroid.com/products/retroid-pocket-classic",
+      "ram_options": [
+        "4 GB",
+        "6 GB"
+      ]
     },
     {
       "id": "pocket-nova",

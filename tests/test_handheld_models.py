@@ -16,12 +16,26 @@ class ModelCollectionTests(unittest.TestCase):
         models = data["models"]
         self.assertGreaterEqual(len(models),282)
         self.assertEqual(len(index()), len({m["id"] for m in models}))
-        self.assertEqual(len(models), len({m["source_id"] for m in models}))
+        self.assertEqual(len(models), len({(m["source_id"], m["controls"].get("face_buttons")) for m in models}))
         self.assertTrue(all(len(s["sha256"]) == 64 for s in data["sources"].values()))
         self.assertTrue(set(SCORE_SYSTEMS.values()) <= read_json("system-demand.json")["systems"].keys())
         for device in read_json("devices.json"):
             if device["role"] in ("reference","owned"):
                 self.assertIn(device["id"], {m["id"] for m in models})
+
+    def test_pocket_classic_layouts_are_separately_selectable(self):
+        models = {m["id"]: m for m in read_json("handheld-models.json")["models"]}
+        picker = {m["id"]: m for m in index()}
+        owned = {d["id"] for d in read_json("devices.json") if d["role"] == "owned"}
+        self.assertIn("pocket-classic", owned)
+        self.assertNotIn("pocket-classic-4", owned)
+        for key, count, layout in [("pocket-classic", 6, "six"), ("pocket-classic-4", 4, "four")]:
+            self.assertEqual(models[key]["controls"]["face_buttons"], count)
+            self.assertEqual(models[key]["controls"]["sticks"], 0)
+            self.assertEqual(models[key]["panel_px"], [1240, 1080])
+            self.assertIn(layout + "-button", picker[key]["name"])
+            self.assertIn(f"RPC {count}-button", picker[key]["aliases"])
+        self.assertEqual(picker["pocket-classic"]["source"], picker["pocket-classic-4"]["source"])
 
     def test_variants_and_two_physical_panels(self):
         models = {m["id"]:m for m in read_json("handheld-models.json")["models"]}
@@ -41,12 +55,15 @@ class ModelCollectionTests(unittest.TestCase):
             build_profiles(Path(folder),report,systems)
             assets = {p.stem:p for p in (Path(folder)/"models").glob("*.js")}
             self.assertEqual(assets.keys(),{m["id"] for m in index()} - owned)
-            for key in ("rc-thor","rg477v","rc-digi-dock-2"):
+            for key in ("rc-thor","rg477v","rc-digi-dock-2","pocket-classic-4"):
                 payload = json.loads(assets[key].read_text().split("]=",1)[1].rstrip(";\n"))
                 self.assertEqual(payload["device"]["id"],key)
                 self.assertEqual(payload["views"].keys(),{s["id"] for s in systems})
                 for s in systems:
                     self.assertEqual(len(payload["views"][s["id"]]),1+len(s["alternate_modes"]))
+                if key == "pocket-classic-4":
+                    self.assertEqual(payload["device"]["controls"]["face_buttons"], 4)
+                    self.assertNotIn("classic-te", payload["performance"]["systems"]["sega.saturn"]["sources"])
                 if key=="rc-thor":
                     self.assertNotIn("nintendo.snes", payload["facts"])
                     self.assertEqual(len(payload["facts"]["nintendo.ds"]["display"]),2)

@@ -8,7 +8,7 @@ from .performance import model_performance
 
 
 def index():
-    return [dict(id=m["id"], name=m["name"], alias=m.get("sheet", {}).get("name",""),
+    return [dict(id=m["id"], name=m["name"], aliases=[m.get("sheet", {}).get("name", ""), *m.get("aliases", [])],
                  chip=m["chip"], resolution=m["resolution"] or m.get("sheet",{}).get("resolution",""),
                  os=m["os_options"], sheet=SHEET+"#gid=0&range=B"+str(m["sheet"]["row"]) if m.get("sheet") else None,
                  source=LIST+"/"+m["source_id"])
@@ -31,7 +31,7 @@ def build_profiles(dist, report, systems):
             device["panels"] = m["panels"]
         device.update(inventory.get(key, {}))
         url = LIST + "/" + m["source_id"]
-        sources = {m["source_id"]:dict(url=url,description="RetroCatalog · "+m["name"])}
+        sources = {m["source_id"]:dict(url=url,description="RetroCatalog · "+m.get("source_name", m["name"]))}
         if m.get("hardware_source"):
             sources["hardware-"+key] = dict(url=m["hardware_source"],description="Hardware construction")
         if m.get("sheet"):

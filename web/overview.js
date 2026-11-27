@@ -238,7 +238,7 @@
     results.replaceChildren();
     for (const model of ordered) {
       if (selected.includes(model.id)) continue;
-      if (![model.name,model.alias,model.id].some(name => normalize(name).includes(term))) continue;
+      if (![model.name,model.id,...model.aliases].some(name => normalize(name).includes(term))) continue;
       results.add(new Option(model.name,model.id));
     }
     results.selectedIndex = results.length ? 0 : -1;

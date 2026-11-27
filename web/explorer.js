@@ -61,7 +61,7 @@ const ratio = ([w,h]) => {
   while(b) [a,b]=[b,a%b];
   return (w/a)+":"+(h/a);
 };
-const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"").replace(" (six-button)","");
+const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"");
 const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, view:null, profile:null, sourceMode:0, contentAspect:""};
 const query = new URLSearchParams(location.search);
 if(db.systems.some(s=>s.id===query.get("system")))pick.system=query.get("system");
