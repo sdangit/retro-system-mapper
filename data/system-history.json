@@ -1,0 +1,847 @@
+{
+  "sources": {
+    "batocera": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/package/batocera/emulationstation/batocera-es-system/es_systems.yml",
+    "nintendo-history": "https://www.nintendo.co.jp/corporate/en/history/index.html",
+    "igdb-gen-2": "https://www.igdb.com/platforms/generation/2",
+    "igdb-gen-3": "https://www.igdb.com/platforms/generation/3",
+    "igdb-gen-4": "https://www.igdb.com/platforms/generation/4",
+    "igdb-gen-5": "https://www.igdb.com/platforms/generation/5",
+    "igdb-gen-6": "https://www.igdb.com/platforms/generation/6",
+    "igdb-gen-7": "https://www.igdb.com/platforms/generation/7",
+    "igdb-gen-8": "https://www.igdb.com/platforms/generation/8",
+    "xbox-launch": "https://news.xbox.com/en-us/2021/05/13/celebrating-20-years-of-xbox/",
+    "xbox-360-launch": "https://news.xbox.com/en-us/2005/09/15/xbox-launch-dates-announced/",
+    "xbox-one-launch": "https://news.xbox.com/en-us/2013/09/04/xbox-one-to-launch-on-november-22-2013-in-13-markets/",
+    "sony-history": "https://sonyinteractive.com/en/our-company/expanded-company-timeline/",
+    "wikipedia-timeline": "https://en.wikipedia.org/w/index.php?title=History_of_video_game_consoles&oldid=1386523422#Home_console_history_timeline_by_generation",
+    "mattel-hyperscan": "https://m.service.mattel.com/us/Technical/productDetail?prodno=K4386&siteid=27",
+    "sony-pocketstation": "https://blog.ja.playstation.com/?p=1969",
+    "aquaplus-piece": "https://aquaplus.jp/piece/spec.html",
+    "bandai-history": "https://lib.cku.repo.nii.ac.jp/record/1536/files/chibakeizaironso62_07.pdf",
+    "cfch-gx4000": "https://www.computinghistory.org.uk/det/39590/Amstrad-GX4000/",
+    "cfch-atom": "https://chrisacorns.computinghistory.org.uk/Computers/Atom.html",
+    "wiki-game-master": "https://en.wikipedia.org/w/index.php?title=Game_Master_(console)&oldid=1358643549",
+    "wiki-pokemon-mini": "https://en.wikipedia.org/w/index.php?title=Pok%C3%A9mon_Mini&oldid=1384550005",
+    "wiki-mattel.hyperscan": "https://en.wikipedia.org/wiki/HyperScan",
+    "wiki-emerson.arcadia-2001": "https://en.wikipedia.org/wiki/Arcadia_2001",
+    "wiki-bally.astrocade": "https://en.wikipedia.org/wiki/Bally_Astrocade",
+    "wiki-philips.cd-i": "https://en.wikipedia.org/wiki/CD-i",
+    "wiki-commodore.cdtv": "https://en.wikipedia.org/wiki/Commodore_CDTV",
+    "wiki-vtech.creativision": "https://en.wikipedia.org/wiki/VTech_CreatiVision",
+    "wiki-casio.pv1000": "https://en.wikipedia.org/wiki/Casio_PV-1000",
+    "wiki-casio.loopy": "https://en.wikipedia.org/wiki/Casio_Loopy"
+  },
+  "systems": {
+    "acorn.archimedes": {
+      "year": 1987,
+      "year_source": "batocera#archimedes"
+    },
+    "acorn.atom": {
+      "year": 1980,
+      "year_source": "cfch-atom"
+    },
+    "acorn.bbc-micro": {
+      "year": 1981,
+      "year_source": "batocera#bbcmicro"
+    },
+    "acorn.electron": {
+      "year": 1983,
+      "year_source": "batocera#electron"
+    },
+    "amstrad.cpc": {
+      "year": 1984,
+      "year_source": "batocera#amstradcpc"
+    },
+    "amstrad.gx4000": {
+      "year": 1990,
+      "year_source": "cfch-gx4000",
+      "generation": 3,
+      "generation_source": "igdb-gen-3",
+      "generation_family": "home console"
+    },
+    "apple.ii": {
+      "year": 1977,
+      "year_source": "batocera#apple2"
+    },
+    "apple.iigs": {
+      "year": 1986,
+      "year_source": "batocera#apple2gs"
+    },
+    "aquaplus.piece": {
+      "year": 2001,
+      "year_source": "aquaplus-piece"
+    },
+    "arcade.triforce": {
+      "year": 2003,
+      "year_source": "batocera#triforce"
+    },
+    "arduboy.arduboy": {
+      "year": 2015,
+      "year_source": "batocera#arduboy",
+      "generation": 8,
+      "generation_source": "igdb-gen-8",
+      "generation_family": "handheld"
+    },
+    "atari.2600": {
+      "year": 1977,
+      "year_source": "batocera#atari2600",
+      "generation": 2,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "atari.5200": {
+      "year": 1982,
+      "year_source": "batocera#atari5200",
+      "generation": 2,
+      "generation_source": "igdb-gen-2",
+      "generation_family": "home console"
+    },
+    "atari.7800": {
+      "year": 1986,
+      "year_source": "batocera#atari7800",
+      "generation": 3,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "atari.800": {
+      "year": 1979,
+      "year_source": "batocera#atari800"
+    },
+    "atari.jaguar": {
+      "year": 1993,
+      "year_source": "batocera#jaguar",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "atari.jaguar-cd": {
+      "year": 1995,
+      "year_source": "batocera#jaguarcd",
+      "generation": 5,
+      "generation_source": "igdb-gen-5",
+      "generation_family": "home console"
+    },
+    "atari.lynx": {
+      "year": 1989,
+      "year_source": "wikipedia-timeline",
+      "generation": 4,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "atari.st": {
+      "year": 1985,
+      "year_source": "batocera#atarist"
+    },
+    "bally.astrocade": {
+      "year": 1978,
+      "year_source": "wiki-bally.astrocade",
+      "generation": 2,
+      "generation_source": "wiki-bally.astrocade",
+      "generation_family": "home console"
+    },
+    "bandai.playdia": {
+      "generation": 5,
+      "generation_source": "igdb-gen-5",
+      "generation_family": "home console",
+      "year": 1994,
+      "year_source": "bandai-history"
+    },
+    "bandai.sufami-turbo": {
+      "year": 1996,
+      "year_source": "batocera#sufami"
+    },
+    "bandai.wonderswan": {
+      "year": 1999,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "bandai.wonderswan-color": {
+      "year": 2000,
+      "year_source": "wikipedia-timeline",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_note": "Listed in the sixth-generation handheld table and also discussed in the fifth-generation narrative.",
+      "generation_family": "handheld"
+    },
+    "bitcorp.gamate": {
+      "year": 1990,
+      "year_source": "batocera#gamate",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "handheld"
+    },
+    "casio.loopy": {
+      "year": 1995,
+      "year_source": "wiki-casio.loopy",
+      "generation": 5,
+      "generation_source": "wiki-casio.loopy",
+      "generation_family": "home console"
+    },
+    "casio.pv1000": {
+      "year": 1983,
+      "year_source": "wiki-casio.pv1000",
+      "generation": 3,
+      "generation_source": "wiki-casio.pv1000",
+      "generation_family": "home console"
+    },
+    "cave.cv1000": {
+      "year": 2004,
+      "year_source": "batocera#cave3rd"
+    },
+    "coleco.adam": {
+      "year": 1983,
+      "year_source": "batocera#adam"
+    },
+    "coleco.colecovision": {
+      "year": 1982,
+      "year_source": "batocera#colecovision",
+      "generation": 2,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "commodore.c128": {
+      "year": 1985,
+      "year_source": "batocera#c128"
+    },
+    "commodore.c64": {
+      "year": 1982,
+      "year_source": "batocera#c64"
+    },
+    "commodore.cd32": {
+      "year": 1993,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "igdb-gen-5",
+      "generation_family": "home console"
+    },
+    "commodore.cdtv": {
+      "year": 1991,
+      "year_source": "wiki-commodore.cdtv",
+      "generation": 4,
+      "generation_source": "wiki-commodore.cdtv",
+      "generation_family": "home console"
+    },
+    "commodore.pet": {
+      "year": 1977,
+      "year_source": "batocera#pet"
+    },
+    "commodore.plus4": {
+      "year": 1984,
+      "year_source": "batocera#cplus4"
+    },
+    "commodore.vic20": {
+      "year": 1980,
+      "year_source": "batocera#c20"
+    },
+    "creatronic.mega-duck": {
+      "year": 1993,
+      "year_source": "batocera#megaduck",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "handheld"
+    },
+    "emerson.arcadia-2001": {
+      "year": 1982,
+      "year_source": "wiki-emerson.arcadia-2001",
+      "generation": 2,
+      "generation_source": "wiki-emerson.arcadia-2001",
+      "generation_family": "home console"
+    },
+    "engine.easyrpg": {
+      "year": 2000,
+      "year_source": "batocera#easyrpg"
+    },
+    "engine.mugen": {
+      "year": 1999,
+      "year_source": "batocera#mugen"
+    },
+    "engine.scummvm": {
+      "year": 1987,
+      "year_source": "batocera#scummvm"
+    },
+    "engine.solarus": {
+      "year": 2011,
+      "year_source": "batocera#solarus"
+    },
+    "epoch.cassette-vision": {
+      "year": 1981,
+      "year_source": "batocera#cassettevision",
+      "generation": 2,
+      "generation_source": "igdb-gen-2",
+      "generation_family": "home console"
+    },
+    "epoch.super-cassette-vision": {
+      "year": 1984,
+      "year_source": "batocera#scv",
+      "generation": 3,
+      "generation_source": "igdb-gen-3",
+      "generation_family": "home console"
+    },
+    "fairchild.channel-f": {
+      "year": 1976,
+      "year_source": "batocera#channelf",
+      "generation": 2,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "fantasy.lowres-nx": {
+      "year": 2018,
+      "year_source": "batocera#lowresnx"
+    },
+    "fantasy.pico-8": {
+      "year": 2015,
+      "year_source": "batocera#pico8"
+    },
+    "fantasy.tic-80": {
+      "year": 2016,
+      "year_source": "batocera#tic80"
+    },
+    "fantasy.vircon32": {
+      "year": 2022,
+      "year_source": "batocera#vircon32"
+    },
+    "fantasy.wasm4": {
+      "year": 2021,
+      "year_source": "batocera#wasm4"
+    },
+    "fujitsu.fm-towns": {
+      "year": 1987,
+      "year_source": "batocera#fmtowns"
+    },
+    "fujitsu.fm7": {
+      "year": 1982,
+      "year_source": "batocera#fm7"
+    },
+    "funtech.super-acan": {
+      "year": 1995,
+      "year_source": "batocera#supracan",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "home console"
+    },
+    "gamepark.gp32": {
+      "year": 2001,
+      "year_source": "wikipedia-timeline",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "gce.vectrex": {
+      "year": 1982,
+      "year_source": "batocera#vectrex",
+      "generation": 2,
+      "generation_source": "igdb-gen-2",
+      "generation_family": "home console"
+    },
+    "hartung.game-master": {
+      "year": 1990,
+      "year_source": "wiki-game-master",
+      "generation": 4,
+      "generation_family": "handheld",
+      "generation_source": "wiki-game-master"
+    },
+    "magnavox.odyssey2": {
+      "year": 1978,
+      "year_source": "batocera#odyssey2",
+      "generation": 2,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "mattel.hyperscan": {
+      "year": 2006,
+      "year_source": "mattel-hyperscan",
+      "generation": 7,
+      "generation_source": "wiki-mattel.hyperscan",
+      "generation_family": "home console"
+    },
+    "mattel.intellivision": {
+      "year": 1979,
+      "year_source": "batocera#intellivision",
+      "generation": 2,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "mgt.sam-coupe": {
+      "year": 1989,
+      "year_source": "batocera#samcoupe"
+    },
+    "microsoft.xbox": {
+      "year": 2001,
+      "year_source": "xbox-launch",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "microsoft.xbox-360": {
+      "year": 2005,
+      "year_source": "xbox-360-launch",
+      "generation": 7,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "microsoft.xbox-one": {
+      "generation": 8,
+      "generation_source": "wikipedia-timeline",
+      "year": 2013,
+      "year_source": "xbox-one-launch",
+      "generation_family": "home console"
+    },
+    "msx.msx1": {
+      "year": 1983,
+      "year_source": "batocera#msx1"
+    },
+    "msx.msx2": {
+      "year": 1985,
+      "year_source": "batocera#msx2"
+    },
+    "msx.msx2-plus": {
+      "year": 1988,
+      "year_source": "batocera#msx2+"
+    },
+    "msx.turbo-r": {
+      "year": 1990,
+      "year_source": "batocera#msxturbor"
+    },
+    "nec.pc-8800": {
+      "year": 1981,
+      "year_source": "batocera#pc88"
+    },
+    "nec.pc-9800": {
+      "year": 1982,
+      "year_source": "batocera#pc98"
+    },
+    "nec.pc-engine": {
+      "year": 1987,
+      "year_source": "batocera#pcengine",
+      "generation": 4,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nec.pc-engine-cd": {
+      "year": 1988,
+      "year_source": "batocera#pcenginecd"
+    },
+    "nec.pc-fx": {
+      "year": 1994,
+      "year_source": "batocera#pcfx",
+      "generation": 5,
+      "generation_source": "igdb-gen-5",
+      "generation_family": "home console"
+    },
+    "nec.supergrafx": {
+      "year": 1989,
+      "year_source": "batocera#supergrafx",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "home console"
+    },
+    "nintendo.3ds": {
+      "year": 2011,
+      "year_source": "nintendo-history",
+      "generation": 8,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "nintendo.64dd": {
+      "year": 1999,
+      "year_source": "batocera#n64dd",
+      "generation": 5,
+      "generation_source": "igdb-gen-5",
+      "generation_family": "home console"
+    },
+    "nintendo.ds": {
+      "year": 2004,
+      "year_source": "nintendo-history",
+      "generation": 7,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "nintendo.dsi": {
+      "generation": 7,
+      "generation_source": "wikipedia-timeline",
+      "year": 2008,
+      "year_source": "nintendo-history",
+      "generation_family": "handheld"
+    },
+    "nintendo.fds": {
+      "year": 1986,
+      "year_source": "batocera#fds",
+      "generation": 3,
+      "generation_source": "igdb-gen-3",
+      "generation_family": "home console"
+    },
+    "nintendo.game-and-watch": {
+      "year": 1980,
+      "year_source": "nintendo-history",
+      "generation": 2,
+      "generation_source": "igdb-gen-2",
+      "generation_family": "handheld"
+    },
+    "nintendo.game-boy": {
+      "year": 1989,
+      "year_source": "nintendo-history",
+      "generation": 4,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "nintendo.game-boy-advance": {
+      "year": 2001,
+      "year_source": "nintendo-history",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "nintendo.game-boy-color": {
+      "year": 1998,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "nintendo.gamecube": {
+      "year": 2001,
+      "year_source": "nintendo-history",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nintendo.n64": {
+      "year": 1996,
+      "year_source": "nintendo-history",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nintendo.nes": {
+      "year": 1983,
+      "year_source": "nintendo-history",
+      "generation": 3,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nintendo.pokemon-mini": {
+      "year": 2001,
+      "year_source": "wiki-pokemon-mini",
+      "generation": 6,
+      "generation_family": "handheld",
+      "generation_source": "wiki-pokemon-mini"
+    },
+    "nintendo.satellaview": {
+      "year": 1995,
+      "year_source": "batocera#satellaview",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "home console"
+    },
+    "nintendo.snes": {
+      "year": 1990,
+      "year_source": "nintendo-history",
+      "generation": 4,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nintendo.super-game-boy": {
+      "year": 1994,
+      "year_source": "batocera#sgb"
+    },
+    "nintendo.switch": {
+      "year": 2017,
+      "year_source": "nintendo-history",
+      "generation": 8,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "hybrid"
+    },
+    "nintendo.virtual-boy": {
+      "year": 1995,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "nintendo.wii": {
+      "year": 2006,
+      "year_source": "nintendo-history",
+      "generation": 7,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nintendo.wii-u": {
+      "year": 2012,
+      "year_source": "nintendo-history",
+      "generation": 8,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "nokia.n-gage": {
+      "year": 2003,
+      "year_source": "wikipedia-timeline",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "oric.atmos": {
+      "year": 1984,
+      "year_source": "batocera#oricatmos"
+    },
+    "philips.cd-i": {
+      "year": 1991,
+      "year_source": "wiki-philips.cd-i",
+      "generation": 4,
+      "generation_source": "wiki-philips.cd-i",
+      "generation_family": "home console"
+    },
+    "philips.videopac-plus": {
+      "year": 1983,
+      "year_source": "batocera#videopacplus"
+    },
+    "platform.3do": {
+      "year": 1993,
+      "year_source": "batocera#3do",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "runtime.dos": {
+      "year": 1981,
+      "year_source": "batocera#dos"
+    },
+    "runtime.flash": {
+      "year": 1996,
+      "year_source": "batocera#flash"
+    },
+    "runtime.java-me": {
+      "year": 2001,
+      "year_source": "batocera#j2me"
+    },
+    "runtime.windows": {
+      "year": 1992,
+      "year_source": "batocera#windows"
+    },
+    "sammy.atomiswave": {
+      "year": 2003,
+      "year_source": "batocera#atomiswave"
+    },
+    "sega.32x": {
+      "year": 1994,
+      "year_source": "batocera#sega32x",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sega.chihiro": {
+      "year": 2002,
+      "year_source": "batocera#chihiro"
+    },
+    "sega.dreamcast": {
+      "year": 1998,
+      "year_source": "wikipedia-timeline",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sega.game-gear": {
+      "year": 1990,
+      "year_source": "wikipedia-timeline",
+      "generation": 4,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "sega.hikaru": {
+      "year": 1999,
+      "year_source": "batocera#hikaru"
+    },
+    "sega.master-system": {
+      "year": 1985,
+      "year_source": "batocera#mastersystem",
+      "generation": 3,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sega.mega-cd": {
+      "year": 1991,
+      "year_source": "batocera#megacd"
+    },
+    "sega.mega-drive": {
+      "year": 1988,
+      "year_source": "batocera#megadrive",
+      "generation": 4,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sega.model1": {
+      "year": 1992,
+      "year_source": "batocera#model1"
+    },
+    "sega.model2": {
+      "year": 1993,
+      "year_source": "batocera#model2"
+    },
+    "sega.model3": {
+      "year": 1996,
+      "year_source": "batocera#model3"
+    },
+    "sega.naomi": {
+      "year": 1998,
+      "year_source": "batocera#naomi"
+    },
+    "sega.naomi2": {
+      "year": 2000,
+      "year_source": "batocera#naomi2"
+    },
+    "sega.pico": {
+      "year": 1993,
+      "year_source": "batocera#pico",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "home console"
+    },
+    "sega.saturn": {
+      "year": 1994,
+      "year_source": "batocera#saturn",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sega.sg-1000": {
+      "year": 1983,
+      "year_source": "batocera#sg1000",
+      "generation": 3,
+      "generation_source": "igdb-gen-3",
+      "generation_family": "home console"
+    },
+    "sega.system-sp": {
+      "year": 2004,
+      "year_source": "batocera#systemsp"
+    },
+    "sharp.x1": {
+      "year": 1982,
+      "year_source": "batocera#x1"
+    },
+    "sharp.x68000": {
+      "year": 1987,
+      "year_source": "batocera#x68000"
+    },
+    "sinclair.zx-spectrum": {
+      "year": 1982,
+      "year_source": "batocera#zxspectrum"
+    },
+    "sinclair.zx81": {
+      "year": 1981,
+      "year_source": "batocera#zx81"
+    },
+    "snk.neo-geo-cd": {
+      "year": 1994,
+      "year_source": "batocera#neogeocd",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "home console"
+    },
+    "snk.pocket": {
+      "year": 1998,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "snk.pocket-color": {
+      "year": 1999,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_note": "Listed in the fifth-generation handheld table and also discussed in the sixth-generation narrative.",
+      "generation_family": "handheld"
+    },
+    "sony.playstation": {
+      "year": 1994,
+      "year_source": "sony-history",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sony.pocketstation": {
+      "generation": 5,
+      "generation_source": "igdb-gen-5",
+      "generation_family": "handheld",
+      "year": 1999,
+      "year_source": "sony-pocketstation"
+    },
+    "sony.ps2": {
+      "year": 2000,
+      "year_source": "sony-history",
+      "generation": 6,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sony.ps3": {
+      "year": 2006,
+      "year_source": "sony-history",
+      "generation": 7,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sony.ps4": {
+      "year": 2013,
+      "year_source": "sony-history",
+      "generation": 8,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "home console"
+    },
+    "sony.psp": {
+      "year": 2004,
+      "year_source": "sony-history",
+      "generation": 7,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "sony.vita": {
+      "year": 2011,
+      "year_source": "sony-history",
+      "generation": 8,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "tandy.color-computer": {
+      "year": 1980,
+      "year_source": "batocera#coco"
+    },
+    "tiger.game-com": {
+      "year": 1997,
+      "year_source": "wikipedia-timeline",
+      "generation": 5,
+      "generation_source": "wikipedia-timeline",
+      "generation_family": "handheld"
+    },
+    "tsukuda.multivision": {
+      "year": 1983,
+      "year_source": "batocera#multivision"
+    },
+    "uzebox.uzebox": {
+      "year": 2008,
+      "year_source": "batocera#uzebox"
+    },
+    "vtech.creativision": {
+      "year": 1982,
+      "year_source": "wiki-vtech.creativision",
+      "generation": 2,
+      "generation_source": "wiki-vtech.creativision",
+      "generation_family": "home console"
+    },
+    "vtech.vsmile": {
+      "year": 2005,
+      "year_source": "batocera#vsmile",
+      "generation": 6,
+      "generation_source": "igdb-gen-6",
+      "generation_family": "home console"
+    },
+    "watara.supervision": {
+      "year": 1992,
+      "year_source": "batocera#supervision",
+      "generation": 4,
+      "generation_source": "igdb-gen-4",
+      "generation_family": "handheld"
+    }
+  },
+  "checked": "2026-11-26"
+}

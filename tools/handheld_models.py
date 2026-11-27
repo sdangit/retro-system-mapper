@@ -16,7 +16,7 @@ SHEET = "https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusE
 LOCAL = {"anbernic-rg-sp": "rg-sp", "rg-477v": "rg477v", "retroid-pocket-classic": "pocket-classic",
          "retroid-pocket-nova": "pocket-nova", "rg-cube-xx": "cube-xx", "batlexp-g350": "g350",
          "ayn-odin-3": "odin-3", "anbernic-rg-ds": "rg-ds"}
-SCORES = "gb nes genesis gba snes ps ds n64 dreamcast psp saturn gamecube 3ds wii ps2 switch wiiu ps3".split()
+SCORES = "gb nes genesis gba snes ps ds n64 dreamcast psp saturn gamecube 3ds wii ps2 switch wiiu ps3 currentGen".split()
 def key(text):
     return re.sub(r"[^a-z0-9]", "", text.lower().replace("+", "plus"))
 

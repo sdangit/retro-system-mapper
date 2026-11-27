@@ -56,6 +56,7 @@ def handheld_section(research, sources):
 
 def review_page(report):
     devices = {d["id"]: d["name"] for d in read_json("devices.json")}
+    history = read_json("system-history.json")
     sources = report["sources"]
     sections, groups = [], defaultdict(list)
     model_index = defaultdict(lambda: defaultdict(set))
@@ -97,6 +98,17 @@ def review_page(report):
             profiles.append(f'<details><summary>{PROFILES[profile]}</summary><ul>{"".join(rows)}</ul></details>')
         section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
                    f'<p>{OUTCOMES[r["outcome"]]}</p>']
+        dates = history["systems"].get(key, {})
+        details = []
+        for field, label in (("year", "Source-listed release"), ("generation", "Generation")):
+            if field in dates:
+                url = history["sources"][dates[field + "_source"].split("#")[0]]
+                family = " · " + dates["generation_family"] if field == "generation" else ""
+                details.append(f'<a href="{escape(url)}">{label} {dates[field]}{escape(family)}</a>')
+        if details:
+            section.append("<p>" + " · ".join(details) + "</p>")
+        if dates.get("generation_note"):
+            section.append(f'<p>{escape(dates["generation_note"])}</p>')
         default = r.get("default_destination", {})
         if default.get("first"):
             name_first = escape(devices[default["first"]])

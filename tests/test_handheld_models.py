@@ -4,7 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from tools.catalog import read_json
-from tools.collection import build_profiles, index, DEMAND_IDS
+from tools.collection import build_profiles, index
+from tools.performance import SCORE_SYSTEMS
 from tools.explorer import build_data
 from tools.mapping import mapping_review
 
@@ -17,7 +18,7 @@ class ModelCollectionTests(unittest.TestCase):
         self.assertEqual(len(index()), len({m["id"] for m in models}))
         self.assertEqual(len(models), len({m["source_id"] for m in models}))
         self.assertTrue(all(len(s["sha256"]) == 64 for s in data["sources"].values()))
-        self.assertTrue(set(DEMAND_IDS.values()) <= read_json("system-demand.json")["systems"].keys())
+        self.assertTrue(set(SCORE_SYSTEMS.values()) <= read_json("system-demand.json")["systems"].keys())
         for device in read_json("devices.json"):
             if device["role"] in ("reference","owned"):
                 self.assertIn(device["id"], {m["id"] for m in models})

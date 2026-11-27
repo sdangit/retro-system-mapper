@@ -115,6 +115,9 @@ class CriteriaTests(unittest.TestCase):
                         if "performance" in selected:
                             if fact["rating"]:
                                 self.assertIn(fact["rating"], ("comfortable","mixed"))
+                            elif fact.get("proxy"):
+                                self.assertGreater(fact["proxy"]["score"], 0)
+                                self.assertIn(role, ("inferred", "lead"))
                             else:
                                 self.assertIsNotNone(row["demand"]["tier"])
                                 self.assertGreaterEqual(fact["tier"], row["demand"]["tier"])
@@ -132,6 +135,66 @@ class CriteriaTests(unittest.TestCase):
         row["devices"]["closest_tier"]["display"] = []
         self.assertFalse(self.rank("", ["display","performance"], row=row)["first"])
         self.assertEqual(self.rank("", ["performance"], row=row)["first"], "closest_tier")
+
+    def test_rg477v_and_nova_with_and_without_performance(self):
+        pair = [d for d in read_json("devices.json") if d["id"] in {"rg477v", "pocket-nova"}]
+        rows = criteria_data(mapping_review(), devices=pair)
+        cases = [
+            ("sony.playstation", "rg477v", "primary", 100, 100),
+            ("sony.ps2", "pocket-nova", "primary", 90, 98),
+            ("nintendo.switch", "pocket-nova", "limited", 60, 88),
+            ("sony.ps3", "pocket-nova", "limited", 10, 40),
+            ("microsoft.xbox-360", "pocket-nova", "inferred", None, None),
+            ("microsoft.xbox-one", "pocket-nova", "inferred", None, None),
+        ]
+        for key, winner, role, rg, nova in cases:
+            row = rows[key]
+            with self.subTest(system=key):
+                self.assertEqual([row["devices"][d]["catalog_score"] for d in ("rg477v", "pocket-nova")], [rg, nova])
+                for order in [pair, list(reversed(pair))]:
+                    ordered = dict(row, devices={d["id"]: row["devices"][d["id"]] for d in order})
+                    geometric = self.rank("", ["display"], row=ordered)
+                    self.assertEqual(set(geometric["states"].values()), {"equivalent"})
+                    self.assertEqual(geometric["first"], order[0]["id"])
+                    ranked = self.rank("", ["display", "performance"], row=ordered)
+                    self.assertEqual((ranked["first"], ranked["states"][winner]), (winner, role))
+        fact = rows["microsoft.xbox-360"]["devices"]["pocket-nova"]
+        self.assertEqual(fact["proxy"], dict(anchor="PlayStation 3", score=40, generation=7))
+        self.assertIsNone(fact["rating"])
+        self.assertIsNone(rows["nintendo.switch"]["devices"]["pocket-nova"]["proxy"])
+        self.assertIsNone(rows["sony.vita"]["devices"]["rg477v"]["proxy"])
+
+    def test_generation_estimate_preserves_unknown_scores_and_support(self):
+        for score, expected in [(None, ""), (0, ""), (40, "model")]:
+            proxy = None if score is None else dict(score=score, anchor="PlayStation 3", generation=7)
+            fact = dict(limit="", display=[], rating=None, tier=4, support=[0, "No route"], proxy=proxy)
+            row = dict(devices=dict(model=fact), demand=dict(tier=5, note="Advanced workload"))
+            self.assertEqual(self.rank("", ["performance"], row=row)["first"], expected)
+            self.assertFalse(self.rank("", ["performance", "support"], row=row)["first"])
+
+    def test_original_system_chronology(self):
+        history = read_json("system-history.json")
+        upstream = {s["key"]: s for s in read_json("imports/batocera.json")}
+        self.assertLessEqual(history["systems"].keys(), self.rows.keys())
+        for key, row in self.rows.items():
+            h = row["history"]
+            if row["kind"] in {"handheld", "console"}:
+                self.assertIsInstance(h["year"], int, key)
+            if "year" in h:
+                self.assertTrue(1950 <= h["year"] <= 2026)
+                src, _, item = h["year_source"].partition("#")
+                self.assertIn(src, history["sources"])
+                if src == "batocera":
+                    self.assertEqual(h["year"], upstream[item]["release_year"])
+            if "generation" in h:
+                self.assertIn(h["generation_source"], history["sources"])
+                self.assertIn(h["generation_family"], {"handheld", "home console", "hybrid"})
+        for key, year, gen, family in [
+                ("nintendo.game-boy", 1989, 4, "handheld"), ("nintendo.ds", 2004, 7, "handheld"),
+                ("sony.ps3", 2006, 7, "home console"), ("microsoft.xbox-360", 2005, 7, "home console"),
+                ("nintendo.switch", 2017, 8, "hybrid")]:
+            h = self.rows[key]["history"]
+            self.assertEqual((h["year"], h["generation"], h["generation_family"]), (year, gen, family))
 
     def test_performance_provenance_and_catalog_coverage(self):
         data = read_json("performance.json")

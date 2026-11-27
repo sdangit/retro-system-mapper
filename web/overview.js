@@ -57,16 +57,24 @@
       panel.append(element("p","Performance research pending for this model."));
       return;
     }
-    const lead = element("p","Estimated comfortable range · " + tierNames[profile.comfortable_tier]);
+    const lead = element("p",profile.comfortable_tier == null ? "System-specific estimates" : "Estimated comfortable range · " + tierNames[profile.comfortable_tier]);
     sourceLinks(lead, profile.sources || []);
     const observations = element("ul");
     for (const [key, entry] of Object.entries(profile.systems).sort(([a],[b]) => names.get(a).localeCompare(names.get(b)))) {
       const li = element("li");
-      li.append(element("strong", names.get(key) + " · " + entry.rating), " · " + entry.note);
+      const score = entry.catalog_score == null ? "" : " · RetroCatalog " + entry.catalog_score + "/100";
+      li.append(element("strong", names.get(key) + " · " + entry.rating + score), " · " + entry.note);
       sourceLinks(li,entry.sources);
       observations.append(li);
     }
-    panel.append(lead,observations);
+    panel.append(lead);
+    if (profile.score_source) panel.append(element("p", "RetroCatalog scores are editorial estimates. 100/100 is its highest grade. Individual games, emulator builds and settings can vary."));
+    if (Number.isFinite(profile.anchor_scores?.currentGen)) {
+      const modern = element("li", "Modern · RetroCatalog " + profile.anchor_scores.currentGen + "/100 · Broad category");
+      sourceLinks(modern, [profile.score_source]);
+      observations.append(modern);
+    }
+    panel.append(observations);
   }
   profilePicker.onchange = showProfile;
   function labeledItem(key, role, target, reason) {
@@ -91,12 +99,18 @@
     dialog.querySelector("p").textContent = reason;
     const links = dialog.querySelector("div");
     links.replaceChildren(link("Compare displays",displayLink(key,id)), " · ",link("System evidence","review.html#" + key));
+    const history = db.rows[key].history;
+    if (history.year) links.append(" · ", link("Release year " + history.year, db.history_sources[history.year_source.split("#")[0]]));
+    if (history.generation) {
+      links.append(" · ", link("Gen " + history.generation + " · " + history.generation_family, db.history_sources[history.generation_source]));
+      if (history.generation_note) dialog.querySelector("p").append(" " + history.generation_note);
+    }
     const evidenceProfile = db.performance.devices[id];
     if (criteria.find(c => c.value === "performance").checked ||
         (criteria.find(c => c.value === "support").checked && evidenceProfile?.systems[key]?.route_os)) {
       const profile = db.performance.devices[id];
       const refs = profile?.systems[key]?.sources || profile?.sources || [];
-      sourceLinks(links,refs);
+      sourceLinks(links,new Set([...refs, ...(profile?.score_source ? [profile.score_source] : [])]));
     }
     dialog.showModal();
   }
@@ -157,7 +171,8 @@
         const state = result.states[id];
         if (state && (!single || chosen === id || state === "excluded")) {
           const role = manual && chosen === id ? "selected" : state;
-          const reason = result.reasons[id];
+          let reason = result.reasons[id];
+          if (single && !manual && role === "equivalent") reason += " Equal fit. Collection order resolves this single-device placement.";
           cell.dataset.state = role;
           cell.title = reason;
           const button = element("button",labels[role]);

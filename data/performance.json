@@ -64,6 +64,16 @@
       "title": "Joey’s Retro Handhelds · AYN Odin 3 emulator tests",
       "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-3-review/",
       "accessed": "2026-11-26"
+    },
+    "rg477-aa": {
+      "title": "Android Authority · RG477V hands-on testing",
+      "url": "https://www.androidauthority.com/anbernic-rg-477v-review-3634194/",
+      "accessed": "2026-11-26"
+    },
+    "rg477-1942": {
+      "title": "RG477V review · PS3 gameplay labeled 1942 at 8:35",
+      "url": "https://www.youtube.com/watch?v=RFpph19LMsU&t=515s",
+      "accessed": "2026-11-26"
     }
   },
   "devices": {
@@ -485,6 +495,47 @@
             "odin-joey"
           ],
           "note": "Several local GameHub tests ran well. Other games showed graphical faults or high power use.",
+          "route_os": "Android"
+        }
+      }
+    },
+    "rg477v": {
+      "comfortable_tier": 4,
+      "sources": [
+        "rg477-aa",
+        "rg477-1942"
+      ],
+      "systems": {
+        "sony.ps2": {
+          "rating": "comfortable",
+          "note": "Tested games ran well with upscaling on the lowest automatic power profile.",
+          "sources": [
+            "rg477-aa"
+          ],
+          "route_os": "Android"
+        },
+        "nintendo.gamecube": {
+          "rating": "comfortable",
+          "note": "Tested games ran well with upscaling on the lowest automatic power profile.",
+          "sources": [
+            "rg477-aa"
+          ],
+          "route_os": "Android"
+        },
+        "nintendo.switch": {
+          "rating": "mixed",
+          "note": "The reviewer found playable games and graphics glitches on the Mali GPU. Compatibility depends on the game and emulator.",
+          "sources": [
+            "rg477-aa"
+          ],
+          "route_os": "Android"
+        },
+        "sony.ps3": {
+          "rating": "mixed",
+          "note": "One demonstration labeled 1942 establishes a title-specific run. Broader PS3 playability remains unverified.",
+          "sources": [
+            "rg477-1942"
+          ],
           "route_os": "Android"
         }
       }

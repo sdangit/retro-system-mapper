@@ -22,7 +22,7 @@ def crosswalk(raw, entities, es_aliases, links):
     for key, definition in sorted(definitions.items()):
         name = definition["name"]
         hints = sorted(names.get(name.casefold(), set()) | set(es_aliases.get(key, [])))
-        rows.append(dict(key=key, name=name, upstream_kind=definition.get("hardware"),
+        rows.append(dict(key=key, name=name, upstream_kind=definition.get("hardware"), release_year=definition.get("release"),
                          targets=reviewed.get(key, []), suggestions=[] if key in reviewed else hints))
     return rows
 

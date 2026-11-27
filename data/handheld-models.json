@@ -50,7 +50,8 @@
         "ps2": 0,
         "switch": 18,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 12
       },
       "panel_px": [
         720,
@@ -103,7 +104,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -157,7 +159,8 @@
         "ps2": 90,
         "switch": 79,
         "wiiu": 69,
-        "ps3": 42
+        "ps3": 42,
+        "currentGen": 73
       },
       "panel_px": [
         1920,
@@ -204,7 +207,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 20,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 31
       },
       "panel_px": [
         1240,
@@ -259,7 +263,8 @@
         "ps2": 98,
         "switch": 88,
         "wiiu": 60,
-        "ps3": 40
+        "ps3": 40,
+        "currentGen": 60
       },
       "panel_px": [
         1280,
@@ -312,7 +317,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         400,
@@ -373,7 +379,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         400,
@@ -433,7 +440,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         400,
@@ -494,7 +502,8 @@
         "ps2": 20,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -541,7 +550,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -594,7 +604,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -647,7 +658,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 24
       },
       "panel_px": [
         640,
@@ -701,7 +713,8 @@
         "ps2": 77,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1280,
@@ -755,7 +768,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 20,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -809,7 +823,8 @@
         "ps2": 90,
         "switch": 75,
         "wiiu": 20,
-        "ps3": 20
+        "ps3": 20,
+        "currentGen": 40
       },
       "panel_px": [
         1200,
@@ -877,7 +892,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1024,
@@ -945,7 +961,8 @@
         "ps2": 50,
         "switch": 18,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 19
       },
       "panel_px": [
         720,
@@ -999,7 +1016,8 @@
         "ps2": 50,
         "switch": 18,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 19
       },
       "panel_px": [
         720,
@@ -1046,7 +1064,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -1101,7 +1120,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1920,
@@ -1156,7 +1176,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -1211,7 +1232,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1265,7 +1287,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1320,7 +1343,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1375,7 +1399,8 @@
         "ps2": 100,
         "switch": 74,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -1429,7 +1454,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1482,7 +1508,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1537,7 +1564,8 @@
         "ps2": 100,
         "switch": 69,
         "wiiu": 80,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 50
       },
       "panel_px": [
         1920,
@@ -1592,7 +1620,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1647,7 +1676,8 @@
         "ps2": 100,
         "switch": 69,
         "wiiu": 80,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 50
       },
       "panel_px": [
         1920,
@@ -1702,7 +1732,8 @@
         "ps2": 100,
         "switch": 79,
         "wiiu": 100,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -1756,7 +1787,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1824,7 +1856,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1878,7 +1911,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -1933,7 +1967,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         2560,
@@ -1987,7 +2022,8 @@
         "ps2": 100,
         "switch": 79,
         "wiiu": 100,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1280,
@@ -2041,7 +2077,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         2400,
@@ -2096,7 +2133,8 @@
         "ps2": 100,
         "switch": 69,
         "wiiu": 80,
-        "ps3": 40
+        "ps3": 40,
+        "currentGen": 40
       },
       "panel_px": [
         1280,
@@ -2150,7 +2188,8 @@
         "ps2": 86,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -2204,7 +2243,8 @@
         "ps2": 67,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1280,
@@ -2258,7 +2298,8 @@
         "ps2": 90,
         "switch": 88,
         "wiiu": 60,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 72
       },
       "panel_px": [
         1240,
@@ -2312,7 +2353,8 @@
         "ps2": 90,
         "switch": 85,
         "wiiu": 60,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 73
       },
       "panel_px": [
         1920,
@@ -2366,7 +2408,8 @@
         "ps2": 50,
         "switch": 26,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -2413,7 +2456,8 @@
         "ps2": 86,
         "switch": 40,
         "wiiu": 20,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 20
       },
       "panel_px": [
         960,
@@ -2467,7 +2511,8 @@
         "ps2": 50,
         "switch": 26,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 23
       },
       "panel_px": [
         960,
@@ -2521,7 +2566,8 @@
         "ps2": 90,
         "switch": 83,
         "wiiu": 60,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 74
       },
       "panel_px": null,
       "sheet": {
@@ -2572,7 +2618,8 @@
         "ps2": 90,
         "switch": 88,
         "wiiu": 60,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 72
       },
       "panel_px": [
         1280,
@@ -2625,7 +2672,8 @@
         "ps2": 90,
         "switch": 66,
         "wiiu": 30,
-        "ps3": 20
+        "ps3": 20,
+        "currentGen": 40
       },
       "panel_px": [
         1600,
@@ -2680,7 +2728,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -2727,7 +2776,8 @@
         "ps2": 90,
         "switch": 88,
         "wiiu": 69,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 72
       },
       "panel_px": [
         1920,
@@ -2773,7 +2823,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -2826,7 +2877,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -2879,7 +2931,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -2935,7 +2988,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 20,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": null,
       "sheet": {
@@ -2985,7 +3039,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -3038,7 +3093,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         256,
@@ -3098,7 +3154,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         256,
@@ -3158,7 +3215,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         256,
@@ -3218,7 +3276,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         256,
@@ -3278,7 +3337,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         240,
@@ -3331,7 +3391,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -3385,7 +3446,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -3438,7 +3500,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -3492,7 +3555,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -3545,7 +3609,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         854,
@@ -3600,7 +3665,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -3655,7 +3721,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -3709,7 +3776,8 @@
         "ps2": 50,
         "switch": 26,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1620,
@@ -3762,7 +3830,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -3817,7 +3886,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1600,
@@ -3870,7 +3940,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -3923,7 +3994,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -3976,7 +4048,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -4029,7 +4102,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -4082,7 +4156,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -4136,7 +4211,8 @@
         "ps2": 100,
         "switch": 74,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -4191,7 +4267,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -4245,7 +4322,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         2560,
@@ -4300,7 +4378,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -4354,7 +4433,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -4408,7 +4488,8 @@
         "ps2": 86,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         2400,
@@ -4461,7 +4542,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -4514,7 +4596,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         800,
@@ -4567,7 +4650,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -4621,7 +4705,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1920,
@@ -4675,7 +4760,8 @@
         "ps2": 50,
         "switch": 26,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1920,
@@ -4729,7 +4815,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -4783,7 +4870,8 @@
         "ps2": 60,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         960,
@@ -4837,7 +4925,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -4891,7 +4980,8 @@
         "ps2": 90,
         "switch": 82,
         "wiiu": 71,
-        "ps3": 47
+        "ps3": 47,
+        "currentGen": 65
       },
       "panel_px": [
         1920,
@@ -4938,7 +5028,8 @@
         "ps2": 90,
         "switch": 88,
         "wiiu": 65,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 72
       },
       "panel_px": [
         1920,
@@ -4984,7 +5075,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1620,
@@ -5037,7 +5129,8 @@
         "ps2": 81,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1620,
@@ -5083,7 +5176,8 @@
         "ps2": 81,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1280,
@@ -5130,7 +5224,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -5185,7 +5280,8 @@
         "ps2": 100,
         "switch": 79,
         "wiiu": 100,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -5239,7 +5335,8 @@
         "ps2": 100,
         "switch": 89,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         2560,
@@ -5293,7 +5390,8 @@
         "ps2": 76,
         "switch": 20,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -5348,7 +5446,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 80,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -5403,7 +5502,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -5458,7 +5558,8 @@
         "ps2": 100,
         "switch": 69,
         "wiiu": 80,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 50
       },
       "panel_px": [
         1920,
@@ -5513,7 +5614,8 @@
         "ps2": 80,
         "switch": 20,
         "wiiu": 50,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -5566,7 +5668,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -5619,7 +5722,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -5665,7 +5769,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -5718,7 +5823,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -5771,7 +5877,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1920,
@@ -5825,7 +5932,8 @@
         "ps2": 37,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 17
       },
       "panel_px": [
         1920,
@@ -5879,7 +5987,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -5933,7 +6042,8 @@
         "ps2": 86,
         "switch": 40,
         "wiiu": 20,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 20
       },
       "panel_px": [
         1280,
@@ -5987,7 +6097,8 @@
         "ps2": 86,
         "switch": 51,
         "wiiu": 20,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 37
       },
       "panel_px": [
         1920,
@@ -6041,7 +6152,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -6094,7 +6206,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -6147,7 +6260,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -6193,7 +6307,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -6246,7 +6361,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -6299,7 +6415,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         750,
@@ -6352,7 +6469,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -6406,7 +6524,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -6460,7 +6579,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -6514,7 +6634,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -6561,7 +6682,8 @@
         "ps2": 100,
         "switch": 89,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -6615,7 +6737,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -6668,7 +6791,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -6721,7 +6845,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         400,
@@ -6781,7 +6906,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         400,
@@ -6841,7 +6967,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         400,
@@ -6903,7 +7030,8 @@
         "ps2": 85,
         "switch": 30,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 20
       },
       "panel_px": [
         1920,
@@ -6957,7 +7085,8 @@
         "ps2": 87,
         "switch": 80,
         "wiiu": 64,
-        "ps3": 46
+        "ps3": 46,
+        "currentGen": 71
       },
       "panel_px": [
         1920,
@@ -7011,7 +7140,8 @@
         "ps2": 88,
         "switch": 82,
         "wiiu": 64,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 75
       },
       "panel_px": [
         1920,
@@ -7065,7 +7195,8 @@
         "ps2": 88,
         "switch": 82,
         "wiiu": 64,
-        "ps3": 47
+        "ps3": 47,
+        "currentGen": 74
       },
       "panel_px": [
         1920,
@@ -7119,7 +7250,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -7172,7 +7304,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -7225,7 +7358,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -7278,7 +7412,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         854,
@@ -7332,7 +7467,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -7386,7 +7522,8 @@
         "ps2": 100,
         "switch": 79,
         "wiiu": 100,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -7440,7 +7577,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -7494,7 +7632,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -7549,7 +7688,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -7604,7 +7744,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -7658,7 +7799,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         2560,
@@ -7712,7 +7854,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -7766,7 +7909,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         2560,
@@ -7820,7 +7964,8 @@
         "ps2": 100,
         "switch": 89,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         2560,
@@ -7874,7 +8019,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         2560,
@@ -7928,7 +8074,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         2560,
@@ -7982,7 +8129,8 @@
         "ps2": 90,
         "switch": 88,
         "wiiu": 75,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 72
       },
       "panel_px": [
         2160,
@@ -8049,7 +8197,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -8103,7 +8252,8 @@
         "ps2": 81,
         "switch": 40,
         "wiiu": 20,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 20
       },
       "panel_px": [
         3840,
@@ -8156,7 +8306,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         960,
@@ -8203,7 +8354,8 @@
         "ps2": 90,
         "switch": 85,
         "wiiu": 60,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 74
       },
       "panel_px": [
         1620,
@@ -8257,7 +8409,8 @@
         "ps2": 90,
         "switch": 88,
         "wiiu": 60,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 73
       },
       "panel_px": [
         1920,
@@ -8325,7 +8478,8 @@
         "ps2": 90,
         "switch": 85,
         "wiiu": 73,
-        "ps3": 35
+        "ps3": 35,
+        "currentGen": 72
       },
       "panel_px": [
         2560,
@@ -8379,7 +8533,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         854,
@@ -8433,7 +8588,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -8486,7 +8642,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -8539,7 +8696,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -8592,7 +8750,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -8646,7 +8805,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -8699,7 +8859,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -8752,7 +8913,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -8804,7 +8966,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         480,
@@ -8849,7 +9012,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         480,
@@ -8894,7 +9058,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         480,
@@ -8939,7 +9104,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         480,
@@ -8984,7 +9150,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         480,
@@ -9030,7 +9197,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -9083,7 +9251,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9136,7 +9305,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9189,7 +9359,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -9242,7 +9413,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9295,7 +9467,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9348,7 +9521,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         800,
@@ -9401,7 +9575,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -9454,7 +9629,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -9507,7 +9683,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         854,
@@ -9561,7 +9738,8 @@
         "ps2": 90,
         "switch": 73,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 40
       },
       "panel_px": [
         2400,
@@ -9614,7 +9792,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -9667,7 +9846,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9720,7 +9900,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9774,7 +9955,8 @@
         "ps2": 30,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -9828,7 +10010,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1334,
@@ -9882,7 +10065,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 19
       },
       "panel_px": [
         1334,
@@ -9936,7 +10120,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1334,
@@ -9990,7 +10175,8 @@
         "ps2": 86,
         "switch": 35,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 33
       },
       "panel_px": [
         1334,
@@ -10045,7 +10231,8 @@
         "ps2": 88,
         "switch": 50,
         "wiiu": 35,
-        "ps3": 26
+        "ps3": 26,
+        "currentGen": 38
       },
       "panel_px": [
         1920,
@@ -10099,7 +10286,8 @@
         "ps2": 98,
         "switch": 85,
         "wiiu": 64,
-        "ps3": 48
+        "ps3": 48,
+        "currentGen": 67
       },
       "panel_px": [
         1920,
@@ -10154,7 +10342,8 @@
         "ps2": 98,
         "switch": 50,
         "wiiu": 20,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 40
       },
       "panel_px": [
         1920,
@@ -10222,7 +10411,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1920,
@@ -10291,7 +10481,8 @@
         "ps2": 98,
         "switch": 50,
         "wiiu": 20,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 40
       },
       "panel_px": [
         1920,
@@ -10359,7 +10550,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1334,
@@ -10413,7 +10605,8 @@
         "ps2": 86,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         1920,
@@ -10461,7 +10654,8 @@
         "ps2": 90,
         "switch": 53,
         "wiiu": 36,
-        "ps3": 26
+        "ps3": 26,
+        "currentGen": 38
       },
       "panel_px": [
         1920,
@@ -10508,7 +10702,8 @@
         "ps2": 86,
         "switch": 77,
         "wiiu": 20,
-        "ps3": 20
+        "ps3": 20,
+        "currentGen": 53
       },
       "panel_px": [
         1920,
@@ -10563,7 +10758,8 @@
         "ps2": 90,
         "switch": 51,
         "wiiu": 20,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 20
       },
       "panel_px": [
         1280,
@@ -10618,7 +10814,8 @@
         "ps2": 90,
         "switch": 40,
         "wiiu": 20,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 20
       },
       "panel_px": [
         1240,
@@ -10671,7 +10868,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -10724,7 +10922,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -10777,7 +10976,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -10830,7 +11030,8 @@
         "ps2": 0,
         "switch": 18,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 11
       },
       "panel_px": [
         720,
@@ -10883,7 +11084,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -10936,7 +11138,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -10989,7 +11192,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -11042,7 +11246,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11097,7 +11302,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11152,7 +11358,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11205,7 +11412,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11260,7 +11468,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11313,7 +11522,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11366,7 +11576,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11419,7 +11630,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11472,7 +11684,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11525,7 +11738,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11578,7 +11792,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11632,7 +11847,8 @@
         "ps2": 53,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 19
       },
       "panel_px": [
         640,
@@ -11686,7 +11902,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11740,7 +11957,8 @@
         "ps2": 76,
         "switch": 29,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         960,
@@ -11794,7 +12012,8 @@
         "ps2": 77,
         "switch": 30,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 29
       },
       "panel_px": [
         960,
@@ -11847,7 +12066,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11900,7 +12120,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -11954,7 +12175,8 @@
         "ps2": 90,
         "switch": 57,
         "wiiu": 44,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 52
       },
       "panel_px": [
         1280,
@@ -12007,7 +12229,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -12061,7 +12284,8 @@
         "ps2": 55,
         "switch": 18,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         960,
@@ -12116,7 +12340,8 @@
         "ps2": 20,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1920,
@@ -12170,7 +12395,8 @@
         "ps2": 75,
         "switch": 30,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 31
       },
       "panel_px": [
         1920,
@@ -12224,7 +12450,8 @@
         "ps2": 90,
         "switch": 64,
         "wiiu": 46,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 52
       },
       "panel_px": [
         1920,
@@ -12279,7 +12506,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -12332,7 +12560,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -12386,7 +12615,8 @@
         "ps2": 76,
         "switch": 30,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 29
       },
       "panel_px": [
         720,
@@ -12439,7 +12669,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         240,
@@ -12493,7 +12724,8 @@
         "ps2": 77,
         "switch": 30,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 29
       },
       "panel_px": [
         1280,
@@ -12546,7 +12778,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -12599,7 +12832,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -12652,7 +12886,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1024,
@@ -12705,7 +12940,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -12758,7 +12994,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -12812,7 +13049,8 @@
         "ps2": 100,
         "switch": 78,
         "wiiu": 100,
-        "ps3": 78
+        "ps3": 78,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -12866,7 +13104,8 @@
         "ps2": 100,
         "switch": 87,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -12920,7 +13159,8 @@
         "ps2": 100,
         "switch": 84,
         "wiiu": 100,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1920,
@@ -12974,7 +13214,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -13028,7 +13269,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -13081,7 +13323,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -13134,7 +13377,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         854,
@@ -13189,7 +13433,8 @@
         "ps2": 100,
         "switch": 80,
         "wiiu": 90,
-        "ps3": 40
+        "ps3": 40,
+        "currentGen": 60
       },
       "panel_px": [
         1280,
@@ -13244,7 +13489,8 @@
         "ps2": 100,
         "switch": 79,
         "wiiu": 100,
-        "ps3": 50
+        "ps3": 50,
+        "currentGen": 85
       },
       "panel_px": [
         1280,
@@ -13297,7 +13543,8 @@
         "wii": 20,
         "ps2": 0,
         "switch": 100,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 40
       },
       "panel_px": [
         1280,
@@ -13343,7 +13590,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 100,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 40
       },
       "panel_px": [
         1920,
@@ -13389,7 +13637,8 @@
         "wii": 20,
         "ps2": 0,
         "switch": 100,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 40
       },
       "panel_px": [
         1280,
@@ -13435,7 +13684,8 @@
         "wii": 20,
         "ps2": 0,
         "switch": 100,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 40
       },
       "panel_px": [
         1280,
@@ -13482,7 +13732,8 @@
         "ps2": 88,
         "switch": 81,
         "wiiu": 64,
-        "ps3": 46
+        "ps3": 46,
+        "currentGen": 73
       },
       "panel_px": [
         1920,
@@ -13550,7 +13801,8 @@
         "ps2": 84,
         "switch": 40,
         "wiiu": 10,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 20
       },
       "panel_px": [
         1920,
@@ -13610,7 +13862,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         72,
@@ -13664,7 +13917,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -13718,7 +13972,8 @@
         "ps2": 76,
         "switch": 10,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 10
       },
       "panel_px": [
         2048,
@@ -13771,7 +14026,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1024,
@@ -13817,7 +14073,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1024,
@@ -13864,7 +14121,8 @@
         "ps2": 81,
         "switch": 40,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 20
       },
       "panel_px": [
         1024,
@@ -13918,7 +14176,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1024,
@@ -13971,7 +14230,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -14017,7 +14277,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         320,
@@ -14070,7 +14331,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -14123,7 +14385,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -14176,7 +14439,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         800,
@@ -14229,7 +14493,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1280,
@@ -14282,7 +14547,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -14335,7 +14601,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14388,7 +14655,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14443,7 +14711,8 @@
         "ps2": 50,
         "switch": 20,
         "wiiu": 20,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 10
       },
       "panel_px": [
         1280,
@@ -14496,7 +14765,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14549,7 +14819,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14602,7 +14873,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14655,7 +14927,8 @@
         "wii": 0,
         "ps2": 0,
         "switch": 0,
-        "wiiu": 0
+        "wiiu": 0,
+        "currentGen": 10
       },
       "panel_px": [
         854,
@@ -14701,7 +14974,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14754,7 +15028,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -14808,7 +15083,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         1024,
@@ -14863,7 +15139,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         480,
@@ -14917,7 +15194,8 @@
         "ps2": 100,
         "switch": 96,
         "wiiu": 100,
-        "ps3": 93
+        "ps3": 93,
+        "currentGen": 90
       },
       "panel_px": [
         1920,
@@ -14971,7 +15249,8 @@
         "ps2": 50,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -15025,7 +15304,8 @@
         "ps2": 10,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         640,
@@ -15092,7 +15372,8 @@
         "ps2": 0,
         "switch": 0,
         "wiiu": 0,
-        "ps3": 0
+        "ps3": 0,
+        "currentGen": 0
       },
       "panel_px": [
         720,
@@ -15146,7 +15427,8 @@
         "ps2": 90,
         "switch": 60,
         "wiiu": 30,
-        "ps3": 10
+        "ps3": 10,
+        "currentGen": 40
       },
       "panel_px": [
         1280,

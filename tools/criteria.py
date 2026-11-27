@@ -3,6 +3,7 @@ from collections import defaultdict
 from fractions import Fraction
 
 from .catalog import read_json
+from .performance import generation_estimate, model_performance
 from .display_geometry import aspect_fit, geometry, paired_fit
 from .handheld_evidence import compatible_os
 from .mapping import REFERENCE_KINDS
@@ -81,7 +82,7 @@ def support_fact(row, device, proposal, observation):
 # Baseline controls for system-wide assignments. Individual titles can use fewer controls.
 STICKS = {"sony.psp": 1, "sony.ps2": 2, "sony.vita": 2, "nintendo.n64": 1,
           "nintendo.gamecube": 2, "microsoft.xbox": 2, "microsoft.xbox-360": 2,
-          "sony.ps3": 2, "nintendo.switch": 2}
+          "sony.ps3": 2, "sony.ps4": 2, "microsoft.xbox-one": 2, "nintendo.switch": 2}
 
 
 def hardware_limit(entity, device, check, proposal):
@@ -108,8 +109,9 @@ def criteria_data(report, devices=None, performance=None):
     entities = {e["id"]: e for e in read_json("catalog.json")}
     observations = read_json("display-observations.json")["systems"]
     if performance is None:
-        performance = read_json("performance.json")
+        performance = model_performance({d["id"] for d in devices})
     demand = read_json("system-demand.json")["systems"]
+    history = read_json("system-history.json")["systems"]
     modes = defaultdict(list)
     output_frames = defaultdict(dict)
     for mode in read_json("display-modes.json"):
@@ -133,6 +135,7 @@ def criteria_data(report, devices=None, performance=None):
             continue
         key = row["entity"]
         entity, obs = entities[key], observations.get(key, {})
+        historical = history.get(key, {})
         shapes = list(dict.fromkeys(ratio(m["display_dar"]) for m in modes[key]))
         if entity.get("required_physical_screens") == 2:
             shapes = ["Dual screen"]
@@ -154,11 +157,13 @@ def criteria_data(report, devices=None, performance=None):
             p = proposals.get(ident, {})
             model = performance["devices"].get(ident, {})
             observed = model.get("systems", {}).get(key, {})
+            proxy = None if observed else generation_estimate(entity["kind"], historical.get("generation"), demand[key]["tier"], model)
             needs_text_entry = entity.get("input_requirement") == "typed_commands" and not d.get("controls", {}).get("text_entry")
             data[ident] = dict(input_pending=needs_text_entry, limit=hardware_limit(entity, d, check, p),
                                display=display_facts(d, modes[key], obs, frames),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
-                               note=observed.get("note", ""), tier=model.get("comfortable_tier"))
+                               note=observed.get("note", ""), tier=model.get("comfortable_tier"),
+                               catalog_score=observed.get("catalog_score"), proxy=proxy, headroom=model.get("headroom_scores"))
         rows[key] = dict(devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
-                         kind=row["kind"], fallback=row["outcome"], context=context.get(row["kind"], ""))
+                         history=historical, kind=row["kind"], fallback=row["outcome"], context=context.get(row["kind"], ""))
     return rows

@@ -3,6 +3,7 @@
     "key": "3do",
     "name": "3DO Interactive Multiplayer",
     "upstream_kind": "console",
+    "release_year": 1993,
     "targets": [
       "platform.3do"
     ],
@@ -12,6 +13,7 @@
     "key": "3ds",
     "name": "3DS",
     "upstream_kind": "portable",
+    "release_year": 2011,
     "targets": [
       "nintendo.3ds"
     ],
@@ -21,6 +23,7 @@
     "key": "abuse",
     "name": "Abuse",
     "upstream_kind": "port",
+    "release_year": 1996,
     "targets": [],
     "suggestions": []
   },
@@ -28,6 +31,7 @@
     "key": "adam",
     "name": "ADAM",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [
       "coleco.adam"
     ],
@@ -37,6 +41,7 @@
     "key": "advision",
     "name": "Adventure Vision",
     "upstream_kind": "console",
+    "release_year": 1982,
     "targets": [],
     "suggestions": []
   },
@@ -44,6 +49,7 @@
     "key": "amiga1200",
     "name": "Amiga AGA",
     "upstream_kind": "computer",
+    "release_year": 1992,
     "targets": [],
     "suggestions": [
       "commodore.amiga-1200"
@@ -53,6 +59,7 @@
     "key": "amiga500",
     "name": "Amiga OCS/ECS",
     "upstream_kind": "computer",
+    "release_year": 1987,
     "targets": [],
     "suggestions": []
   },
@@ -60,6 +67,7 @@
     "key": "amigacd32",
     "name": "Amiga CD32",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [
       "commodore.cd32"
     ],
@@ -69,6 +77,7 @@
     "key": "amigacdtv",
     "name": "Amiga CDTV",
     "upstream_kind": "console",
+    "release_year": 1991,
     "targets": [
       "commodore.cdtv"
     ],
@@ -78,6 +87,7 @@
     "key": "amstradcpc",
     "name": "Amstrad CPC",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [
       "amstrad.cpc"
     ],
@@ -87,6 +97,7 @@
     "key": "apfm1000",
     "name": "M-1000",
     "upstream_kind": "console",
+    "release_year": 1978,
     "targets": [],
     "suggestions": []
   },
@@ -94,6 +105,7 @@
     "key": "apple2",
     "name": "Apple II",
     "upstream_kind": "computer",
+    "release_year": 1977,
     "targets": [
       "apple.ii"
     ],
@@ -103,6 +115,7 @@
     "key": "apple2gs",
     "name": "Apple IIGS",
     "upstream_kind": "computer",
+    "release_year": 1986,
     "targets": [
       "apple.iigs"
     ],
@@ -112,6 +125,7 @@
     "key": "arcadia",
     "name": "Arcadia 2001",
     "upstream_kind": "console",
+    "release_year": 1982,
     "targets": [
       "emerson.arcadia-2001"
     ],
@@ -121,6 +135,7 @@
     "key": "archimedes",
     "name": "Archimedes",
     "upstream_kind": "computer",
+    "release_year": 1987,
     "targets": [
       "acorn.archimedes"
     ],
@@ -130,6 +145,7 @@
     "key": "arduboy",
     "name": "Arduboy",
     "upstream_kind": "portable",
+    "release_year": 2015,
     "targets": [
       "arduboy.arduboy"
     ],
@@ -139,6 +155,7 @@
     "key": "astrocade",
     "name": "Astrocade",
     "upstream_kind": "console",
+    "release_year": 1978,
     "targets": [
       "bally.astrocade"
     ],
@@ -148,6 +165,7 @@
     "key": "atari2600",
     "name": "Atari 2600",
     "upstream_kind": "console",
+    "release_year": 1977,
     "targets": [
       "atari.2600"
     ],
@@ -157,6 +175,7 @@
     "key": "atari5200",
     "name": "Atari 5200",
     "upstream_kind": "console",
+    "release_year": 1982,
     "targets": [
       "atari.5200"
     ],
@@ -166,6 +185,7 @@
     "key": "atari7800",
     "name": "Atari 7800",
     "upstream_kind": "console",
+    "release_year": 1986,
     "targets": [
       "atari.7800"
     ],
@@ -175,6 +195,7 @@
     "key": "atari800",
     "name": "Atari 800",
     "upstream_kind": "computer",
+    "release_year": 1979,
     "targets": [
       "atari.800"
     ],
@@ -184,6 +205,7 @@
     "key": "atarist",
     "name": "Atari ST",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [
       "atari.st"
     ],
@@ -193,6 +215,7 @@
     "key": "atom",
     "name": "Atom",
     "upstream_kind": "computer",
+    "release_year": 1979,
     "targets": [
       "acorn.atom"
     ],
@@ -202,6 +225,7 @@
     "key": "atomiswave",
     "name": "Atomiswave",
     "upstream_kind": "arcade",
+    "release_year": 2003,
     "targets": [
       "sammy.atomiswave"
     ],
@@ -211,6 +235,7 @@
     "key": "bbcmicro",
     "name": "BBC Micro",
     "upstream_kind": "computer",
+    "release_year": 1981,
     "targets": [
       "acorn.bbc-micro"
     ],
@@ -220,6 +245,7 @@
     "key": "beena",
     "name": "Advanced Pico Beena",
     "upstream_kind": "console",
+    "release_year": 2005,
     "targets": [],
     "suggestions": []
   },
@@ -227,6 +253,7 @@
     "key": "bennugd",
     "name": "Bennu Game Development",
     "upstream_kind": "computer",
+    "release_year": 2008,
     "targets": [],
     "suggestions": []
   },
@@ -234,6 +261,7 @@
     "key": "bk",
     "name": "Elektronika BK",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [],
     "suggestions": []
   },
@@ -241,6 +269,7 @@
     "key": "bstone",
     "name": "Blake Stone",
     "upstream_kind": "port",
+    "release_year": 1993,
     "targets": [],
     "suggestions": []
   },
@@ -248,6 +277,7 @@
     "key": "c128",
     "name": "Commodore 128",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [
       "commodore.c128"
     ],
@@ -257,6 +287,7 @@
     "key": "c20",
     "name": "Commodore VIC-20",
     "upstream_kind": "computer",
+    "release_year": 1980,
     "targets": [
       "commodore.vic20"
     ],
@@ -266,6 +297,7 @@
     "key": "c64",
     "name": "Commodore 64",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [
       "commodore.c64"
     ],
@@ -275,6 +307,7 @@
     "key": "camplynx",
     "name": "Camputers Lynx",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -282,6 +315,7 @@
     "key": "cannonball",
     "name": "Cannonball",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -289,6 +323,7 @@
     "key": "cassettevision",
     "name": "Cassette Vision",
     "upstream_kind": "console",
+    "release_year": 1981,
     "targets": [
       "epoch.cassette-vision"
     ],
@@ -298,6 +333,7 @@
     "key": "catacomb",
     "name": "CatacombGL",
     "upstream_kind": "port",
+    "release_year": 1991,
     "targets": [],
     "suggestions": []
   },
@@ -305,6 +341,7 @@
     "key": "cave3rd",
     "name": "Cave CV1000",
     "upstream_kind": "arcade",
+    "release_year": 2004,
     "targets": [
       "cave.cv1000"
     ],
@@ -314,6 +351,7 @@
     "key": "cavestory",
     "name": "Cave Story",
     "upstream_kind": "port",
+    "release_year": 2004,
     "targets": [],
     "suggestions": []
   },
@@ -321,6 +359,7 @@
     "key": "cdi",
     "name": "CD-i",
     "upstream_kind": "console",
+    "release_year": 1990,
     "targets": [
       "philips.cd-i"
     ],
@@ -330,6 +369,7 @@
     "key": "cdogs",
     "name": "C-Dogs SDL",
     "upstream_kind": "port",
+    "release_year": 1997,
     "targets": [],
     "suggestions": []
   },
@@ -337,6 +377,7 @@
     "key": "cgenie",
     "name": "Colour Genie",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [],
     "suggestions": []
   },
@@ -344,6 +385,7 @@
     "key": "cgenius",
     "name": "Commander Genius",
     "upstream_kind": "port",
+    "release_year": 1990,
     "targets": [],
     "suggestions": []
   },
@@ -351,6 +393,7 @@
     "key": "channelf",
     "name": "Channel-F",
     "upstream_kind": "console",
+    "release_year": 1976,
     "targets": [
       "fairchild.channel-f"
     ],
@@ -360,6 +403,7 @@
     "key": "chihiro",
     "name": "Sega Chihiro",
     "upstream_kind": "arcade",
+    "release_year": 2002,
     "targets": [
       "sega.chihiro"
     ],
@@ -369,6 +413,7 @@
     "key": "coco",
     "name": "Color Computer",
     "upstream_kind": "computer",
+    "release_year": 1980,
     "targets": [
       "tandy.color-computer"
     ],
@@ -378,6 +423,7 @@
     "key": "colecovision",
     "name": "ColecoVision",
     "upstream_kind": "console",
+    "release_year": 1982,
     "targets": [
       "coleco.colecovision"
     ],
@@ -387,6 +433,7 @@
     "key": "commanderx16",
     "name": "Commander X16",
     "upstream_kind": "computer",
+    "release_year": 2019,
     "targets": [],
     "suggestions": []
   },
@@ -394,6 +441,7 @@
     "key": "corsixth",
     "name": "CorsixTH",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -401,6 +449,7 @@
     "key": "cplus4",
     "name": "Commodore Plus4",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [
       "commodore.plus4"
     ],
@@ -410,6 +459,7 @@
     "key": "crvision",
     "name": "CreatiVision",
     "upstream_kind": "console",
+    "release_year": 1982,
     "targets": [
       "vtech.creativision"
     ],
@@ -419,6 +469,7 @@
     "key": "ctvboy",
     "name": "Compact Vision TV Boy",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -426,6 +477,7 @@
     "key": "daphne",
     "name": "Daphne",
     "upstream_kind": "arcade",
+    "release_year": 1983,
     "targets": [
       "set.daphne"
     ],
@@ -435,6 +487,7 @@
     "key": "devilutionx",
     "name": "Diablo",
     "upstream_kind": "port",
+    "release_year": 1996,
     "targets": [],
     "suggestions": []
   },
@@ -442,6 +495,7 @@
     "key": "dice",
     "name": "DICE",
     "upstream_kind": "arcade",
+    "release_year": 1972,
     "targets": [],
     "suggestions": []
   },
@@ -449,6 +503,7 @@
     "key": "doom3",
     "name": "Doom 3",
     "upstream_kind": "port",
+    "release_year": 2004,
     "targets": [],
     "suggestions": []
   },
@@ -456,6 +511,7 @@
     "key": "dos",
     "name": "Dos (x86)",
     "upstream_kind": "computer",
+    "release_year": 1981,
     "targets": [
       "runtime.dos"
     ],
@@ -465,6 +521,7 @@
     "key": "dragon64",
     "name": "Dragon 64",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -472,6 +529,7 @@
     "key": "dreamcast",
     "name": "Dreamcast",
     "upstream_kind": "console",
+    "release_year": 1998,
     "targets": [
       "sega.dreamcast"
     ],
@@ -481,6 +539,7 @@
     "key": "dxx-rebirth",
     "name": "DXX Rebirth",
     "upstream_kind": "port",
+    "release_year": 1998,
     "targets": [],
     "suggestions": []
   },
@@ -488,6 +547,7 @@
     "key": "easyrpg",
     "name": "EasyRPG",
     "upstream_kind": "port",
+    "release_year": 2000,
     "targets": [
       "engine.easyrpg"
     ],
@@ -497,6 +557,7 @@
     "key": "ecwolf",
     "name": "ECWolf",
     "upstream_kind": "port",
+    "release_year": 2013,
     "targets": [],
     "suggestions": []
   },
@@ -504,6 +565,7 @@
     "key": "eduke32",
     "name": "EDuke32",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -511,6 +573,7 @@
     "key": "electron",
     "name": "Electron",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [
       "acorn.electron"
     ],
@@ -520,6 +583,7 @@
     "key": "enterprise",
     "name": "Enterprise",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [],
     "suggestions": []
   },
@@ -527,6 +591,7 @@
     "key": "etlegacy",
     "name": "Wolfenstein - Enemy Territory",
     "upstream_kind": "port",
+    "release_year": 2010,
     "targets": [],
     "suggestions": []
   },
@@ -534,6 +599,7 @@
     "key": "fallout1-ce",
     "name": "Fallout Community Edition",
     "upstream_kind": "port",
+    "release_year": 1997,
     "targets": [],
     "suggestions": []
   },
@@ -541,6 +607,7 @@
     "key": "fallout2-ce",
     "name": "Fallout 2 Community Edition",
     "upstream_kind": "port",
+    "release_year": 1998,
     "targets": [],
     "suggestions": []
   },
@@ -548,6 +615,7 @@
     "key": "fbneo",
     "name": "Final Burn Neo",
     "upstream_kind": "arcade",
+    "release_year": 2019,
     "targets": [
       "set.fbneo"
     ],
@@ -557,6 +625,7 @@
     "key": "fds",
     "name": "Family Computer Disk System",
     "upstream_kind": "console",
+    "release_year": 1986,
     "targets": [
       "nintendo.fds"
     ],
@@ -566,6 +635,7 @@
     "key": "flash",
     "name": "Flash Player",
     "upstream_kind": "port",
+    "release_year": 1996,
     "targets": [
       "runtime.flash"
     ],
@@ -575,6 +645,7 @@
     "key": "flatpak",
     "name": "Applications",
     "upstream_kind": null,
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -582,6 +653,7 @@
     "key": "fm7",
     "name": "FM-7",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [
       "fujitsu.fm7"
     ],
@@ -591,6 +663,7 @@
     "key": "fmtowns",
     "name": "FM-TOWNS",
     "upstream_kind": "computer",
+    "release_year": 1987,
     "targets": [
       "fujitsu.fm-towns"
     ],
@@ -600,6 +673,7 @@
     "key": "fury",
     "name": "Ion Fury",
     "upstream_kind": "port",
+    "release_year": 2019,
     "targets": [],
     "suggestions": []
   },
@@ -607,6 +681,7 @@
     "key": "gaelco",
     "name": "Gaelco",
     "upstream_kind": "arcade",
+    "release_year": 1999,
     "targets": [],
     "suggestions": []
   },
@@ -614,6 +689,7 @@
     "key": "gamate",
     "name": "Gamate",
     "upstream_kind": "portable",
+    "release_year": 1990,
     "targets": [
       "bitcorp.gamate"
     ],
@@ -623,6 +699,7 @@
     "key": "gameandwatch",
     "name": "Game and Watch",
     "upstream_kind": "portable",
+    "release_year": 1980,
     "targets": [
       "nintendo.game-and-watch"
     ],
@@ -632,6 +709,7 @@
     "key": "gamecom",
     "name": "Game.com",
     "upstream_kind": "portable",
+    "release_year": 1997,
     "targets": [
       "tiger.game-com"
     ],
@@ -641,6 +719,7 @@
     "key": "gamecube",
     "name": "GameCube",
     "upstream_kind": "console",
+    "release_year": 2001,
     "targets": [
       "nintendo.gamecube"
     ],
@@ -650,6 +729,7 @@
     "key": "gamegear",
     "name": "Game Gear",
     "upstream_kind": "portable",
+    "release_year": 1990,
     "targets": [
       "sega.game-gear"
     ],
@@ -659,6 +739,7 @@
     "key": "gamepock",
     "name": "Game Pocket Computer",
     "upstream_kind": "portable",
+    "release_year": 1984,
     "targets": [],
     "suggestions": []
   },
@@ -666,6 +747,7 @@
     "key": "gametank",
     "name": "GameTank",
     "upstream_kind": "console",
+    "release_year": 2022,
     "targets": [],
     "suggestions": []
   },
@@ -673,6 +755,7 @@
     "key": "gb",
     "name": "Game Boy",
     "upstream_kind": "portable",
+    "release_year": 1989,
     "targets": [
       "nintendo.game-boy"
     ],
@@ -682,6 +765,7 @@
     "key": "gb2players",
     "name": "Game Boy (2 players)",
     "upstream_kind": "portable",
+    "release_year": 1989,
     "targets": [],
     "suggestions": []
   },
@@ -689,6 +773,7 @@
     "key": "gba",
     "name": "Game Boy Advance",
     "upstream_kind": "portable",
+    "release_year": 2001,
     "targets": [
       "nintendo.game-boy-advance"
     ],
@@ -698,6 +783,7 @@
     "key": "gbc",
     "name": "Game Boy Color",
     "upstream_kind": "portable",
+    "release_year": 1998,
     "targets": [
       "nintendo.game-boy-color"
     ],
@@ -707,6 +793,7 @@
     "key": "gbc2players",
     "name": "Game Boy Color (2 players)",
     "upstream_kind": "portable",
+    "release_year": 1998,
     "targets": [],
     "suggestions": []
   },
@@ -714,6 +801,7 @@
     "key": "gmaster",
     "name": "Game Master",
     "upstream_kind": "portable",
+    "release_year": 1990,
     "targets": [
       "hartung.game-master"
     ],
@@ -723,6 +811,7 @@
     "key": "gong",
     "name": "Pong",
     "upstream_kind": "console",
+    "release_year": 1972,
     "targets": [],
     "suggestions": []
   },
@@ -730,6 +819,7 @@
     "key": "gp32",
     "name": "GP32",
     "upstream_kind": "portable",
+    "release_year": 2001,
     "targets": [
       "gamepark.gp32"
     ],
@@ -739,6 +829,7 @@
     "key": "gx4000",
     "name": "GX4000",
     "upstream_kind": "console",
+    "release_year": 1991,
     "targets": [
       "amstrad.gx4000"
     ],
@@ -748,6 +839,7 @@
     "key": "halflife",
     "name": "Half-Life 1",
     "upstream_kind": "port",
+    "release_year": 1998,
     "targets": [],
     "suggestions": []
   },
@@ -755,6 +847,7 @@
     "key": "hcl",
     "name": "Hydra Castle Labyrinth",
     "upstream_kind": "port",
+    "release_year": 2011,
     "targets": [],
     "suggestions": []
   },
@@ -762,6 +855,7 @@
     "key": "hikaru",
     "name": "Hikaru",
     "upstream_kind": "arcade",
+    "release_year": 1999,
     "targets": [
       "sega.hikaru"
     ],
@@ -771,6 +865,7 @@
     "key": "hurrican",
     "name": "Hurrican",
     "upstream_kind": "port",
+    "release_year": 2007,
     "targets": [],
     "suggestions": []
   },
@@ -778,6 +873,7 @@
     "key": "ikemen",
     "name": "IKEMEN",
     "upstream_kind": "port",
+    "release_year": 2021,
     "targets": [],
     "suggestions": []
   },
@@ -785,6 +881,7 @@
     "key": "imageviewer",
     "name": "Screenshots",
     "upstream_kind": "system",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -792,6 +889,7 @@
     "key": "intellivision",
     "name": "Mattel Intellivision",
     "upstream_kind": "console",
+    "release_year": 1979,
     "targets": [
       "mattel.intellivision"
     ],
@@ -801,6 +899,7 @@
     "key": "j2me",
     "name": "Java 2 MicroEdition",
     "upstream_kind": "portable",
+    "release_year": 2001,
     "targets": [
       "runtime.java-me"
     ],
@@ -810,6 +909,7 @@
     "key": "jaguar",
     "name": "Jaguar",
     "upstream_kind": "console",
+    "release_year": 1993,
     "targets": [
       "atari.jaguar"
     ],
@@ -819,6 +919,7 @@
     "key": "jaguarcd",
     "name": "Jaguar CD",
     "upstream_kind": "console",
+    "release_year": 1995,
     "targets": [
       "atari.jaguar-cd"
     ],
@@ -828,6 +929,7 @@
     "key": "jazz2",
     "name": "Jazz Jackrabbit 2",
     "upstream_kind": "port",
+    "release_year": 1998,
     "targets": [],
     "suggestions": []
   },
@@ -835,6 +937,7 @@
     "key": "jkdf2",
     "name": "Jedi Knight - Dark Forces 2",
     "upstream_kind": "port",
+    "release_year": 1993,
     "targets": [],
     "suggestions": []
   },
@@ -842,6 +945,7 @@
     "key": "jknight",
     "name": "Star Wars - Jedi Academy",
     "upstream_kind": "port",
+    "release_year": 2003,
     "targets": [],
     "suggestions": []
   },
@@ -849,6 +953,7 @@
     "key": "laser310",
     "name": "Laser 310",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [],
     "suggestions": []
   },
@@ -856,6 +961,7 @@
     "key": "lcdgames",
     "name": "LCD Games",
     "upstream_kind": "portable",
+    "release_year": 1979,
     "targets": [
       "collection.lcd-games"
     ],
@@ -865,6 +971,7 @@
     "key": "library",
     "name": "Library",
     "upstream_kind": "system",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -872,6 +979,7 @@
     "key": "lindbergh",
     "name": "Sega Lindbergh",
     "upstream_kind": "arcade",
+    "release_year": 2005,
     "targets": [],
     "suggestions": []
   },
@@ -879,6 +987,7 @@
     "key": "loopy",
     "name": "Casio Loopy",
     "upstream_kind": "console",
+    "release_year": 1995,
     "targets": [
       "casio.loopy"
     ],
@@ -888,6 +997,7 @@
     "key": "lowresnx",
     "name": "Lowres NX",
     "upstream_kind": "console",
+    "release_year": 2018,
     "targets": [
       "fantasy.lowres-nx"
     ],
@@ -897,6 +1007,7 @@
     "key": "lutro",
     "name": "Lutro",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [
       "engine.lutro"
     ],
@@ -906,6 +1017,7 @@
     "key": "lynx",
     "name": "Atari Lynx",
     "upstream_kind": "portable",
+    "release_year": 1989,
     "targets": [
       "atari.lynx"
     ],
@@ -915,6 +1027,7 @@
     "key": "macintosh",
     "name": "Macintosh",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [],
     "suggestions": [
       "apple.macintosh-family"
@@ -924,6 +1037,7 @@
     "key": "mame",
     "name": "Mame",
     "upstream_kind": "arcade",
+    "release_year": 1997,
     "targets": [
       "set.mame"
     ],
@@ -933,6 +1047,7 @@
     "key": "mastersystem",
     "name": "Master System",
     "upstream_kind": "console",
+    "release_year": 1985,
     "targets": [
       "sega.master-system"
     ],
@@ -942,6 +1057,7 @@
     "key": "mc10",
     "name": "MC-10",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -949,6 +1065,7 @@
     "key": "megacd",
     "name": "Mega CD",
     "upstream_kind": "console",
+    "release_year": 1991,
     "targets": [
       "sega.mega-cd"
     ],
@@ -958,6 +1075,7 @@
     "key": "megadrive",
     "name": "Mega Drive",
     "upstream_kind": "console",
+    "release_year": 1988,
     "targets": [
       "sega.mega-drive"
     ],
@@ -967,6 +1085,7 @@
     "key": "megadrive-msu",
     "name": "MSU-MD",
     "upstream_kind": "console",
+    "release_year": 2020,
     "targets": [],
     "suggestions": []
   },
@@ -974,6 +1093,7 @@
     "key": "megaduck",
     "name": "Mega Duck / Cougar Boy",
     "upstream_kind": "portable",
+    "release_year": 1993,
     "targets": [
       "creatronic.mega-duck"
     ],
@@ -983,6 +1103,7 @@
     "key": "model1",
     "name": "Model 1",
     "upstream_kind": "arcade",
+    "release_year": 1992,
     "targets": [
       "sega.model1"
     ],
@@ -992,6 +1113,7 @@
     "key": "model2",
     "name": "Model 2",
     "upstream_kind": "arcade",
+    "release_year": 1993,
     "targets": [
       "sega.model2"
     ],
@@ -1001,6 +1123,7 @@
     "key": "model3",
     "name": "Model 3",
     "upstream_kind": "arcade",
+    "release_year": 1996,
     "targets": [
       "sega.model3"
     ],
@@ -1010,6 +1133,7 @@
     "key": "mohaa",
     "name": "Medal Of Honor - Allied Assault",
     "upstream_kind": "port",
+    "release_year": 2002,
     "targets": [],
     "suggestions": []
   },
@@ -1017,6 +1141,7 @@
     "key": "moonlight",
     "name": "Moonlight",
     "upstream_kind": "system",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1024,6 +1149,7 @@
     "key": "mrboom",
     "name": "MrBoom",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1031,6 +1157,7 @@
     "key": "msx1",
     "name": "MSX1",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [
       "msx.msx1"
     ],
@@ -1040,6 +1167,7 @@
     "key": "msx2",
     "name": "MSX2",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [
       "msx.msx2"
     ],
@@ -1049,6 +1177,7 @@
     "key": "msx2+",
     "name": "MSX2+",
     "upstream_kind": "computer",
+    "release_year": 1988,
     "targets": [
       "msx.msx2-plus"
     ],
@@ -1058,6 +1187,7 @@
     "key": "msxturbor",
     "name": "MSX Turbo-R",
     "upstream_kind": "computer",
+    "release_year": 1990,
     "targets": [
       "msx.turbo-r"
     ],
@@ -1067,6 +1197,7 @@
     "key": "mugen",
     "name": "MUGEN",
     "upstream_kind": "port",
+    "release_year": 1999,
     "targets": [
       "engine.mugen"
     ],
@@ -1076,6 +1207,7 @@
     "key": "multivision",
     "name": "Othello Multivision",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [
       "tsukuda.multivision"
     ],
@@ -1085,6 +1217,7 @@
     "key": "mz2000",
     "name": "Sharp MZ-2000",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [],
     "suggestions": []
   },
@@ -1092,6 +1225,7 @@
     "key": "mz2500",
     "name": "Sharp MZ-2500",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [],
     "suggestions": []
   },
@@ -1099,6 +1233,7 @@
     "key": "mz700",
     "name": "Sharp MZ-700",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [],
     "suggestions": []
   },
@@ -1106,6 +1241,7 @@
     "key": "mz800",
     "name": "Sharp MZ-800",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [],
     "suggestions": []
   },
@@ -1113,6 +1249,7 @@
     "key": "mz80k",
     "name": "Sharp MZ-80K",
     "upstream_kind": "computer",
+    "release_year": 1978,
     "targets": [],
     "suggestions": []
   },
@@ -1120,6 +1257,7 @@
     "key": "n64",
     "name": "Nintendo 64",
     "upstream_kind": "console",
+    "release_year": 1996,
     "targets": [
       "nintendo.n64"
     ],
@@ -1129,6 +1267,7 @@
     "key": "n64dd",
     "name": "Nintendo 64 Disk Drive",
     "upstream_kind": "console",
+    "release_year": 1999,
     "targets": [
       "nintendo.64dd"
     ],
@@ -1138,6 +1277,7 @@
     "key": "namco22",
     "name": "Namco System 22",
     "upstream_kind": "arcade",
+    "release_year": 1992,
     "targets": [],
     "suggestions": []
   },
@@ -1145,6 +1285,7 @@
     "key": "namco2x6",
     "name": "Namco System 246/256",
     "upstream_kind": "arcade",
+    "release_year": 2000,
     "targets": [],
     "suggestions": []
   },
@@ -1152,6 +1293,7 @@
     "key": "namco3xx",
     "name": "Namco 3xx",
     "upstream_kind": "arcade",
+    "release_year": 2007,
     "targets": [],
     "suggestions": []
   },
@@ -1159,6 +1301,7 @@
     "key": "naomi",
     "name": "Naomi",
     "upstream_kind": "arcade",
+    "release_year": 1998,
     "targets": [
       "sega.naomi"
     ],
@@ -1168,6 +1311,7 @@
     "key": "naomi2",
     "name": "Naomi 2",
     "upstream_kind": "arcade",
+    "release_year": 2000,
     "targets": [],
     "suggestions": [
       "sega.naomi2"
@@ -1177,6 +1321,7 @@
     "key": "nds",
     "name": "Nintendo DS",
     "upstream_kind": "portable",
+    "release_year": 2004,
     "targets": [],
     "suggestions": [
       "nintendo.ds",
@@ -1187,6 +1332,7 @@
     "key": "neogeo",
     "name": "Neo-Geo",
     "upstream_kind": "console",
+    "release_year": 1990,
     "targets": [],
     "suggestions": []
   },
@@ -1194,6 +1340,7 @@
     "key": "neogeocd",
     "name": "Neo-Geo CD",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [],
     "suggestions": [
       "snk.neo-geo-cd"
@@ -1203,6 +1350,7 @@
     "key": "nes",
     "name": "Nintendo Entertainment System",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [],
     "suggestions": [
       "nintendo.nes"
@@ -1212,6 +1360,7 @@
     "key": "ngage",
     "name": "N-Gage",
     "upstream_kind": "portable",
+    "release_year": 2003,
     "targets": [],
     "suggestions": [
       "nokia.n-gage"
@@ -1221,6 +1370,7 @@
     "key": "ngp",
     "name": "Neo-Geo Pocket",
     "upstream_kind": "portable",
+    "release_year": 1998,
     "targets": [
       "snk.pocket"
     ],
@@ -1230,6 +1380,7 @@
     "key": "ngpc",
     "name": "Neo-Geo Pocket Color",
     "upstream_kind": "portable",
+    "release_year": 1999,
     "targets": [],
     "suggestions": [
       "snk.pocket-color"
@@ -1239,6 +1390,7 @@
     "key": "odcommander",
     "name": "OD-Commander",
     "upstream_kind": "port",
+    "release_year": 2022,
     "targets": [],
     "suggestions": []
   },
@@ -1246,6 +1398,7 @@
     "key": "odyssey2",
     "name": "Odyssey2",
     "upstream_kind": "console",
+    "release_year": 1978,
     "targets": [],
     "suggestions": [
       "magnavox.odyssey2"
@@ -1255,6 +1408,7 @@
     "key": "openbor",
     "name": "OpenBOR",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": [
       "engine.openbor"
@@ -1264,6 +1418,7 @@
     "key": "opengoal",
     "name": "OpenGOAL",
     "upstream_kind": "port",
+    "release_year": 2001,
     "targets": [],
     "suggestions": []
   },
@@ -1271,6 +1426,7 @@
     "key": "openjazz",
     "name": "Jazz Jackrabbit",
     "upstream_kind": "port",
+    "release_year": 1994,
     "targets": [],
     "suggestions": []
   },
@@ -1278,6 +1434,7 @@
     "key": "oricatmos",
     "name": "Oric Atmos",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [
       "oric.atmos"
     ],
@@ -1287,6 +1444,7 @@
     "key": "pc60",
     "name": "PC-6000",
     "upstream_kind": "computer",
+    "release_year": 1981,
     "targets": [],
     "suggestions": []
   },
@@ -1294,6 +1452,7 @@
     "key": "pc80",
     "name": "PC-8001",
     "upstream_kind": "computer",
+    "release_year": 1979,
     "targets": [],
     "suggestions": []
   },
@@ -1301,6 +1460,7 @@
     "key": "pc88",
     "name": "PC-8800",
     "upstream_kind": "computer",
+    "release_year": 1981,
     "targets": [
       "nec.pc-8800"
     ],
@@ -1310,6 +1470,7 @@
     "key": "pc98",
     "name": "PC-9800",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [
       "nec.pc-9800"
     ],
@@ -1319,6 +1480,7 @@
     "key": "pcengine",
     "name": "PC Engine",
     "upstream_kind": "console",
+    "release_year": 1987,
     "targets": [
       "nec.pc-engine"
     ],
@@ -1328,6 +1490,7 @@
     "key": "pcenginecd",
     "name": "PC Engine CD",
     "upstream_kind": "console",
+    "release_year": 1988,
     "targets": [
       "nec.pc-engine-cd"
     ],
@@ -1337,6 +1500,7 @@
     "key": "pcfx",
     "name": "PC-FX",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [
       "nec.pc-fx"
     ],
@@ -1346,6 +1510,7 @@
     "key": "pcw",
     "name": "Amstrad PCW",
     "upstream_kind": "computer",
+    "release_year": 1985,
     "targets": [],
     "suggestions": []
   },
@@ -1353,6 +1518,7 @@
     "key": "pdp1",
     "name": "PDP-1",
     "upstream_kind": "computer",
+    "release_year": 1961,
     "targets": [],
     "suggestions": []
   },
@@ -1360,6 +1526,7 @@
     "key": "pet",
     "name": "Commodore PET",
     "upstream_kind": "computer",
+    "release_year": 1977,
     "targets": [
       "commodore.pet"
     ],
@@ -1369,6 +1536,7 @@
     "key": "pico",
     "name": "Sega Pico",
     "upstream_kind": "console",
+    "release_year": 1993,
     "targets": [
       "sega.pico"
     ],
@@ -1378,6 +1546,7 @@
     "key": "pico8",
     "name": "Pico-8",
     "upstream_kind": "console",
+    "release_year": 2015,
     "targets": [
       "fantasy.pico-8"
     ],
@@ -1387,6 +1556,7 @@
     "key": "pokemini",
     "name": "Pokemon Mini",
     "upstream_kind": "portable",
+    "release_year": 2001,
     "targets": [
       "nintendo.pokemon-mini"
     ],
@@ -1396,6 +1566,7 @@
     "key": "ports",
     "name": "Ports",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [
       "collection.ports"
     ],
@@ -1405,6 +1576,7 @@
     "key": "prboom",
     "name": "PrBoom",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1412,6 +1584,7 @@
     "key": "ps2",
     "name": "PlayStation 2",
     "upstream_kind": "console",
+    "release_year": 2000,
     "targets": [
       "sony.ps2"
     ],
@@ -1421,6 +1594,7 @@
     "key": "ps3",
     "name": "PlayStation 3",
     "upstream_kind": "console",
+    "release_year": 2006,
     "targets": [
       "sony.ps3"
     ],
@@ -1430,6 +1604,7 @@
     "key": "ps4",
     "name": "PlayStation 4",
     "upstream_kind": "console",
+    "release_year": 2013,
     "targets": [
       "sony.ps4"
     ],
@@ -1439,6 +1614,7 @@
     "key": "psp",
     "name": "PlayStation Portable",
     "upstream_kind": "portable",
+    "release_year": 2004,
     "targets": [
       "sony.psp"
     ],
@@ -1448,6 +1624,7 @@
     "key": "psvita",
     "name": "PlayStation Vita",
     "upstream_kind": "portable",
+    "release_year": 2012,
     "targets": [
       "sony.vita"
     ],
@@ -1457,6 +1634,7 @@
     "key": "psx",
     "name": "PlayStation",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [
       "sony.playstation"
     ],
@@ -1466,6 +1644,7 @@
     "key": "pv1000",
     "name": "PV-1000",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [
       "casio.pv1000"
     ],
@@ -1475,6 +1654,7 @@
     "key": "pv2000",
     "name": "PV-2000",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -1482,6 +1662,7 @@
     "key": "pygame",
     "name": "Pygame",
     "upstream_kind": "library",
+    "release_year": 2000,
     "targets": [],
     "suggestions": []
   },
@@ -1489,6 +1670,7 @@
     "key": "pyxel",
     "name": "pyxel",
     "upstream_kind": "console",
+    "release_year": 2021,
     "targets": [],
     "suggestions": []
   },
@@ -1496,6 +1678,7 @@
     "key": "quake",
     "name": "Quake",
     "upstream_kind": "port",
+    "release_year": 1996,
     "targets": [],
     "suggestions": []
   },
@@ -1503,6 +1686,7 @@
     "key": "quake2",
     "name": "Quake II",
     "upstream_kind": "port",
+    "release_year": 1997,
     "targets": [],
     "suggestions": []
   },
@@ -1510,6 +1694,7 @@
     "key": "quake3",
     "name": "Quake III",
     "upstream_kind": "port",
+    "release_year": 1999,
     "targets": [],
     "suggestions": []
   },
@@ -1517,6 +1702,7 @@
     "key": "raze",
     "name": "Raze",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1524,6 +1710,7 @@
     "key": "recordings",
     "name": "Recordings",
     "upstream_kind": "system",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1531,6 +1718,7 @@
     "key": "reminiscence",
     "name": "REminiscence",
     "upstream_kind": "port",
+    "release_year": 1992,
     "targets": [],
     "suggestions": []
   },
@@ -1538,6 +1726,7 @@
     "key": "rott",
     "name": "Rise of the Triad",
     "upstream_kind": "port",
+    "release_year": 1994,
     "targets": [],
     "suggestions": []
   },
@@ -1545,6 +1734,7 @@
     "key": "rtcw",
     "name": "Return To Castle Wolfenstein",
     "upstream_kind": "port",
+    "release_year": 2001,
     "targets": [],
     "suggestions": []
   },
@@ -1552,6 +1742,7 @@
     "key": "rx78",
     "name": "RX-78",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -1559,6 +1750,7 @@
     "key": "samcoupe",
     "name": "SAM Coupé",
     "upstream_kind": "computer",
+    "release_year": 1989,
     "targets": [
       "mgt.sam-coupe"
     ],
@@ -1568,6 +1760,7 @@
     "key": "satellaview",
     "name": "Satellaview",
     "upstream_kind": "console",
+    "release_year": 1995,
     "targets": [
       "nintendo.satellaview"
     ],
@@ -1577,6 +1770,7 @@
     "key": "saturn",
     "name": "Saturn",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [
       "sega.saturn"
     ],
@@ -1586,6 +1780,7 @@
     "key": "sc3000",
     "name": "SC-3000",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -1593,6 +1788,7 @@
     "key": "scummvm",
     "name": "ScummVM",
     "upstream_kind": "computer",
+    "release_year": 1987,
     "targets": [
       "engine.scummvm"
     ],
@@ -1602,6 +1798,7 @@
     "key": "scv",
     "name": "Super Cassette Vision",
     "upstream_kind": "console",
+    "release_year": 1984,
     "targets": [
       "epoch.super-cassette-vision"
     ],
@@ -1611,6 +1808,7 @@
     "key": "sdlpop",
     "name": "SdlPop",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1618,6 +1816,7 @@
     "key": "sega32x",
     "name": "32x",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [
       "sega.32x"
     ],
@@ -1627,6 +1826,7 @@
     "key": "segaai",
     "name": "Sega AI Computer",
     "upstream_kind": "computer",
+    "release_year": 1986,
     "targets": [],
     "suggestions": []
   },
@@ -1634,6 +1834,7 @@
     "key": "sg1000",
     "name": "SG-1000",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [
       "sega.sg-1000"
     ],
@@ -1643,6 +1844,7 @@
     "key": "sgb",
     "name": "Super Game Boy",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [
       "nintendo.super-game-boy"
     ],
@@ -1652,6 +1854,7 @@
     "key": "sgb-msu1",
     "name": "Super Game Boy MSU1",
     "upstream_kind": "console",
+    "release_year": 1994,
     "targets": [],
     "suggestions": []
   },
@@ -1659,6 +1862,7 @@
     "key": "singe",
     "name": "Singe",
     "upstream_kind": "arcade",
+    "release_year": 1990,
     "targets": [],
     "suggestions": []
   },
@@ -1666,6 +1870,7 @@
     "key": "snes",
     "name": "Super Nintendo Entertainment System",
     "upstream_kind": "console",
+    "release_year": 1990,
     "targets": [
       "nintendo.snes"
     ],
@@ -1675,6 +1880,7 @@
     "key": "snes-msu1",
     "name": "Super Disc System (MSU1)",
     "upstream_kind": "console",
+    "release_year": 1991,
     "targets": [],
     "suggestions": []
   },
@@ -1682,6 +1888,7 @@
     "key": "socrates",
     "name": "Socrates",
     "upstream_kind": "console",
+    "release_year": 1988,
     "targets": [],
     "suggestions": []
   },
@@ -1689,6 +1896,7 @@
     "key": "solarus",
     "name": "Solarus",
     "upstream_kind": "port",
+    "release_year": 2011,
     "targets": [
       "engine.solarus"
     ],
@@ -1698,6 +1906,7 @@
     "key": "sonic-mania",
     "name": "Sonic Mania",
     "upstream_kind": "port",
+    "release_year": 2017,
     "targets": [],
     "suggestions": []
   },
@@ -1705,6 +1914,7 @@
     "key": "sonic3-air",
     "name": "Sonic 3 A.I.R.",
     "upstream_kind": "port",
+    "release_year": 2019,
     "targets": [],
     "suggestions": []
   },
@@ -1712,6 +1922,7 @@
     "key": "sonicretro",
     "name": "Sonic Retro Engine",
     "upstream_kind": "port",
+    "release_year": 2021,
     "targets": [],
     "suggestions": []
   },
@@ -1719,6 +1930,7 @@
     "key": "spectravideo",
     "name": "Spectravideo SV-328",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -1726,6 +1938,7 @@
     "key": "steam",
     "name": "Steam",
     "upstream_kind": null,
+    "release_year": null,
     "targets": [
       "service.steam"
     ],
@@ -1735,6 +1948,7 @@
     "key": "sufami",
     "name": "SuFami Turbo",
     "upstream_kind": "console",
+    "release_year": 1996,
     "targets": [
       "bandai.sufami-turbo"
     ],
@@ -1744,6 +1958,7 @@
     "key": "superbroswar",
     "name": "Super Mario War",
     "upstream_kind": "port",
+    "release_year": 2006,
     "targets": [],
     "suggestions": []
   },
@@ -1751,6 +1966,7 @@
     "key": "supergrafx",
     "name": "Supergrafx",
     "upstream_kind": "console",
+    "release_year": 1989,
     "targets": [
       "nec.supergrafx"
     ],
@@ -1760,6 +1976,7 @@
     "key": "supervision",
     "name": "Supervision",
     "upstream_kind": "portable",
+    "release_year": 1992,
     "targets": [
       "watara.supervision"
     ],
@@ -1769,6 +1986,7 @@
     "key": "supracan",
     "name": "Super A'Can",
     "upstream_kind": "console",
+    "release_year": 1995,
     "targets": [
       "funtech.super-acan"
     ],
@@ -1778,6 +1996,7 @@
     "key": "sv8000",
     "name": "Super Vision 8000",
     "upstream_kind": "console",
+    "release_year": 1979,
     "targets": [],
     "suggestions": []
   },
@@ -1785,6 +2004,7 @@
     "key": "systemsp",
     "name": "Sega System SP",
     "upstream_kind": "arcade",
+    "release_year": 2004,
     "targets": [
       "sega.system-sp"
     ],
@@ -1794,6 +2014,7 @@
     "key": "theforceengine",
     "name": "The Force Engine",
     "upstream_kind": "port",
+    "release_year": 1995,
     "targets": [],
     "suggestions": []
   },
@@ -1801,6 +2022,7 @@
     "key": "thextech",
     "name": "TheXTech",
     "upstream_kind": "port",
+    "release_year": 2020,
     "targets": [],
     "suggestions": []
   },
@@ -1808,6 +2030,7 @@
     "key": "thomson",
     "name": "Thomson - MO/TO (Theodore)",
     "upstream_kind": "computer",
+    "release_year": 1984,
     "targets": [],
     "suggestions": []
   },
@@ -1815,6 +2038,7 @@
     "key": "ti99",
     "name": "TI-99",
     "upstream_kind": "computer",
+    "release_year": 1981,
     "targets": [],
     "suggestions": []
   },
@@ -1822,6 +2046,7 @@
     "key": "tic80",
     "name": "TIC-80",
     "upstream_kind": "console",
+    "release_year": 2016,
     "targets": [
       "fantasy.tic-80"
     ],
@@ -1831,6 +2056,7 @@
     "key": "traider",
     "name": "Tomb Raider I, II & III",
     "upstream_kind": "port",
+    "release_year": 1996,
     "targets": [],
     "suggestions": []
   },
@@ -1838,6 +2064,7 @@
     "key": "triforce",
     "name": "Triforce",
     "upstream_kind": "arcade",
+    "release_year": 2003,
     "targets": [
       "arcade.triforce"
     ],
@@ -1847,6 +2074,7 @@
     "key": "trs80",
     "name": "TRS-80",
     "upstream_kind": "computer",
+    "release_year": 1977,
     "targets": [],
     "suggestions": []
   },
@@ -1854,6 +2082,7 @@
     "key": "tutor",
     "name": "Tutor",
     "upstream_kind": "computer",
+    "release_year": 1983,
     "targets": [],
     "suggestions": []
   },
@@ -1861,6 +2090,7 @@
     "key": "tvc",
     "name": "Videoton TVC",
     "upstream_kind": "computer",
+    "release_year": 1986,
     "targets": [],
     "suggestions": []
   },
@@ -1868,6 +2098,7 @@
     "key": "tvgames",
     "name": "Plug and Play TV Games",
     "upstream_kind": "console",
+    "release_year": 2002,
     "targets": [],
     "suggestions": []
   },
@@ -1875,6 +2106,7 @@
     "key": "tyrian",
     "name": "Tyrian",
     "upstream_kind": "port",
+    "release_year": 1995,
     "targets": [],
     "suggestions": []
   },
@@ -1882,6 +2114,7 @@
     "key": "uqm",
     "name": "Ur-Quan Masters",
     "upstream_kind": "port",
+    "release_year": 1992,
     "targets": [],
     "suggestions": []
   },
@@ -1889,6 +2122,7 @@
     "key": "uzdoom",
     "name": "UZDoom",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -1896,6 +2130,7 @@
     "key": "uzebox",
     "name": "Uzebox",
     "upstream_kind": "console",
+    "release_year": 2008,
     "targets": [
       "uzebox.uzebox"
     ],
@@ -1905,6 +2140,7 @@
     "key": "vc4000",
     "name": "VC 4000",
     "upstream_kind": "console",
+    "release_year": 1978,
     "targets": [],
     "suggestions": []
   },
@@ -1912,6 +2148,7 @@
     "key": "vectrex",
     "name": "Vectrex",
     "upstream_kind": "console",
+    "release_year": 1982,
     "targets": [
       "gce.vectrex"
     ],
@@ -1921,6 +2158,7 @@
     "key": "vemulator",
     "name": "Dreamcast VMU",
     "upstream_kind": "console",
+    "release_year": 1998,
     "targets": [],
     "suggestions": []
   },
@@ -1928,6 +2166,7 @@
     "key": "vgmplay",
     "name": "Video Game Music Player",
     "upstream_kind": "computer",
+    "release_year": 1980,
     "targets": [],
     "suggestions": []
   },
@@ -1935,6 +2174,7 @@
     "key": "videopacplus",
     "name": "Videopac+ G7400",
     "upstream_kind": "console",
+    "release_year": 1983,
     "targets": [
       "philips.videopac-plus"
     ],
@@ -1944,6 +2184,7 @@
     "key": "vircon32",
     "name": "vircon32",
     "upstream_kind": "console",
+    "release_year": 2022,
     "targets": [
       "fantasy.vircon32"
     ],
@@ -1953,6 +2194,7 @@
     "key": "virtualboy",
     "name": "Virtual Boy",
     "upstream_kind": "console",
+    "release_year": 1995,
     "targets": [
       "nintendo.virtual-boy"
     ],
@@ -1962,6 +2204,7 @@
     "key": "vis",
     "name": "Tandy Video Information System",
     "upstream_kind": "computer",
+    "release_year": 1992,
     "targets": [],
     "suggestions": []
   },
@@ -1969,6 +2212,7 @@
     "key": "vpinball",
     "name": "Visual Pinball X",
     "upstream_kind": "pinball",
+    "release_year": 2000,
     "targets": [],
     "suggestions": [
       "engine.visual-pinball"
@@ -1978,6 +2222,7 @@
     "key": "vsmile",
     "name": "V.Smile",
     "upstream_kind": "console",
+    "release_year": 2005,
     "targets": [
       "vtech.vsmile"
     ],
@@ -1987,6 +2232,7 @@
     "key": "wasm4",
     "name": "wasm4",
     "upstream_kind": "console",
+    "release_year": 2021,
     "targets": [
       "fantasy.wasm4"
     ],
@@ -1996,6 +2242,7 @@
     "key": "wii",
     "name": "Wii",
     "upstream_kind": "console",
+    "release_year": 2006,
     "targets": [
       "nintendo.wii"
     ],
@@ -2005,6 +2252,7 @@
     "key": "wiiu",
     "name": "Wii U",
     "upstream_kind": "console",
+    "release_year": 2012,
     "targets": [
       "nintendo.wii-u"
     ],
@@ -2014,6 +2262,7 @@
     "key": "windows",
     "name": "Windows",
     "upstream_kind": "computer",
+    "release_year": 1992,
     "targets": [
       "runtime.windows"
     ],
@@ -2023,6 +2272,7 @@
     "key": "windows_installers",
     "name": "Install a new Windows game",
     "upstream_kind": "computer",
+    "release_year": 1992,
     "targets": [],
     "suggestions": []
   },
@@ -2030,6 +2280,7 @@
     "key": "wswan",
     "name": "WonderSwan",
     "upstream_kind": "portable",
+    "release_year": 1999,
     "targets": [
       "bandai.wonderswan"
     ],
@@ -2039,6 +2290,7 @@
     "key": "wswanc",
     "name": "WonderSwan Color",
     "upstream_kind": "portable",
+    "release_year": 2000,
     "targets": [
       "bandai.wonderswan-color"
     ],
@@ -2048,6 +2300,7 @@
     "key": "x1",
     "name": "Sharp X1",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [
       "sharp.x1"
     ],
@@ -2057,6 +2310,7 @@
     "key": "x68000",
     "name": "Sharp X68000",
     "upstream_kind": "computer",
+    "release_year": 1987,
     "targets": [
       "sharp.x68000"
     ],
@@ -2066,6 +2320,7 @@
     "key": "xbox",
     "name": "Xbox",
     "upstream_kind": "console",
+    "release_year": 2003,
     "targets": [
       "microsoft.xbox"
     ],
@@ -2075,6 +2330,7 @@
     "key": "xbox360",
     "name": "Xbox 360",
     "upstream_kind": "console",
+    "release_year": 2005,
     "targets": [
       "microsoft.xbox-360"
     ],
@@ -2084,6 +2340,7 @@
     "key": "xegs",
     "name": "Atari XE Game System",
     "upstream_kind": "computer",
+    "release_year": 1987,
     "targets": [],
     "suggestions": []
   },
@@ -2091,6 +2348,7 @@
     "key": "xrick",
     "name": "xrick",
     "upstream_kind": "port",
+    "release_year": null,
     "targets": [],
     "suggestions": []
   },
@@ -2098,6 +2356,7 @@
     "key": "zc210",
     "name": "Zelda Classic",
     "upstream_kind": "console",
+    "release_year": 1999,
     "targets": [],
     "suggestions": []
   },
@@ -2105,6 +2364,7 @@
     "key": "zx81",
     "name": "ZX81",
     "upstream_kind": "computer",
+    "release_year": 1981,
     "targets": [
       "sinclair.zx81"
     ],
@@ -2114,6 +2374,7 @@
     "key": "zxspectrum",
     "name": "ZX Spectrum",
     "upstream_kind": "computer",
+    "release_year": 1982,
     "targets": [
       "sinclair.zx-spectrum"
     ],

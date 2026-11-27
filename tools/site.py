@@ -8,6 +8,7 @@ import subprocess
 from urllib.parse import urlencode
 
 from .catalog import ROOT, read_json
+from .performance import model_performance
 from .criteria import criteria_data
 from .collection import index, build_profiles
 from .theme import page_template
@@ -17,8 +18,8 @@ from .review_page import discovery_page, review_page
 
 
 STATE_LABELS = {"primary": "Best fit", "secondary": "Other fit", "equivalent": "Equal fit",
-                "mode": "Varies by mode", "limited": "Title-dependent", "lead": "Emulator lead", "selected": "Selected", "excluded": "Excluded"}
-MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "lead": "?", "selected": "✓"}
+                "mode": "Varies by mode", "limited": "Title-dependent", "inferred": "Generation estimate", "lead": "Emulator lead", "selected": "Selected", "excluded": "Excluded"}
+MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "inferred": "~", "lead": "?", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_board": "Arcade boards"}
@@ -57,7 +58,8 @@ def overview(report=None):
     colgroups = "".join(f'<colgroup span="{len(members)}"></colgroup>' for _, members in visible_groups if members)
     report = report if report is not None else mapping_review()
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
-    facts = criteria_data(report)
+    performance = model_performance(inventory.keys())
+    facts = criteria_data(report, performance=performance)
     ranked = json.loads(subprocess.run(["node", str(WEB / "placement-ranking.js")], input=json.dumps(facts),
                                       capture_output=True, check=True, text=True).stdout)
 
@@ -125,7 +127,7 @@ def overview(report=None):
     shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
     payload = dict(handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
-                   performance=read_json("performance.json"))
+                   history_sources=read_json("system-history.json")["sources"], performance=performance)
     return (page_template("overview.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("CRITERIA_DATA", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))

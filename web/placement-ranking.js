@@ -37,17 +37,24 @@ function rankPlacements(row, criteria, scaling) {
       if (f.rating) {
         comfort = {comfortable:3, mixed:2, poor:-1}[f.rating];
         notes.push("Reported performance · " + f.rating + ". " + f.note);
+      } else if (f.proxy) {
+        comfort = f.proxy.score > 0 ? 2 : -1;
+        notes.push("Generation " + f.proxy.generation + " estimate using RetroCatalog’s " + f.proxy.anchor +
+          " score of " + f.proxy.score + "/100 on this handheld. Performance on the requested console is unverified.");
+      } else if (row.demand.tier >= 5) {
+        notes.push("This advanced workload needs performance evidence for this system on this model.");
       } else if (estimated) {
         comfort = gap >= 0 ? 3 : 1;
         notes.push("Estimated from device tier " + f.tier + " and system tier " + row.demand.tier + ". " + row.demand.note);
       } else notes.push("Performance estimate unavailable. " + row.demand.note);
+      if (f.catalog_score != null) notes.push("RetroCatalog system score · " + f.catalog_score + "/100 (editorial estimate).");
       if (gap !== null) spare = Math.abs(gap);
     }
     if (useSupport) notes.push(f.support[1]);
     if (useDisplay && !picture.length) notes.push("Source picture geometry is unknown or title-specific.");
     if (row.context) notes.push(row.context);
     reasons[id] = notes.join(" ");
-    options.push({id, picture, comfort, spare, support:f.support[0]});
+    options.push({id, picture, comfort, spare, support:f.support[0], score:f.catalog_score ?? f.proxy?.score, proxy:!!f.proxy, headroom:f.headroom, tier:f.tier});
   }
 
   function keepBest(pool, value) {
@@ -89,14 +96,29 @@ function rankPlacements(row, criteria, scaling) {
     return a.picture.every((v,i) => v >= b.picture[i]) && a.picture.some((v,i) => v > b.picture[i]);
   }
   function breakTies(peers) {
-    if (usePerf) peers = keepBest(peers, x => x.comfort);
+    if (usePerf) {
+      peers = keepBest(peers, x => x.comfort);
+      peers = keepBest(peers, x => x.proxy ? 0 : 1);
+    }
     if (useSupport) peers = keepBest(peers, x => x.support);
+    if (usePerf && peers.every(x => Number.isFinite(x.score))) peers = keepBest(peers, x => x.score);
     if (usePerf && peers.some(x => Number.isFinite(x.spare))) {
       const closest = keepBest(peers, x => -x.spare);
       if (closest.length < peers.length) {
         for (const x of closest) reasons[x.id] += " Uses the closest performance tier among the remaining fits.";
       }
-      return closest;
+      peers = closest;
+    }
+    // For an easier workload, preserve headroom only when the same published
+    // comparison places a device at least as high on every demanding anchor.
+    if (usePerf && peers.length > 1 && row.demand.tier != null && peers.every(x =>
+        x.comfort === 3 && row.demand.tier < x.tier && x.headroom?.length === 4 && x.headroom.every(Number.isFinite))) {
+      const stronger = (a,b) => a.headroom.every((v,i)=>v >= b.headroom[i]) && a.headroom.some((v,i)=>v > b.headroom[i]);
+      const adequate = peers.filter(x => !peers.some(y => stronger(x,y)));
+      if (adequate.length < peers.length) {
+        for (const x of adequate) reasons[x.id] += " This lighter workload fits here. The other device has more published performance headroom for demanding systems.";
+      }
+      peers = adequate;
     }
     return peers;
   }
@@ -117,6 +139,7 @@ function rankPlacements(row, criteria, scaling) {
   const differentModes = winners.some(x => x.picture.some((v,i) => v !== winners[0].picture[i]));
   for (const x of winners) {
     if (useSupport && x.support === 1) states[x.id] = "lead";
+    else if (usePerf && x.proxy) states[x.id] = "inferred";
     else if (usePerf && x.comfort === 2) states[x.id] = "limited";
     else states[x.id] = winners.length === 1 ? "primary" : differentModes ? "mode" : "equivalent";
   }

@@ -4,13 +4,8 @@ from .catalog import read_json
 from .criteria import criteria_data
 from .display_geometry import device_results
 from .handheld_models import LIST, SHEET
+from .performance import model_performance
 
-# Translate only named original systems into the existing project tier scale.
-DEMAND_IDS = {"ps":"sony.playstation","psp":"sony.psp","ps2":"sony.ps2","ds":"nintendo.ds",
-              "3ds":"nintendo.3ds","wii":"nintendo.wii","gamecube":"nintendo.gamecube",
-              "saturn":"sega.saturn","dreamcast":"sega.dreamcast","switch":"nintendo.switch",
-              "gba":"nintendo.game-boy-advance","gb":"nintendo.game-boy","snes":"nintendo.snes",
-              "nes":"nintendo.nes","n64":"nintendo.n64"}
 
 def index():
     return [dict(id=m["id"], name=m["name"], alias=m.get("sheet", {}).get("name",""),
@@ -22,8 +17,7 @@ def index():
 def build_profiles(dist, report, systems):
     source = read_json("handheld-models.json")
     inventory = {d["id"]:d for d in read_json("devices.json")}
-    demand = read_json("system-demand.json")["systems"]
-    performance = read_json("performance.json")
+    performance = model_performance({m["id"] for m in source["models"]})
     references = read_json("references.json")
     devices, extras = [], {}
     for m in source["models"]:
@@ -44,11 +38,10 @@ def build_profiles(dist, report, systems):
             sources["sheet-"+m["source_id"]] = dict(url=SHEET+"#gid=0&range=B"+str(m["sheet"]["row"]),description="Handhelds spreadsheet")
         refs = {v["id"]:v for v in references if v["id"] in device.get("evidence", [])}
         device["evidence"] = list(sources) + list(refs)
-        tier = demand.get(DEMAND_IDS.get(m["performance_ceiling"]),{}).get("tier")
         profile = performance["devices"].get(key)
-        if profile is None and tier is not None and not m["upcoming"]:
-            profile = dict(comfortable_tier=tier,sources=[m["source_id"]],systems={})
-            performance["devices"][key] = profile
+        if profile:
+            refs_used = set(profile["sources"]) | {r for entry in profile["systems"].values() for r in entry["sources"]}
+            sources.update({r:performance["sources"][r] for r in refs_used})
         extras[key] = dict(device=device,sources={**refs,**sources},performance=profile,
                            ceiling=m["performance_ceiling"])
         devices.append(device)
