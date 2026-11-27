@@ -88,6 +88,8 @@ The project includes a read-only staging inventory, a GBA deployment preview and
 
 ## CRT, arcade and staging tools
 
+To sort intact arcade archives into local `horizontal/` and `vertical/` folders, use `python3 -m tools.arcade_organize PATH --catalog fbneo` (or `mame`). Add `--apply` to execute the preview. [Organization and manifests](docs/arcade-displays.md#organize-a-local-rom-folder-by-orientation)
+
 Run comparisons with `python3 -m tools.compare nes`, `snes`, `pacman`, `sf2` or `punchout` as the final argument. NES and SNES use the documented NTSC modes. Arcade results use each machine's display count, rotation and original controls. Review all 261 Batocera source definitions with `.venv/bin/python -m tools.crosswalk --check`. Only explicit links in the source register count as reviewed.
 
 From the repository root, substitute the paths to your own folders. These tools print their results and keep the library read-only.

@@ -65,3 +65,18 @@ On stock Linux, check the firmware's emulator menu for the selected core and ver
 The original arcade board determines the workload. FBNeo covers a selection of 2D arcade hardware. MAME also covers polygon systems. Pac-Man, a CPS fighter and a later CAVE CV1000 shooter exercise different hardware even when all three fit the same handheld. Assess each game's speed and audio with its actual emulator settings. In FBNeo, rewind, runahead and shaders can add overhead. For MAME games that use polygon hardware, MAME4droid flags late-1990s 3D as demanding even on Android. [FBNeo CV1000 driver](https://github.com/finalburnneo/FBNeo/blob/master/src/burn/drv/cave/d_cv1k.cpp) · [FBNeo performance notes](https://docs.libretro.com/library/fbneo/) · [MAME4droid hardware guidance](https://github.com/seleuco/MAME4droid-Current)
 
 Check cabinet controls separately. A six-button fighter can use the Pocket Classic's six face buttons. A driving game also needs steering and pedal mappings, and a trackball game needs a usable pointer or substitute. The six-button Pocket Classic has no analog stick. [Owned handheld controls](../data/devices.json) · [FBNeo control mapping](https://docs.libretro.com/library/fbneo/#mapping) · [MAME input configuration](https://docs.mamedev.org/usingmame/ui.html#configuring-inputs)
+
+## Organize a local ROM folder by orientation
+
+Run these commands from the repository root. The first previews the split. The second moves the archives and saves the exact move and copy paths. Use a new filename for each manifest.
+
+```sh
+python3 -m tools.arcade_organize /path/to/fbneo_full --catalog fbneo
+python3 -m tools.arcade_organize /path/to/fbneo_full --catalog fbneo --apply --manifest fbneo-moves.json
+```
+
+For a MAME collection use `--catalog mame`. Supply `--dat PATH` to use an FBNeo arcade XML DAT or MAME listxml for a particular emulator build. With the default FBNeo snapshot, selected older shortnames have additional [pinned historical records](../data/imports/fbneo-legacy-layouts.json). The optional `--verify-mame` argument uses a locally installed MAME matching the pinned version. For an otherwise unmatched FBNeo ZIP, it requires the same MAME shortname, all distinguishing ROM CRC/size pairs, and no unrecognized members before using MAME's screen record. The manifest identifies those matches. Compatibility with FBNeo needs separate evidence.
+
+The organizer scans top-level ZIP and 7z files and its own `horizontal/` and `vertical/` directories. Each clone follows its own display. Differently oriented clones receive copies of required parent archives. Shared BIOS originals stay at the root, with copies in each folder that needs them. Dependency copies are byte-verified. Merged archives stay intact. An embedded clone cannot be moved independently. The organizer uses the recorded orientation for a single display, including vector displays and widescreen games. Conflicting aspect and orientation, multiple displays, unmatched names and companion directories are recorded for review. The manifest distinguishes absent dependencies and external-media notes from orientation. A game can have a known orientation and still require samples, a CHD, or an emulator-specific ROM path.
+
+Existing metadata, saves, media directories and frontend configuration stay in place. A frontend that scans only the top level needs both subfolders added to its game paths. After an interruption, rerun with the same catalog and options. The organizer checks existing shared copies and refuses conflicting destinations.

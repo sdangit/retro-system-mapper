@@ -1,0 +1,513 @@
+{
+  "sources": {
+    "b3570065bbf0c6d994fc7ae24fdc449a73f45250": {
+      "version": "1.0.0.03",
+      "sha256": "2e78a186de9166abab98c85fea7de066e01174d6966d3d77f20b4fd4cd12bfd5",
+      "url": "https://raw.githubusercontent.com/libretro/FBNeo/b3570065bbf0c6d994fc7ae24fdc449a73f45250/dats/FinalBurn%20Neo%20%28ClrMame%20Pro%20XML%2C%20Arcade%20only%29.dat"
+    },
+    "806cbc866c973caf442b4b6c6058f867b36bd1fb": {
+      "version": "1.0.0.03",
+      "sha256": "53e52bf49ee210edfb8304301255099b2a98056f40089b19e6049c8918c887e5",
+      "url": "https://raw.githubusercontent.com/libretro/FBNeo/806cbc866c973caf442b4b6c6058f867b36bd1fb/dats/FinalBurn%20Neo%20%28ClrMame%20Pro%20XML%2C%20Arcade%20only%29.dat"
+    },
+    "60d812a5a25b7f6cc7df2842264b67847e51122b": {
+      "version": "1.0.0.03",
+      "sha256": "fea5a93cbce6d17360e6b545361f3c9827c4238fe9b211b944ff5220131c93b9",
+      "url": "https://raw.githubusercontent.com/libretro/FBNeo/60d812a5a25b7f6cc7df2842264b67847e51122b/dats/FinalBurn%20Neo%20%28ClrMame%20Pro%20XML%2C%20Arcade%20only%29.dat"
+    }
+  },
+  "sets": {
+    "4in1": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "vertical",
+          "grid": [
+            224,
+            256
+          ],
+          "rotate": null,
+          "dar": "3:4"
+        }
+      ],
+      "dependencies": [],
+      "external": false
+    },
+    "alienaru": {
+      "source": "60d812a5a25b7f6cc7df2842264b67847e51122b",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            292,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "alienar"
+      ],
+      "external": false
+    },
+    "arkanoidjbla": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "vertical",
+          "grid": [
+            224,
+            256
+          ],
+          "rotate": null,
+          "dar": "3:4"
+        }
+      ],
+      "dependencies": [
+        "arkanoid"
+      ],
+      "external": false
+    },
+    "cobracomja": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "cobracom"
+      ],
+      "external": false
+    },
+    "cobracomjb": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "cobracom"
+      ],
+      "external": false
+    },
+    "gradiusb": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            224
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "bubsys"
+      ],
+      "external": false
+    },
+    "karnova": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            248
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "karnov"
+      ],
+      "external": false
+    },
+    "kinst13": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst"
+      ],
+      "external": true
+    },
+    "kinst14": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst"
+      ],
+      "external": true
+    },
+    "kinst15ai": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst"
+      ],
+      "external": true
+    },
+    "kinst210": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst2"
+      ],
+      "external": true
+    },
+    "kinst211": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst2"
+      ],
+      "external": true
+    },
+    "kinst213": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst2"
+      ],
+      "external": true
+    },
+    "kinst214ai": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst2"
+      ],
+      "external": true
+    },
+    "kinstp47": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kinst"
+      ],
+      "external": true
+    },
+    "kovassg": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            448,
+            224
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "kovshp",
+        "pgm"
+      ],
+      "external": false
+    },
+    "marioe": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            224
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "mario"
+      ],
+      "external": true
+    },
+    "sailormnj": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "sailormn"
+      ],
+      "external": false
+    },
+    "sailormnn": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "sailormn"
+      ],
+      "external": false
+    },
+    "sailormno": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            240
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "sailormn"
+      ],
+      "external": false
+    },
+    "tigeroadb2": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            224
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "tigeroad"
+      ],
+      "external": false
+    },
+    "tst_galx": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "vertical",
+          "grid": [
+            224,
+            256
+          ],
+          "rotate": null,
+          "dar": "3:4"
+        }
+      ],
+      "dependencies": [
+        "galaxian"
+      ],
+      "external": false
+    },
+    "twinbeeb": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "vertical",
+          "grid": [
+            224,
+            256
+          ],
+          "rotate": null,
+          "dar": "3:4"
+        }
+      ],
+      "dependencies": [],
+      "external": false
+    },
+    "wjammlmpl": {
+      "source": "806cbc866c973caf442b4b6c6058f867b36bd1fb",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            304,
+            224
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "neogeo",
+        "wjammers"
+      ],
+      "external": false
+    },
+    "yiear2": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            256,
+            224
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "yiear"
+      ],
+      "external": false
+    },
+    "zeroteamsr": {
+      "source": "b3570065bbf0c6d994fc7ae24fdc449a73f45250",
+      "displays": [
+        {
+          "type": "raster",
+          "orientation": "horizontal",
+          "grid": [
+            320,
+            256
+          ],
+          "rotate": null,
+          "dar": "4:3"
+        }
+      ],
+      "dependencies": [
+        "zeroteam"
+      ],
+      "external": false
+    }
+  }
+}
