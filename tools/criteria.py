@@ -3,6 +3,7 @@ from collections import defaultdict
 from fractions import Fraction
 
 from .catalog import read_json
+from .controllers import controller_fit, layout_profiles, target_controls
 from .performance import generation_estimate, model_performance
 from .display_geometry import aspect_fit, coverage, geometry, paired_measures
 from .handheld_evidence import compatible_os
@@ -99,6 +100,8 @@ def hardware_limit(entity, device, check, proposal):
 def criteria_data(report, devices=None, performance=None):
     if devices is None:
         devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    layouts = layout_profiles()
+    controls = target_controls(devices)
     entities = {e["id"]: e for e in read_json("catalog.json")}
     observations = read_json("display-observations.json")["systems"]
     if performance is None:
@@ -159,7 +162,9 @@ def criteria_data(report, devices=None, performance=None):
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"),
                                catalog_score=observed.get("catalog_score"), catalog_upcoming=model.get("catalog_upcoming", False),
                                proxy=proxy, headroom=model.get("headroom_scores"))
-        rows[key] = dict(devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
+            if key in layouts:
+                data[ident]["controller"] = controller_fit(layouts[key], controls[ident])
+        rows[key] = dict(controller_source=layouts.get(key, {}).get("source"), devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
                          history=historical, kind=row["kind"], fallback=row["outcome"],
                          per_title_layout=entity.get("screen_rule") == "per-title",
                          context=obs["note"] if obs.get("tv_output_panel") or key == "nintendo.virtual-boy" else context.get(row["kind"], ""))

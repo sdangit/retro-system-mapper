@@ -11,7 +11,7 @@ def index():
     return [dict(id=m["id"], name=m["name"], aliases=[m.get("sheet", {}).get("name", ""), *m.get("aliases", [])],
                  chip=m["chip"], resolution=m["resolution"] or m.get("sheet",{}).get("resolution",""),
                  os=m["os_options"], sheet=SHEET+"#gid=0&range=B"+str(m["sheet"]["row"]) if m.get("sheet") else None,
-                 source=LIST+"/"+m["source_id"])
+                 hardware=m.get("hardware_source"), source=LIST+"/"+m["source_id"])
             for m in read_json("handheld-models.json")["models"]]
 
 def build_profiles(dist, report, systems):

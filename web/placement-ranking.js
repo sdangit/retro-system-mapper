@@ -10,6 +10,7 @@ function rankPlacements(row, criteria, scaling) {
   let pendingInput = false;
   const useDisplay = criteria.includes("display"), usePerf = criteria.includes("performance");
   const useSupport = criteria.includes("support");
+  const useController = criteria.includes("controller");
   for (const [id, f] of Object.entries(row.devices)) {
     if (f.limit) {
       states[id] = "excluded";
@@ -56,9 +57,11 @@ function rankPlacements(row, criteria, scaling) {
     }
     if (useSupport) notes.push(f.support[1]);
     if (useDisplay && !picture.length) notes.push("Source picture geometry is unknown or title-specific.");
+    const controller = f.controller?.[0] ?? null;
+    if (useController) notes.push(f.controller?.[1] || "Controller layout unreviewed for this system.");
     if (row.context) notes.push(row.context);
     reasons[id] = notes.join(" ");
-    options.push({id, picture, comfort, spare, support:f.support[0], score:f.catalog_score ?? f.proxy?.score, proxy:!!f.proxy, headroom:f.headroom, tier:f.tier});
+    options.push({id, picture, controller, comfort, spare, support:f.support[0], score:f.catalog_score ?? f.proxy?.score, proxy:!!f.proxy, headroom:f.headroom, tier:f.tier});
   }
 
   function keepBest(pool, value) {
@@ -82,6 +85,11 @@ function rankPlacements(row, criteria, scaling) {
     options = options.filter(x => x.support > 0);
     if (!options.length) outside = "Emulator support not established";
   }
+  if (!outside && useController && criteria.length === 1) {
+    const mismatch = options.some(x => x.controller === 1);
+    options = options.filter(x => x.controller >= 2);
+    if (!options.length) outside = mismatch ? "Controller layout needs review" : "Controller fit unverified";
+  }
   if (outside) {
     if (row.fallback === "reserved") outside += " · future device";
     if (row.fallback === "computer_candidate") outside += " · computer fallback";
@@ -99,21 +107,16 @@ function rankPlacements(row, criteria, scaling) {
   function dominates(a, b) {
     return a.picture.every((v,i) => v >= b.picture[i]) && a.picture.some((v,i) => v > b.picture[i]);
   }
-  function breakTies(peers) {
-    if (usePerf) {
-      peers = keepBest(peers, x => x.comfort);
-      peers = keepBest(peers, x => x.proxy ? 0 : 1);
+  function bestPerformance(peers) {
+    peers = keepBest(peers, x => x.comfort);
+    peers = keepBest(peers, x => x.proxy ? 0 : 1);
+    // An unscored peer has no numeric comparison. It cannot erase comparisons between scored peers.
+    const scored = peers.filter(x => Number.isFinite(x.score));
+    if (scored.length > 1) {
+      const highest = Math.max(...scored.map(x => x.score));
+      peers = peers.filter(x => !Number.isFinite(x.score) || x.score === highest);
     }
-    if (useSupport) peers = keepBest(peers, x => x.support);
-    if (usePerf) {
-      // An unscored peer has no numeric comparison. It cannot erase comparisons between scored peers.
-      const scored = peers.filter(x => Number.isFinite(x.score));
-      if (scored.length > 1) {
-        const highest = Math.max(...scored.map(x => x.score));
-        peers = peers.filter(x => !Number.isFinite(x.score) || x.score === highest);
-      }
-    }
-    if (usePerf && peers.some(x => Number.isFinite(x.spare))) {
+    if (peers.some(x => Number.isFinite(x.spare))) {
       const closest = keepBest(peers, x => -x.spare);
       if (closest.length < peers.length) {
         for (const x of closest) reasons[x.id] += " Uses the closest performance tier among the remaining fits.";
@@ -122,7 +125,7 @@ function rankPlacements(row, criteria, scaling) {
     }
     // For an easier workload, preserve headroom only when the same published
     // comparison places a device at least as high on every demanding anchor.
-    if (usePerf && peers.length > 1 && row.demand.tier != null) {
+    if (peers.length > 1 && row.demand.tier != null) {
       const comparable = peers.filter(x => x.comfort === 3 && row.demand.tier < x.tier &&
         x.headroom?.length === 4 && x.headroom.every(Number.isFinite));
       const stronger = (a,b) => a.headroom.every((v,i) => v >= b.headroom[i]) && a.headroom.some((v,i) => v > b.headroom[i]);
@@ -139,31 +142,44 @@ function rankPlacements(row, criteria, scaling) {
     return peers;
   }
 
-  let winners;
-  if (useDisplay && row.output_only && options[0].picture.length > 1) {
-    // Each alternative output aspect can have a different best panel.
-    const leaders = new Set();
-    for (let i = 0; i < options[0].picture.length; i++) {
-      for (const x of breakTies(keepBest(options, d => d.picture[i]))) leaders.add(x);
+  // Keep separate pools for alternative output shapes, so each mode can break
+  // its own ties using the remaining criteria.
+  let pools = [options];
+  let displayCandidates = [];
+  for (const criterion of criteria) {
+    if (criterion === "display") {
+      displayCandidates = pools.flat();
+      pools = pools.flatMap(peers => {
+        if (row.output_only && peers[0].picture.length > 1) {
+          return peers[0].picture.map((_, i) => keepBest(peers, x => x.picture[i]));
+        }
+        return [peers.filter(x => !peers.some(y => dominates(y, x)))];
+      });
+    } else if (criterion === "performance") {
+      pools = pools.map(bestPerformance);
+    } else if (criterion === "support") {
+      pools = pools.map(peers => keepBest(peers, x => x.support));
+    } else if (criterion === "controller") {
+      pools = pools.map(peers => keepBest(peers, x => x.controller ?? -1));
     }
-    winners = options.filter(x => leaders.has(x));
-  } else {
-    const peers = useDisplay ? options.filter(x => !options.some(y => dominates(y,x))) : options;
-    winners = breakTies(peers);
   }
-
+  const leaders = new Set(pools.flat());
+  const winners = options.filter(x => leaders.has(x));
   const differentModes = winners.some(x => x.picture.some((v,i) => v !== winners[0].picture[i]));
   for (const x of winners) {
     if (useSupport && x.support === 1) states[x.id] = "lead";
     else if (usePerf && x.proxy) states[x.id] = "inferred";
     else if (usePerf && x.comfort === 2) states[x.id] = "limited";
+    else if (useController && x.controller === 2) states[x.id] = "remap";
+    else if (useController && x.controller === 1) states[x.id] = "control_gap";
     else states[x.id] = winners.length === 1 ? "primary" : differentModes ? "mode" : "equivalent";
   }
   // Overlap is a measured display fit within five percentage points of a winner.
   if (useDisplay) {
-    for (const x of options) {
+    for (const x of displayCandidates) {
       if (x.id in states || (usePerf && x.comfort < 3) || (useSupport && x.support < 2)) continue;
-      if (winners.some(w => (!useSupport || x.support >= w.support) &&
+      if (useController && x.controller === 1) continue;
+      if (winners.some(w => (!useController || (x.controller ?? -1) >= (w.controller ?? -1)) && (!useSupport || x.support >= w.support) &&
           x.picture.every((v,i) => v >= w.picture[i] - 5))) states[x.id] = "secondary";
     }
   }

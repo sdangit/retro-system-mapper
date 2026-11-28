@@ -87,6 +87,33 @@
       "controls": {
         "type": "object",
         "properties": {
+          "dpads": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shoulders": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "triggers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stick_clicks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "c_cluster": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "face_geometry": {
+            "enum": [
+              "row_of_three",
+              "two_rows_of_three",
+              "diamond"
+            ]
+          },
           "sticks": {
             "type": "integer",
             "minimum": 0

@@ -26,8 +26,22 @@
       <label><input type="checkbox" value="display" checked="checked"/> Display fit</label>
       <label><input type="checkbox" value="performance"/> Performance</label>
       <label><input type="checkbox" value="support"/> Emulator support</label>
+      <label><input type="checkbox" value="controller"/> Controller fit</label>
       <label class="scaling-control">Scaling <select id="scaling"><option value="aspect">Proportional</option><option value="integer">Prefer integer</option></select></label>
     </fieldset>
+    <details class="preferences" hidden="hidden">
+      <summary>Recommendation settings</summary>
+      <h2>Priority order</h2>
+      <p>Among eligible handhelds, each enabled criterion breaks ties from the one above. Controller fit compares physical inputs, button arrangement and documented alternate bindings.</p>
+      <ol id="priority-order" aria-label="Criterion priority"></ol>
+      <button type="button" id="priority-reset">Restore default order</button>
+      <h2>Placement</h2>
+      <p>Overlap includes alternatives within five percentage points of the best screen coverage in every compared mode. Single-device view uses inventory order for remaining ties. Select a matrix cell to inspect its evidence.</p>
+      <label>System placement
+        <select id="placement"><option value="overlap">Allow overlap</option><option value="single">One handheld per system</option></select>
+      </label>
+      <div id="choices"></div>
+    </details>
     <div class="table-tools">
       <nav class="view-links" aria-label="Table view">
         <a href="#by-handheld">By handheld</a> <a href="#matrix">System matrix</a>
@@ -46,14 +60,6 @@
       <summary>Handheld performance research</summary>
       <label>Handheld <select id="performance-device"></select></label>
       <div id="performance-profile"></div>
-    </details>
-    <details class="preferences" hidden="hidden">
-      <summary>Assignment preferences</summary>
-      <p>Overlap includes alternatives within five percentage points of the best screen coverage in every compared mode. Single-device view uses inventory order for remaining ties. Select a matrix cell to inspect its evidence.</p>
-      <label>System placement
-        <select id="placement"><option value="overlap">Allow overlap</option><option value="single">One handheld per system</option></select>
-      </label>
-      <div id="choices"></div>
     </details>
     <details id="placement-filter" hidden="hidden">
       <summary>Show placements <span id="placement-filter-summary"></span></summary>

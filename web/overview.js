@@ -22,6 +22,38 @@
       if (old) Object.assign(saved,{placement:old.placement,picks:old.picks});
     }
   } catch { /* Keep offline defaults if the browser disables storage. */ }
+  const inputs = new Map(criteria.map(c => [c.value, c]));
+  const defaultOrder = [...inputs.keys()];
+  const storedOrder = Array.isArray(saved.priority) ? saved.priority.filter(id => inputs.has(id)) : [];
+  let priority = [...new Set([...storedOrder, ...defaultOrder])];
+  const criterionName = id => inputs.get(id).parentElement.textContent.trim();
+  const enabledOrder = () => priority.filter(id => inputs.get(id).checked);
+  function showPriority() {
+    const list = $("priority-order");
+    const rows = priority.map((id, index) => {
+      const item = element("li");
+      const name = criterionName(id);
+      item.append(element("span", name + (inputs.get(id).checked ? "" : " · off")));
+      for (const step of [-1, 1]) {
+        const position = index + step;
+        const button = element("button", step < 0 ? "↑" : "↓");
+        button.type = "button";
+        button.disabled = position < 0 || position >= priority.length;
+        button.setAttribute("aria-label", "Move " + name + (step < 0 ? " up" : " down"));
+        button.onclick = () => {
+          [priority[index], priority[position]] = [priority[position], priority[index]];
+          save();
+          const buttons = list.children[position].querySelectorAll("button");
+          const same = buttons[step < 0 ? 0 : 1];
+          (same.disabled ? buttons[step < 0 ? 1 : 0] : same).focus({preventScroll:true});
+        };
+        item.append(button);
+      }
+      return item;
+    });
+    list.replaceChildren(...rows);
+  }
+  $("priority-reset").onclick = () => { priority = [...defaultOrder]; save(); };
   const picks = new Map(Object.entries(saved.picks || {}));
   if (Array.isArray(saved.criteria) && criteria.some(c => saved.criteria.includes(c.value))) {
     for (const c of criteria) c.checked = saved.criteria.includes(c.value);
@@ -100,6 +132,14 @@
     dialog.querySelector("p").textContent = reason;
     const links = dialog.querySelector("div");
     links.replaceChildren(link("Compare displays",displayLink(key,id)), " · ",link("System evidence","review.html#" + key));
+    const active = enabledOrder();
+    if (active.includes("controller") && db.rows[key].controller_source) {
+      links.append(" · ",link("Original controller and bindings", db.rows[key].controller_source));
+      const model = modelIndex.get(id);
+      if (model?.hardware) links.append(" · ", link("Handheld hardware", model.hardware));
+      if (model?.sheet) links.append(" · ", link("Handheld controls", model.sheet));
+    }
+    dialog.querySelector("p").append(" Priority order: " + active.map(criterionName).join(" → ") + ".");
     const history = db.rows[key].history;
     if (history.year) links.append(" · ", link("Release year " + history.year, db.history_sources[history.year_source.split("#")[0]]));
     if (history.generation) {
@@ -117,11 +157,12 @@
   }
   const displayLink = (key,id) => "display.html?" + new URLSearchParams({device:id,system:key,collection:JSON.stringify(selected)}) + "#system-" + key;
   function draw() {
-    const active = criteria.filter(c => c.checked).map(c => c.value);
+    const active = enabledOrder();
     if (!active.length) {
       criteria[0].checked = true;
       active.push("display");
     }
+    showPriority();
     for (const c of criteria) c.disabled = active.length === 1 && c.checked;
     $("performance-guide").hidden = !active.includes("performance");
     $("scaling").disabled = !active.includes("display");
@@ -215,7 +256,7 @@
   function save() {
     draw();
     try {
-      localStorage.setItem(storage,JSON.stringify({criteria:criteria.filter(c => c.checked).map(c => c.value),
+      localStorage.setItem(storage,JSON.stringify({priority, criteria:enabledOrder(),
         placement:$("placement").value,scaling:$("scaling").value,picks:Object.fromEntries(picks)}));
     } catch { /* Session-only changes still apply. */ }
   }

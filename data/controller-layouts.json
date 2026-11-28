@@ -1,0 +1,294 @@
+{
+  "checked": "2026-11-27",
+  "baseline": {
+    "dpads": 1,
+    "face_buttons": 4,
+    "sticks": 2,
+    "shoulders": 2,
+    "triggers": 2,
+    "stick_clicks": 2,
+    "analog_triggers": 1
+  },
+  "profiles": [
+    {
+      "systems": [
+        "nintendo.nes"
+      ],
+      "name": "NES pad",
+      "source": "https://docs.libretro.com/library/fceumm/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "nintendo.game-boy",
+        "nintendo.game-boy-color"
+      ],
+      "name": "Game Boy controls",
+      "source": "https://docs.libretro.com/library/gambatte/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "nintendo.game-boy-advance"
+      ],
+      "name": "Game Boy Advance controls",
+      "source": "https://docs.libretro.com/library/mgba/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "nintendo.snes"
+      ],
+      "name": "SNES pad",
+      "source": "https://docs.libretro.com/library/snes9x/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "sega.master-system",
+        "sega.game-gear"
+      ],
+      "name": "Sega two-button layout",
+      "source": "https://docs.libretro.com/library/genesis_plus_gx/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "sega.mega-drive",
+        "sega.mega-cd"
+      ],
+      "name": "Mega Drive three-button pad",
+      "source": "https://docs.libretro.com/library/genesis_plus_gx/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 3
+      },
+      "variant": {
+        "name": "Optional six-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 6
+        }
+      },
+      "face_geometry": "row_of_three"
+    },
+    {
+      "systems": [
+        "sega.saturn"
+      ],
+      "name": "Saturn digital pad",
+      "source": "https://docs.libretro.com/library/beetle_saturn/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 6,
+        "shoulders": 2
+      },
+      "alternative": {
+        "name": "Bind two face actions to spare rear buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      },
+      "face_geometry": "two_rows_of_three"
+    },
+    {
+      "systems": [
+        "nintendo.n64"
+      ],
+      "name": "N64 pad",
+      "source": "https://docs.libretro.com/library/mupen64plus/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "sticks": 1,
+        "shoulders": 2,
+        "triggers": 1,
+        "c_cluster": 1
+      },
+      "alternative": {
+        "name": "Map the four C buttons to the right stick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "sticks": 2,
+          "shoulders": 2,
+          "triggers": 1
+        }
+      }
+    },
+    {
+      "systems": [
+        "nintendo.virtual-boy"
+      ],
+      "name": "Virtual Boy dual D-pads",
+      "source": "https://docs.libretro.com/library/beetle_vb/",
+      "needs": {
+        "dpads": 2,
+        "face_buttons": 2,
+        "shoulders": 2
+      },
+      "alternative": {
+        "name": "Enable right analog to digital for the second D-pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "sticks": 2,
+          "shoulders": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "sega.dreamcast"
+      ],
+      "name": "Dreamcast pad",
+      "source": "https://docs.libretro.com/library/flycast/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 1,
+        "triggers": 2,
+        "analog_triggers": 1
+      },
+      "alternative": {
+        "name": "Use digital triggers in Flycast for titles that allow full on/off travel",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "triggers": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "nintendo.ds",
+        "nintendo.dsi"
+      ],
+      "name": "DS buttons and touch screen",
+      "source": "https://docs.libretro.com/library/melonds_ds/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "touch": 1
+      }
+    },
+    {
+      "systems": [
+        "sony.psp"
+      ],
+      "name": "PSP controls",
+      "source": "https://docs.libretro.com/library/ppsspp/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 1,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "sony.playstation"
+      ],
+      "name": "PlayStation digital pad",
+      "source": "https://docs.libretro.com/library/beetle_psx_hw/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
+      },
+      "variant": {
+        "name": "DualShock stick and stick-click inputs",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "nintendo.wii"
+      ],
+      "name": "Wii Remote and extensions",
+      "source": "https://dolphin-emu.org/docs/guides/configuring-controllers/",
+      "per_title": "The title determines the motion, pointer and extension inputs."
+    },
+    {
+      "systems": [
+        "microsoft.xbox-360",
+        "microsoft.xbox-one"
+      ],
+      "name": "Xbox standard pad",
+      "source": "https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "stick_clicks": 2,
+        "analog_triggers": 1
+      },
+      "note": "Kinect titles use a separate input scheme."
+    },
+    {
+      "systems": [
+        "sony.ps4"
+      ],
+      "name": "DualShock 4 gamepad controls",
+      "source": "https://manuals.playstation.net/document/en/ps4/basic/pn_controller.html",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "stick_clicks": 2,
+        "analog_triggers": 1
+      },
+      "note": "Touchpad gestures and motion depend on the title."
+    },
+    {
+      "systems": [
+        "nintendo.switch"
+      ],
+      "name": "Paired Joy-Con gamepad controls",
+      "source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22634/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "stick_clicks": 2
+      },
+      "note": "Motion, detached Joy-Con and touch requirements depend on the title."
+    }
+  ]
+}

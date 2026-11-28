@@ -18,9 +18,9 @@ from .mapping import REFERENCE_KINDS, mapping_review
 from .review_page import discovery_page, review_page
 
 
-STATE_LABELS = {"primary": "Best fit", "secondary": "Other fit", "equivalent": "Equal fit",
+STATE_LABELS = {"remap": "Alternate binding", "control_gap": "Layout mismatch", "primary": "Best fit", "secondary": "Other fit", "equivalent": "Equal fit",
                 "mode": "Varies by mode", "limited": "Title-dependent", "inferred": "Generation estimate", "lead": "Emulator lead", "selected": "Selected", "excluded": "Excluded"}
-MARKS = {"primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "inferred": "~", "lead": "?", "selected": "✓"}
+MARKS = {"remap": "↔", "control_gap": "!", "primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "inferred": "~", "lead": "?", "selected": "✓"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_layout": "Arcade layouts", "arcade_board": "Arcade boards"}

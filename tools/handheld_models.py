@@ -70,6 +70,10 @@ def normalize(raw, sheet, checked):
             model["controls"]["touch"] = x["touchScreen"]
         matches = {i: r for term in (x["fullName"], x["name"]) for i,r in rows[key(term)]
                    if key(x["company"]) in key(r[2]) or key(x["company"]) in key(r[1])}
+        if not matches and x["name"].startswith(x["company"] + " "):
+            # Some listings repeat the manufacturer in both name fields (e.g. AYN Odin 3).
+            short = x["name"][len(x["company"]) + 1:]
+            matches = {i: r for i, r in rows[key(short)] if key(x["company"]) in key(r[2])}
         if len(matches)==1:
             i,r = next(iter(matches.items()))
             if model["physical_screens"] == 2:
@@ -80,6 +84,24 @@ def normalize(raw, sheet, checked):
                 elif model["panel_px"] and "(x2)" in r[38] and len(resolved)==1 and list(map(int,resolved[0]))==model["panel_px"]:
                     model["panels"]["lower"]["px"] = model["panel_px"]
             model["sheet"] = dict(row=i, name=r[1], resolution=r[38], analogs=r[45], face_buttons=r[46])
+        controls = model["controls"]
+        pad = (x.get("dpad") or "").splitlines()
+        if pad and pad[0].startswith(("Cross", "Disc", "Separated")):
+            controls["dpads"] = 2 if pad[0] == "Cross x2" else 1
+        if len(matches) == 1:
+            face = re.fullmatch(r"(\d+) Buttons", r[46].strip())
+            if face:
+                controls["face_buttons"] = int(face[1])
+            if "L3/R3" in r[45]:
+                controls["stick_clicks"] = 2
+            rear = r[47].splitlines()
+            if rear:
+                keys = {part.strip() for part in rear[0].split(",")}
+                if keys == {"❌"} or keys >= {"L1", "R1"}:
+                    controls["shoulders"] = len(keys & {"L1", "R1"})
+                    controls["triggers"] = len(keys & {"L2", "R2"})
+                if "Analog Triggers" in rear:
+                    controls["analog_triggers"] = True
         if slug == "2ds":
             # The original slab has two viewing areas on one LCD. Preserve both viewport dimensions.
             model["physical_screens"] = 1
@@ -89,7 +111,8 @@ def normalize(raw, sheet, checked):
             for ident, layout, count in (("pocket-classic", "six", 6), ("pocket-classic-4", "four", 4)):
                 models.append(dict(model, id=ident, name=f"{model['name']} ({layout}-button)",
                                    source_name=model["name"], aliases=[f"RPC {count}-button", f"Pocket Classic {count}"],
-                                   controls={**model["controls"], "face_buttons": count},
+                                   controls={**model["controls"], "face_buttons": count,
+                                             "face_geometry": "two_rows_of_three" if count == 6 else "diamond"},
                                    hardware_source="https://www.goretroid.com/products/retroid-pocket-classic",
                                    ram=None, ram_options=["4 GB", "6 GB"]))
         else:

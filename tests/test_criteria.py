@@ -73,6 +73,22 @@ class CriteriaTests(unittest.TestCase):
                 result = self.rank("", criteria, row=facts)
                 self.assertEqual(result["first"], "rg477v")
 
+    def test_user_priorities_resolve_conflicting_criteria(self):
+        for key in ("sega.saturn", "sega.mega-drive"):
+            self.assertEqual(self.rank(key, ["controller", "display"])["first"], "pocket-classic")
+            self.assertEqual(self.rank(key, ["display", "controller"])["first"], "pocket-nova")
+        self.assertFalse(self.rank("nintendo.wii", ["controller"])["first"])
+        self.assertEqual(self.rank("nintendo.ds", ["controller"])["first"], "rg-ds")
+        def facts(coverage, score, support):
+            return dict(limit="", display=[["test", coverage, coverage]], tier=4,
+                        rating="comfortable", catalog_score=score, support=[support, "route"])
+        row = dict(devices={"screen": facts(100, 85, 2), "speed": facts(80, 100, 2),
+                            "route": facts(70, 85, 4)}, demand=dict(tier=4, note=""))
+        for order, expected in ((["display", "performance", "support"], "screen"),
+                                (["performance", "support", "display"], "speed"),
+                                (["support", "performance", "display"], "route")):
+            self.assertEqual(self.rank("", order, row=row)["first"], expected)
+
     def test_output_frames_choose_devices_by_distinct_aspect(self):
         for key in ("microsoft.xbox", "microsoft.xbox-360", "sony.ps3"):
             with self.subTest(system=key):
@@ -116,8 +132,8 @@ class CriteriaTests(unittest.TestCase):
 
     def test_every_selected_criterion_has_evidence_on_the_placed_device(self):
         # One Node process exercises the browser ranker for the complete catalog.
-        criteria = ["display", "performance", "support"]
-        selections = [list(c) for count in (1, 2, 3) for c in combinations(criteria, count)]
+        criteria = ["display", "performance", "support", "controller"]
+        selections = [list(c) for count in range(1, len(criteria) + 1) for c in combinations(criteria, count)]
         script = """const {rankPlacements} = require('./web/placement-ranking.js');
                     const [rows, selections] = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
                     const out = [];

@@ -28,7 +28,12 @@
       "released": "2024 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -82,7 +87,12 @@
       "released": "2025 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -137,7 +147,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -165,7 +181,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 47,
+        "name": "Odin 3",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "pocket-classic",
@@ -186,7 +209,11 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "face_buttons": 6
+        "dpads": 1,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 6,
+        "face_geometry": "two_rows_of_three"
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -252,7 +279,11 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "face_buttons": 4
+        "dpads": 1,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4,
+        "face_geometry": "diamond"
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -318,7 +349,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -373,7 +410,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -435,7 +473,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -496,7 +535,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -557,7 +597,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -605,7 +646,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -659,7 +706,12 @@
       "released": "2025 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -713,7 +765,12 @@
       "released": "2026 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -768,7 +825,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -823,7 +886,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -878,7 +947,12 @@
       "upcoming": true,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 2,
       "performance_ceiling": "switch",
@@ -947,7 +1021,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 2,
       "performance_ceiling": "psp",
@@ -1016,7 +1094,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -1071,7 +1153,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -1119,7 +1202,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -1175,7 +1263,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "wii",
@@ -1231,7 +1324,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1287,7 +1386,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1342,7 +1447,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1398,7 +1509,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1454,7 +1571,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1509,7 +1632,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1563,7 +1692,12 @@
       "released": "2025 / 04",
       "upcoming": false,
       "controls": {
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1619,7 +1753,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -1675,7 +1815,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1731,7 +1877,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -1787,7 +1939,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1842,7 +2000,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 2,
       "performance_ceiling": "currentGen",
@@ -1911,7 +2075,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1966,7 +2136,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2022,7 +2198,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2077,7 +2259,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2132,7 +2320,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2188,7 +2382,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -2243,7 +2443,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -2298,7 +2504,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -2353,7 +2565,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2408,7 +2624,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2463,7 +2685,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -2511,7 +2734,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -2566,7 +2794,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "wii",
@@ -2621,7 +2853,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2673,7 +2911,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2727,7 +2971,11 @@
       "released": "2026 / 01",
       "upcoming": false,
       "controls": {
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -2783,7 +3031,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2831,7 +3080,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2859,7 +3114,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 9,
+        "name": "Odin 3 Portal",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-d-007",
@@ -2878,7 +3140,12 @@
       "released": "2023 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -2932,7 +3199,12 @@
       "released": "2024 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -2986,7 +3258,11 @@
       "released": "2023 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "gba",
@@ -3043,7 +3319,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -3094,7 +3375,11 @@
       "released": "2009",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "gba",
@@ -3149,7 +3434,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3210,7 +3496,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3271,7 +3558,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3332,7 +3620,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3392,7 +3681,11 @@
       "released": "2021 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -3446,7 +3739,12 @@
       "released": "2024 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -3501,7 +3799,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -3555,7 +3859,11 @@
       "released": "2024 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -3610,7 +3918,9 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "stick_clicks": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -3664,7 +3974,11 @@
       "released": "2023 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -3720,7 +4034,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -3776,7 +4095,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -3831,7 +4155,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "wii",
@@ -3885,7 +4214,11 @@
       "released": "2023 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "gba",
@@ -3941,7 +4274,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -3995,7 +4332,12 @@
       "released": "2024 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -4049,7 +4391,12 @@
       "released": "2023 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -4103,7 +4450,12 @@
       "released": "2023 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -4157,7 +4509,11 @@
       "released": "2024 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -4211,7 +4567,11 @@
       "released": "2025 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -4266,7 +4626,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4322,7 +4688,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4377,7 +4749,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4433,7 +4811,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4488,7 +4872,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4543,7 +4933,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -4597,7 +4992,11 @@
       "released": "2022 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -4651,7 +5050,11 @@
       "released": "2022 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "snes",
@@ -4705,7 +5108,12 @@
       "released": "2024 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -4760,7 +5168,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -4815,7 +5228,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "wii",
@@ -4870,7 +5288,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4925,7 +5349,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -4980,7 +5408,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -5035,7 +5467,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5083,7 +5516,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5130,7 +5564,12 @@
       "released": "2023 / 07",
       "upcoming": false,
       "controls": {
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "wii",
@@ -5184,7 +5623,8 @@
       "released": "2026 / 04",
       "upcoming": false,
       "controls": {
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -5231,7 +5671,8 @@
       "released": "2026 / 04",
       "upcoming": false,
       "controls": {
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -5279,7 +5720,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5335,7 +5782,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5390,7 +5843,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5445,7 +5904,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -5501,7 +5966,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5557,7 +6028,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5613,7 +6090,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -5669,7 +6152,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -5723,7 +6212,12 @@
       "released": "2023 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -5777,7 +6271,8 @@
       "released": "2024 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -5824,7 +6319,11 @@
       "released": "2024 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -5878,7 +6377,12 @@
       "released": "2024 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -5932,7 +6436,12 @@
       "released": "2024 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -5987,7 +6496,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -6042,7 +6557,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -6097,7 +6616,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -6152,7 +6676,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -6207,7 +6737,12 @@
       "released": "2025 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -6261,7 +6796,11 @@
       "released": "2026 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -6315,7 +6854,8 @@
       "released": "2024 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -6362,7 +6902,12 @@
       "released": "2024 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -6416,7 +6961,11 @@
       "released": "2021 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -6470,7 +7019,11 @@
       "released": "2025 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -6524,7 +7077,11 @@
       "released": "2023 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -6579,7 +7136,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -6634,7 +7197,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -6689,7 +7258,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -6737,7 +7307,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -6792,7 +7368,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -6846,7 +7428,11 @@
       "released": "2025 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -6901,7 +7487,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -6962,7 +7549,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -7023,7 +7611,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -7085,7 +7674,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -7140,7 +7735,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7195,7 +7796,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7250,7 +7857,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7305,7 +7918,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -7359,7 +7978,11 @@
       "released": "2018",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 0,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "nes",
@@ -7413,7 +8036,11 @@
       "released": "2020 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -7467,7 +8094,12 @@
       "released": "2022 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -7522,7 +8154,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 2,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -7577,7 +8213,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7632,7 +8274,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7687,7 +8335,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7743,7 +8397,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7799,7 +8459,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7854,7 +8520,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7909,7 +8581,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7964,7 +8642,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -8019,7 +8703,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -8074,7 +8764,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -8129,7 +8825,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -8184,7 +8886,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 2,
       "performance_ceiling": "currentGen",
@@ -8252,7 +8959,12 @@
       "released": "2022 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -8307,7 +9019,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -8362,7 +9080,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -8409,7 +9128,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -8464,7 +9189,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 2,
       "performance_ceiling": "currentGen",
@@ -8533,7 +9264,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -8588,7 +9325,12 @@
       "released": "2023 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -8643,7 +9385,11 @@
       "released": "2022 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -8697,7 +9443,12 @@
       "released": "2022 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -8751,7 +9502,12 @@
       "released": "2023 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -8805,7 +9561,11 @@
       "released": "2020 / 06",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "gba",
@@ -8860,7 +9620,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -8914,7 +9679,11 @@
       "released": "2022 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -8968,7 +9737,12 @@
       "released": "2023 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9022,7 +9796,8 @@
       "released": "2005 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9068,7 +9843,8 @@
       "released": "2007 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9114,7 +9890,8 @@
       "released": "2008 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9160,7 +9937,8 @@
       "released": "2009 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9206,7 +9984,8 @@
       "released": "2011 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9252,7 +10031,12 @@
       "released": "2025 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9306,7 +10090,11 @@
       "released": "2024 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9360,7 +10148,12 @@
       "released": "2023 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9414,7 +10207,12 @@
       "released": "2024 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9468,7 +10266,12 @@
       "released": "2025 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9522,7 +10325,12 @@
       "released": "2023 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9576,7 +10384,12 @@
       "released": "2024 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9630,7 +10443,12 @@
       "released": "2024 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9684,7 +10502,12 @@
       "released": "2024 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9738,7 +10561,11 @@
       "released": "2024 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9793,7 +10620,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -9847,7 +10680,11 @@
       "released": "2023 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -9901,7 +10738,11 @@
       "released": "2020 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 6,
+        "shoulders": 0,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -9955,7 +10796,11 @@
       "released": "2020 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "n64",
@@ -10010,7 +10855,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -10065,7 +10916,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -10120,7 +10976,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "gamecube",
@@ -10175,7 +11036,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10230,7 +11097,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10286,7 +11159,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10341,7 +11220,13 @@
       "released": "2026 / 01",
       "upcoming": false,
       "controls": {
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -10397,7 +11282,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 2,
       "performance_ceiling": "ps2",
@@ -10466,7 +11357,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -10536,7 +11432,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 2,
       "performance_ceiling": "ps2",
@@ -10605,7 +11506,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -10660,7 +11567,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10709,7 +11617,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10757,7 +11666,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -10813,7 +11728,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10869,7 +11790,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -10923,7 +11850,11 @@
       "released": "2020 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -10977,7 +11908,11 @@
       "released": "2024 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11031,7 +11966,11 @@
       "released": "2024 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11085,7 +12024,12 @@
       "released": "2025 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11139,7 +12083,12 @@
       "released": "2021 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -11193,7 +12142,12 @@
       "released": "2021 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -11247,7 +12201,12 @@
       "released": "2020 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -11301,7 +12260,11 @@
       "released": "2021 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -11357,7 +12320,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -11413,7 +12381,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -11467,7 +12440,12 @@
       "released": "2023 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -11523,7 +12501,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -11577,7 +12560,12 @@
       "released": "2022 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -11631,7 +12619,11 @@
       "released": "2024 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11685,7 +12677,12 @@
       "released": "2024 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11739,7 +12736,11 @@
       "released": "2023 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11793,7 +12794,12 @@
       "released": "2025 / 06",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11847,7 +12853,11 @@
       "released": "2024 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -11902,7 +12912,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -11957,7 +12972,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -12012,7 +13032,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -12067,7 +13093,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -12121,7 +13152,12 @@
       "released": "2024 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -12175,7 +13211,11 @@
       "released": "2024 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -12230,7 +13270,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -12284,7 +13329,12 @@
       "released": "2022 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -12339,7 +13389,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -12395,7 +13450,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -12450,7 +13510,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -12505,7 +13571,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -12561,7 +13633,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 6,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -12615,7 +13691,11 @@
       "released": "2023 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 6,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -12670,7 +13750,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -12724,7 +13810,11 @@
       "released": "2023 / 06",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -12779,7 +13869,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -12833,7 +13928,12 @@
       "released": "2024 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -12887,7 +13987,11 @@
       "released": "2024 / 09",
       "upcoming": false,
       "controls": {
-        "sticks": 1
+        "sticks": 1,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -12941,7 +14045,12 @@
       "released": "2024 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -12995,7 +14104,12 @@
       "released": "2024 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -13049,7 +14163,12 @@
       "released": "2023 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -13104,7 +14223,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13159,7 +14284,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13214,7 +14345,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13269,7 +14406,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13324,7 +14467,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13378,7 +14527,12 @@
       "released": "2025 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -13432,7 +14586,12 @@
       "released": "2024 / 10",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "snes",
@@ -13488,7 +14647,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13544,7 +14709,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -13599,7 +14770,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -13646,7 +14818,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -13693,7 +14866,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -13740,7 +14914,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -13787,7 +14962,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 2,
       "performance_ceiling": "currentGen",
@@ -13856,7 +15037,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 2,
       "performance_ceiling": "ps2",
@@ -13917,7 +15099,11 @@
       "released": "2022 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 0,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "gb",
@@ -13972,7 +15158,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -14027,7 +15219,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -14081,7 +15278,8 @@
       "released": "2024 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -14128,7 +15326,8 @@
       "released": "2025 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -14176,7 +15375,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -14231,7 +15435,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": false
+        "touch": false,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -14285,7 +15494,8 @@
       "released": "2020 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "gba",
@@ -14332,7 +15542,11 @@
       "released": "2022 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "ps",
@@ -14386,7 +15600,12 @@
       "released": "2023 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -14440,7 +15659,12 @@
       "released": "2025 / 12",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -14494,7 +15718,12 @@
       "released": "2025 / 03",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -14548,7 +15777,11 @@
       "released": "2023 / 06",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 0,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -14602,7 +15835,11 @@
       "released": "2024 / 06",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -14656,7 +15893,12 @@
       "released": "2025 / 02",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -14710,7 +15952,11 @@
       "released": "2025 / 05",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -14766,7 +16012,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -14820,7 +16071,12 @@
       "released": "2025 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -14874,7 +16130,12 @@
       "released": "2024 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -14928,7 +16189,12 @@
       "released": "2023 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "snes",
@@ -14983,7 +16249,8 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1
       },
       "physical_screens": 1,
       "performance_ceiling": "n64",
@@ -15029,7 +16296,12 @@
       "released": "2024 / 07",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -15083,7 +16355,12 @@
       "released": "2023 / 11",
       "upcoming": false,
       "controls": {
-        "sticks": 2
+        "sticks": 2,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -15138,7 +16415,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -15194,7 +16475,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -15249,7 +16534,13 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -15304,7 +16595,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "wii",
@@ -15359,7 +16655,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 2,
       "performance_ceiling": "psp",
@@ -15427,7 +16728,11 @@
       "released": "2026 / 08",
       "upcoming": false,
       "controls": {
-        "sticks": 0
+        "sticks": 0,
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -15482,7 +16787,12 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "touch": true
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
