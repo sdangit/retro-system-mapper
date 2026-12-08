@@ -1,10 +1,5 @@
 """Reconcile the named discovery backlog and unresolved frontend metadata offline."""
-from argparse import ArgumentParser
 from collections import Counter
-from hashlib import sha256
-import subprocess
-from xml.etree import ElementTree
-import json
 import unicodedata
 
 from .policy import in_placement_scope
@@ -49,7 +44,7 @@ PLANS = {
 
 def discussion_leads():
     section = category = None
-    for line_no, line in enumerate((ROOT / "docs/discovery-backlog.md").read_text().splitlines(), 1):
+    for line_no, line in enumerate((ROOT / "data/discovery-backlog.md").read_text().splitlines(), 1):
         if line.startswith("## "):
             section = line[3:]
             category = SECTIONS[section]
@@ -80,31 +75,6 @@ def discussion_leads():
 def normalized(label):
     text = unicodedata.normalize("NFKD", label.casefold()).replace("+", "plus").replace("&", "and")
     return "".join(c for c in text if c.isalnum())
-
-
-def read_machine_evidence():
-    """Reproduce the selected listxml projection using only MAME metadata."""
-    keys = sorted(set(read_json("discovery-review.json")["machines"].values()))
-    command = ["mame", "-noreadconfig", "-listxml", *keys]
-    raw = subprocess.run(command, check=True, stdout=subprocess.PIPE).stdout
-    root = ElementTree.fromstring(raw)
-    machines = {}
-    for node in root.findall("machine"):
-        key = node.get("name")
-        if key not in keys:
-            continue
-        driver = node.find("driver")
-        machines[key] = {
-            "description": node.findtext("description"), "manufacturer": node.findtext("manufacturer"),
-            "driver_status": driver.get("status"), "emulation": driver.get("emulation"),
-            "displays": [{field: display.get(field) for field in ("type", "rotate", "width", "height") if display.get(field)}
-                         for display in node.findall("display")],
-            "controls": sorted({control.get("type") for control in node.findall("input/control")}),
-        }
-    if set(keys) != machines.keys():
-        raise ValueError(f"Missing requested machines: {set(keys) - machines.keys()}")
-    return {"command": command, "build": root.get("build"), "raw_sha256": sha256(raw).hexdigest(),
-            "machines": machines}
 
 
 def build_audit():
@@ -154,7 +124,7 @@ def build_audit():
         note = review["decisions"].get(key)
         if known is None and not note:
             matches = [e["id"] for e in entities.values() if e["kind"] in allowed.get(category, ())
-                       and normalized(name) in {normalized(e["name"]), normalized(e["id"])}]
+                       and normalized(name) in {normalized(n) for n in (e["name"], e["id"], *e.get("name_aliases", []))}]
             if len(matches) == 1:
                 known = matches[0]
         if known:
@@ -203,10 +173,3 @@ def build_audit():
                        "identity": dict(Counter(r["identity"]["status"] for r in entries)),
                        "outcomes": dict(Counter(r["assessment"]["outcome"] for r in entries))},
             "records": entries}
-
-
-if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--machine-evidence", action="store_true", help="reproduce the pinned MAME listxml projection")
-    args = parser.parse_args()
-    print(json.dumps(read_machine_evidence() if args.machine_evidence else build_audit(), ensure_ascii=False, indent=2))

@@ -12,14 +12,16 @@
   "profiles": [
     {
       "systems": [
-        "nintendo.nes"
+        "nintendo.nes",
+        "nintendo.fds"
       ],
       "name": "NES pad",
       "source": "https://docs.libretro.com/library/fceumm/",
       "needs": {
         "dpads": 1,
         "face_buttons": 2
-      }
+      },
+      "note": "Some Famicom games use the second controller microphone or a peripheral such as a light gun."
     },
     {
       "systems": [
@@ -47,7 +49,9 @@
     },
     {
       "systems": [
-        "nintendo.snes"
+        "nintendo.snes",
+        "nintendo.satellaview",
+        "bandai.sufami-turbo"
       ],
       "name": "SNES pad",
       "source": "https://docs.libretro.com/library/snes9x/",
@@ -72,10 +76,11 @@
     {
       "systems": [
         "sega.mega-drive",
-        "sega.mega-cd"
+        "sega.mega-cd",
+        "sega.32x"
       ],
-      "name": "Mega Drive three-button pad",
-      "source": "https://docs.libretro.com/library/genesis_plus_gx/",
+      "name": "Genesis / Mega Drive three-button pad",
+      "source": "https://docs.libretro.com/library/picodrive/#joypad",
       "needs": {
         "dpads": 1,
         "face_buttons": 3
@@ -87,7 +92,8 @@
           "face_buttons": 6
         }
       },
-      "face_geometry": "row_of_three"
+      "face_geometry": "row_of_three",
+      "note": "The six-button pad adds X–Y–Z above A–B–C for games that use the extra buttons."
     },
     {
       "systems": [
@@ -109,11 +115,13 @@
           "triggers": 2
         }
       },
-      "face_geometry": "two_rows_of_three"
+      "face_geometry": "two_rows_of_three",
+      "note": "The 3D Control Pad adds analog movement and analog triggers for supporting games."
     },
     {
       "systems": [
-        "nintendo.n64"
+        "nintendo.n64",
+        "nintendo.64dd"
       ],
       "name": "N64 pad",
       "source": "https://docs.libretro.com/library/mupen64plus/",
@@ -192,7 +200,8 @@
         "face_buttons": 4,
         "shoulders": 2,
         "touch": 1
-      }
+      },
+      "note": "Microphone input and lid events can need a separate emulator binding."
     },
     {
       "systems": [
@@ -289,6 +298,1027 @@
         "stick_clicks": 2
       },
       "note": "Motion, detached Joy-Con and touch requirements depend on the title."
+    },
+    {
+      "systems": [
+        "nintendo.super-game-boy"
+      ],
+      "name": "Super Game Boy on an SNES pad",
+      "source": "https://world-of-nintendo.com/manuals/super_nes/super_game_boy.shtml",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "Game Boy movement and A/B are the gameplay baseline. Adapter menus and enhanced titles can use other SNES pad buttons."
+    },
+    {
+      "systems": [
+        "nintendo.gamecube"
+      ],
+      "name": "GameCube controller",
+      "source": "https://www.nintendo.com/au/support/articles/nintendo-gamecube-controller-diagram/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "shoulders": 1,
+        "triggers": 2,
+        "analog_triggers": 1
+      },
+      "note": "The C-stick is the second stick. L/R have analog travel and an end click. Bind the click separately when a game distinguishes it."
+    },
+    {
+      "systems": [
+        "nintendo.3ds"
+      ],
+      "name": "Original Nintendo 3DS controls",
+      "source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16903/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 1,
+        "shoulders": 2,
+        "touch": 1
+      },
+      "note": "The Circle Pad and lower touch screen are standard. New 3DS and Circle Pad Pro bindings add a second directional control and ZL/ZR for supporting games."
+    },
+    {
+      "systems": [
+        "nintendo.wii-u"
+      ],
+      "name": "Wii U GamePad",
+      "source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16886",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "touch": 1
+      },
+      "note": "ZL/ZR are digital. Games can also use motion, a Wii Remote or a Pro Controller."
+    },
+    {
+      "systems": [
+        "sony.ps2"
+      ],
+      "name": "DualShock 2",
+      "source": "https://pcsx2.net/docs/configuration/controllers/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
+      },
+      "note": "Some games distinguish pressure on the face, direction or shoulder buttons. Verify pressure bindings for those games."
+    },
+    {
+      "systems": [
+        "sony.ps3"
+      ],
+      "name": "DualShock 3",
+      "source": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps3-docs/CECH-2501B-3.30_1.pdf",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": 1
+      },
+      "note": "Pressure-sensitive buttons, Sixaxis motion and accessories need title-specific checks."
+    },
+    {
+      "systems": [
+        "sony.vita"
+      ],
+      "name": "PlayStation Vita controls",
+      "source": "https://manuals.playstation.net/document/en/psvita/basic/partnames.html",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "sticks": 2,
+        "shoulders": 2,
+        "touch": 1
+      },
+      "note": "This comparison includes the front touch screen. Rear touch and motion need separate bindings for games that use them."
+    },
+    {
+      "systems": [
+        "microsoft.xbox"
+      ],
+      "name": "Original Xbox controller",
+      "source": "https://docs.libretro.com/library/xemu/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 6,
+        "sticks": 2,
+        "stick_clicks": 2,
+        "triggers": 2,
+        "analog_triggers": 1
+      },
+      "alternative": {
+        "name": "Use the xemu mapping for White and Black on the bumpers",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 2,
+          "shoulders": 2,
+          "triggers": 2,
+          "analog_triggers": 1
+        }
+      },
+      "note": "The original pad places White and Black on the face. Pressure-sensitive face actions need a game-specific check."
+    },
+    {
+      "systems": [
+        "nec.pc-engine",
+        "nec.pc-engine-cd",
+        "nec.supergrafx"
+      ],
+      "name": "PC Engine two-button pad",
+      "source": "https://docs.libretro.com/library/beetle_pce_fast/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "variant": {
+        "name": "Optional six-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 6
+        }
+      },
+      "note": "Six-button mode adds III–VI. Beetle can bind V and VI to L/R."
+    },
+    {
+      "systems": [
+        "nec.pc-fx"
+      ],
+      "name": "PC-FX six-button pad",
+      "source": "https://docs.libretro.com/library/beetle_pc_fx/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 6
+      },
+      "face_geometry": "two_rows_of_three",
+      "alternative": {
+        "name": "Bind V and VI to the shoulders in Beetle PC-FX",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "platform.3do"
+      ],
+      "name": "3DO A/B/C pad",
+      "source": "https://docs.libretro.com/library/opera/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 3,
+        "shoulders": 2
+      },
+      "face_geometry": "row_of_three"
+    },
+    {
+      "systems": [
+        "bandai.wonderswan",
+        "bandai.wonderswan-color"
+      ],
+      "name": "WonderSwan X and Y direction clusters",
+      "source": "https://docs.libretro.com/library/beetle_cygne/",
+      "needs": {
+        "dpads": 2,
+        "face_buttons": 2
+      },
+      "alternative": {
+        "name": "Bind the Y cluster to the four rear buttons in Beetle Cygne",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      },
+      "note": "The way the player holds the original handheld changes for portrait games."
+    },
+    {
+      "systems": [
+        "nintendo.pokemon-mini"
+      ],
+      "name": "Pokémon mini controls",
+      "source": "https://docs.libretro.com/library/pokemini/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 1,
+        "motion": 1
+      },
+      "alternative": {
+        "name": "Bind Shake to L and the C button to R in PokeMini",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "snk.pocket",
+        "snk.pocket-color"
+      ],
+      "name": "Neo Geo Pocket digital stick and A/B",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/snk/ngp.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "A D-pad covers the click-stick’s eight digital directions."
+    },
+    {
+      "systems": [
+        "watara.supervision"
+      ],
+      "name": "Supervision two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/svision/svision.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "bitcorp.gamate"
+      ],
+      "name": "Gamate two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/bitcorp/gamate.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "hartung.game-master"
+      ],
+      "name": "Game Master two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/gmaster.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "creatronic.mega-duck"
+      ],
+      "name": "Mega Duck two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/nintendo/gb.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "casio.pv1000"
+      ],
+      "name": "PV-1000 two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/casio/pv1000.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "sega.sg-1000"
+      ],
+      "name": "SG-1000 two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/sg1000.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "amstrad.gx4000"
+      ],
+      "name": "GX4000 two-button controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/amstrad/amstrad.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "atari.lynx"
+      ],
+      "name": "Lynx A/B and Option buttons",
+      "source": "https://docs.libretro.com/library/beetle_lynx/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      },
+      "note": "The four actions are A, B, Option 1 and Option 2. Pause is separate.",
+      "alternative": {
+        "name": "Bind Option 1 and Option 2 to L/R",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "sony.pocketstation"
+      ],
+      "name": "PocketStation directions and action button",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sony/pockstat.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1
+      }
+    },
+    {
+      "systems": [
+        "gamepark.gp32"
+      ],
+      "name": "GP32 digital stick, A/B and L/R",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/gamepark/gp32.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "snk.neo-geo-cd"
+      ],
+      "name": "Neo Geo CD four-button pad",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/snk/neogeocd.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      }
+    },
+    {
+      "systems": [
+        "atari.2600"
+      ],
+      "name": "Atari joystick and fire button",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/atari/a2600.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1
+      },
+      "note": "Paddles, driving controllers and keyboard controllers depend on the cartridge."
+    },
+    {
+      "systems": [
+        "atari.7800"
+      ],
+      "name": "Atari 7800 two-button joystick",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/atari/a7800.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "Light-gun and paddle games need a separate binding."
+    },
+    {
+      "systems": [
+        "gce.vectrex"
+      ],
+      "name": "Vectrex analog joystick and four action buttons",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/miltonbradley/vectrex.cpp",
+      "needs": {
+        "sticks": 1,
+        "face_buttons": 4
+      },
+      "note": "Light pen titles have separate input requirements."
+    },
+    {
+      "systems": [
+        "commodore.cd32"
+      ],
+      "name": "Amiga CD32 gamepad",
+      "source": "https://docs.libretro.com/library/puae/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      },
+      "note": "The four colors are face buttons. Rewind and Forward are shoulders. Play/Pause is the system button."
+    },
+    {
+      "systems": [
+        "funtech.super-acan"
+      ],
+      "name": "Super A’Can pad",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/umc/supracan.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "casio.loopy"
+      ],
+      "name": "Loopy gamepad",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/casio/casloopy.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      },
+      "note": "Some software uses the optional mouse."
+    },
+    {
+      "systems": [
+        "uzebox.uzebox"
+      ],
+      "name": "Uzebox SNES-compatible pad",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/homebrew/uzebox.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "mattel.hyperscan"
+      ],
+      "name": "HyperScan controller",
+      "source": "https://docs.libretro.com/library/hyperscanemu/",
+      "needs": {
+        "sticks": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2
+      },
+      "note": "The RFID card reader is a separate emulated peripheral."
+    },
+    {
+      "systems": [
+        "aquaplus.piece"
+      ],
+      "name": "P/ECE game controls",
+      "source": "https://docs.libretro.com/library/piece/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "arduboy.arduboy"
+      ],
+      "name": "Arduboy controls",
+      "source": "https://docs.libretro.com/library/ardens/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "tiger.game-com"
+      ],
+      "name": "Game.com buttons and stylus",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/tiger/gamecom.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "touch": 1
+      }
+    },
+    {
+      "systems": [
+        "fantasy.pico-8"
+      ],
+      "name": "PICO-8 player controls",
+      "source": "https://www.lexaloffle.com/dl/docs/pico-8_manual.html",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "Carts using the mouse or keyboard need a separate input check."
+    },
+    {
+      "systems": [
+        "fantasy.tic-80"
+      ],
+      "name": "TIC-80 gamepad",
+      "source": "https://tic80.com/learn",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      },
+      "note": "Cartridges can also read the keyboard or mouse."
+    },
+    {
+      "systems": [
+        "fantasy.wasm4"
+      ],
+      "name": "WASM-4 gamepad",
+      "source": "https://wasm4.org/docs/guides/user-input/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "Cartridges can also read pointer input."
+    },
+    {
+      "systems": [
+        "fantasy.lowres-nx"
+      ],
+      "name": "LowRes NX gamepad",
+      "source": "https://lowresnx.inutilis.com/docs/manual.html",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "Programs can select keyboard or touch input."
+    },
+    {
+      "systems": [
+        "fantasy.vircon32"
+      ],
+      "name": "Vircon32 gamepad",
+      "source": "https://docs.libretro.com/library/vircon32/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "atari.jaguar",
+        "atari.jaguar-cd"
+      ],
+      "name": "Atari Jaguar pad and numeric keypad",
+      "source": "https://docs.libretro.com/library/virtual_jaguar/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 3,
+        "keypad": 1
+      },
+      "note": "The standard pad has A/B/C and twelve keypad keys. Games can supply keypad overlays. Pro Controller buttons duplicate selected keypad inputs."
+    },
+    {
+      "systems": [
+        "atari.5200"
+      ],
+      "name": "Atari 5200 analog joystick and keypad",
+      "source": "https://docs.libretro.com/library/a5200/",
+      "needs": {
+        "sticks": 1,
+        "face_buttons": 2,
+        "keypad": 1
+      },
+      "note": "The original stick is non-centering. The keypad includes number keys and system controls.",
+      "alternative": {
+        "name": "Retain analog movement and open the a5200 on-screen keypad with L",
+        "needs": {
+          "sticks": 1,
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 1
+        }
+      }
+    },
+    {
+      "systems": [
+        "epoch.super-cassette-vision"
+      ],
+      "name": "Super Cassette Vision controls",
+      "source": "https://docs.libretro.com/library/emuscv/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "keypad": 1
+      },
+      "note": "The console keypad is separate from the directional controller.",
+      "alternative": {
+        "name": "Use Select and the D-pad for EmuSCV’s keypad overlay",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "emerson.arcadia-2001"
+      ],
+      "name": "Arcadia 2001 controller and keypad",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/arcadia/arcadia.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1,
+        "keypad": 1
+      },
+      "note": "The side fire control duplicates a keypad contact."
+    },
+    {
+      "systems": [
+        "coleco.colecovision"
+      ],
+      "name": "ColecoVision joystick and keypad",
+      "source": "https://docs.libretro.com/library/gearcoleco/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "keypad": 1
+      },
+      "alternative": {
+        "name": "Cover the standard keypad with Gearcoleco’s face, rear, system and left-stick bindings",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        }
+      },
+      "note": "The Super Action Controller and Roller Controller have additional inputs."
+    },
+    {
+      "systems": [
+        "mattel.intellivision"
+      ],
+      "name": "Intellivision disc, action buttons and keypad",
+      "source": "https://docs.libretro.com/library/freeintv/",
+      "needs": {
+        "disc16": 1,
+        "face_buttons": 3,
+        "keypad": 1
+      },
+      "alternative": {
+        "name": "Use the left stick for the disc and FreeIntv’s on-screen Mini-Keypad",
+        "needs": {
+          "sticks": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    },
+    {
+      "systems": [
+        "fairchild.channel-f"
+      ],
+      "name": "Channel F hand controller",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/fairchild/channelf.cpp",
+      "needs": {
+        "twist_grip": 1
+      },
+      "alternative": {
+        "name": "Bind directions to the D-pad and push, pull and both twists to buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        }
+      }
+    },
+    {
+      "systems": [
+        "bally.astrocade"
+      ],
+      "name": "Astrocade pistol grip",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/devices/bus/astrocde/joy.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1,
+        "paddle": 1
+      },
+      "note": "The grip combines a digital joystick, trigger and rotary paddle. The console keypad may also be used."
+    },
+    {
+      "systems": [
+        "tsukuda.multivision"
+      ],
+      "name": "Othello Multivision controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/sg1000.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "SG-1000 games use the directions and two fire buttons. Built-in Othello also uses the board coordinate keys."
+    },
+    {
+      "systems": [
+        "vtech.vsmile"
+      ],
+      "name": "V.Smile joystick and activity buttons",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/devices/bus/vsmile/pad.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 8
+      },
+      "alternative": {
+        "name": "Bind the four colors to face buttons and OK, Quit, Help and ABC to rear buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      },
+      "note": "Keyboard and dance mat software use separate peripherals."
+    },
+    {
+      "systems": [
+        "magnavox.odyssey2",
+        "philips.videopac-plus"
+      ],
+      "name": "Videopac joystick and fire button",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/philips/odyssey2.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1
+      },
+      "note": "Some cartridges also use the console keyboard for selection or gameplay."
+    },
+    {
+      "systems": [
+        "philips.cd-i"
+      ],
+      "name": "CD-i pointing devices",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/philips/cdi.cpp",
+      "per_title": "Check the game’s pointing device, click buttons or supported pad."
+    },
+    {
+      "systems": [
+        "commodore.cdtv"
+      ],
+      "name": "CDTV remote, mouse and keyboard",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/amiga/amiga.cpp",
+      "per_title": "The application determines whether the remote alone covers gameplay."
+    },
+    {
+      "systems": [
+        "epoch.cassette-vision"
+      ],
+      "name": "Cassette Vision console controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/epoch/cassvisn.cpp",
+      "per_title": "Check the cartridge against the built-in levers, buttons and dials."
+    },
+    {
+      "systems": [
+        "vtech.creativision"
+      ],
+      "name": "CreatiVision joystick and split keyboard",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/vtech/crvision.cpp",
+      "per_title": "Joystick bindings cover some games. Check the title’s keypad or keyboard use."
+    },
+    {
+      "systems": [
+        "sega.pico"
+      ],
+      "name": "Pico pen and storybook",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/segapico.cpp",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1,
+        "storybook_pen": 1
+      },
+      "note": "The pen reads positions on the drawing pad and on the physical book. Page changes are separate inputs. A touch screen alone does not establish these bindings."
+    },
+    {
+      "systems": [
+        "nokia.n-gage"
+      ],
+      "name": "N-Gage directional control and primary game keys 5 and 7",
+      "source": "https://db.hfsplay.fr/files/2019/09/11/nokia-n-gage_O75pEQx.pdf#page=28",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "binding_source": "https://github.com/WizzardSK/eka2l1-libretro/blob/62806f739d9346556e9af3ffa80894d8b14eb049/src/emu/libretro/src/main.cpp#L156-L184",
+      "note": "EKA2L1’s libretro core maps RetroPad B to 5 and Y to 7. Keyboard digits cover games that use more of the keypad. Standalone EKA2L1 on Android offers custom bindings and a touch keypad."
+    },
+    {
+      "systems": [
+        "nintendo.game-and-watch"
+      ],
+      "name": "Game & Watch model controls",
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/hh_sm510.cpp",
+      "per_title": "Each dedicated game has its own buttons and direction layout."
+    },
+    {
+      "systems": [
+        "bbk.dictionary"
+      ],
+      "name": "BBK dictionary keyboard",
+      "source": "https://docs.libretro.com/library/bbkemu/",
+      "per_title": "Check which dictionary keys the game reads and how the selected emulator exposes them."
+    },
+    {
+      "systems": [
+        "wqx.dictionary"
+      ],
+      "name": "WQX dictionary keyboard",
+      "source": "https://docs.libretro.com/library/wqxemu/",
+      "per_title": "Check the dictionary model, keyboard and application bindings."
+    },
+    {
+      "systems": [
+        "runtime.z-machine"
+      ],
+      "name": "Z-machine command input",
+      "source": "https://inform-fiction.org/zmachine/standards/z1point1/sect15.html",
+      "needs": {
+        "text_entry": 1
+      },
+      "note": "Parser games need practical repeated text entry. Individual works can use menus or single-key input."
+    },
+    {
+      "systems": [
+        "acorn.archimedes",
+        "acorn.atom",
+        "acorn.bbc-micro",
+        "acorn.electron",
+        "amstrad.cpc",
+        "apple.ii",
+        "apple.iigs",
+        "apple.macintosh-family",
+        "atari.800",
+        "atari.st",
+        "atari.xe",
+        "coleco.adam",
+        "commodore.amiga-1200",
+        "commodore.amiga-600",
+        "commodore.amiga-family",
+        "commodore.c128",
+        "commodore.c64",
+        "commodore.pet",
+        "commodore.plus4",
+        "commodore.vic20",
+        "dragon-data.dragon-32",
+        "fujitsu.fm-towns",
+        "fujitsu.fm7",
+        "mgt.sam-coupe",
+        "msx.msx1",
+        "msx.msx2",
+        "msx.msx2-plus",
+        "msx.turbo-r",
+        "nec.pc-8800",
+        "nec.pc-9800",
+        "oric.atmos",
+        "sharp.x1",
+        "sharp.x68000",
+        "sinclair.zx-spectrum",
+        "sinclair.zx-spectrum-next",
+        "sinclair.zx81",
+        "tandy.color-computer",
+        "thomson.to8"
+      ],
+      "name": "Computer keyboard and game controls",
+      "source": "https://docs.mamedev.org/usingmame/ui.html#configuring-inputs",
+      "per_title": "Check the game’s keys and any required joystick or pointer. Repeated typing needs a practical keyboard route."
+    },
+    {
+      "systems": [
+        "arcade.fbneo-horizontal",
+        "arcade.fbneo-vertical",
+        "arcade.mame-horizontal",
+        "arcade.mame-vertical",
+        "arcade.triforce",
+        "capcom.cps1",
+        "capcom.cps2",
+        "capcom.cps3",
+        "cave.cv1000",
+        "sammy.atomiswave",
+        "sega.chihiro",
+        "sega.hikaru",
+        "sega.model1",
+        "sega.model2",
+        "sega.model3",
+        "sega.naomi",
+        "sega.naomi2",
+        "sega.st-v",
+        "sega.system-sp",
+        "taito.type-x",
+        "sega.naomi-gd"
+      ],
+      "name": "Arcade cabinet controls",
+      "source": "https://docs.mamedev.org/commandline/commandline-all.html#listxml",
+      "per_title": "Check the game or cabinet for joystick and button count, wheels, pedals, guns or other dedicated inputs. Screen orientation alone gives no controller layout."
+    },
+    {
+      "systems": [
+        "engine.future-pinball",
+        "engine.mugen",
+        "engine.openbor",
+        "engine.visual-pinball"
+      ],
+      "name": "Game-defined controls",
+      "source": "https://gitlab.com/es-de/emulationstation-de/-/blob/master/USERGUIDE.md",
+      "per_title": "Use the game’s keyboard, pointer, touch or gamepad bindings for this engine."
+    },
+    {
+      "systems": [
+        "runtime.android",
+        "runtime.flash",
+        "runtime.java-me",
+        "runtime.palm-os",
+        "runtime.symbian",
+        "runtime.windows",
+        "runtime.windows-3x",
+        "runtime.windows-9x"
+      ],
+      "name": "Application-defined controls",
+      "source": "https://gitlab.com/es-de/emulationstation-de/-/blob/master/USERGUIDE.md",
+      "per_title": "Choose a program and its input scheme before comparing controllers."
+    },
+    {
+      "systems": [
+        "bandai.playdia"
+      ],
+      "name": "PlaydiaEmu pad binding",
+      "source": "https://docs.libretro.com/library/playdiaemu/",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "binding_only": true,
+      "note": "The core exposes directions, A/B and Start/Select. Full correspondence with the original infrared remote is unverified."
+    },
+    {
+      "systems": [
+        "engine.scummvm"
+      ],
+      "name": "ScummVM game keymap",
+      "source": "https://docs.scummvm.org/en/latest/settings/keymaps.html",
+      "per_title": "Select the game to check its pointer, keyboard and joystick actions."
+    },
+    {
+      "systems": [
+        "engine.solarus"
+      ],
+      "name": "Solarus quest controls",
+      "source": "https://docs.solarus-games.org/lua-api/controls/",
+      "per_title": "Quests define commands and can customize joypad and keyboard bindings."
+    },
+    {
+      "systems": [
+        "engine.easyrpg"
+      ],
+      "name": "EasyRPG game controls",
+      "source": "https://easyrpg.org/player/manual/",
+      "per_title": "Check the game’s use of decision, cancel, shift and any additional key input."
+    },
+    {
+      "systems": [
+        "engine.ags"
+      ],
+      "name": "Adventure Game Studio game controls",
+      "source": "https://adventuregamestudio.github.io/ags-manual/Mouse.html",
+      "per_title": "Check pointer, click and keyboard actions in the selected adventure."
+    },
+    {
+      "systems": [
+        "engine.lutro"
+      ],
+      "name": "Lutro game controls",
+      "source": "https://docs.libretro.com/library/lutro/",
+      "per_title": "The game determines which RetroPad buttons and axes are used."
+    },
+    {
+      "systems": [
+        "engine.chailove"
+      ],
+      "name": "ChaiLove game controls",
+      "source": "https://docs.libretro.com/library/chailove/",
+      "per_title": "The game determines which inputs its script reads."
+    },
+    {
+      "systems": [
+        "runtime.dos"
+      ],
+      "name": "DOS program controls",
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/overview/",
+      "per_title": "Check the game’s keyboard, mouse and joystick support and any text commands."
     }
   ]
 }

@@ -28,27 +28,39 @@
   let priority = [...new Set([...storedOrder, ...defaultOrder])];
   const criterionName = id => inputs.get(id).parentElement.textContent.trim();
   const enabledOrder = () => priority.filter(id => inputs.get(id).checked);
+  function moveButtons(name, items, index, applyOrder) {
+    return [-1, 1].map(step => {
+      const position = index + step;
+      const button = element("button", step < 0 ? "↑" : "↓");
+      button.type = "button";
+      button.disabled = position < 0 || position >= items.length;
+      const label = "Move " + name + (step < 0 ? " up" : " down");
+      button.setAttribute("aria-label", label);
+      button.onclick = async () => {
+        const next = [...items];
+        [next[index], next[position]] = [next[position], next[index]];
+        await applyOrder(next);
+        const other = "Move " + name + (step < 0 ? " down" : " up");
+        const target = document.querySelector('button[aria-label="' + CSS.escape(label) + '"]:enabled')
+                    || document.querySelector('button[aria-label="' + CSS.escape(other) + '"]:enabled');
+        target?.focus({preventScroll:true});
+      };
+      return button;
+    });
+  }
   function showPriority() {
+    let previous = $("criteria").querySelector("legend");
+    for (const id of priority) {
+      const label = inputs.get(id).parentElement;
+      if (previous.nextElementSibling !== label) previous.after(label);
+      previous = label;
+    }
     const list = $("priority-order");
     const rows = priority.map((id, index) => {
       const item = element("li");
       const name = criterionName(id);
       item.append(element("span", name + (inputs.get(id).checked ? "" : " · off")));
-      for (const step of [-1, 1]) {
-        const position = index + step;
-        const button = element("button", step < 0 ? "↑" : "↓");
-        button.type = "button";
-        button.disabled = position < 0 || position >= priority.length;
-        button.setAttribute("aria-label", "Move " + name + (step < 0 ? " up" : " down"));
-        button.onclick = () => {
-          [priority[index], priority[position]] = [priority[position], priority[index]];
-          save();
-          const buttons = list.children[position].querySelectorAll("button");
-          const same = buttons[step < 0 ? 0 : 1];
-          (same.disabled ? buttons[step < 0 ? 1 : 0] : same).focus({preventScroll:true});
-        };
-        item.append(button);
-      }
+      item.append(...moveButtons(name, priority, index, next => { priority = next; save(); }));
       return item;
     });
     list.replaceChildren(...rows);
@@ -66,9 +78,32 @@
   const reserved = new Set(Array.from(document.querySelectorAll("#by-handheld thead th")).filter(th=>th.querySelector("small")).map(th=>th.dataset.device));
   const modelIndex = new Map(db.models.map(model => [model.id,model]));
   const originalFacts = Object.fromEntries(Object.entries(db.rows).map(([key,row])=>[key,row.devices]));
-  let selected = HandheldCollection.selection(defaults).filter(id => modelIndex.has(id) || defaults.includes(id));
+  const collection = HandheldCollection.settings(defaults);
+  let collectionOrder = collection.order;
+  let selected = collection.ids.filter(id => modelIndex.has(id) || defaults.includes(id));
   const table = document.querySelector("#matrix tbody");
   const names = new Map(Array.from(table.rows, tr => [tr.dataset.system,tr.querySelector("th a").textContent]));
+  const modeOverrides = new Map();
+  for (const [key, name] of names) {
+    const modes = db.rows[key].display_modes;
+    if (!modes.length) continue;
+    const label = element("label", name);
+    const select = element("select");
+    select.setAttribute("aria-label", "Display mode for " + name);
+    modes.forEach((mode, i) => select.add(new Option((i === 0 ? "Default · " : "") + mode.name, mode.name)));
+    const savedMode = saved.modeOverrides?.[key];
+    if (modes.slice(1).some(mode => mode.name === savedMode)) {
+      modeOverrides.set(key, savedMode);
+      select.value = savedMode;
+    }
+    select.onchange = () => {
+      if (select.selectedIndex === 0) modeOverrides.delete(key);
+      else modeOverrides.set(key, select.value);
+      save();
+    };
+    label.append(select);
+    $("mode-choices").append(label);
+  }
   const labels = db.labels;
   const deviceName = id => db.devices[id];
   const tierNames = ["", "Early 2D", "Late 2D and PlayStation", "N64, Dreamcast and PSP",
@@ -126,15 +161,17 @@
     item.append(a);
     return item;
   }
-  function inspect(key, id, reason) {
+  function inspect(key, id, reason, sourceMode) {
     const dialog = $("fit-info");
     dialog.querySelector("h2").textContent = names.get(key) + " · " + deviceName(id);
     dialog.querySelector("p").textContent = reason;
     const links = dialog.querySelector("div");
-    links.replaceChildren(link("Compare displays",displayLink(key,id)), " · ",link("System evidence","review.html#" + key));
+    links.replaceChildren(link("Compare displays",displayLink(key,id,sourceMode)), " · ",link("System evidence","review.html#" + key));
     const active = enabledOrder();
     if (active.includes("controller") && db.rows[key].controller_source) {
       links.append(" · ",link("Original controller and bindings", db.rows[key].controller_source));
+      if (db.rows[key].binding_source)
+        links.append(" · ",link("Emulator key mapping", db.rows[key].binding_source));
       const model = modelIndex.get(id);
       if (model?.hardware) links.append(" · ", link("Handheld hardware", model.hardware));
       if (model?.sheet) links.append(" · ", link("Handheld controls", model.sheet));
@@ -155,18 +192,41 @@
     }
     dialog.showModal();
   }
-  const displayLink = (key,id) => "display.html?" + new URLSearchParams({device:id,system:key,collection:JSON.stringify(selected)}) + "#system-" + key;
+  function displayLink(key, id, sourceMode) {
+    const params = new URLSearchParams({collection:JSON.stringify(selected), scaling:$("scaling").value});
+    if (!key) return "display.html?" + params;
+    params.set("system", key);
+    params.set("device", id);
+    if (sourceMode > 0) params.set("mode", sourceMode);
+    return "display.html?" + params + "#system-" + key;
+  }
+  const exportButton = $("export-mapping");
+  let snapshot;
+  exportButton.onclick = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2) + "\n"], {type:"application/json"}));
+    const download = link("Download mapping", url);
+    download.download = "handheld-mapping.json";
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
   function draw() {
     const active = enabledOrder();
     if (!active.length) {
       criteria[0].checked = true;
       active.push("display");
     }
+    document.querySelector('.mast nav a[href^="display.html"]').href = displayLink();
     showPriority();
     for (const c of criteria) c.disabled = active.length === 1 && c.checked;
     $("performance-guide").hidden = !active.includes("performance");
     $("scaling").disabled = !active.includes("display");
     const single = $("placement").value === "single";
+    $("display-modes").hidden = !single || !active.includes("display");
+    snapshot = {format:"retro-system-mapper/folders-v1", catalog_sha256:db.catalog_sha256,
+      devices:[...selected], collectionOrder, modeOverrides:Object.fromEntries(modeOverrides), criteria:active, priority:[...priority], scaling:$("scaling").value,
+      placement:$("placement").value, picks:Object.fromEntries(picks), systems:{}};
     const buckets = new Map();
     const visibleRoles = new Set();
     const lists = columns.map(() => element("ul"));
@@ -175,11 +235,16 @@
     const previousChoice = document.activeElement?.dataset.preference;
     for (const [key,name] of names) {
       const facts = db.rows[key];
-      if ($("shape").value && !facts.shapes.includes($("shape").value)) continue;
-      const result = rankPlacements(facts,active,$("scaling").value);
+      const sourceMode = single && facts.display_modes.length
+        ? Math.max(0, facts.display_modes.findIndex(mode => mode.name === modeOverrides.get(key))) : null;
+      const result = rankPlacements(facts,active,$("scaling").value,sourceMode);
       const available = devices.filter(id => db.marks[result.states[id]]);
       const manual = single && available.includes(picks.get(key));
       const chosen = manual ? picks.get(key) : result.first;
+      const destinations = available.filter(id => !single || chosen === id);
+      snapshot.systems[key] = {targets:Object.fromEntries(destinations.map(id =>
+        [id, manual ? "selected" : result.states[id]])), outside:result.outside};
+      if ($("shape").value && !facts.shapes.includes($("shape").value)) continue;
       const row = element("tr");
       Object.assign(row.dataset,{system:key,kind:facts.kind,default:result.first});
       const header = element("th");
@@ -214,18 +279,18 @@
         if (state && (!single || chosen === id || state === "excluded")) {
           const role = manual && chosen === id ? "selected" : state;
           let reason = result.reasons[id];
-          if (single && !manual && role === "equivalent") reason += " Equal fit. Collection order resolves this single-device placement.";
+          if (single && !manual && id === chosen && result.tied) reason += " First in your collection order among the remaining tied handhelds.";
           cell.dataset.state = role;
           cell.title = reason;
           const button = element("button",labels[role]);
           button.type = "button";
           button.className = "fit-button";
           button.setAttribute("aria-label",name + " on " + deviceName(id) + " · " + labels[role]);
-          button.onclick = () => inspect(key,id,reason);
+          button.onclick = () => inspect(key,id,reason,result.sourceModes?.[id]);
           cell.append(button);
           if (db.marks[role]) {
             visibleRoles.add(role);
-            lists[index].append(labeledItem(key,role,displayLink(key,id),reason));
+            lists[index].append(labeledItem(key,role,displayLink(key,id,result.sourceModes?.[id]),reason));
           }
         }
         row.append(cell);
@@ -256,7 +321,7 @@
   function save() {
     draw();
     try {
-      localStorage.setItem(storage,JSON.stringify({priority, criteria:enabledOrder(),
+      localStorage.setItem(storage,JSON.stringify({priority, criteria:enabledOrder(), modeOverrides:Object.fromEntries(modeOverrides),
         placement:$("placement").value,scaling:$("scaling").value,picks:Object.fromEntries(picks)}));
     } catch { /* Session-only changes still apply. */ }
   }
@@ -288,10 +353,63 @@
     $("add-model").disabled = !results.length;
     status.textContent = results.length ? results.length + " matching models" : "No matching models";
   }
-  async function updateCollection(ids, persist) {
+  const aspectOf = new Map(db.handheld_groups.flatMap(g => g.devices.map(id => [id,g.label])));
+  function collectionGroups(ids, order) {
+    if (order === "aspect") {
+      const included = new Set(ids);
+      return db.handheld_groups.map(g => ({label:g.label, members:g.devices.filter(id => included.has(id))}))
+        .filter(g => g.members.length);
+    }
+    const groups = [];
+    for (const id of ids) {
+      const label = aspectOf.get(id);
+      // In individual order each contiguous run gets its own table header.
+      let group = order === "individual" ? groups[groups.length - 1] : groups.find(g => g.label === label);
+      if (group?.label !== label) {
+        group = {label, members:[]};
+        groups.push(group);
+      }
+      group.members.push(id);
+    }
+    return groups;
+  }
+  function showCollectionOrder(groups) {
+    const individual = collectionOrder === "individual";
+    $("group-collection").checked = !individual;
+    function deviceRow(ids, index, move) {
+      const id = ids[index], name = deviceName(id);
+      const row = element("li", name);
+      row.append(...moveButtons(name, ids, index, move));
+      const remove = element("button","Remove");
+      remove.type="button"; remove.setAttribute("aria-label","Remove " + name);
+      remove.onclick=()=>updateCollection(selected.filter(existing=>existing!==id),true);
+      row.append(remove);
+      return row;
+    }
+    const applyGroups = next => updateCollection(next.flatMap(g => g.members), true, "grouped");
+    const rows = individual
+      ? selected.map((_, i) => deviceRow(selected, i, next => updateCollection(next, true)))
+      : groups.map((group, i) => {
+        const row = element("li", group.label);
+        row.append(...moveButtons(group.label + " group", groups, i, applyGroups));
+        const members = element("ol");
+        members.append(...group.members.map((_, j) => deviceRow(group.members, j, next =>
+          applyGroups(groups.map(g => g === group ? {...g, members:next} : g)))));
+        row.append(members);
+        return row;
+      });
+    $("owned-models").replaceChildren(...rows);
+  }
+  $("group-collection").onchange = () =>
+    updateCollection(selected, true, $("group-collection").checked ? "grouped" : "individual");
+
+  async function updateCollection(requested, persist, order = collectionOrder) {
     const editor = $("collection");
     editor.inert = true;
+    exportButton.disabled = true;
     try {
+      const groups = collectionGroups(requested, order);
+      const ids = groups.flatMap(g => g.members);
       const loaded = await Promise.all(ids.filter(id=>!defaults.includes(id)).map(id=>HandheldCollection.load(id)));
       const extra = new Map(loaded.map(p=>[p.device.id,p]));
       for (const p of loaded) {
@@ -306,12 +424,7 @@
           if (f) row.devices[id] = f;
         }
       }
-      const included = new Set(ids);
-      const groups = db.handheld_groups.map(g => ({
-        label: g.label, members: g.devices.filter(id => included.has(id))
-      })).filter(g => g.members.length);
-      const displayOrder = groups.flatMap(g => g.members);
-      const headers = displayOrder.map(id => {
+      const headers = ids.map(id => {
         const th = element("th",deviceName(id)); th.scope="col"; th.dataset.device=id;
         if (extra.get(id)?.device.dual_screen_only || reserved.has(id)) th.append(element("br"),element("small","Dual-screen only"));
         return th;
@@ -337,30 +450,24 @@
         }
         grid.tHead.rows[1].replaceChildren(...headers.map(th => th.cloneNode(true)));
       }
-      const cells = displayOrder.map(id => { const cell=element("td"); cell.dataset.device=id; return cell; });
+      const cells = ids.map(id => { const cell=element("td"); cell.dataset.device=id; return cell; });
       document.querySelector("#by-handheld tbody tr").replaceChildren(...cells);
       columns.splice(0,columns.length,...cells);
-      devices.splice(0,devices.length,...displayOrder);
+      devices.splice(0,devices.length,...ids);
       selected = [...ids];
-      document.querySelector('.mast nav a[href^="display.html"]').href = "display.html?" + new URLSearchParams({collection:JSON.stringify(ids)});
-      const owned = ids.map(id => {
-        const item = element("li",deviceName(id)), remove = element("button","Remove");
-        remove.type="button"; remove.setAttribute("aria-label","Remove " + deviceName(id));
-        remove.onclick=()=>updateCollection(selected.filter(existing=>existing!==id),true);
-        item.append(remove); return item;
-      });
-      $("owned-models").replaceChildren(...owned);
+      collectionOrder = order;
+      showCollectionOrder(groups);
       const current = profilePicker.value;
       profilePicker.replaceChildren(...ids.map(id => new Option(deviceName(id),id)));
       if (ids.includes(current)) profilePicker.value=current;
       showProfile();
       draw();
       filterModels();
-      if (persist) status.textContent=HandheldCollection.save(ids) ? "Collection saved · " + ids.length + " handhelds" : "Collection updated for this session. Browser storage is unavailable.";
+      if (persist) status.textContent=HandheldCollection.save(ids,order) ? "Collection saved · " + ids.length + " handhelds" : "Collection updated for this session. Browser storage is unavailable.";
     } catch {
-      if (!persist && ids.some(id=>!defaults.includes(id))) await updateCollection(defaults,false);
+      if (!persist && requested.some(id=>!defaults.includes(id))) await updateCollection(defaults,false);
       status.textContent = "Could not load a local model profile. Keep the models folder beside this page and retry.";
-    } finally { editor.inert=false; }
+    } finally { editor.inert=false; exportButton.disabled = !snapshot; }
   }
   search.oninput = filterModels;
   $("add-model").onclick = () => {

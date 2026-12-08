@@ -145,6 +145,10 @@
         "minItems": 1,
         "uniqueItems": true
       },
+      "vertical_arcade_folder": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]*$"
+      },
       "rom_folders": {
         "type": "object",
         "propertyNames": {

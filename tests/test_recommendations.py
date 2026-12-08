@@ -1,9 +1,10 @@
 import unittest
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from tools.mapping import REFERENCE_KINDS, mapping_review
-from tools.recommendations import display_shortlist
-from tools.site import overview
+from tools._shared.recommendations import display_shortlist
+from tools._shared.site import overview
 
 
 class RecommendationTests(unittest.TestCase):
@@ -17,6 +18,9 @@ class RecommendationTests(unittest.TestCase):
         root = ElementTree.fromstring("<main>" + html.split("<main>")[1].split("</main>")[0] + "</main>")
         handhelds = root.find(".//section[@id='by-handheld']")
         self.assertEqual({i.get("data-system") for i in handhelds.findall(".//li[@data-system]")}, set(self.rows))
+        xbox = handhelds.find(".//td[@data-device='odin-3']//li[@data-system='microsoft.xbox']/a")
+        self.assertEqual(parse_qs(urlsplit(xbox.attrib["href"]).query),
+                         {"system": ["microsoft.xbox"], "device": ["odin-3"], "scaling": ["aspect"], "mode": ["1"]})
         for tr in root.findall(".//section[@id='matrix']//tbody/tr"):
             row = self.rows[tr.get("data-system")]
             picked = tr.get("data-default")
@@ -60,7 +64,7 @@ class RecommendationTests(unittest.TestCase):
         self.assertEqual(display_shortlist(entity, [dict(wide, basis="output")], devices), (["wide", "square"], []))
 
     def test_independent_target_panels_and_conflicting_screen_preferences(self):
-        from tools.display_geometry import paired_fit
+        from tools._shared.display_geometry import paired_fit
         def target(name, upper, lower):
             return dict(id=name, physical_screens=2, panel_px=upper,
                         panels={"upper": {"px": upper}, "lower": {"px": lower}})

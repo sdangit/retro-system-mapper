@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from tools.arcade_plan import directory_name, plan, recommend
-from tools.catalog import read_json
+from tools._shared.catalog import read_json
 
 
 def targets(horizontal="mame", vertical=None, same=False):
@@ -82,7 +82,7 @@ class ArcadePlanTests(unittest.TestCase):
             self.assertEqual(default["horizontal"]["device"], "pocket-nova")
             self.assertEqual(default["horizontal"]["folder"], catalog)
             self.assertEqual(default["vertical"]["device"], "cube-xx")
-            self.assertIsNone(default["vertical"]["folder"])
+            self.assertEqual(default["vertical"]["folder"], "VARCADE")
             override = recommend(catalog, {"vertical": "pocket-classic"}, {"vertical": "Arcade"})
             self.assertEqual(override["vertical"]["folder_status"], "user_folder")
             self.assertEqual(override["vertical"]["device"], "pocket-classic")

@@ -508,5 +508,83 @@
     "url": "https://mednafen.github.io/documentation/vb.html",
     "description": "Mednafen 1.32.1 documents left-eye-only and right-eye-only display alongside stereo modes.",
     "accessed": "2026-11-26"
+  },
+  {
+    "id": "saturn-instructions",
+    "url": "https://segaretro.org/images/d/d5/SegaSaturnUSManual.pdf",
+    "description": "Sega Saturn US instruction manual. Connecting the console to one television via A/V OUT.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "saturn-sgl-screen-modes",
+    "url": "https://www.infochunk.com/saturn/segahtml_en/sgl/sglt/prog/hon/p08_30.htm",
+    "description": "Sega SGL Programmer’s Tutorial, section 8-3, table 8-1. NTSC display grids, interlace and the SGL default.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "beetle-saturn-geometry",
+    "url": "https://docs.libretro.com/library/beetle_saturn/#geometry-and-timing",
+    "description": "Libretro Beetle Saturn documentation. Core base geometry of 320 × 240 and a 4:3 presentation.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "vice-c128-outputs",
+    "url": "https://vice-emu.sourceforge.io/vice_7.html",
+    "description": "VICE C128 settings for 40- and 80-column modes, hiding the VDC window and optional dual-window rendering.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "bbk-lcd",
+    "url": "https://docs.libretro.com/library/bbkemu/",
+    "description": "BBKEmu reference machine and its LCD.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "wqx-lcd",
+    "url": "https://docs.libretro.com/library/wqxemu/",
+    "description": "WQXEmu reference machine and its 160 × 80 video output.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "mugen-game-space",
+    "url": "https://www.elecbyte.com/mugendocs/coordspace.html",
+    "description": "Elecbyte game coordinate space and M.U.G.E.N play area.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "openbor-screen",
+    "url": "https://chronocrash.com/openbor/wiki/index.php/Graphics_Overview",
+    "description": "OpenBOR logical screen and presentation by the platform video backend.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "lutro-core-display",
+    "url": "https://docs.libretro.com/library/lutro/",
+    "description": "Libretro lutro core and its game presentation.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "chailove-core-display",
+    "url": "https://docs.libretro.com/library/chailove/",
+    "description": "Libretro chailove core and its game presentation.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "scummvm-core-display",
+    "url": "https://docs.libretro.com/library/scummvm/",
+    "description": "Libretro scummvm core and its game presentation.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "vpx-view-setups",
+    "url": "https://github.com/vpinball/vpinball/issues/467",
+    "description": "Visual Pinball author’s desktop, cabinet and full single-screen view layouts.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "future-pinball-manual",
+    "url": "https://www.scribd.com/document/743083558/Future-Pinball-v1-9-1-20101231-Manual",
+    "description": "Future Pinball 1.9.1 manual, video settings for desktop, arcade and optional second-monitor backbox.",
+    "accessed": "2026-11-27"
   }
 ]

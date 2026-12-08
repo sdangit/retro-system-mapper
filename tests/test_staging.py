@@ -2,12 +2,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.catalog import read_json
+from tools._shared.catalog import read_json
 from tools.compare import compare
-from tools.crosswalk import crosswalk
+from maintainer.crosswalk import crosswalk
 from tools.gba_preview import preview
 from tools.inventory import scan
-from tools.presentation import crt_view
+from tools._shared.presentation import crt_view
 from tools.staging_report import render
 
 

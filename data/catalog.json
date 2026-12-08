@@ -6,38 +6,53 @@
     "evidence": [
       "esde-linux#nes"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "NES / Famicom"
+    ],
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.fds",
     "kind": "expansion",
-    "name": "Family Computer Disk System",
+    "name": "Nintendo Family Computer Disk System",
     "evidence": [
       "esde-linux#fds",
       "fceumm-fds"
     ],
     "requires_base": "nintendo.nes",
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Family Computer Disk System"
+    ]
   },
   {
     "id": "nintendo.snes",
     "kind": "console",
-    "name": "Super Nintendo / Super Famicom",
+    "name": "Super Nintendo Entertainment System / Super Famicom",
     "evidence": [
       "esde-linux#snes"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Super Nintendo / Super Famicom",
+      "SNES / Super Famicom"
+    ],
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.satellaview",
     "kind": "expansion",
-    "name": "Satellaview",
+    "name": "Nintendo Satellaview",
     "evidence": [
       "esde-linux#satellaview",
       "bsnes-expansion-video"
     ],
     "requires_base": "nintendo.snes",
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Satellaview"
+    ]
   },
   {
     "id": "nintendo.n64",
@@ -54,9 +69,11 @@
     "kind": "expansion",
     "name": "Nintendo 64DD",
     "evidence": [
-      "esde-linux#n64dd"
+      "esde-linux#n64dd",
+      "libdragon-display"
     ],
-    "requires_base": "nintendo.n64"
+    "requires_base": "nintendo.n64",
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.gamecube",
@@ -73,8 +90,10 @@
     "kind": "console",
     "name": "Nintendo Wii",
     "evidence": [
-      "esde-linux#wii"
-    ]
+      "esde-linux#wii",
+      "wii-video"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.wii-u",
@@ -86,51 +105,70 @@
       "owner"
     ],
     "required_physical_screens": 2,
-    "screen_rule": "collection-policy"
+    "screen_rule": "collection-policy",
+    "name_aliases": [
+      "Wii U"
+    ],
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.game-boy",
     "kind": "handheld",
-    "name": "Game Boy",
+    "name": "Nintendo Game Boy",
     "evidence": [
       "esde-linux#gb",
       "core-mgba",
       "nintendo-gb-displays"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Game Boy"
+    ],
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.game-boy-color",
     "kind": "handheld",
-    "name": "Game Boy Color",
+    "name": "Nintendo Game Boy Color",
     "evidence": [
       "esde-linux#gbc",
       "core-mgba",
       "nintendo-gb-displays"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Game Boy Color"
+    ],
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.game-boy-advance",
     "kind": "handheld",
-    "name": "Game Boy Advance",
+    "name": "Nintendo Game Boy Advance",
     "evidence": [
       "esde-linux#gba",
       "core-mgba",
       "nintendo-gba"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Game Boy Advance"
+    ],
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.pokemon-mini",
     "kind": "handheld",
-    "name": "Pokémon mini",
+    "name": "Nintendo Pokémon mini",
     "evidence": [
       "esde-linux#pokemini",
       "mame-display-0289",
       "pokemini-aspect"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Pokémon mini"
+    ]
   },
   {
     "id": "nintendo.ds",
@@ -140,7 +178,8 @@
       "esde-linux#nds",
       "nintendo-ds-displays"
     ],
-    "required_physical_screens": 2
+    "required_physical_screens": 2,
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.dsi",
@@ -149,7 +188,8 @@
     "evidence": [
       "nintendo-dsi-manual"
     ],
-    "required_physical_screens": 2
+    "required_physical_screens": 2,
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.3ds",
@@ -159,174 +199,246 @@
       "esde-linux#n3ds",
       "nintendo-3ds-displays"
     ],
-    "required_physical_screens": 2
+    "required_physical_screens": 2,
+    "maker": "Nintendo"
   },
   {
     "id": "nintendo.game-and-watch",
     "kind": "dedicated_family",
-    "name": "Game & Watch",
+    "name": "Nintendo Game & Watch",
     "evidence": [
       "esde-linux#gameandwatch"
     ],
-    "screen_rule": "per-title"
+    "screen_rule": "per-title",
+    "name_aliases": [
+      "Game & Watch"
+    ]
   },
   {
     "id": "nintendo.virtual-boy",
     "kind": "console",
-    "name": "Virtual Boy",
+    "name": "Nintendo Virtual Boy",
     "evidence": [
       "esde-linux#virtualboy"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Virtual Boy"
+    ]
   },
   {
     "id": "nintendo.super-game-boy",
     "kind": "adapter",
-    "name": "Super Game Boy",
+    "name": "Nintendo Super Game Boy",
     "evidence": [
-      "esde-linux#sgb"
+      "esde-linux#sgb",
+      "snesdev-ppu"
+    ],
+    "required_physical_screens": 1,
+    "requires_base": "nintendo.snes",
+    "name_aliases": [
+      "Super Game Boy"
     ]
   },
   {
     "id": "sega.mega-drive",
     "kind": "console",
-    "name": "Mega Drive / Genesis",
+    "name": "Sega Mega Drive / Genesis",
     "evidence": [
       "esde-linux#genesis",
       "sega-mega-drive-hardware"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Mega Drive / Genesis"
+    ],
+    "maker": "Sega"
   },
   {
     "id": "sega.mega-cd",
     "kind": "expansion",
-    "name": "Mega-CD / Sega CD",
+    "name": "Sega Mega-CD / Sega CD",
     "evidence": [
       "esde-linux#megacd",
       "genplus-cd"
     ],
     "requires_base": "sega.mega-drive",
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Mega-CD / Sega CD"
+    ]
   },
   {
     "id": "sega.32x",
     "kind": "expansion",
-    "name": "32X",
+    "name": "Sega 32X",
     "evidence": [
-      "esde-linux#sega32x"
+      "esde-linux#sega32x",
+      "mame-display-0289#32x"
     ],
-    "requires_base": "sega.mega-drive"
+    "requires_base": "sega.mega-drive",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "32X"
+    ]
   },
   {
     "id": "sega.saturn",
     "kind": "console",
     "name": "Sega Saturn",
     "evidence": [
-      "esde-linux#saturn"
-    ]
-  },
-  {
-    "id": "sega.dreamcast",
-    "kind": "console",
-    "name": "Dreamcast",
-    "evidence": [
-      "esde-linux#dreamcast",
-      "flycast-geometry"
+      "esde-linux#saturn",
+      "saturn-instructions"
     ],
     "required_physical_screens": 1
   },
   {
+    "id": "sega.dreamcast",
+    "kind": "console",
+    "name": "Sega Dreamcast",
+    "evidence": [
+      "esde-linux#dreamcast",
+      "flycast-geometry"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Dreamcast"
+    ]
+  },
+  {
     "id": "sega.game-gear",
     "kind": "handheld",
-    "name": "Game Gear",
+    "name": "Sega Game Gear",
     "evidence": [
       "esde-linux#gamegear",
       "sega-game-gear-display",
       "gg-lcd-par"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Game Gear"
+    ],
+    "maker": "Sega"
   },
   {
     "id": "nec.pc-engine",
     "kind": "console",
-    "name": "PC Engine / TurboGrafx-16",
+    "name": "NEC PC Engine / TurboGrafx-16",
     "evidence": [
-      "esde-linux#pcengine"
+      "esde-linux#pcengine",
+      "mame-display-0289#pce"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PC Engine / TurboGrafx-16"
     ]
   },
   {
     "id": "nec.supergrafx",
     "kind": "console",
-    "name": "PC Engine SuperGrafx",
+    "name": "NEC PC Engine SuperGrafx",
     "evidence": [
-      "esde-linux#supergrafx"
+      "esde-linux#supergrafx",
+      "mame-display-0289#sgx"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PC Engine SuperGrafx"
     ]
   },
   {
     "id": "snk.pocket-color",
     "kind": "handheld",
-    "name": "Neo Geo Pocket Color",
+    "name": "SNK Neo Geo Pocket Color",
     "evidence": [
       "esde-linux#ngpc",
       "mame-ngp-lcd",
       "neopop-aspect"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Neo Geo Pocket Color"
+    ]
   },
   {
     "id": "sony.playstation",
     "kind": "console",
-    "name": "PlayStation",
+    "name": "Sony PlayStation",
     "evidence": [
-      "esde-linux#psx"
+      "esde-linux#psx",
+      "mame-display-0289#psj"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PlayStation"
     ]
   },
   {
     "id": "sony.ps2",
     "kind": "console",
-    "name": "PlayStation 2",
+    "name": "Sony PlayStation 2",
     "evidence": [
-      "esde-linux#ps2"
+      "esde-linux#ps2",
+      "mame-display-0289#ps2"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PlayStation 2"
     ]
   },
   {
     "id": "sony.psp",
     "kind": "handheld",
-    "name": "PlayStation Portable",
+    "name": "Sony PlayStation Portable",
     "evidence": [
       "esde-linux#psp",
       "sony-psp-display"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PlayStation Portable"
+    ],
+    "maker": "Sony"
   },
   {
     "id": "bandai.wonderswan",
     "kind": "handheld",
-    "name": "WonderSwan",
+    "name": "Bandai WonderSwan",
     "evidence": [
       "esde-linux#wonderswan",
       "beetle-wswan-display",
       "mame-display-0289"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "WonderSwan"
+    ]
   },
   {
     "id": "watara.supervision",
     "kind": "handheld",
-    "name": "Supervision",
+    "name": "Watara Supervision",
     "evidence": [
       "esde-linux#supervision",
       "mame-display-0289",
       "mame-screen-aspect"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Supervision"
+    ]
   },
   {
     "id": "epoch.super-cassette-vision",
     "kind": "console",
-    "name": "Super Cassette Vision",
+    "name": "Epoch Super Cassette Vision",
     "evidence": [
-      "esde-linux#scv"
+      "esde-linux#scv",
+      "mame-display-0289#scv"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Super Cassette Vision"
     ]
   },
   {
@@ -347,54 +459,88 @@
       "esde-linux#c64",
       "c64-users-guide"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "maker": "Commodore"
   },
   {
     "id": "commodore.amiga-1200",
     "kind": "computer",
-    "name": "Amiga 1200",
+    "name": "Commodore Amiga 1200",
     "evidence": [
-      "esde-linux#amiga1200"
+      "esde-linux#amiga1200",
+      "mame-display-0289#a1200"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Amiga 1200"
     ]
   },
   {
     "id": "commodore.cd32",
     "kind": "console",
-    "name": "Amiga CD32",
+    "name": "Commodore Amiga CD32",
     "evidence": [
-      "esde-linux#amigacd32"
+      "esde-linux#amigacd32",
+      "mame-display-0289#cd32"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Amiga CD32"
     ]
   },
   {
     "id": "sinclair.zx-spectrum",
     "kind": "computer",
-    "name": "ZX Spectrum",
+    "name": "Sinclair ZX Spectrum",
     "evidence": [
-      "esde-linux#zxspectrum"
+      "esde-linux#zxspectrum",
+      "mame-display-0289#spectrum"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "ZX Spectrum"
     ]
   },
   {
     "id": "capcom.cps1",
     "kind": "arcade_board",
-    "name": "CP System",
+    "name": "Capcom CP System",
     "evidence": [
-      "esde-linux#cps1"
+      "esde-linux#cps1",
+      "mame-display-0289#sf2"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "CP System"
     ]
   },
   {
     "id": "capcom.cps2",
     "kind": "arcade_board",
-    "name": "CP System II",
+    "name": "Capcom CP System II",
     "evidence": [
-      "esde-linux#cps2"
+      "esde-linux#cps2",
+      "mame-display-0289#ssf2"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "CP System II"
     ]
   },
   {
     "id": "sega.naomi",
     "kind": "arcade_board",
-    "name": "NAOMI",
+    "name": "Sega NAOMI",
     "evidence": [
-      "esde-linux#naomi"
+      "esde-linux#naomi",
+      "mame-display-0289#csmash"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "NAOMI"
     ]
   },
   {
@@ -413,7 +559,8 @@
     "name": "Java ME",
     "evidence": [
       "esde-linux#j2me"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.dos",
@@ -433,7 +580,8 @@
       "esde-linux#pico8",
       "pico8-manual"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "maker": "Lexaloffle"
   },
   {
     "id": "fantasy.tic-80",
@@ -450,8 +598,10 @@
     "kind": "interpreter",
     "name": "ScummVM",
     "evidence": [
-      "esde-linux#scummvm"
-    ]
+      "esde-linux#scummvm",
+      "scummvm-core-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.easyrpg",
@@ -514,65 +664,88 @@
   {
     "id": "epoch.cassette-vision",
     "kind": "console",
-    "name": "Cassette Vision",
+    "name": "Epoch Cassette Vision",
     "evidence": [
-      "core-emucv"
+      "core-emucv",
+      "mame-display-0289#cassvisn"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Cassette Vision"
     ]
   },
   {
     "id": "bandai.playdia",
     "kind": "console",
-    "name": "Playdia",
+    "name": "Bandai Playdia",
     "evidence": [
-      "core-playdiaemu"
+      "core-playdiaemu",
+      "playdia-tv"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Playdia"
     ]
   },
   {
     "id": "mattel.hyperscan",
     "kind": "console",
-    "name": "HyperScan",
+    "name": "Mattel HyperScan",
     "evidence": [
       "core-hyperscanemu",
       "hyperscan-display"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "HyperScan"
+    ]
   },
   {
     "id": "aquaplus.piece",
     "kind": "handheld",
-    "name": "P/ECE",
+    "name": "Aquaplus P/ECE",
     "evidence": [
       "core-piece",
       "piece-geometry"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "P/ECE"
+    ]
   },
   {
     "id": "sony.pocketstation",
     "kind": "handheld",
-    "name": "PocketStation",
+    "name": "Sony PocketStation",
     "evidence": [
       "core-pokket",
       "mame-display-0289",
       "mame-screen-aspect"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PocketStation"
+    ]
   },
   {
     "id": "bbk.dictionary",
     "kind": "dedicated_family",
     "name": "BBK electronic dictionaries",
     "evidence": [
-      "core-bbkemu"
-    ]
+      "core-bbkemu",
+      "bbk-lcd"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "wqx.dictionary",
     "kind": "dedicated_family",
     "name": "Wenquxing electronic dictionaries",
     "evidence": [
-      "core-wqxemu"
-    ]
+      "core-wqxemu",
+      "wqx-lcd"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "platform.3do",
@@ -589,103 +762,132 @@
     "kind": "console",
     "name": "Emerson Arcadia 2001",
     "evidence": [
-      "esde-linux#arcadia"
-    ]
+      "esde-linux#arcadia",
+      "mame-display-0289#arcadia"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "bally.astrocade",
     "kind": "console",
     "name": "Bally Astrocade",
     "evidence": [
-      "esde-linux#astrocde"
-    ]
+      "esde-linux#astrocde",
+      "mame-display-0289#astrocde"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.2600",
     "kind": "console",
     "name": "Atari 2600",
     "evidence": [
-      "esde-linux#atari2600"
-    ]
+      "esde-linux#atari2600",
+      "mame-display-0289#a2600"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.5200",
     "kind": "console",
     "name": "Atari 5200",
     "evidence": [
-      "esde-linux#atari5200"
-    ]
+      "esde-linux#atari5200",
+      "mame-display-0289#a5200"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.7800",
     "kind": "console",
     "name": "Atari 7800 ProSystem",
     "evidence": [
-      "esde-linux#atari7800"
-    ]
+      "esde-linux#atari7800",
+      "mame-display-0289#a7800"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.jaguar",
     "kind": "console",
     "name": "Atari Jaguar",
     "evidence": [
-      "esde-linux#atarijaguar"
-    ]
+      "esde-linux#atarijaguar",
+      "mame-display-0289#jaguar"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "philips.cd-i",
     "kind": "console",
     "name": "Philips CD-i",
     "evidence": [
-      "esde-linux#cdimono1"
-    ]
+      "esde-linux#cdimono1",
+      "mame-display-0289#cdimono1"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.cdtv",
     "kind": "console",
     "name": "Commodore CDTV",
     "evidence": [
-      "esde-linux#cdtv"
-    ]
+      "esde-linux#cdtv",
+      "mame-display-0289#cdtv"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fairchild.channel-f",
     "kind": "console",
     "name": "Fairchild Channel F",
     "evidence": [
-      "esde-linux#channelf"
-    ]
+      "esde-linux#channelf",
+      "mame-display-0289#channelf"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "coleco.colecovision",
     "kind": "console",
     "name": "Coleco ColecoVision",
     "evidence": [
-      "esde-linux#colecovision"
-    ]
+      "esde-linux#colecovision",
+      "mame-display-0289#coleco"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "vtech.creativision",
     "kind": "console",
     "name": "VTech CreatiVision",
     "evidence": [
-      "esde-linux#crvision"
-    ]
+      "esde-linux#crvision",
+      "mame-display-0289#crvision"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "amstrad.gx4000",
     "kind": "console",
     "name": "Amstrad GX4000",
     "evidence": [
-      "esde-linux#gx4000"
-    ]
+      "esde-linux#gx4000",
+      "mame-display-0289#gx4000"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "mattel.intellivision",
     "kind": "console",
-    "name": "Mattel Electronics Intellivision",
+    "name": "Mattel Intellivision",
     "evidence": [
-      "esde-linux#intellivision"
+      "esde-linux#intellivision",
+      "mame-display-0289#intv"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Mattel Electronics Intellivision"
     ]
   },
   {
@@ -694,15 +896,22 @@
     "name": "Sega Master System",
     "evidence": [
       "esde-linux#mastersystem",
-      "esde-linux#mark3"
-    ]
+      "esde-linux#mark3",
+      "mame-display-0289#sms1"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "tsukuda.multivision",
     "kind": "console",
-    "name": "Othello Multivision",
+    "name": "Tsukuda Othello Multivision",
     "evidence": [
-      "esde-linux#multivision"
+      "esde-linux#multivision",
+      "mame-display-0289#omv1000"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Othello Multivision"
     ]
   },
   {
@@ -711,8 +920,10 @@
     "name": "SNK Neo Geo CD",
     "evidence": [
       "esde-linux#neogeocd",
-      "esde-linux#neogeocdjp"
-    ]
+      "esde-linux#neogeocdjp",
+      "mame-display-0289#neocd"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "magnavox.odyssey2",
@@ -720,16 +931,20 @@
     "name": "Magnavox Odyssey 2",
     "evidence": [
       "esde-linux#odyssey2",
-      "esde-linux#videopac"
-    ]
+      "esde-linux#videopac",
+      "mame-display-0289#odyssey2"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nec.pc-fx",
     "kind": "console",
     "name": "NEC PC-FX",
     "evidence": [
-      "esde-linux#pcfx"
-    ]
+      "esde-linux#pcfx",
+      "mame-display-0289#pcfx"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sony.ps3",
@@ -756,24 +971,30 @@
     "kind": "console",
     "name": "Casio PV-1000",
     "evidence": [
-      "esde-linux#pv1000"
-    ]
+      "esde-linux#pv1000",
+      "mame-display-0289#pv1000"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sega.sg-1000",
     "kind": "console",
     "name": "Sega SG-1000",
     "evidence": [
-      "esde-linux#sg-1000"
-    ]
+      "esde-linux#sg-1000",
+      "mame-display-0289#sg1000"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "funtech.super-acan",
     "kind": "console",
     "name": "Funtech Super A'Can",
     "evidence": [
-      "esde-linux#supracan"
-    ]
+      "esde-linux#supracan",
+      "mame-display-0289#supracan"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nintendo.switch",
@@ -790,8 +1011,10 @@
     "kind": "console",
     "name": "Uzebox Open Source Console",
     "evidence": [
-      "esde-linux#uzebox"
-    ]
+      "esde-linux#uzebox",
+      "mame-display-0289#uzebox"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "gce.vectrex",
@@ -808,8 +1031,10 @@
     "kind": "console",
     "name": "VTech V.Smile",
     "evidence": [
-      "esde-linux#vsmile"
-    ]
+      "esde-linux#vsmile",
+      "mame-display-0289#vsmile"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "microsoft.xbox",
@@ -879,8 +1104,10 @@
     "kind": "handheld",
     "name": "Hartung Game Master",
     "evidence": [
-      "esde-linux#gmaster"
-    ]
+      "esde-linux#gmaster",
+      "mame-display-0289#gmaster"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "creatronic.mega-duck",
@@ -913,7 +1140,11 @@
       "sony-vita-display",
       "vita-panel-spec"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "PlayStation Vita"
+    ],
+    "maker": "Sony"
   },
   {
     "id": "bandai.wonderswan-color",
@@ -931,79 +1162,102 @@
     "kind": "computer",
     "name": "Coleco Adam",
     "evidence": [
-      "esde-linux#adam"
-    ]
+      "esde-linux#adam",
+      "mame-display-0289#adam"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.amiga-600",
     "kind": "computer",
     "name": "Commodore Amiga 600",
     "evidence": [
-      "esde-linux#amiga600"
-    ]
+      "esde-linux#amiga600",
+      "mame-display-0289#a600"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "amstrad.cpc",
     "kind": "computer",
     "name": "Amstrad CPC",
     "evidence": [
-      "esde-linux#amstradcpc"
-    ]
+      "esde-linux#amstradcpc",
+      "mame-display-0289#cpc464"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "apple.ii",
     "kind": "computer",
     "name": "Apple II",
     "evidence": [
-      "esde-linux#apple2"
-    ]
+      "esde-linux#apple2",
+      "mame-display-0289#apple2"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "apple.iigs",
     "kind": "computer",
     "name": "Apple IIGS",
     "evidence": [
-      "esde-linux#apple2gs"
-    ]
+      "esde-linux#apple2gs",
+      "mame-display-0289#apple2gs"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "acorn.archimedes",
     "kind": "computer",
     "name": "Acorn Archimedes",
     "evidence": [
-      "esde-linux#archimedes"
-    ]
+      "esde-linux#archimedes",
+      "mame-display-0289#aa310"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.800",
     "kind": "computer",
     "name": "Atari 800",
     "evidence": [
-      "esde-linux#atari800"
-    ]
+      "esde-linux#atari800",
+      "mame-display-0289#a800"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.st",
     "kind": "computer",
     "name": "Atari ST",
     "evidence": [
-      "esde-linux#atarist"
-    ]
+      "esde-linux#atarist",
+      "mame-display-0289#st"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "atari.xe",
     "kind": "computer",
     "name": "Atari XE",
     "evidence": [
-      "esde-linux#atarixe"
-    ]
+      "esde-linux#atarixe",
+      "mame-display-0289#a65xe"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "acorn.bbc-micro",
     "kind": "computer",
-    "name": "Acorn Computers BBC Micro",
+    "name": "Acorn BBC Micro",
     "evidence": [
-      "esde-linux#bbcmicro"
+      "esde-linux#bbcmicro",
+      "mame-display-0289#bbcb"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Acorn Computers BBC Micro"
     ]
   },
   {
@@ -1011,159 +1265,207 @@
     "kind": "computer",
     "name": "Tandy Color Computer",
     "evidence": [
-      "esde-linux#coco"
-    ]
+      "esde-linux#coco",
+      "mame-display-0289#coco"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "dragon-data.dragon-32",
     "kind": "computer",
     "name": "Dragon Data Dragon 32",
     "evidence": [
-      "esde-linux#dragon32"
-    ]
+      "esde-linux#dragon32",
+      "mame-display-0289#dragon32"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "acorn.electron",
     "kind": "computer",
     "name": "Acorn Electron",
     "evidence": [
-      "esde-linux#electron"
-    ]
+      "esde-linux#electron",
+      "mame-display-0289#electron"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fujitsu.fm7",
     "kind": "computer",
     "name": "Fujitsu FM-7",
     "evidence": [
-      "esde-linux#fm7"
-    ]
+      "esde-linux#fm7",
+      "mame-display-0289#fm7"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "fujitsu.fm-towns",
     "kind": "computer",
     "name": "Fujitsu FM Towns",
     "evidence": [
-      "esde-linux#fmtowns"
-    ]
+      "esde-linux#fmtowns",
+      "mame-display-0289#fmtowns"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "msx.msx1",
     "kind": "computer",
     "name": "MSX1",
     "evidence": [
-      "esde-linux#msx1"
-    ]
+      "esde-linux#msx1",
+      "mame-display-0289#hx10"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "msx.msx2",
     "kind": "computer",
     "name": "MSX2",
     "evidence": [
-      "esde-linux#msx2"
-    ]
+      "esde-linux#msx2",
+      "mame-display-0289#hbf1"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "msx.turbo-r",
     "kind": "computer",
     "name": "MSX Turbo R",
     "evidence": [
-      "esde-linux#msxturbor"
-    ]
+      "esde-linux#msxturbor",
+      "mame-display-0289#fsa1st"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nec.pc-8800",
     "kind": "computer",
     "name": "NEC PC-8800 Series",
     "evidence": [
-      "esde-linux#pc88"
-    ]
+      "esde-linux#pc88",
+      "mame-display-0289#pc8801"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "nec.pc-9800",
     "kind": "computer",
     "name": "NEC PC-9800 Series",
     "evidence": [
-      "esde-linux#pc98"
-    ]
+      "esde-linux#pc98",
+      "mame-display-0289#pc9801"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.plus4",
     "kind": "computer",
     "name": "Commodore Plus/4",
     "evidence": [
-      "esde-linux#plus4"
-    ]
+      "esde-linux#plus4",
+      "mame-display-0289#plus4"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "mgt.sam-coupe",
     "kind": "computer",
     "name": "MGT SAM Coupé",
     "evidence": [
-      "esde-linux#samcoupe"
-    ]
+      "esde-linux#samcoupe",
+      "mame-display-0289#samcoupe"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "thomson.to8",
     "kind": "computer",
     "name": "Thomson TO8",
     "evidence": [
-      "esde-linux#to8"
-    ]
+      "esde-linux#to8",
+      "mame-display-0289#to8"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.vic20",
     "kind": "computer",
     "name": "Commodore VIC-20",
     "evidence": [
-      "esde-linux#vic20"
-    ]
+      "esde-linux#vic20",
+      "mame-display-0289#vic20"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sharp.x1",
     "kind": "computer",
     "name": "Sharp X1",
     "evidence": [
-      "esde-linux#x1"
-    ]
+      "esde-linux#x1",
+      "mame-display-0289#x1"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sharp.x68000",
     "kind": "computer",
     "name": "Sharp X68000",
     "evidence": [
-      "esde-linux#x68000"
-    ]
+      "esde-linux#x68000",
+      "mame-display-0289#x68000"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sinclair.zx81",
     "kind": "computer",
     "name": "Sinclair ZX81",
     "evidence": [
-      "esde-linux#zx81"
-    ]
+      "esde-linux#zx81",
+      "mame-display-0289#zx81"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sinclair.zx-spectrum-next",
     "kind": "computer",
     "name": "Sinclair ZX Spectrum Next",
     "evidence": [
-      "esde-linux#zxnext"
-    ]
+      "esde-linux#zxnext",
+      "mame-display-0289#specnext_ks1"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sammy.atomiswave",
     "kind": "arcade_board",
-    "name": "Sammy Corporation Atomiswave",
+    "name": "Sammy Atomiswave",
     "evidence": [
-      "esde-linux#atomiswave"
+      "esde-linux#atomiswave",
+      "mame-display-0289#fotns"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Sammy Corporation Atomiswave"
     ]
   },
   {
     "id": "capcom.cps3",
     "kind": "arcade_board",
-    "name": "Capcom Play System III",
+    "name": "Capcom CP System III",
     "evidence": [
-      "esde-linux#cps3"
+      "esde-linux#cps3",
+      "mame-display-0289#sfiii3"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Capcom Play System III"
     ]
   },
   {
@@ -1171,8 +1473,11 @@
     "kind": "arcade_board",
     "name": "Sega Model 2",
     "evidence": [
-      "esde-linux#model2"
-    ]
+      "esde-linux#model2",
+      "mame-display-0289#daytona"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "sega.model3",
@@ -1183,87 +1488,112 @@
       "esde-linux#model3",
       "mame-display-0289",
       "supermodel-geometry"
-    ]
+    ],
+    "screen_rule": "reference-cabinet"
   },
   {
     "id": "sega.naomi2",
     "kind": "arcade_board",
     "name": "Sega NAOMI 2",
     "evidence": [
-      "esde-linux#naomi2"
-    ]
+      "esde-linux#naomi2",
+      "mame-display-0289#vf4"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "sega.st-v",
     "kind": "arcade_board",
     "name": "Sega Titan Video Game System",
     "evidence": [
-      "esde-linux#stv"
-    ]
+      "esde-linux#stv",
+      "mame-display-0289#diehard"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "arcade.triforce",
     "kind": "arcade_board",
     "name": "Namco-Sega-Nintendo Triforce",
     "evidence": [
-      "esde-linux#triforce"
-    ]
+      "esde-linux#triforce",
+      "mame-display-0289#fzeroax"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "taito.type-x",
     "kind": "arcade_board",
     "name": "Taito Type X",
     "evidence": [
-      "esde-linux#type-x"
-    ]
+      "esde-linux#type-x",
+      "taito-type-x-manual"
+    ],
+    "screen_rule": "cabinet-dependent"
   },
   {
     "id": "engine.ags",
     "kind": "engine",
     "name": "Adventure Game Studio Game Engine",
     "evidence": [
-      "esde-linux#ags"
-    ]
+      "esde-linux#ags",
+      "ags-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.chailove",
     "kind": "engine",
     "name": "ChaiLove Game Engine",
     "evidence": [
-      "esde-linux#chailove"
-    ]
+      "esde-linux#chailove",
+      "chailove-core-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.future-pinball",
     "kind": "engine",
     "name": "Future Pinball",
     "evidence": [
-      "esde-linux#fpinball"
-    ]
+      "esde-linux#fpinball",
+      "future-pinball-manual"
+    ],
+    "screen_rule": "desktop-reference",
+    "required_physical_screens": 1
   },
   {
     "id": "engine.lutro",
     "kind": "engine",
     "name": "Lutro Game Engine",
     "evidence": [
-      "esde-linux#lutro"
-    ]
+      "esde-linux#lutro",
+      "lutro-core-display"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.mugen",
     "kind": "engine",
     "name": "M.U.G.E.N Game Engine",
     "evidence": [
-      "esde-linux#mugen"
-    ]
+      "esde-linux#mugen",
+      "mugen-game-space"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.openbor",
     "kind": "engine",
     "name": "OpenBOR Game Engine",
     "evidence": [
-      "esde-linux#openbor"
-    ]
+      "esde-linux#openbor",
+      "openbor-screen"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "engine.solarus",
@@ -1280,8 +1610,11 @@
     "kind": "engine",
     "name": "Visual Pinball",
     "evidence": [
-      "esde-linux#vpinball"
-    ]
+      "esde-linux#vpinball",
+      "vpx-view-setups"
+    ],
+    "screen_rule": "desktop-reference",
+    "required_physical_screens": 1
   },
   {
     "id": "collection.android-apps",
@@ -1353,7 +1686,8 @@
     "name": "Google Android",
     "evidence": [
       "esde-linux#android"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.flash",
@@ -1361,7 +1695,8 @@
     "name": "Adobe Flash",
     "evidence": [
       "esde-linux#flash"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.palm-os",
@@ -1369,7 +1704,8 @@
     "name": "Palm OS",
     "evidence": [
       "esde-linux#palm"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.symbian",
@@ -1377,7 +1713,8 @@
     "name": "Symbian",
     "evidence": [
       "esde-linux#symbian"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.windows",
@@ -1385,7 +1722,8 @@
     "name": "Microsoft Windows",
     "evidence": [
       "esde-linux#windows"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.windows-3x",
@@ -1393,7 +1731,8 @@
     "name": "Microsoft Windows 3.x",
     "evidence": [
       "esde-linux#windows3x"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.windows-9x",
@@ -1401,7 +1740,8 @@
     "name": "Microsoft Windows 9x",
     "evidence": [
       "esde-linux#windows9x"
-    ]
+    ],
+    "screen_rule": "host-defined"
   },
   {
     "id": "runtime.z-machine",
@@ -1411,7 +1751,8 @@
       "esde-linux#zmachine",
       "zmachine-screen"
     ],
-    "input_requirement": "typed_commands"
+    "input_requirement": "typed_commands",
+    "required_physical_screens": 1
   },
   {
     "id": "fantasy.lowres-nx",
@@ -1480,9 +1821,11 @@
     "kind": "expansion",
     "name": "Atari Jaguar CD",
     "evidence": [
-      "esde-linux#atarijaguarcd"
+      "esde-linux#atarijaguarcd",
+      "mame-display-0289#jaguarcd"
     ],
-    "requires_base": "atari.jaguar"
+    "requires_base": "atari.jaguar",
+    "required_physical_screens": 1
   },
   {
     "id": "nec.pc-engine-cd",
@@ -1490,9 +1833,11 @@
     "name": "NEC PC Engine CD",
     "evidence": [
       "esde-linux#pcenginecd",
-      "esde-linux#tg-cd"
+      "esde-linux#tg-cd",
+      "mame-display-0289#pce"
     ],
-    "requires_base": "nec.pc-engine"
+    "requires_base": "nec.pc-engine",
+    "required_physical_screens": 1
   },
   {
     "id": "bandai.sufami-turbo",
@@ -1510,51 +1855,72 @@
     "kind": "expansion",
     "name": "Sega NAOMI GD-ROM",
     "evidence": [
-      "esde-linux#naomigd"
+      "esde-linux#naomigd",
+      "mame-display-0289#ikaruga"
     ],
-    "requires_base": "sega.naomi"
+    "requires_base": "sega.naomi",
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.pet",
     "kind": "computer",
     "name": "Commodore PET",
     "evidence": [
-      "batocera#pet"
-    ]
+      "batocera#pet",
+      "mame-display-0289#pet2001"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.c128",
     "kind": "computer",
     "name": "Commodore 128",
     "evidence": [
-      "batocera#c128"
-    ]
+      "batocera#c128",
+      "mame-display-0289#c128",
+      "vice-c128-outputs"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "acorn.atom",
     "kind": "computer",
-    "name": "Atom",
+    "name": "Acorn Atom",
     "evidence": [
-      "batocera#atom"
+      "batocera#atom",
+      "mame-display-0289#atom"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Atom"
     ]
   },
   {
     "id": "gamepark.gp32",
     "kind": "handheld",
-    "name": "GP32",
+    "name": "Game Park GP32",
     "evidence": [
       "batocera#gp32",
       "mame-display-0289",
       "mame-screen-aspect"
     ],
-    "required_physical_screens": 1
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "GP32"
+    ]
   },
   {
     "id": "philips.videopac-plus",
     "kind": "console",
-    "name": "Videopac+ G7400",
+    "name": "Philips Videopac+ G7400",
     "evidence": [
-      "batocera#videopacplus"
+      "batocera#videopacplus",
+      "mame-display-0289#videopacp"
+    ],
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Videopac+ G7400"
     ]
   },
   {
@@ -1562,15 +1928,23 @@
     "kind": "console",
     "name": "Casio Loopy",
     "evidence": [
-      "batocera#loopy"
-    ]
+      "batocera#loopy",
+      "mame-display-0289#casloopy"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sega.model1",
     "kind": "arcade_board",
-    "name": "Model 1",
+    "name": "Sega Model 1",
     "evidence": [
-      "batocera#model1"
+      "batocera#model1",
+      "mame-display-0289#vr"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Model 1"
     ]
   },
   {
@@ -1578,23 +1952,35 @@
     "kind": "arcade_board",
     "name": "Cave CV1000",
     "evidence": [
-      "batocera#cave3rd"
-    ]
+      "batocera#cave3rd",
+      "mame-display-0289#mushisam"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "sega.chihiro",
     "kind": "arcade_board",
     "name": "Sega Chihiro",
     "evidence": [
-      "batocera#chihiro"
-    ]
+      "batocera#chihiro",
+      "mame-display-0289#outr2"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "sega.hikaru",
     "kind": "arcade_board",
-    "name": "Hikaru",
+    "name": "Sega Hikaru",
     "evidence": [
-      "batocera#hikaru"
+      "batocera#hikaru",
+      "mame-display-0289#swracer"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1,
+    "name_aliases": [
+      "Hikaru"
     ]
   },
   {
@@ -1602,48 +1988,61 @@
     "kind": "computer",
     "name": "MSX2+",
     "evidence": [
-      "batocera#msx2+"
-    ]
+      "batocera#msx2+",
+      "mame-display-0289#hbf1xdj"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "oric.atmos",
     "kind": "computer",
     "name": "Oric Atmos",
     "evidence": [
-      "batocera#oricatmos"
-    ]
+      "batocera#oricatmos",
+      "mame-display-0289#orica"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sega.pico",
     "kind": "console",
     "name": "Sega Pico",
     "evidence": [
-      "batocera#pico"
-    ]
+      "batocera#pico",
+      "mame-display-0289#pico"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "sega.system-sp",
     "kind": "arcade_board",
     "name": "Sega System SP",
     "evidence": [
-      "batocera#systemsp"
-    ]
+      "batocera#systemsp",
+      "mame-display-0289#lovebery"
+    ],
+    "screen_rule": "reference-cabinet",
+    "required_physical_screens": 1
   },
   {
     "id": "commodore.amiga-family",
     "kind": "computer_family",
     "name": "Commodore Amiga family",
     "evidence": [
-      "esde-linux#amiga"
-    ]
+      "esde-linux#amiga",
+      "mame-display-0289#a500"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "apple.macintosh-family",
     "kind": "computer_family",
     "name": "Apple Macintosh family",
     "evidence": [
-      "esde-linux#macintosh"
-    ]
+      "esde-linux#macintosh",
+      "mame-display-0289#macplus"
+    ],
+    "required_physical_screens": 1
   },
   {
     "id": "arcade.mame-horizontal",
@@ -1679,6 +2078,9 @@
       "esde-linux#fbneo",
       "fbneo-arcade-dat",
       "mame-screen-aspect"
+    ],
+    "name_aliases": [
+      "FBNeo · Horizontal (4:3)"
     ]
   },
   {
@@ -1691,6 +2093,9 @@
       "esde-linux#fbneo",
       "fbneo-arcade-dat",
       "mame-screen-aspect"
+    ],
+    "name_aliases": [
+      "FBNeo · Vertical (3:4 · TATE)"
     ]
   }
 ]

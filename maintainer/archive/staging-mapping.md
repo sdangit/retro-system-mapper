@@ -21,4 +21,4 @@ All 16 keys occur in the staging inventory's **untested** lane. Twelve have an e
 | `ti99` | ES-DE names the TI-99 family. The discovery ledger distinguishes TI-99/4 and TI-99/4A. Verify model and peripherals. |
 | `zcode` | **Local runtime lead.** Z-machine story data is a plausible interpretation. The reviewed macOS key is `zmachine` for `runtime.z-machine`. Confirm the format before choosing an interpreter. |
 
-The reviewed decisions and source-specific keys are available in the [discovery register](../data/discovery-review.json), [Batocera crosswalk](../data/imports/batocera.json) and [ES-DE aliases](../data/aliases.json). Profile revisions and content hashes are in the [source lock](../data/sources.lock.json).
+The reviewed decisions and source-specific keys are available in the [discovery register](../../data/discovery-review.json), [Batocera crosswalk](../../data/imports/batocera.json) and [ES-DE aliases](../../data/aliases.json). Profile revisions and content hashes are in the [source lock](../../data/sources.lock.json).

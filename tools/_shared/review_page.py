@@ -4,8 +4,8 @@ from html import escape
 
 from .catalog import read_json
 from .handheld_evidence import LEVEL_LABELS, RESULT_LABELS
-from .explorer import WEB, display_name
-from .mapping import REFERENCE_KINDS
+from tools.explorer import WEB
+from tools.mapping import REFERENCE_KINDS
 from .theme import page_template
 
 OUTCOMES = {
@@ -61,9 +61,9 @@ def review_page(report):
     sections, groups = [], defaultdict(list)
     model_index = defaultdict(lambda: defaultdict(set))
     without_tests = []
-    for r in sorted(report["records"], key=lambda r: display_name(r["entity"], r["name"]).casefold()):
+    for r in sorted(report["records"], key=lambda r: r["name"].casefold()):
         key = escape(r["entity"])
-        name = escape(display_name(r["entity"], r["name"]))
+        name = escape(r["name"])
         groups[r["kind"]].append(f'<a href="#{key}">{name}</a>')
         proposals = []
         for p in r["proposals"]:

@@ -1,8 +1,9 @@
 """Embed the same color scheme and manual control in each offline HTML export."""
 from pathlib import Path
+import re
 
 
-WEB = Path(__file__).resolve().parents[1] / "web"
+WEB = Path(__file__).resolve().parents[2] / "web"
 
 
 def with_theme(markup):
@@ -18,4 +19,8 @@ def with_theme(markup):
 
 
 def page_template(name):
-    return with_theme((WEB / name).read_text(encoding="utf-8"))
+    version = (WEB.parent / "VERSION").read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", version):
+        raise ValueError("VERSION must contain a major.minor.patch release number.")
+    template = (WEB / name).read_text(encoding="utf-8")
+    return with_theme(template.replace("<!-- SITE_VERSION -->", version))

@@ -1,3 +1,11 @@
-.PHONY: build
+PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+
+.PHONY: build test release
 build:
-	python3 -m tools.site
+	$(PYTHON) -m tools._shared.site
+
+test:
+	$(PYTHON) -m unittest discover -s tests
+
+release: test
+	$(PYTHON) -m maintainer.release

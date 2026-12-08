@@ -1,0 +1,111 @@
+# Maintaining Retro System Mapper
+
+Run the commands below from the repository root. To build the offline site or use it with your collection, see the [user guide](../README.md).
+
+## What feeds the build
+
+`make build` reads the catalogs in `data/`, the templates and scripts in `web/`, the website version in `VERSION`, and `DATA-SOURCES.txt`. The site builder runs the same JavaScript ranking code used in the browser. It writes the pages, model profiles, JSON reports, version and credits into `dist/`.
+
+The following modules regenerate or verify inputs used by that build. Run them with `python3 -m maintainer.MODULE`, using the environment with the development dependencies for `crosswalk`.
+
+| Module | Output used downstream |
+| --- | --- |
+| `catalog` | Fetches the locked metadata cache used by the importers and the inventory CLI. Its report supplies `data/imports/baseline.json` for launcher evidence and discovery. |
+| `mapping_routes` | Builds the ES-DE folder and mapping-route indexes used by the folder CLI, Directory index and system assessments. |
+| `crosswalk` | Builds the Batocera system crosswalk used in the Discovery review. |
+| `discovery_audit` | Reproduces the MAME machine projection used alongside the [line-numbered discovery backlog](../data/discovery-backlog.md) to build the Discovery review. |
+| `arcade_sets` | Builds `arcade-displays.json` for the arcade comparison and `mame-machines.json` for organizing full machine ROM collections from the same MAME XML. |
+| `extra_platform_leads` | Reproduces the platform evidence report distributed with the site. |
+| `handheld_models` | Builds the handheld catalog used to generate the browser picker and model profiles. |
+
+The public commands live in [tools](../tools/). Their shared implementation and the site builder live in [tools/_shared](../tools/_shared/). The [test suite](../tests/) validates the build and commands. The [archive](archive/) holds the dated research ledger and a one-time staging audit.
+
+## Package a website release
+
+Set the next `major.minor.patch` number in [VERSION](../VERSION). Run `make release` to test the project and package a clean build in `releases/retro-system-mapper-<version>.zip`. Repeating the command with identical output reuses the archive. A changed release needs a new version number.
+
+When publishing, commit the release sources and tag that commit with the matching `v<version>` (for example, `v0.1.0`). Distribute the ZIP alongside that tag. The catalogs keep their own observation dates.
+
+## Test the project
+
+The build and tests run offline using the committed JSON. Install the test and Batocera import dependencies once. Make uses the local virtual environment when present. Set `PYTHON` to use a different interpreter.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r maintainer/requirements-dev.txt
+make test
+```
+
+## Populate the source cache
+
+To reproduce the upstream import, install the matching MAME 0.289 build on the path as `mame`. Run `fetch` once with network access to populate the local source cache. The source lock identifies the precise MAME metadata command and digest. A differently packaged build can change its build string or XML and will require a reviewed lock update.
+
+```sh
+python3 -m maintainer.catalog fetch
+python3 -m maintainer.catalog check
+python3 -m maintainer.catalog report
+python3 -m maintainer.catalog records > .cache/frontend-records.json
+```
+
+`fetch` fills the ignored cache with pinned metadata and generates XML from MAME's own machine definitions. `report` prints the compact import. `records` also shows each OS-specific path, extension list and launch template. The tool treats these templates as data. Source-import commands operate on upstream metadata.
+
+## Verify the imported evidence
+
+After populating the cache, compare the committed indexes with their pinned sources.
+
+```sh
+python3 -m maintainer.mapping_routes --check
+python3 -m maintainer.extra_platform_leads --check
+.venv/bin/python -m maintainer.crosswalk --check
+```
+
+## Refresh arcade inventories
+
+A normal site build reads the committed snapshots. To refresh them with the pinned sources and MAME 0.289, run the following from the repository root.
+
+```sh
+python3 -m maintainer.catalog fetch
+mame -noreadconfig -listxml > .cache/mame-0.289.xml
+python3 -m maintainer.arcade_sets --mame .cache/mame-0.289.xml
+python3 -m maintainer.mapping_routes --directories > data/imports/esde-directories.json
+python3 -m maintainer.mapping_routes --check
+make build
+```
+
+## Refresh handheld models
+
+Download the public listing and the first sheet tab as CSV. Run the importer with both files, review the model IDs, variant changes and sheet matches, then rebuild. The output stores the observation date and both source digests.
+
+```sh
+curl -fsSL https://retrocatalog.com/retro-handhelds -o /tmp/retrocatalog.html
+curl -fsSL 'https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/gviz/tq?tqx=out:csv&gid=0&headers=0' -o /tmp/handhelds.csv
+python3 -m maintainer.handheld_models /tmp/retrocatalog.html /tmp/handhelds.csv
+make build
+```
+
+## Catalog files
+
+| File | Contents |
+| --- | --- |
+| [Canonical catalog](../data/catalog.json) and [aliases](../data/aliases.json) | 192 reviewed entries spanning hardware, engines, runtimes, sets, services, collections and four arcade display layouts. A source key can resolve to several candidates. |
+| [Devices](../data/devices.json) and [candidate assignments](../data/assignment-candidates.json) | Six active devices, two reference models, three prospective hardware profiles, one computer fallback and provisional roles. |
+| [Display modes](../data/display-modes.json) | Handheld pixel grids, CRT active pictures and TV output timings with their intended display geometry. |
+| [Compatibility](../data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |
+| [Source lock](../data/sources.lock.json), [references](../data/references.json) and [reviewed source relationships](../data/source-links.json) | Source revisions, content digests, field evidence and typed links across projects. |
+| [Import baseline](../data/imports/baseline.json) | Per-profile coverage, unresolved keys, 166 NES and SNES launch options across seven ES-DE profiles, core and firmware metadata, arcade games and a Pokémon mini software list. |
+| [Schemas](../schemas/) and [tests](../tests/test_catalog.py) | Data contracts, joins, geometry, physical-screen eligibility, import integrity and platform scoping. |
+
+## Mapping evidence
+
+The [mapping review](../dist/review.html) covers every canonical entry and records the proposed destinations, conditions and upstream launcher evidence. The matrix includes systems, runtimes and engines. Collections, emulator sets and storefronts refer back to the member system in the review. The [discovery review](../dist/discovery.html) also accounts for names from the project discussion and unresolved frontend records. Its test suggestions are preliminary. See the [discovery mapping notes](docs/discovery-mapping.md) for the underlying inventories and their overlap. The [staging key audit](archive/staging-mapping.md) accounts for all 16 unresolved source keys in the saved local inventory.
+
+The source-linked [hardware research](../data/conditional-hardware-research.json) and [platform research](../data/conditional-platform-research.json) cover every system that originally had a Conditional or Candidate placement. A gameplay report records the model, outcome, and software or title when known. A firmware or core listing carries less weight. [Reviewed decisions](../data/assignment-decisions.json) cite the findings that earned each promotion. For example, both the RG477V and Pocket Nova have demonstrated NES and SNES gameplay and render the same modeled active picture. Only the Nova is in the current test inventory, so it becomes primary in the reviewed gameplay assessment. **To test** identifies weaker leads in the evidence review. When the reviewed device and its installed platform have a concrete launcher, the mapper can name a first trial. The overview computes its own placements from the selected criteria.
+
+## Project guide
+
+- [Requirements and mapping policy](docs/requirements.md) covers ownership, practical controls, computer fallback and overlap.
+- [Architecture and delivery plan](docs/design.md) covers source reconciliation, performance evidence, the future library CLI and web gap analyzer.
+- [Research ledger](archive/research.md) records what the sources actually establish, open hardware questions and the next import passes.
+- [Discovery backlog](../data/discovery-backlog.md) preserves the breadth of the earlier conversation, including unverified systems and ecosystem names.
+- [Discovery mapping](docs/discovery-mapping.md) documents report generation and the pinned MAME projection.
+- [Staging audit](archive/staging-mapping.md) records the unresolved folder keys from one local inventory.

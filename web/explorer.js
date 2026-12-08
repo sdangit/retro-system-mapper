@@ -5,7 +5,7 @@ let collectionWarning = "";
 if (db.editable_collection) {
   const inventory = new Map(db.devices.map(d=>[d.id,d]));
   const params = new URLSearchParams(location.search);
-  let ids = HandheldCollection.selection([...inventory.keys()]);
+  let ids = HandheldCollection.settings([...inventory.keys()]).ids;
   if (params.has("collection")) {
     try {
       const request=JSON.parse(params.get("collection"));
@@ -61,8 +61,7 @@ const ratio = ([w,h]) => {
   while(b) [a,b]=[b,a%b];
   return (w/a)+":"+(h/a);
 };
-const nameOf = (d) => d.name.replace(/^(Anbernic|Retroid|BATLEXP) /,"");
-const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, view:null, profile:null, sourceMode:0, contentAspect:""};
+const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, profile:null, sourceMode:0, contentAspect:"frame"};
 const query = new URLSearchParams(location.search);
 if(db.systems.some(s=>s.id===query.get("system")))pick.system=query.get("system");
 function preferPairedDevice() {
@@ -74,7 +73,18 @@ function preferPairedDevice() {
 }
 if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device");
 else preferPairedDevice();
-pick.panelScaling = "aspect";
+pick.scaling = query.get("scaling") === "integer" ? "integer" : "aspect";
+const initialMode = Number(query.get("mode"));
+const original = db.systems.find(s => s.id === pick.system);
+if (Number.isInteger(initialMode) && initialMode >= 0 && initialMode <= original.alternate_modes.length) pick.sourceMode = initialMode;
+
+function viewForScaling(views) {
+  if (pick.scaling === "integer") {
+    if (views["Integer scale"]) return "Integer scale";
+    if (views["Whole scanlines"]) return "Whole scanlines";
+  }
+  return Object.keys(views).find(key => views[key].scale == null);
+}
 const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
   computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_layout:"Arcade layouts", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
   runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
@@ -153,46 +163,53 @@ function fillPct(view,d){
 function pc(n){return Number(n.toFixed(1))+"%";}
 // Preserve any in-signal bars before positioning the output on the target panel.
 function pictureInFrame(frame, aspect) {
+  if (!aspect) return null;
+  if (aspect === "frame") return frame;
   const [w,h]=aspect.split(":").map(Number);
   const height=Math.min(frame[1], frame[0]*h/w);
   return [Math.round(height*w/h),Math.round(height)];
 }
-const gateLabels={pass:"Screen count passes",excluded:"Screen excluded",unknown:"Screen count unknown"};
+function screenStatus(system, device, gate) {
+  if (gate === "excluded") return "Too few physical screens";
+  if (gate === "pass") return "Screen count passes · " + system.screen_requirement;
+  return device.physical_screens == null && system.screens != null ? "Handheld screen count unverified" : system.screen_requirement;
+}
 function renderFleet(s){
   const oldFocus=document.activeElement?.dataset.device;
   $("devices").replaceChildren();
   for(const d of db.devices){
-    const r=s.results[d.id], v=r.views[pick.view] || r.views["Aspect fit"], selected=pick.device===d.id;
+    const r=s.results[d.id], v=r.views[viewForScaling(r.views)], selected=pick.device===d.id;
     const b=actionButton("",selected,()=>{
       pick.device=d.id;pick.profile=null;render();
+      $("device-details").scrollTop = 0;
     });b.className="card";b.dataset.device=d.id;
     const wrap=el("span"),mini=el("span"),picture=el("i");
     wrap.className="mini-wrap";mini.className="mini";
     if (d.panel_px) mini.style.setProperty("--ratio",d.panel_px[0]/d.panel_px[1]);
-    if(v){position(picture,s.mode?.basis==="output" && pick.contentAspect ? pictureInFrame(v.active,pick.contentAspect) : v.active,d.panel_px);} else {picture.hidden=true;}
+    const output = s.mode?.basis === "output";
+    const frameOnly = v && (output || v.frame_only);
+    const example = frameOnly ? pictureInFrame(v.active,pick.contentAspect) : null;
+    if(v){position(picture,example || v.active,d.panel_px);} else {picture.hidden=true;}
     mini.append(picture);wrap.append(mini);
     const fit=r.views["Aspect fit"] || r.views["Reference fit"];
     const integer=r.views["Integer scale"] || r.views["Whole scanlines"];
-    let info=v ? pc(fillPct(v,d))+" panel area" : gateLabels[r.gate];
-    if (s.mode?.basis === "output" && v) {
-      if (pick.contentAspect) {
-        const picture=pictureInFrame(v.active,pick.contentAspect);
-        info=pc(fillPct({active:picture},d))+" picture · "+pc(fillPct(v,d))+" output";
-      } else {
-        info=pc(fillPct(v,d))+" output · "+(integer?"whole-pixel fit available":fit?"no output integer fit":"raster unknown");
-      }
+    let info=v ? pc(fillPct(v,d))+" panel area" : screenStatus(s,d,r.gate);
+    if (frameOnly) {
+      info=pc(fillPct(v,d))+(output ? " output" : " monitor frame");
+      if (example && pick.contentAspect !== "frame") info+=" · "+pc(fillPct({active:example},d))+" example";
+      info+=" · "+(v.scale != null ? v.scale + "× integer scale" : "aspect fit");
     } else if (fit) {
-      info=pc(fillPct(fit,d))+" fit · "+(integer ? pc(fillPct(integer,d))+
-        (integer.frame ? " whole scanlines" : " integer") : "no integer fit");
+      info=pc(fillPct(fit,d))+" aspect fit · "+(integer ? pc(fillPct(integer,d))+
+        (integer.frame ? " whole scanlines" : " integer scale") : "no integer fit");
     }
     if (r.screen_fits) info = Object.keys(r.screen_fits).length + " of 2 panel fits modeled";
-    b.append(wrap,el("b",nameOf(d)),el("small",info));$("devices").append(b);
+    b.append(wrap,el("b",d.name),el("small",info));$("devices").append(b);
     if(oldFocus===d.id)b.focus({preventScroll:true});
   }
 }
 const profileNames={"esde-android":"Android","esde-linux":"Linux desktop","esde-linuxarm":"Linux AArch64","esde-haiku":"Haiku", "esde-unix":"FreeBSD", "esde-macos":"macOS","esde-windows":"Windows"};
 function renderEvidence(s,d){
-  $("evidence-context").textContent=s.name+" · "+nameOf(d);
+  $("evidence-context").textContent=s.name+" · "+d.name;
   const observations=db.routes.filter(r=>r.entity===s.id);
   for (const [profile, labels] of Object.entries(s.launchers || s.arcade_launchers || {})) {
     for (const label of labels) {
@@ -265,17 +282,23 @@ function renderPaired(fits, d, system) {
       preview.append(el("span", label + " panel unknown"));
       continue;
     }
-    const image = fit.output_dar ? fit.aspect : fit[pick.panelScaling];
+    const image = pick.scaling === "integer" && fit.integer ? fit.integer : fit.aspect;
     const frame = el("span");
     frame.className = "paired-frame";
     frame.style.aspectRatio = fit.panel.join("/");
-    const active = el("span", label);
+    const active = el("span");
     active.className = "paired-active";
+    if (image) {
+      const art = $("landscape").cloneNode(false);
+      art.removeAttribute("id");
+      art.getContext("2d").drawImage($("landscape"),0,0);
+      active.append(art,el("b",label));
+    }
     position(active, image, fit.panel);
     $(metric).textContent = image ? px(image) : "No fit";
     frame.append(active);
     preview.append(frame);
-    const bounds = image ? px(image) + " px" : "No integer fit";
+    const bounds = px(image) + " px";
     descriptions.push(label + " " + bounds);
     if (fit.output_dar) {
       fact(label + " output", fit.output_dar.join(":") + " → " + px(fit.aspect) + " px aspect fit");
@@ -283,18 +306,19 @@ function renderPaired(fits, d, system) {
     }
     fact(label + " source → panel", px(fit.source) + " → " + px(fit.panel) + " px");
     fact(label + " aspect fit", px(fit.aspect) + " px");
-    fact(label + " integer fit", fit.scale ? fit.scale + "× · " + px(fit.integer) + " px" : "No integer fit");
+    fact(label + " integer scale", fit.scale ? fit.scale + "× · " + px(fit.integer) + " px" :
+      pick.scaling === "integer" ? "Does not fit. Showing Aspect fit." : "Does not fit");
   }
-  for (const [key, label] of [["aspect", "Aspect fit"], ["integer", system.tv_output_panel ? "GamePad integer scale" : "Integer scale"]]) {
-    const button = actionButton(label, pick.panelScaling === key, () => {
-      pick.panelScaling = key;
+  for (const [key, label] of [["aspect", "Aspect fit"], ["integer", "Integer scale"]]) {
+    const button = actionButton(label, pick.scaling === key, () => {
+      pick.scaling = key;
       render();
       $("views").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     });
     $("views").append(button);
   }
   $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
-  $("diagram-caption").textContent = system.tv_output_panel ? "TV output frame above the GamePad screen" : "Upper and lower pictures in their physical panels";
+  $("diagram-caption").textContent = system.tv_output_panel ? "Illustration fills the TV frame above the GamePad preview" : "Illustration fitted to each original screen";
   $("panel-aspect").textContent = "";
   $("result-note").textContent = system.tv_output_panel ? system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
 }
@@ -321,29 +345,28 @@ function render(){
   }
   $("source-mode-field").hidden=variants.length < 2;
   sourceSelect.value=String(pick.sourceMode);
-  sourceSelect.onchange=()=>{pick.sourceMode=Number(sourceSelect.value);pick.view=null;render();};
+  sourceSelect.onchange=()=>{pick.sourceMode=Number(sourceSelect.value);render();};
   const r=s.results[d.id],vkeys=Object.keys(r.views);
-  if(!vkeys.includes(pick.view))pick.view=vkeys[0]||null;
-  const view=r.views[pick.view],frameOnly=!!view?.frame_only,excluded=r.gate==="excluded",panel=d.panel_px;
+  const viewKey=viewForScaling(r.views);
+  const view=r.views[viewKey],frameOnly=!!view?.frame_only,excluded=r.gate==="excluded",panel=d.panel_px;
   const output=s.mode?.basis==="output";
   const boundary=output || frameOnly;
   const contentSelect=$("content-aspect");
-  $("content-field").hidden=!output || !view;
+  $("content-field").hidden=!boundary || !view;
   contentSelect.value=pick.contentAspect;
   contentSelect.onchange=()=>{pick.contentAspect=contentSelect.value;render();};
-  const picture=output && view && pick.contentAspect ? pictureInFrame(view.active,pick.contentAspect) : null;
+  const picture=boundary && view ? pictureInFrame(view.active,pick.contentAspect) : null;
   const assignment=db.assignments.find(a=>a.entity===s.id&&a.device===d.id);
   const researchLink = $("system-research");
   if (researchLink) researchLink.hash = s.id;
   $("device-name").textContent=d.name;$("device-os").textContent=d.os+(d.frontend?" · "+d.frontend:"");
   $("mode").textContent=s.name+(s.mode && variants.length === 1?" · "+s.mode.mode:"");
   const candidateLabels={primary:"Primary",secondary:"Overlap",conditional:"Conditional",unranked:"Candidate · primary open",equivalent:"Equal fit",test_lead:"To test",first_try:"Try first",trial_option:"Alternate trial"};
-  $("status").textContent=gateLabels[r.gate];
-  if(!excluded && candidateLabels[assignment?.proposed_state]){
-    $("status").textContent=candidateLabels[assignment.proposed_state];
-  }
+  $("status").textContent=screenStatus(s,d,r.gate);
   $("status").classList.toggle("excluded",excluded);
   $("assignment").hidden=!assignment;
+  const assignmentLabel=candidateLabels[assignment?.proposed_state];
+  $("assignment").querySelector("summary").textContent=assignmentLabel ? "Assignment review · "+assignmentLabel : "Assignment reason";
   $("assignment-reason").textContent=assignment?.review_reason || assignment?.rationale || "";
   $("panel").style.setProperty("--ratio",panel ? panel[0]/panel[1] : 1);$("panel-aspect").textContent=panel ? ratio(panel)+" panel" : "Panel geometry unknown";
   position($("aperture"),boundary?view?.active:view?.frame,panel);
@@ -353,11 +376,12 @@ function render(){
   $("pattern").hidden=!view || (boundary && !picture);
   const screenRequirement=s.screens==null?"Unknown":s.screens+" physical screen"+(s.screens===1?"":"s");
   const ruleLabel=s.screen_count_is_policy?"Collection rule · ":"";
-  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":boundary?(picture?"Dashed outline · output frame; picture shown inside":output?"Output frame · game picture unknown":s.frame_label || "Example monitor frame"):view?.frame?"Dashed line · CRT reference frame":view?($("active").classList.contains("test")?"Calibration grid":"Illustrative image"):"Display geometry unknown";
+  const illustration=$("active").classList.contains("test")?"Calibration grid":"Illustrative image";
+  $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":boundary?(picture?illustration+" · "+(pick.contentAspect==="frame"?"fills the reference frame":pick.contentAspect+" inside the reference frame"):"Frame outline · game picture unknown"):view?.frame?illustration+" · dashed line shows CRT frame":view?illustration:!panel?"Handheld panel dimensions unavailable":s.per_title?"Select a specific model to establish its screen shape":"Preview unavailable · original picture shape unknown";
   $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+(boundary?" display frame.":" active image."):$("diagram-caption").textContent));
   $("metric-a").textContent=view?pc(fillPct(view,d)):(d.physical_screens ?? "Unknown");
   $("metric-a-label").textContent=view?(boundary?"Panel used by frame":"Panel area used"):"Physical screens available";
-  $("metric-b").textContent=view?(view.scale!=null?(view.pixel_block?view.pixel_block.join(" × "):view.scale+"×"):(view.frame?ratio(s.mode.display_dar):ratio(s.mode?.active_dar || s.mode?.display_dar || s.frame_dar))):(s.per_title ? "Varies by title" : (s.screens ?? "Unknown"));
+  $("metric-b").textContent=view?(view.scale!=null?(view.pixel_block?view.pixel_block.join(" × "):view.scale+"×"):(view.frame?ratio(s.mode.display_dar):ratio(s.mode?.active_dar || s.mode?.display_dar || s.frame_dar))):(s.screens ?? s.screen_requirement);
   $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":view.pixel_block?"Target pixels per source pixel":output?"Output integer scale":"Integer scale"):(view.frame||boundary?"Frame aspect":"Active aspect")):"Physical screens required";
   $("detail-list").replaceChildren();fact("Device panel",px(panel)+" px");
   if(view){
@@ -373,21 +397,23 @@ function render(){
       const factors=proportional.active.map((n,i)=>Number((n/s.mode.active_px[i]).toFixed(3))+"×");
       fact(output?"Aspect-fit output scale":"Aspect-fit scale",factors[0]===factors[1]?factors[0]:factors.join(" horizontally · ")+" vertically");
     }
-    if (output) {
+    if (boundary) {
       fact("Game rendering and pixel scale","Unknown for this title");
-      if (picture) {
+      if (picture && pick.contentAspect !== "frame") {
         const bars=picture[0]<view.active[0]?"pillarboxed":picture[1]<view.active[1]?"letterboxed":"fills frame";
-        fact("Example game picture",px(picture)+" px · "+bars+" · "+pc(fillPct({active:picture},d))+" of panel");
+        fact("Illustrative picture",px(picture)+" px · "+bars+" · "+pc(fillPct({active:picture},d))+" of panel");
       }
     }
-    if(r.same_geometry_as?.length)fact("Same pixel geometry",db.devices.filter(other=>r.same_geometry_as.includes(other.id)).map(nameOf).join(", "));
-  }else fact(s.screen_count_is_policy?"Collection rule":"Screen check",gateLabels[r.gate]);
+    if(r.same_geometry_as?.length)fact("Same pixel geometry",db.devices.filter(other=>r.same_geometry_as.includes(other.id)).map(other=>other.name).join(", "));
+  }else fact(s.screen_count_is_policy?"Collection rule":"Screen check",screenStatus(s,d,r.gate));
   if (s.raster_example && !s.mode) fact("MAME driver example",s.raster_example);
   if (s.display_note) fact("Original display",s.display_note);
   const oldView=document.activeElement?.dataset.view;
   $("views").replaceChildren();
   for(const key of vkeys){
-    const b=actionButton(key,key===pick.view,()=>{pick.view=key;render();});
+    const scaling = r.views[key].scale == null ? "aspect" : "integer";
+    const label = scaling === "aspect" ? "Aspect fit" : "Integer scale";
+    const b=actionButton(label,key===viewKey,()=>{pick.scaling=scaling;render();});
     b.dataset.view=key;$("views").append(b);if(oldView===key)b.focus({preventScroll:true});
   }
   $("result-note").textContent=excluded?"This handheld has too few physical displays for the selected system.":
@@ -395,7 +421,10 @@ function render(){
     frameOnly?"Fit of the selected monitor shape. Active picture, pixel aspect and overscan depend on the source mode.":
     !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
-    (pick.view==="Integer scale"?"Whole source pixels, centered with no crop.":"Proportional scaling fills the largest available rectangle.");
+    (viewKey==="Integer scale"?"Whole source pixels, centered with no crop.":"Aspect fit fills the largest available rectangle.");
+  if (pick.scaling === "integer" && view && view.scale == null) {
+    $("result-note").append(" " + (frameOnly ? "Only the frame shape is known." : "Integer scale does not fit this panel.") + " Showing Aspect fit.");
+  }
   $("panel").hidden = !!r.screen_fits;
   $("paired-preview").hidden = !r.screen_fits;
   if (r.screen_fits) renderPaired(r.screen_fits, d, s);
@@ -421,7 +450,7 @@ function setupSystemPicker() {
   }
 
   const entries = db.systems.map(system => {
-    const terms = [system.name, system.canonical_name, system.id, ...system.folder_aliases];
+    const terms = [system.name, system.id, ...(system.name_aliases || []), ...system.folder_aliases];
     return {system, group:kindNames[system.kind] || system.kind,
       terms:Array.from(new Set(terms.map(normalize)))};
   }).sort((a, b) => a.system.name.localeCompare(b.system.name, "en"));
@@ -435,7 +464,7 @@ function setupSystemPicker() {
     return Infinity;
   }
 
-  function highlight(index) {
+  function highlight(index, center = false) {
     if (active >= 0) options[active].setAttribute("aria-selected", "false");
     active = index;
     if (index < 0) {
@@ -447,7 +476,8 @@ function setupSystemPicker() {
     input.setAttribute("aria-activedescendant", option.id);
     const rect = option.getBoundingClientRect();
     const bounds = popup.getBoundingClientRect();
-    if (rect.top < bounds.top) popup.scrollTop += rect.top - bounds.top;
+    if (center) popup.scrollTop += (rect.top + rect.bottom - bounds.top - bounds.bottom) / 2;
+    else if (rect.top < bounds.top) popup.scrollTop += rect.top - bounds.top;
     else if (rect.bottom > bounds.bottom) popup.scrollTop += rect.bottom - bounds.bottom;
   }
 
@@ -491,10 +521,10 @@ function setupSystemPicker() {
     list.replaceChildren(items);
     popup.hidden = false;
     input.setAttribute("aria-expanded", "true");
-    popup.scrollTop = 0;
     empty.hidden = matches.length > 0;
     count.textContent = matches.length ? matches.length + (matches.length === 1 ? " match" : " matches") : "No matching systems";
-    if (!browsing && matches.length) highlight(0);
+    if (browsing) highlight(matches.findIndex(entry => entry.system.id === pick.system), true);
+    else if (matches.length) highlight(0);
   }
 
   function close() {
@@ -515,10 +545,10 @@ function setupSystemPicker() {
       pick.system = id;
       preferPairedDevice();
       pick.sourceMode = 0;
-      pick.contentAspect = "";
-      pick.view = null;
+      pick.contentAspect = "frame";
       pick.profile = null;
       render();
+      $("device-details").scrollTop = 0;
     }
     close();
     input.select();
@@ -536,7 +566,10 @@ function setupSystemPicker() {
       input.select();
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (popup.hidden) open();
+      if (popup.hidden) {
+        open();
+        return;
+      }
       if (!options.length) return;
       const next = event.key === "ArrowDown" ? Math.min(active + 1, options.length - 1)
         : (active < 0 ? options.length - 1 : Math.max(0, active - 1));

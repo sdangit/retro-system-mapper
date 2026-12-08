@@ -1,7 +1,7 @@
 import unittest
 
-from tools.catalog import ROOT, read_json
-from tools.discovery_audit import build_audit
+from tools._shared.catalog import ROOT, read_json
+from tools._shared.discovery_audit import build_audit
 
 
 class DiscoveryReviewTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class DiscoveryReviewTests(unittest.TestCase):
     def test_backlog_and_all_unresolved_frontend_keys_are_represented(self):
         origins = [o for r in self.records.values() for o in r["origins"]]
         discussion = [o for o in origins if o["source"] == "discussion"]
-        doc = (ROOT / "docs/discovery-backlog.md").read_text().splitlines()
+        doc = (ROOT / "data/discovery-backlog.md").read_text().splitlines()
         expected = {(i, token) for i, line in enumerate(doc, 1) if line.startswith("- ")
                     for token in line[2:].split(" — ")[-1].split(", ")}
         self.assertEqual({(o["line"], o["label"]) for o in discussion}, expected)

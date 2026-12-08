@@ -2,10 +2,10 @@
 from collections import Counter, defaultdict
 import json
 
-from .catalog import read_json
-from .policy import display_gate, in_placement_scope
-from .recommendations import choose_default
-from .handheld_evidence import attach_evidence, recommendation_review
+from ._shared.catalog import read_json
+from ._shared.policy import display_gate, in_placement_scope
+from ._shared.recommendations import choose_default
+from ._shared.handheld_evidence import attach_evidence, recommendation_review
 
 REFERENCE_KINDS = {"collection", "emulator_set", "distribution"}
 STATES = {"primary", "secondary", "conditional", "unranked", "reserved", "excluded"}

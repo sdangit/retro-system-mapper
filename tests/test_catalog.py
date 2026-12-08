@@ -6,8 +6,9 @@ import tempfile
 import unittest
 
 from jsonschema import Draft202012Validator, FormatChecker
-from tools.catalog import ROOT, core_record, es_records, machines, read_json, verified
-from tools.policy import display_gate
+from maintainer.catalog import core_record, machines
+from tools._shared.catalog import ROOT, es_records, read_json, verified
+from tools._shared.policy import display_gate
 from tools.compare import compare, integer_fit
 
 

@@ -188,7 +188,8 @@
       "frame_dar": [
         4,
         3
-      ]
+      ],
+      "note": "One monitor is sufficient for the listed reference machine. Other configurations can add displays."
     },
     "arcade.triforce": {
       "sample": {
@@ -703,7 +704,8 @@
       "frame_dar": [
         4,
         3
-      ]
+      ],
+      "note": "One monitor is sufficient for the listed reference machine. Other configurations can add displays."
     },
     "commodore.c128": {
       "sample": {
@@ -731,7 +733,8 @@
       "frame_dar": [
         4,
         3
-      ]
+      ],
+      "note": "One gameplay monitor is sufficient for a selected 40- or 80-column mode. A dual-monitor configuration can show both outputs."
     },
     "commodore.c64": {
       "sample": {
@@ -1591,7 +1594,8 @@
       "frame_dar": [
         4,
         3
-      ]
+      ],
+      "note": "The Mono-I reference uses a TV for gameplay. Its separate player LCD is a front-panel display."
     },
     "philips.videopac-plus": {
       "sample": {
@@ -1726,7 +1730,8 @@
       "frame_dar": [
         4,
         3
-      ]
+      ],
+      "note": "The reference uses one TV. MAME also models left and right SegaScope glasses views for optional stereoscopic play."
     },
     "sega.mega-cd": {
       "sample": {
@@ -2419,6 +2424,18 @@
         "fbneo-arcade-dat",
         "mame-screen-aspect"
       ]
+    },
+    "bbk.dictionary": {
+      "note": "The reference dictionary emulated by the core uses one LCD."
+    },
+    "wqx.dictionary": {
+      "note": "The reference dictionary emulated by the core uses one LCD."
+    },
+    "engine.visual-pinball": {
+      "note": "Desktop play fits one screen. Cabinet setups can put the backglass on a separate monitor."
+    },
+    "engine.future-pinball": {
+      "note": "Desktop play fits one screen. Cabinet setups can put the backglass on a separate monitor."
     }
   }
 }

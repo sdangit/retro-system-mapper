@@ -83,9 +83,11 @@ for (const [key, row] of Object.entries(db.rows)) {
     for (const scaling of ["aspect","integer"]) {
       const coverage = f => f.display.map(([,aspect,integer]) => scaling === "integer" ? integer ?? aspect : aspect);
       let aFit = coverage(a), bFit = coverage(b);
-      if ([...aFit, ...bFit].every(v => v === 0)) {
-        aFit = a.display.map(m => m[1]);
-        bFit = b.display.map(m => m[1]);
+      for (let i = 0; i < aFit.length; i++) {
+        if (aFit[i] === 0 && bFit[i] === 0) {
+          aFit[i] = a.display[i][1];
+          bFit[i] = b.display[i][1];
+        }
       }
       if (aFit.every((v,i) => v >= bFit[i])) {
         const fit = rankPlacements(match, ["display","performance"], scaling);

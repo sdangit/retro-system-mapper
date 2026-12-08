@@ -113,7 +113,12 @@
     "evidence": [
       "owner",
       "anbernic-cube"
-    ]
+    ],
+    "rom_folders": {
+      "set.mame": "MAME",
+      "set.fbneo": "FBNEO"
+    },
+    "vertical_arcade_folder": "VARCADE"
   },
   {
     "id": "g350",

@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import unicodedata
 
-from .catalog import read_json
+from ._shared.catalog import read_json
 from .inventory import SKIP_DIRS
 
 

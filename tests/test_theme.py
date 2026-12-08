@@ -2,8 +2,8 @@ import unittest
 from html.parser import HTMLParser
 
 from tools.explorer import render as display_page
-from tools.review_page import discovery_page, review_page
-from tools.site import overview
+from tools._shared.review_page import discovery_page, review_page
+from tools._shared.site import overview
 from tools.staging_report import render as staging_page
 
 

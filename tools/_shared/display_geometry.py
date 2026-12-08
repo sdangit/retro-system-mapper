@@ -25,15 +25,17 @@ def aspect_fit(aspect, panel):
 def geometry(mode, panel):
     if not mode or not panel:
         return {}
+    if mode.get("mode_type") == "output_frame":
+        return {"Output frame": dict(active=aspect_fit(mode["display_dar"], panel), frame_only=True)}
     if "reference_height_lines" in mode:
         view = crt_view(mode, panel)
         k = view["integer_height"]
         height = mode["reference_height_lines"] * k
         frame = [round(height * Fraction(*mode["display_dar"])), height]
-        return {
-            "Reference fit": dict(active=view["active"], frame=view["frame"]),
-            "Whole scanlines": dict(active=view["integer_active"], frame=frame, scale=k),
-        }
+        views = {"Reference fit": dict(active=view["active"], frame=view["frame"])}
+        if k:
+            views["Whole scanlines"] = dict(active=view["integer_active"], frame=frame, scale=k)
+        return views
     k, w, h = integer_geometry(mode["active_px"], mode["par"], panel)
     views = {}
     if k:
@@ -95,9 +97,7 @@ def device_results(system, mode, devices):
         gate = display_gate(system["screens"], d["physical_screens"], per_title=system["per_title"])
         views = {}
         if gate != "excluded" and d["panel_px"] and not system.get("screen_pixels"):
-            if mode and mode.get("mode_type") == "output_frame":
-                views["Output frame"] = dict(active=aspect_fit(mode["display_dar"], d["panel_px"]), frame_only=True)
-            elif mode and gate == "pass":
+            if mode and (gate == "pass" or mode.get("mode_type") == "output_frame"):
                 views = geometry(mode, d["panel_px"])
             elif system["frame_dar"]:
                 views["Monitor fit"] = dict(active=aspect_fit(system["frame_dar"], d["panel_px"]), frame_only=True)

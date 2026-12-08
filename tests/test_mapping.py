@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from tools.catalog import CACHE, ES_PLATFORMS, read_json
+from tools._shared.catalog import CACHE, ES_PLATFORMS, read_json
 from tools.mapping import REFERENCE_KINDS, mapping_review
-from tools.mapping_routes import build_index
+from maintainer.mapping_routes import build_index
 
 
 class MappingTests(unittest.TestCase):

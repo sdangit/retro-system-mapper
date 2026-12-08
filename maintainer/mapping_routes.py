@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from .catalog import CACHE, ES_PLATFORMS, es_records, read_json, verified
+from tools._shared.catalog import CACHE, ES_PLATFORMS, es_records, read_json, verified
 
 
 def directory_index(cache=CACHE):

@@ -1,0 +1,89 @@
+Retro System Mapper — data source credits
+
+Handhelds and performance
+
+RetroCatalog, created by Jipsony, supplies the handheld listings, model
+specifications and published performance grades used in the picker and
+rankings. The Handhelds spreadsheet maintained by u/timeisart and its
+contributors supplies matched display resolutions and control descriptions.
+RetroCatalog also credits the spreadsheet. A match between the two can
+therefore reflect the same observation.
+  https://retrocatalog.com/retro-handhelds
+  https://retrocatalog.com/articles/about
+  https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/edit?gid=0
+
+Manufacturer specifications, original manuals, emulator documentation and
+hands-on reports supply additional evidence. Individual model, controller
+and gameplay records credit their sources. The mapper calculates panel
+coverage and placement from these inputs and the user's selected criteria.
+
+Frontend and emulator catalogs
+
+ES-DE Frontend supplies system names, folder paths, launcher labels and
+platform-specific configuration. Batocera supplies system classifications,
+release years and board information. The Libretro core-info project supplies
+core identifiers, supported extensions and firmware metadata.
+  https://git.es-de.org/application/es-de-frontend/src/commit/273f3c207f9c487281232006fd54c95bcf41c592
+  https://github.com/batocera-linux/batocera.linux/blob/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/LICENSE-NOTICE
+  https://github.com/libretro/libretro-core-info/tree/eac3a2784d428444aa2bd472039b5c5540141af1
+
+The EmuDeck Wiki's Nintendo cheat sheet supplies selected folder, launcher
+and format fields. The Libretro database supplies the Arduboy index reference.
+The mapper selects fields and adds its own system identifiers and review
+classifications. Both source repositories publish under CC BY-SA 4.0.
+  https://github.com/EmuDeck/emudeck.github.io/blob/e24050bb9e7aeaabd2efb3fc3516b5a54af81b00/docs/tables/nintendo-cheat-sheet.csv
+  https://github.com/libretro/libretro-database/tree/f89f09cbe13f9f7863ecf20d0ebf2c5ce53be029
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+MiSTer's distribution tags inform the discovery catalog. Recalbox's GBA
+configuration supplies a folder and candidate emulator cores.
+  https://github.com/MiSTer-devel/Distribution_MiSTer/blob/4c08635a0a47e9e3c1ed57affc973657a5f4d2c7/README.md
+  https://gitlab.com/recalbox/recalbox/-/blob/158c2417a38a779c2f08f11b8351e2391eb78807/package/recalbox-romfs2/systems/gba/system.ini
+
+Arcade and software inventories
+
+MAME developers and contributors supply machine and display declarations
+through MAME's listxml output, and the Pokémon mini software list. The
+FinalBurn Neo team supplies arcade DAT records used for display layouts,
+set relationships and legacy shortnames. Pleasuredome's split DAT was used
+to cross-check MAME packaging.
+  https://docs.mamedev.org/commandline/commandline-all.html#listxml
+  https://github.com/mamedev/mame/blob/f34f02505e32c1993c6a782b6814232cbfc74e36/hash/pokemini.xml
+  https://github.com/libretro/FBNeo/tree/85c89235d5358aa3282d78d837e7682f77dee82f/dats
+  https://pleasuredome.github.io/pleasuredome/mame/
+
+Source records
+
+In the repository, data/sources.lock.json records pinned inputs and hashes.
+data/handheld-models.json identifies both model catalog snapshots.
+data/references.json and the research files in data/ link individual claims
+to their sources. Third-party material remains subject to applicable
+upstream terms.
+
+MIT notices for ES-DE Frontend and Libretro core-info
+
+ES-DE Frontend
+Copyright (c) 2024-2026 Northwestern Software AB
+Copyright (c) 2020-2024 Leon Styhre
+Copyright (c) 2014 Alec Lofquist
+
+Libretro core-info
+Copyright (c) 2019 The RetroArch team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

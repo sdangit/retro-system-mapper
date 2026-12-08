@@ -7,7 +7,7 @@ from .controllers import controller_fit, layout_profiles, target_controls
 from .performance import generation_estimate, model_performance
 from .display_geometry import aspect_fit, coverage, geometry, paired_measures
 from .handheld_evidence import compatible_os
-from .mapping import REFERENCE_KINDS
+from tools.mapping import REFERENCE_KINDS
 from .policy import display_gate, in_placement_scope
 
 
@@ -25,17 +25,13 @@ def display_facts(device, modes, observation, output_frames):
         return measures
     for mode in modes:
         views = geometry(mode, panel)
-        aspect = views.get("Reference fit") or views["Aspect fit"]
+        aspect = views.get("Reference fit") or views.get("Output frame") or views["Aspect fit"]
         whole = views.get("Whole scanlines") or views.get("Integer scale")
-        measures.append([mode["mode"], coverage(aspect["active"], panel),
-                         coverage(whole["active"], panel) if whole else 0])
+        integer = coverage(whole["active"], panel) if whole else 0
+        measures.append([mode["mode"], coverage(aspect["active"], panel), None if aspect.get("frame_only") else integer])
     if not measures and observation.get("frame_dar"):
         frame = aspect_fit(observation["frame_dar"], panel)
         measures.append([observation.get("frame_label", "Monitor reference"), coverage(frame, panel), None])
-    if not measures:
-        for shape, label in output_frames.items():
-            frame = aspect_fit(shape, panel)
-            measures.append([f"{ratio(shape)} {label}", coverage(frame, panel), None])
     return measures
 
 
@@ -109,17 +105,8 @@ def criteria_data(report, devices=None, performance=None):
     demand = read_json("system-demand.json")["systems"]
     history = read_json("system-history.json")["systems"]
     modes = defaultdict(list)
-    output_frames = defaultdict(dict)
     for mode in read_json("display-modes.json"):
-        if mode.get("basis") == "output" or mode.get("mode_type") == "output_frame":
-            shape = Fraction(*mode["display_dar"]).as_integer_ratio()
-            frames = output_frames[mode["entity"]]
-            label = {"Panel raster": "panel", "Core output raster": "emulator output"}.get(mode.get("raster_kind"), "output frame")
-            if shape in frames and frames[shape] != label:
-                label = "output frame"
-            frames[shape] = label
-        else:
-            modes[mode["entity"]].append(mode)
+        modes[mode["entity"]].append(mode)
     rows = {}
     context = {
         "computer": "Handheld play depends on the title’s keyboard, pointer or joystick bindings.",
@@ -131,16 +118,27 @@ def criteria_data(report, devices=None, performance=None):
         if row["kind"] in REFERENCE_KINDS:
             continue
         key = row["entity"]
+        layout = layouts[key]
         entity, obs = entities[key], observations.get(key, {})
         historical = history.get(key, {})
-        shapes = list(dict.fromkeys(ratio(m["display_dar"]) for m in modes[key]))
+        source_modes = modes[key]
+        output_only = bool(source_modes) and all(m.get("basis") == "output" for m in source_modes)
+        frame_shapes = list(dict.fromkeys(tuple(m["display_dar"]) for m in source_modes))
+        mode_choices = []
+        if len(source_modes) > 1:
+            for index, mode in enumerate(source_modes):
+                measures = [index]
+                if obs.get("tv_output_panel"):
+                    # paired_measures lists distinct TV shapes first, followed by the GamePad.
+                    measures = [frame_shapes.index(tuple(mode["display_dar"])), len(frame_shapes)]
+                elif obs.get("screen_pixels"):
+                    measures = list(range(len(obs["screen_pixels"])))
+                mode_choices.append(dict(name=mode["mode"], measures=measures))
+        shapes = [ratio(shape) for shape in frame_shapes]
         if entity.get("required_physical_screens") == 2:
             shapes = ["Dual screen"]
         elif not shapes and obs.get("frame_dar"):
             shapes = [ratio(obs["frame_dar"])]
-        frames = output_frames[key] if not shapes else {}
-        if frames:
-            shapes = [ratio(shape) for shape in frames]
         proposals = {p["device"]: p for p in row["proposals"]}
         data = {}
         for d in devices:
@@ -157,14 +155,15 @@ def criteria_data(report, devices=None, performance=None):
             proxy = None if observed else generation_estimate(entity["kind"], historical.get("generation"), demand[key]["tier"], model)
             needs_text_entry = entity.get("input_requirement") == "typed_commands" and not d.get("controls", {}).get("text_entry")
             data[ident] = dict(input_pending=needs_text_entry, limit=hardware_limit(entity, d, check, p),
-                               display=display_facts(d, modes[key], obs, output_frames[key] if obs.get("tv_output_panel") else frames),
+                               display=display_facts(d, source_modes, obs, frame_shapes),
                                support=support_fact(row, d, p, observed), rating=observed.get("rating"),
                                note=observed.get("note", ""), tier=model.get("comfortable_tier"),
                                catalog_score=observed.get("catalog_score"), catalog_upcoming=model.get("catalog_upcoming", False),
                                proxy=proxy, headroom=model.get("headroom_scores"))
-            if key in layouts:
-                data[ident]["controller"] = controller_fit(layouts[key], controls[ident])
-        rows[key] = dict(controller_source=layouts.get(key, {}).get("source"), devices=data, output_only=bool(frames), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
+            data[ident]["controller"] = controller_fit(layout, controls[ident])
+        rows[key] = dict(controller_source=layout["source"], controller_per_title="per_title" in layout,
+                         binding_source=layout.get("binding_source"),
+                         devices=data, display_modes=mode_choices, output_only=output_only and not obs.get("screen_pixels"), shapes=shapes or ["Unknown / title-specific"], demand=demand[key],
                          history=historical, kind=row["kind"], fallback=row["outcome"],
                          per_title_layout=entity.get("screen_rule") == "per-title",
                          context=obs["note"] if obs.get("tv_output_panel") or key == "nintendo.virtual-boy" else context.get(row["kind"], ""))

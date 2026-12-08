@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from tools.handheld_evidence import attach_evidence, recommendation_review
+from tools._shared.handheld_evidence import attach_evidence, recommendation_review
 from tools.mapping import mapping_review
 
 
@@ -18,7 +18,7 @@ class HandheldEvidenceTests(unittest.TestCase):
         data = {"conditional-hardware-research.json": research,
                 "conditional-platform-research.json": {"sources": {}, "records": []}}
         devices = [{"id": "similar", "name": "Example Pocket Plus", "role": "owned"}]
-        with patch("tools.handheld_evidence.read_json", side_effect=data.__getitem__):
+        with patch("tools._shared.handheld_evidence.read_json", side_effect=data.__getitem__):
             attach_evidence(report, devices)
             row = report["records"][0]
             self.assertEqual(row["handheld_research"]["findings"][0]["owned_devices"], [])

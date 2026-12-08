@@ -8,7 +8,7 @@ import re
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from .catalog import DATA
+from tools._shared.catalog import DATA
 
 LIST = "https://retrocatalog.com/retro-handhelds"
 SHEET = "https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/edit?gid=0"

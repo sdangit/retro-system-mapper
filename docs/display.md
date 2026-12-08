@@ -2,7 +2,7 @@
 
 Choose the intended presentation of the game. A circle drawn to look round on the original monitor should look round on the handheld. A known calibration pattern has stronger evidential value than assuming every moon or logo was drawn as a circle. Give a documented title-specific choice precedence over a platform default.
 
-## What to record
+## Display measurements
 
 | Quantity | Meaning |
 | --- | --- |
@@ -25,7 +25,7 @@ The NTSC NES timing example uses 256 × 240 active samples and 8:7 PAR. Its acti
 
 For a 256 × 224 mode using 8:7 PAR, raw grid aspect is 8:7 and corrected active aspect is 64:49. Neither value alone describes a full CRT. A SNES candidate therefore gets no automatic advantage from the Pocket Classic's near-8:7 screen. Likewise, DOS 320 × 200 artwork intended for a 4:3 monitor should be evaluated at its intended geometry. Raw pixels, forced full-frame 4:3 and widescreen hacks are alternate presentations with explicit labels.
 
-## Scaling calculations for the future preview
+## Scaling calculations
 
 For a square-pixel target of W × H and an active image of w × h at PAR p:q, compare four policies. Apply the chosen crop/border and rotate to the cabinet's viewing orientation first.
 
@@ -42,9 +42,9 @@ A zero integer factor means the chosen mode cannot fit at native size. At 8:7 PA
 
 Select a source mode before comparing devices. For example, 1280 × 720 and 1920 × 1080 have the same 16:9 shape but different integer fits. A sampled output can be scaled by a whole number even if the game was rendered internally at a lower or changing resolution. The Explorer labels that calculation as output scaling.
 
-For a TV mode, fit the transmitted frame to the target panel first. A game can fill that frame, place a 4:3 picture inside a 16:9 frame with side bars, or place a widescreen picture inside a 4:3 frame with top and bottom bars. The picture selector illustrates these scenarios. It defaults to unknown. A game-specific finding must identify the render grid, intended picture aspect and in-signal crop before a game-pixel scale or a placement based on that crop can be inferred. Cropping bars in an emulator is a different presentation.
+For a TV mode, fit the transmitted frame to the target panel first. A game can fill that frame, place a 4:3 picture inside a 16:9 frame with side bars, or place a widescreen picture inside a 4:3 frame with top and bottom bars. The picture selector illustrates these scenarios. It starts with the picture filling the reference frame. A game-specific finding must identify the render grid, intended picture aspect and in-signal crop before a game-pixel scale or a placement based on that crop can be inferred. Cropping bars in an emulator is a different presentation.
 
-The overview uses source picture geometry when available. With only published panel or signal dimensions it compares proportional coverage of the full output frame, including when the user selects integer scaling. Each distinct output aspect gets one comparison. A 720p and a 1080p 16:9 frame therefore yield the same display-fit recommendation. With both 4:3 and 16:9 outputs, the overview can recommend different handhelds for each. The Explorer retains the individual modes. For Vectrex the comparison uses the VecX core’s 33:41 viewport. Integer scaling of the original vector image is undefined. [VecX geometry implementation](https://github.com/libretro/libretro-vecx/blob/dccff5402a16d1ea7c112095a8e42632bf149506/libretro.c)
+My Handhelds and Display Explorer use the same **Aspect fit** and **Integer scale** measurements for each documented source or output grid. The N-Gage comparison scales its full 176 × 208 panel. For single-handheld placement, the first catalog mode is the default. A per-system override under Recommendation settings selects the source mode for both ranking and the comparison link. For example, a Lynx landscape placement uses only landscape coverage at the selected scaling. In overlap view all modes contribute, and for alternative output timings the link opens the first mode the handheld wins. Aspect fit supplies the comparison when only the frame shape is known or when an output grid is too large for every remaining panel. For Vectrex the comparison uses the VecX core’s 33:41 viewport. Integer scaling of the original vector image is undefined. [VecX geometry implementation](https://github.com/libretro/libretro-vecx/blob/dccff5402a16d1ea7c112095a8e42632bf149506/libretro.c)
 
 ## Independent LCDs
 

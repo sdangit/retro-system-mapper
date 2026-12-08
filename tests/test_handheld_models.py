@@ -4,10 +4,10 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.catalog import read_json
-from tools.collection import build_profiles, index
-from tools.performance import SCORE_SYSTEMS
-from tools.site import overview
+from tools._shared.catalog import read_json
+from tools._shared.collection import build_profiles, index
+from tools._shared.performance import SCORE_SYSTEMS
+from tools._shared.site import overview
 from tools.explorer import build_data
 from tools.mapping import mapping_review
 

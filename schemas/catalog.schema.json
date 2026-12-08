@@ -33,6 +33,15 @@
         "type": "string",
         "minLength": 1
       },
+      "maker": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name_aliases": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+        "uniqueItems": true
+      },
       "evidence": {
         "type": "array",
         "items": {
@@ -53,7 +62,11 @@
       "screen_rule": {
         "enum": [
           "per-title",
-          "collection-policy"
+          "collection-policy",
+          "reference-cabinet",
+          "desktop-reference",
+          "host-defined",
+          "cabinet-dependent"
         ]
       },
       "input_requirement": {

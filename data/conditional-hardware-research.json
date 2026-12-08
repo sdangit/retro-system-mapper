@@ -415,6 +415,31 @@
       "title": "Joey’s Retro Handhelds Odin 3 emulator tests",
       "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-3-review/",
       "accessed": "2026-11-26"
+    },
+    "classic-ngage-snakes": {
+      "title": "AbyssME developer · Snakes motion and resume tests on Retroid Pocket Classic",
+      "url": "https://github.com/EriArk/JavaEmulator/blob/v0.8.0-beta.1/docs/checks/2026-11-01-symbian-pause-wakeup.md",
+      "accessed": "2026-12-01"
+    },
+    "abyssme-keymap": {
+      "title": "AbyssME · default Android physical controller profile",
+      "url": "https://github.com/EriArk/JavaEmulator/blob/v0.8.0-beta.1/app/src/main/java/javax/microedition/lcdui/keyboard/KeyMapper.java#L225-L267",
+      "accessed": "2026-12-01"
+    },
+    "eka2l1-keymap": {
+      "title": "EKA2L1 · Android custom key assignments",
+      "url": "https://github.com/EKA2L1/EKA2L1/blob/c1d921acc0f290ec66619485efa32bed46980e9f/src/emu/android/app/src/main/java/com/github/eka2l1/settings/KeyMapperFragment.java#L80-L142",
+      "accessed": "2026-12-01"
+    },
+    "rp4pro-ngage-back": {
+      "title": "Retroid Pocket 4 Pro owner · EKA2L1 Android Back binding conflict",
+      "url": "https://www.reddit.com/r/SBCGaming/comments/1iedbpo/",
+      "accessed": "2026-12-01"
+    },
+    "eka2l1-retropad": {
+      "title": "EKA2L1 libretro port · RetroPad and keyboard bindings",
+      "url": "https://github.com/WizzardSK/eka2l1-libretro/blob/62806f739d9346556e9af3ffa80894d8b14eb049/src/emu/libretro/src/main.cpp#L156-L184",
+      "accessed": "2026-12-01"
     }
   },
   "records": [
@@ -1857,7 +1882,9 @@
       "queries": [
         "Nokia N-Gage \"RG477V\" emulation gameplay",
         "\"Nokia N-Gage\" Retroid Pocket EKA2L1 games tested",
-        "N-Gage Retroid Pocket EKA2L1 gameplay"
+        "N-Gage Retroid Pocket EKA2L1 gameplay",
+        "Retroid Pocket Classic EKA2L1 AbyssME Snakes physical controls",
+        "RG CubeXX stock Linux N-Gage EKA2L1 gameplay"
       ],
       "findings": [
         {
@@ -1867,9 +1894,25 @@
           "note": "The creator documents an EKA2L1 setup on the Retroid Pocket 2+. No named per-game result is asserted here.",
           "os": "Android",
           "emulator": "EKA2L1"
+        },
+        {
+          "device": "Retroid Pocket Classic",
+          "source": "classic-ngage-snakes",
+          "level": "observed_run",
+          "result": "limited",
+          "game": "Snakes",
+          "os": "Android 14",
+          "emulator": "AbyssME (EKA2L1)",
+          "note": "The developer recorded moving frames before and after pause on a Pocket Classic. Button variant, manual controls, sustained speed and a complete playthrough were unverified."
         }
       ],
-      "summary": "An alternate handheld has a documented software route. A run on an owned model remains unverified."
+      "summary": "Pocket Classic has a limited Snakes run on Android. The four- and six-button variants share the display and the available keypad remapping. The test did not identify its button variant. A stock-Linux CubeXX run remains unverified.",
+      "background_sources": [
+        "abyssme-keymap",
+        "eka2l1-keymap",
+        "rp4pro-ngage-back",
+        "eka2l1-retropad"
+      ]
     },
     {
       "entity": "sony.pocketstation",

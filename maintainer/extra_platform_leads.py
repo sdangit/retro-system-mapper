@@ -8,7 +8,7 @@ import json
 import re
 from xml.etree import ElementTree
 
-from .catalog import CACHE, read_json, verified
+from tools._shared.catalog import CACHE, read_json, verified
 
 
 # A tag points at the canonical assessment. It is not a new device proposal.

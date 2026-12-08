@@ -1,11 +1,11 @@
 import unittest
 from fractions import Fraction
 
-from tools.catalog import read_json
+from tools._shared.catalog import read_json
 from tools.compare import compare
-from tools.criteria import display_facts, hardware_limit
+from tools._shared.criteria import display_facts, hardware_limit
 from tools.explorer import build_data
-from tools.recommendations import display_shortlist
+from tools._shared.recommendations import display_shortlist
 
 
 class DisplayReferenceTests(unittest.TestCase):

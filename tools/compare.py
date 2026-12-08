@@ -1,10 +1,10 @@
 """Compare original systems and selected arcade games across the owner's handhelds using committed evidence."""
 from argparse import ArgumentParser
 
-from .catalog import read_json
-from .display_geometry import integer_geometry, paired_fit
-from .policy import display_gate
-from .presentation import compare_arcade, compare_crt
+from ._shared.catalog import read_json
+from ._shared.display_geometry import integer_geometry, paired_fit
+from ._shared.policy import display_gate, screen_requirement
+from ._shared.presentation import compare_arcade, compare_crt
 
 
 def integer_fit(active_px, par, panel_px):
@@ -41,9 +41,11 @@ def compare(entity_id):
         if gate == "excluded":
             screens = f"Excluded ({count} of {required})"
         elif gate == "unknown":
-            screens = "Unknown"
+            screens = screen_requirement(entity) if required is None else "Handheld screen count unverified"
         else:
             screens = f"Pass ({count} of {required})"
+            if entity.get("screen_rule") == "reference-cabinet":
+                screens += " · reference cabinet"
             fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and mode.get("active_px") and d["panel_px"] else "Unknown"
             if source_screens:
                 fits = paired_fit(source_screens, d, observation.get("tv_output_panel"), (mode or {}).get("display_dar"))

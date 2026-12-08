@@ -4,8 +4,8 @@ import unittest
 from xml.etree import ElementTree
 
 from tools.explorer import build_data, render
-from tools.catalog import read_json
-from tools.site import overview
+from tools._shared.catalog import read_json
+from tools._shared.site import overview
 from tools.mapping import REFERENCE_KINDS, mapping_review
 
 
@@ -46,7 +46,7 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(set(self.systems), catalog_ids)
         self.assertEqual(len(self.systems), len(self.snapshot["systems"]))
         self.assertTrue(self.systems["nintendo.game-and-watch"]["per_title"])
-        for entry in ("engine.ags", "nintendo.game-and-watch"):
+        for entry in ("runtime.windows", "nintendo.game-and-watch"):
             self.assertIsNone(self.systems[entry]["screens"])
             for result in self.systems[entry]["results"].values():
                 self.assertEqual(result, {"gate": "unknown", "views": {}})
@@ -69,6 +69,24 @@ class ExplorerTests(unittest.TestCase):
                     self.assertEqual(r, {"gate": "excluded", "views": {}})
         self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
 
+    def test_all_originals_have_a_count_or_a_contextual_screen_rule(self):
+        from tools._shared.policy import screen_requirement
+        for entity in read_json("catalog.json"):
+            key = entity["id"]
+            if key not in self.systems:
+                continue
+            with self.subTest(system=key):
+                system = self.systems[key]
+                if system["screens"] is None:
+                    self.assertIn(entity.get("screen_rule"), ("per-title", "host-defined", "cabinet-dependent"))
+                self.assertEqual(system["screen_requirement"], screen_requirement(entity))
+        for key in ("commodore.c128", "philips.cd-i", "sega.master-system", "nintendo.64dd",
+                    "nec.pc-engine-cd", "sony.ps2", "runtime.z-machine"):
+            self.assertEqual(self.systems[key]["screens"], 1)
+        self.assertEqual(self.systems["sega.model1"]["screen_requirement"], "1 screen in reference cabinet")
+        self.assertEqual(self.systems["taito.type-x"]["screen_requirement"], "Depends on the cabinet")
+        self.assertEqual(self.systems["runtime.windows"]["screen_requirement"], "Depends on host software")
+
     def test_handheld_emulator_evidence_across_hosts(self):
         gw = self.systems["nintendo.game-and-watch"]["launchers"]
         self.assertIn("MAME4droid Current (Standalone)", gw["esde-android"])
@@ -80,6 +98,18 @@ class ExplorerTests(unittest.TestCase):
         self.assertIn("Mednafen (Standalone)", vb["launchers"]["esde-windows"])
         self.assertEqual(vb["mode"]["raster_px"], [384, 224])
         self.assertEqual(vb["results"]["odin-3"]["gate"], "pass")
+
+    def test_system_names_match_the_catalog_and_matrix(self):
+        page = overview()
+        main = ElementTree.fromstring("<main>" + page.split("<main>", 1)[1].split("</main>", 1)[0] + "</main>")
+        matrix = {row.get("data-system"): row.findtext("th/a")
+                  for row in main.findall('.//section[@id="matrix"]//tbody/tr')}
+        catalog = {e["id"]: e["name"] for e in read_json("catalog.json") if e["kind"] not in REFERENCE_KINDS}
+        self.assertEqual(matrix, catalog)
+        self.assertEqual({key: s["name"] for key, s in self.systems.items()}, catalog)
+        self.assertEqual(catalog["sega.32x"], "Sega 32X")
+        self.assertEqual(catalog["sony.ps2"], "Sony PlayStation 2")
+        self.assertIn("Sega Super 32X", self.systems["sega.32x"]["name_aliases"])
 
     def test_picker_indexes_names_and_reviewed_folder_aliases(self):
         systems = self.systems
@@ -124,6 +154,21 @@ class ExplorerTests(unittest.TestCase):
         self.assertIsNone(c64["mode"])
         self.assertTrue(c64["results"]["pocket-nova"]["views"]["Monitor fit"]["frame_only"])
         self.assertIn("403 × 284", c64["raster_example"])
+
+    def test_saturn_screen_requirement_and_crt_modes(self):
+        saturn = self.systems["sega.saturn"]
+        self.assertEqual(saturn["screens"], 1)
+        self.assertEqual(saturn["mode"]["active_px"], [320, 224])
+        for variant in [saturn, *saturn["alternate_modes"]]:
+            for result in variant["results"].values():
+                self.assertEqual(result["gate"], "pass")
+                self.assertIn("Reference fit", result["views"])
+        nova = saturn["results"]["pocket-nova"]["views"]
+        self.assertEqual(nova["Reference fit"], {"frame": (1280, 960), "active": (1280, 896)})
+        self.assertEqual(nova["Whole scanlines"]["scale"], 4)
+        from tools._shared.display_geometry import geometry
+        high = next(v["mode"] for v in saturn["alternate_modes"] if v["mode"]["active_px"] == [640, 480])
+        self.assertEqual(list(geometry(high, [320, 240])), ["Reference fit"])
 
     def test_switch_modes_preserve_their_distinct_output_grids(self):
         switch = self.systems["nintendo.switch"]

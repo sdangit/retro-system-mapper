@@ -1,13 +1,60 @@
 """Extract display metadata from an FBNeo arcade DAT and a MAME -listxml export."""
-import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction
 from hashlib import sha256
 import json
-from pathlib import Path
+import re
 from xml.etree import ElementTree as XML
 
-from .catalog import CACHE, DATA, read_json
+
+MAME_PACKAGING = ("split", "merged", "non-merged", "fully-non-merged")
+
+
+def archive_packaging(root, catalog, requested):
+    if catalog != "mame":
+        if requested:
+            raise ValueError("--packaging applies to MAME machine ROMs")
+        return None
+    if requested:
+        return requested
+    match = re.fullmatch(r"MAME [0-9.]+ ROMs \((merged|split|non-merged)\)", root.name, re.I)
+    return match.group(1).lower() if match else "split"
+
+
+def packaged_dependencies(snapshot, packaging, archives):
+    """Translate the machine XML's expanded dependencies into archive dependencies."""
+    dependencies = snapshot["dependencies"]
+    external = set(snapshot["unresolved_dependencies"])
+    owners = {}
+    if packaging == "fully-non-merged":
+        return {}, external, owners
+    if packaging == "non-merged":
+        support = set(snapshot["bios_sets"]) | set(snapshot["device_sets"])
+        return {k: support.intersection(v) for k, v in dependencies.items()}, external, owners
+    if packaging != "merged":
+        return dict(dependencies), external, owners
+
+    parents = snapshot["clone_parents"]
+    for clone in parents.keys() - archives.keys():
+        parent = parents[clone]
+        seen = {clone}
+        while parent in parents and parent not in archives:
+            if parent in seen:
+                raise ValueError(f"Clone family cycle through {parent}")
+            seen.add(parent)
+            parent = parents[parent]
+        if parent in archives:
+            owners[clone] = parent
+
+    merged = defaultdict(set)
+    for machine, deps in dependencies.items():
+        owner = owners.get(machine, machine)
+        for dep in deps:
+            required = owners.get(dep, dep)
+            if required != owner:
+                merged[owner].add(required)
+    external.update(owners[k] for k in owners.keys() & external)
+    return merged, external, owners
 
 
 def screen(node, fbneo):
@@ -31,6 +78,31 @@ def mame_layout(displays):
         orientation = displays[0]["orientation"]
         if orientation in ("horizontal", "vertical"):
             return orientation
+    return None
+
+
+def mame_machine_layout(displays):
+    """Estimate a single screen's presented shape using MAME's screen-type defaults."""
+    if len(displays) != 1:
+        return None
+    display = displays[0]
+    rotation = display["rotate"]
+    if rotation not in (0, 90, 180, 270):
+        return None
+    if display["type"] == "raster" and display["grid"] and rotation in (0, 180):
+        width, height = display["grid"]
+        if height > width:
+            # listxml omits physical aspect. A tall grid can drive either a TV
+            # with non-square pixels or a native portrait panel.
+            return None
+    if display["type"] in ("raster", "vector"):
+        return display["orientation"]
+    if display["type"] in ("lcd", "svg") and display["grid"]:
+        width, height = display["grid"]
+        if rotation in (90, 270):
+            width, height = height, width
+        if width != height:
+            return "vertical" if height > width else "horizontal"
     return None
 
 
@@ -71,11 +143,13 @@ def dependency_index(playable, links, bios, device_roms, extra_media):
                 bios_sets=sorted(bios), device_sets=sorted(device_roms))
 
 
-def inventory(path, fbneo):
+def inventory(path, fbneo, *, full_mame=False):
     groups = defaultdict(list)
     shapes, orientations, skipped = Counter(), Counter(), Counter()
     links = {}
+    clone_parents = {}
     bios, device_roms, extra_media = set(), set(), set()
+    support_only = set()
     parent_sets = []
     count = clones = 0
     version = None
@@ -94,6 +168,8 @@ def inventory(path, fbneo):
         if node.tag != entry:
             continue
         name = node.attrib["name"]
+        if full_mame and node.get("cloneof"):
+            clone_parents[name] = node.get("cloneof")
         parents = {node.get(key) for key in ("cloneof", "romof") if node.get(key)}
         devices = {ref.attrib["name"] for ref in node.findall("device_ref")}
         if name in links:
@@ -106,10 +182,12 @@ def inventory(path, fbneo):
             device_roms.add(name)
         if node.get("sampleof") or node.find("sample") is not None or node.find("disk") is not None:
             extra_media.add(name)
-        flags = ("isbios", "isdevice", "ismechanical")
-        if any(node.get(key) == "yes" for key in flags) or node.get("runnable") == "no":
+        support = node.get("isdevice") == "yes" or node.get("runnable") == "no"
+        if support and full_mame and name not in bios:
+            support_only.add(name)
+        if name in bios or support or (not full_mame and node.get("ismechanical") == "yes"):
             skipped["bios_device_mechanical_or_nonrunnable"] += 1
-        elif not fbneo and not any(int(i.get("coins", 0)) > 0 for i in node.findall("input")):
+        elif not fbneo and not full_mame and not any(int(i.get("coins", 0)) > 0 for i in node.findall("input")):
             skipped["no_coin_inputs"] += 1
         else:
             displays = [screen(s, fbneo) for s in node.findall("video" if fbneo else "display")]
@@ -137,38 +215,13 @@ def inventory(path, fbneo):
         for block in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(block)
     playable = (name for sets in groups.values() for name in sets)
-    return dict(**dependency_index(playable, links, bios, device_roms, extra_media),
+    index = dependency_index(playable, links, bios, device_roms, extra_media)
+    if full_mame:
+        index["clone_parents"] = clone_parents
+        # Recognize even ROM-less device records without requiring ZIPs for them.
+        index["device_sets"] = sorted(device_roms | support_only)
+    return dict(**index,
                 version=version, sha256=digest.hexdigest(), sets=count, clones=clones, parent_sets=sorted(parent_sets),
                 skipped=dict(skipped), orientations=dict(orientations), aspects=dict(shapes),
                 groups=[dict(driver=driver, displays=json.loads(displays), sets=sorted(sets))
                         for (driver, displays), sets in sorted(groups.items())])
-
-
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--fbneo", type=Path, default=CACHE / "fbneo-arcade-dat")
-    cli.add_argument("--mame", type=Path, required=True)
-    args = cli.parse_args()
-    catalogs = dict(fbneo=inventory(args.fbneo, True), mame=inventory(args.mame, False))
-    pin = next(s for s in read_json("sources.lock.json") if s["id"] == "fbneo-arcade-dat")
-    if catalogs["fbneo"]["sha256"] != pin["sha256"]:
-        cli.error("FBNeo DAT differs from the source lock.")
-    # Keep individual geometry groups and dependency records on separate lines for review.
-    with (DATA / "imports/arcade-displays.json").open("w", encoding="utf-8") as out:
-        out.write("{\n")
-        for index, (name, catalog) in enumerate(catalogs.items()):
-            groups = catalog.pop("groups")
-            dependencies = catalog.pop("dependencies")
-            if index:
-                out.write(",\n")
-            out.write(json.dumps(name) + ":" + json.dumps(catalog)[:-1] + ',"dependencies":{\n')
-            out.write(",\n".join(json.dumps(key) + ":" + json.dumps(deps, separators=(",", ":"))
-                                 for key, deps in dependencies.items()))
-            out.write('},"groups":[\n')
-            out.write(",\n".join(json.dumps(g, separators=(",", ":")) for g in groups))
-            out.write("]}")
-        out.write("\n}\n")
-
-
-if __name__ == "__main__":
-    main()

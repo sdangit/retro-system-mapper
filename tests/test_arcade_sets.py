@@ -3,9 +3,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.arcade_page import arcade_page
-from tools.arcade_sets import fbneo_layout, inventory, mame_layout
-from tools.catalog import read_json
+from tools._shared.arcade_page import arcade_page
+from tools._shared.arcade_sets import fbneo_layout, inventory, mame_layout, mame_machine_layout
+from tools._shared.catalog import read_json
 
 
 class ArcadeInventoryTests(unittest.TestCase):
@@ -25,6 +25,10 @@ class ArcadeInventoryTests(unittest.TestCase):
             path = Path(directory) / "mame.xml"
             path.write_text(xml)
             data = inventory(path, False)
+            full = inventory(path, False, full_mame=True)
+        self.assertIn("console", full["parent_sets"])
+        self.assertIn("device", full["device_sets"])
+        self.assertEqual(full["sets"], 4)
         self.assertEqual((data["sets"], data["clones"]), (3, 1))
         self.assertEqual(data["orientations"], {"vertical": 2, "multiple displays": 1})
         self.assertEqual(data["aspects"], {"unspecified": 3})
@@ -105,6 +109,22 @@ class ArcadeInventoryTests(unittest.TestCase):
                 self.assertIn("005", data["unresolved_dependencies"])
                 source_pin = next(s for s in read_json("sources.lock.json") if s["id"] == "fbneo-arcade-dat")
                 self.assertEqual(data["sha256"], source_pin["sha256"])
+
+    def test_full_mame_index_and_presented_orientation(self):
+        full = read_json("imports/mame-machines.json")
+        arcade = read_json("imports/arcade-displays.json")["mame"]
+        self.assertEqual((full["version"], full["sha256"]), (arcade["version"], arcade["sha256"]))
+        by_name = {name: g["displays"] for g in full["groups"] for name in g["sets"]}
+        support = set(full["bios_sets"]) | set(full["device_sets"])
+        self.assertEqual(len(by_name.keys() | support), 50368)
+        self.assertTrue(by_name.keys().isdisjoint(support))
+        for name, layout in {
+            "conquest": "vertical", "vectrex": "vertical", "gnw_ssparky": "vertical",
+            "gp32": "horizontal", "iphone2g": None, "punchout": None, "m4andycp": None,
+        }.items():
+            with self.subTest(name=name):
+                self.assertEqual(mame_machine_layout(by_name[name]), layout)
+        self.assertIn("a2mockbd", support)
 
     def test_offline_page_contains_search_data_and_presets(self):
         page = arcade_page()

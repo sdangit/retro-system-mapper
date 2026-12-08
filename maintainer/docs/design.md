@@ -6,6 +6,8 @@ The catalog, evidence and decision rules form a shared library for the future CL
 
 The build packages the shared model catalog and comparison facts. **Edit my handhelds** searches that catalog offline and saves the selected model IDs in the browser. Adding or removing a model updates the overview and Explorer. Custom hardware, installed OS selection and preference overrides belong to the settings revamp.
 
+During the settings revamp, consider a per-handheld option labeled **Allow single-screen systems on this device** for dual-screen handhelds. Default it off for the RG DS. Enabling it would let single-screen originals compete for placement under the selected criteria. Originals that require two physical screens would still require a dual-screen handheld.
+
 On save, the browser should evaluate the edited collection with the same rules used by the CLI. Refresh the overview, matrix and display comparisons together. Preserve eligible choices, reopen ties when a chosen device is removed, and explain which evidence applies to a new unit. If the model has no gameplay evidence, it can still show a display comparison when its panel is known. Editing a collection should work offline with the installed catalog and require no site rebuild.
 
 ## Import and reconciliation
@@ -44,6 +46,8 @@ The included MAME extract distinguishes the Pac-Man clone and its Puck Man paren
 
 ## Local library and deployment CLI
 
+Folder creation is independent of library inventory. The overview exports an offline snapshot of resolved assignments. The folder CLI can create a blank layout from that snapshot with no source library. A separate opt-in whole-directory move accepts explicit system-to-path bindings and one destination per source. Both operations preview by default. An empty tree represents organization preferences, including conditional placements. File-level deployment uses the additional checks below.
+
 Design the workflow as inventory → identify → resolve dependencies → preview → apply an explicitly selected manifest. Dry-run is the default. Keep the source library read-only throughout. Standalone import commands in this milestone handle upstream metadata only.
 
 - Identify local entries using directory hints, extension, headers, archive members and scoped hashes from verified DATs. Record region, revision, variants and confidence. Preserve ambiguities for review. File names and ZIP extensions alone are weak evidence.
@@ -58,7 +62,7 @@ Design the workflow as inventory → identify → resolve dependencies → previ
 
 The offline site opens with an alphabetical list under each owned handheld. The matrix presents the same placements by system. Display fit is the only initial criterion. Each criterion can be used alone or combined in the browser. The build runs the same JavaScript ranking function in Node to produce the script-free default tables.
 
-Physical-screen policy and known baseline input requirements apply in every view. For proportional display fit, compare active picture coverage (or the reference monitor shape if that is the only available datum). For integer fit, compare exact pixel blocks or whole CRT scanlines. Each paired LCD and modeled source mode contributes its own measurement. A device must match or improve every comparable measure to dominate another. If the remaining leaders trade advantages across modes, mark them as mode-dependent. Output-only timings do not supply a game picture. Other fits can appear within five percentage points of a winner in every modeled view.
+Physical-screen policy and known baseline input requirements apply in every view. Aspect fit compares active picture coverage, or the reference monitor shape when only that is known. Integer scale compares whole pixel blocks or whole CRT scanlines. Single placement compares the selected source mode, defaulting to the first mode in catalog order. Overlap compares all modeled modes. Each paired LCD contributes its own measurement in both placements. A device must match or improve every comparable measure to dominate another. If the remaining leaders trade advantages across modes, mark them as mode-dependent. Output-only timings do not supply a game picture. Other fits can appear within five percentage points of a winner in every modeled view.
 
 Performance uses the sourced device/system rating where available, then compares a system or era demand estimate with the handheld’s comfortable range. Prefer a comfortable placement over mixed results. Among comparable fits, use the closest adequate performance tier to keep more capable devices available for heavier workloads. A system above all researched ranges needs a specific report. Emulator support uses the installed OS family and prioritizes demonstrated or documented model routes over generic platform listings. The system evidence page retains the original reviewed assignments. Saved per-system choices apply among currently offered devices in single-placement mode.
 

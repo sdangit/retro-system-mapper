@@ -2,14 +2,14 @@
   "sources": {
     "retrocatalog": {
       "url": "https://retrocatalog.com/retro-handhelds",
-      "sha256": "87e1d844718af6bc71e2602ae8f2ff0a50dbb6a718ae47e6ce47023a5863ef13"
+      "sha256": "5c2d8cc7395885b16f84aaa8d17aa32a5dd8eae7362fc06f0854fdceac64100d"
     },
     "handhelds_sheet": {
       "url": "https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/edit?gid=0",
-      "sha256": "c0022817348742cb8a01866f2fa8913b9893ca1317ea69c4b05689c4816d2e62"
+      "sha256": "5c592a2e6a9cbb144bc6be52ad185d3b47261111f29c4429e8972dc14d9d949f"
     }
   },
-  "checked": "2026-11-26",
+  "checked": "2026-12-02",
   "models": [
     {
       "id": "cube-xx",
@@ -6534,6 +6534,67 @@
       "sheet": {
         "row": 60,
         "name": "Mangmi Air X",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
+        "face_buttons": "4 Buttons"
+      }
+    },
+    {
+      "id": "rc-mangmi-air-x-pro",
+      "name": "Mangmi Air X Pro",
+      "brand": "Mangmi",
+      "source_id": "mangmi-air-x-pro",
+      "os_options": [
+        "Android"
+      ],
+      "chip": "Qualcomm Snapdragon 865",
+      "ram": "8 GB",
+      "resolution": "1920 x 1080",
+      "aspect": "16:9",
+      "size": "5.5",
+      "form": "Horizontal",
+      "released": "2027 / 10",
+      "upcoming": true,
+      "controls": {
+        "sticks": 2,
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
+      },
+      "physical_screens": 1,
+      "performance_ceiling": "ps2",
+      "performance_scores": {
+        "gb": 100,
+        "nes": 100,
+        "genesis": 100,
+        "gba": 100,
+        "snes": 100,
+        "ps": 100,
+        "ds": 100,
+        "n64": 100,
+        "dreamcast": 100,
+        "psp": 100,
+        "saturn": 80,
+        "gamecube": 100,
+        "3ds": 100,
+        "wii": 100,
+        "ps2": 86,
+        "switch": 40,
+        "wiiu": 20,
+        "ps3": 10,
+        "currentGen": 20
+      },
+      "panel_px": [
+        1920,
+        1080
+      ],
+      "sheet": {
+        "row": 4,
+        "name": "Mangmi Air X Pro",
         "resolution": "1920 x 1080",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
         "face_buttons": "4 Buttons"

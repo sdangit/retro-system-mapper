@@ -4,8 +4,8 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from tools.catalog import read_json
-from tools.criteria import criteria_data
+from tools._shared.catalog import read_json
+from tools._shared.criteria import criteria_data
 from tools.mapping import mapping_review
 
 
@@ -14,12 +14,12 @@ class CriteriaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = criteria_data(mapping_review())
 
-    def rank(self, key, criteria, scaling="aspect", row=None):
+    def rank(self, key, criteria, scaling="aspect", row=None, mode=None):
         code = """const {rankPlacements} = require('./web/placement-ranking.js');
                   const args = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
                   console.log(JSON.stringify(rankPlacements(...args)));"""
         result = subprocess.run(["node", "-e", code], cwd=Path(__file__).resolve().parents[1],
-                                input=json.dumps([row or self.rows[key], criteria, scaling]), text=True,
+                                input=json.dumps([row or self.rows[key], criteria, scaling, mode]), text=True,
                                 capture_output=True, check=True)
         return json.loads(result.stdout)
 
@@ -74,7 +74,7 @@ class CriteriaTests(unittest.TestCase):
                 self.assertEqual(result["first"], "rg477v")
 
     def test_user_priorities_resolve_conflicting_criteria(self):
-        for key in ("sega.saturn", "sega.mega-drive"):
+        for key in ("sega.saturn", "sega.mega-drive", "sega.32x"):
             self.assertEqual(self.rank(key, ["controller", "display"])["first"], "pocket-classic")
             self.assertEqual(self.rank(key, ["display", "controller"])["first"], "pocket-nova")
         self.assertFalse(self.rank("nintendo.wii", ["controller"])["first"])
@@ -89,6 +89,16 @@ class CriteriaTests(unittest.TestCase):
                                 (["support", "performance", "display"], "route")):
             self.assertEqual(self.rank("", order, row=row)["first"], expected)
 
+    def test_controller_only_arcade_and_ordinary_handheld(self):
+        arcade = self.rank("arcade.fbneo-horizontal", ["controller"])
+        self.assertIn("depend on the game", arcade["outside"])
+        self.assertFalse(arcade["first"])
+        self.assertTrue(self.rank("arcade.fbneo-horizontal", ["display", "controller"])["first"])
+        for key in ("snk.pocket", "snk.pocket-color"):
+            result = self.rank(key, ["controller"])
+            self.assertEqual(result["states"]["pocket-classic"], "equivalent")
+            self.assertEqual(result["states"]["pocket-nova"], "equivalent")
+
     def test_output_frames_choose_devices_by_distinct_aspect(self):
         for key in ("microsoft.xbox", "microsoft.xbox-360", "sony.ps3"):
             with self.subTest(system=key):
@@ -98,17 +108,58 @@ class CriteriaTests(unittest.TestCase):
                                  {"pocket-nova", "odin-3"})
                 self.assertEqual(ranked["states"], self.rank(key, ["display"], "integer")["states"])
 
-    def test_panel_output_and_vector_references_do_not_invent_a_game_grid(self):
-        for key, shape, winner in (
-                ("nintendo.switch", "16:9", "odin-3"), ("sony.vita", "30:17", "odin-3"),
-                ("microsoft.xbox-one", "16:9", "odin-3"), ("sony.ps4", "16:9", "odin-3"),
-                ("nokia.n-gage", "11:13", "cube-xx"), ("gce.vectrex", "33:41", "cube-xx")):
-            with self.subTest(system=key):
-                self.assertEqual(self.rows[key]["shapes"], [shape])
-                self.assertEqual(self.rank(key, ["display"], "integer")["first"], winner)
-                measures = self.rows[key]["devices"][winner]["display"]
-                self.assertEqual(len(measures), 1)
-                self.assertIsNone(measures[0][2])
+    def test_ngage_uses_the_same_full_panel_geometry_as_the_explorer(self):
+        key = "nokia.n-gage"
+        row = self.rows[key]
+        self.assertEqual(row["shapes"], ["11:13"])
+        for device, aspect, integer in (("cube-xx", 84.6, 63.6), ("pocket-classic", 73.7, 68.3)):
+            self.assertEqual(row["devices"][device]["display"][0][1:], [aspect, integer])
+        for scaling, winner in (("aspect", "cube-xx"), ("integer", "pocket-classic")):
+            for criteria in (["display"], ["controller", "display"]):
+                self.assertEqual(self.rank(key, criteria, scaling)["first"], winner)
+        controls = self.rank(key, ["controller"])["states"]
+        self.assertEqual(controls["cube-xx"], "equivalent")
+        self.assertEqual(controls["pocket-classic"], "equivalent")
+
+    def test_single_lynx_placement_compares_only_the_chosen_orientation(self):
+        key = "atari.lynx"
+        for scaling, landscape in (("integer", "pocket-nova"), ("aspect", "rg-sp")):
+            for criteria in (["controller", "display"], ["controller", "display", "performance"]):
+                result = self.rank(key, criteria, scaling, mode=0)
+                self.assertEqual(result["first"], landscape)
+                self.assertNotIn("Portrait", result["reasons"][landscape])
+                result = self.rank(key, criteria, scaling, mode=1)
+                self.assertEqual(result["first"], "cube-xx")
+                self.assertEqual(result["sourceModes"]["cube-xx"], 1)
+                self.assertNotIn("Landscape", result["reasons"]["cube-xx"])
+
+    def test_single_display_mode_retains_paired_screen_and_integer_fallback(self):
+        result = self.rank("nintendo.wii-u", ["display"], "integer", mode=5)
+        reason = result["reasons"]["rg-ds"]
+        self.assertIn("TV output 4:3", reason)
+        self.assertIn("GamePad panel", reason)
+        self.assertNotIn("TV output 16:9 ·", reason)
+        key = "nintendo.switch"
+        row = self.rows[key]
+        small = dict(row, devices={k:row["devices"][k] for k in ("cube-xx", "pocket-classic")})
+        result = self.rank(key, ["display"], "integer", small, mode=1)
+        self.assertEqual(result["first"], self.rank(key, ["display"], "aspect", small, mode=1)["first"])
+        self.assertIn("Compared Aspect fit", result["reasons"]["cube-xx"])
+
+    def test_output_modes_use_their_own_grid_and_explain_aspect_fallback(self):
+        for key in ("microsoft.xbox-one", "sony.ps4"):
+            self.assertEqual(self.rows[key]["devices"]["odin-3"]["display"][0][1:], [100.0, 100.0])
+        key = "nintendo.switch"
+        row = self.rows[key]
+        ranked = self.rank(key, ["display"], "integer")
+        self.assertEqual(ranked["sourceModes"], {"pocket-nova": 0, "odin-3": 1})
+        small = dict(row, devices={k: row["devices"][k] for k in ("cube-xx", "pocket-classic")})
+        fallback = self.rank(key, ["display"], "integer", small)
+        self.assertEqual(fallback["first"], self.rank(key, ["display"], "aspect", small)["first"])
+        self.assertIn("Compared Aspect fit", fallback["reasons"]["cube-xx"])
+        key = "gce.vectrex"
+        self.assertIsNone(self.rows[key]["devices"]["cube-xx"]["display"][0][2])
+        self.assertIn("Only the frame shape is known", self.rank(key, ["display"], "integer")["reasons"]["cube-xx"])
 
     def test_dual_screen_reservation_applies_before_ranking(self):
         eligible = {e["id"] for e in read_json("catalog.json") if e.get("required_physical_screens") == 2}

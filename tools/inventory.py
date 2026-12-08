@@ -7,7 +7,7 @@ import os
 from pathlib import Path, PureWindowsPath
 import re
 
-from .catalog import CACHE, es_records, read_json, verified
+from ._shared.catalog import CACHE, es_records, read_json, verified
 
 SKIP_DIRS = {"media", "downloaded_media", "images", "videos", "manuals", "screenshots", "saves", "savestates"}
 METADATA = {"systeminfo.txt", "gamelist.xml", "gamelist.zip"}

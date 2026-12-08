@@ -1,5 +1,7 @@
 # Requirements and assignment policy
 
+Hardware labels in system lists use the catalog name, including the brand. Established names such as Super Nintendo Entertainment System retain their usual word order. Shared standards such as MSX and software platforms use their platform names. Short names, regional ES-DE names and folder aliases are searchable. The folder directory also shows ES-DE’s own labels for each source entry.
+
 The master inventory is independent of this owner's collection. Evaluate a canonical system or a particular title on each destination, then choose a preferred home and useful overlaps. Preserve options to reserve a system or leave it unassigned.
 
 ## Owner's collection
@@ -23,7 +25,11 @@ Stock Linux describes the installed firmware choice. Its frontend, folder conven
 
 The organization overview starts with display fit. Controller fit, performance and emulator support can each be enabled independently. Recommendation settings save the priority order locally. After hardware and enabled evidence gates, the highest enabled criterion selects its leaders and subsequent criteria resolve ties. Controller fit is advisory in a combined view. A controller-only view requires evidence of a usable physical layout or alternate binding. The two views recompute from the same evidence when any criterion changes. Best fit in a display-only view describes picture geometry. A deployment still requires a working runtime and resolved inputs and dependencies.
 
-Controller profiles describe the original single-player controls. The standard gamepad reference has one D-pad, four face buttons, two clickable sticks, two shoulders and two triggers with analog travel. Systems can use any subset. A title-specific feature such as the PS4 touchpad is recorded alongside its base layout. A system with an unknown layout contributes no controller preference in a combined ranking. Browse the [profile catalog](../data/controller-layouts.json) for the reviewed systems, sources and alternate bindings.
+Controller profiles describe the original single-player controls. The standard gamepad reference has one D-pad, four face buttons, two clickable sticks, two shoulders and two triggers with analog travel. Systems can use any subset. A title-specific feature such as the PS4 touchpad is recorded alongside its base layout. A system with an unknown layout contributes no controller preference in a combined ranking. Browse the [profile catalog](../../data/controller-layouts.json) for the reviewed systems, sources and alternate bindings.
+
+Every system eligible for recommendations needs a sourced controller assessment. Record the ordinary single-player layout, a documented emulator binding, or the reason controls depend on the game, cabinet or model. Expansions can share a host profile when they retain its controls. Collections, emulator sets and distribution services have no original controller of their own. Their playable entries carry the assessment.
+
+Counts describe gameplay inputs. A D-pad covers digital joystick directions. An analog stick, rotary paddle, second direction cluster or controller keypad must be recorded separately when required. Start, Select and Pause are treated as ordinary system buttons and are outside the numeric comparison. Fit describes the listed gameplay controls. Optional accessories, title-specific features and emulator bindings are explained in the profile. A missing target specification leaves that input unverified. The catalog coverage test requires one assessment per eligible canonical ID.
 
 The mapper compares the original arrangement where it matters. A Genesis three-button pad fits a four-button handheld, and a verified A–B–C row earns a closer fit. Its optional six-button pad is described separately. The N64 C cluster and the Virtual Boy’s second D-pad have documented right-stick mappings. Those mappings describe possible bindings and can require configuration in the named core. Title-specific motions, keyboards and arcade panels require their own evidence. New model imports retain available physical controls from the pinned handheld sources and leave ambiguous values unknown.
 

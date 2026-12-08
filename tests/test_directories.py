@@ -2,9 +2,9 @@ import unittest
 from collections import Counter
 from xml.etree import ElementTree as XML
 
-from tools.catalog import CACHE, ES_PLATFORMS, read_json
-from tools.directories import directories_page
-from tools.mapping_routes import directory_index, mapped_routes
+from tools._shared.catalog import CACHE, ES_PLATFORMS, read_json
+from tools._shared.directories import directories_page
+from maintainer.mapping_routes import directory_index, mapped_routes
 
 
 class DirectoryTests(unittest.TestCase):

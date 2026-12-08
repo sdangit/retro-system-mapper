@@ -3,15 +3,20 @@ const HandheldCollection = (() => {
   const profiles = Object.create(null);
   const pending = new Map();
   const storageKey = "retro-system-mapper:collection:v1:" + location.pathname.replace(/[^/]*$/, "");
-  function selection(defaults) {
+  const orderKey = storageKey.replace(":v1:", ":v2:");
+  function settings(defaults) {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(saved)) return [...new Set(saved.filter(id => typeof id === "string"))];
+      const saved = JSON.parse(localStorage.getItem(orderKey));
+      const ids = Array.isArray(saved?.ids) ? saved.ids : JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(ids)) return {
+        ids:[...new Set(ids.filter(id => typeof id === "string"))],
+        order:["grouped","individual"].includes(saved?.order) ? saved.order : "aspect"
+      };
     } catch { /* The current session can still use the picker. */ }
-    return [...defaults];
+    return {ids:[...defaults], order:"aspect"};
   }
-  function save(ids) {
-    try { localStorage.setItem(storageKey,JSON.stringify(ids)); return true; }
+  function save(ids, order) {
+    try { localStorage.setItem(orderKey,JSON.stringify({ids,order})); return true; }
     catch { return false; }
   }
   function load(id) {
@@ -28,5 +33,5 @@ const HandheldCollection = (() => {
     }
     return pending.get(id);
   }
-  return {profiles,selection,save,load};
+  return {profiles,settings,save,load};
 })();

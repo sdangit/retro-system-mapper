@@ -5,36 +5,13 @@ from html import escape
 import json
 from pathlib import Path
 
-from .catalog import ROOT, crt_route_observations, read_json
-from .display_geometry import device_results
-from .theme import page_template
-from .mapping import REFERENCE_KINDS, mapping_review
+from ._shared.catalog import ROOT, crt_route_observations, read_json
+from ._shared.display_geometry import device_results
+from ._shared.policy import screen_requirement
+from ._shared.theme import page_template
+from tools.mapping import REFERENCE_KINDS, mapping_review
 
 WEB = ROOT / "web"
-# Presentation labels used by existing exports. Catalog kind determines inclusion.
-DISPLAY_LABELS = {
-    "nintendo.game-boy-advance": ("Game Boy Advance", "Nintendo"),
-    "nintendo.nes": ("NES / Famicom", "Nintendo"),
-    "nintendo.snes": ("SNES / Super Famicom", "Nintendo"),
-    "nintendo.ds": ("Nintendo DS", "Nintendo"),
-    "nintendo.3ds": ("Nintendo 3DS", "Nintendo"),
-    "nintendo.dsi": ("Nintendo DSi", "Nintendo"),
-    "nintendo.wii-u": ("Wii U", "Nintendo"),
-    "nintendo.game-boy": ("Game Boy", "Nintendo"),
-    "nintendo.game-boy-color": ("Game Boy Color", "Nintendo"),
-    "sega.game-gear": ("Game Gear", "Sega"),
-    "sega.mega-drive": ("Mega Drive / Genesis", "Sega"),
-    "commodore.c64": ("Commodore 64", "Commodore"),
-    "sony.psp": ("PlayStation Portable", "Sony"),
-    "sony.vita": ("PlayStation Vita", "Sony"),
-    "fantasy.pico-8": ("PICO-8", "Lexaloffle"),
-    "arcade.fbneo-horizontal": ("FBNeo · Horizontal (4:3)", None),
-    "arcade.fbneo-vertical": ("FBNeo · Vertical (3:4 · TATE)", None),
-}
-
-
-def display_name(key, canonical_name):
-    return DISPLAY_LABELS.get(key, (canonical_name, None))[0]
 
 
 def observation_text(row):
@@ -75,6 +52,15 @@ def system_folder_aliases(devices, baseline):
     return aliases
 
 
+def system_search_names():
+    names = {e["id"]: set(e.get("name_aliases", [])) for e in read_json("catalog.json")}
+    for folder in read_json("imports/esde-directories.json")["folders"].values():
+        for key in folder["candidates"]:
+            names[key].add(folder["name"])
+            names[key].update(route["name"] for route in folder["profiles"].values() if route.get("name"))
+    return names
+
+
 def arcade_launchers(profiles, source):
     # ES-DE also lists unrelated emulator frontends under the MAME folder.
     prefixes = ("MAME", "HBMAME", "GroovyMAME") if source == "set.mame" else ("FinalBurn Neo",)
@@ -97,11 +83,11 @@ def build_data():
     baseline = read_json("imports/baseline.json")
     aliases = system_folder_aliases(devices, baseline)
     launcher_profiles = read_json("imports/mapping-routes.json")
+    search_names = system_search_names()
     systems = []
     for key, entity in entities.items():
         if entity["kind"] in REFERENCE_KINDS:
             continue
-        name, maker = DISPLAY_LABELS.get(key, (entity["name"], None))
         row = observations.get(key, {})
         available = modes[key]
         evidence = entity["evidence"] + row.get("evidence", [])
@@ -115,8 +101,10 @@ def build_data():
                 note = "The game, software configuration or host determines its display size."
             elif entity["kind"] == "dedicated_family":
                 note = "Select a specific hardware model to identify its display."
-        system = dict(id=key, name=name, canonical_name=entity["name"], maker=maker, kind=entity["kind"],
+        system = dict(id=key, name=entity["name"], canonical_name=entity["name"], maker=entity.get("maker"),
+                      name_aliases=sorted(search_names[key]), kind=entity["kind"],
                       folder_aliases=sorted(aliases[key]), screens=entity.get("required_physical_screens"),
+                      screen_requirement=screen_requirement(entity),
                       tv_output_panel=row.get("tv_output_panel"), per_title=entity.get("screen_rule") == "per-title", mode=available[0] if available else None,
                       screen_count_is_policy=entity.get("screen_rule") == "collection-policy",
                       frame_dar=row.get("frame_dar"), frame_label=row.get("frame_label"), screen_pixels=row.get("screen_pixels"), display_note=note, raster_example=observation_text(row),
@@ -149,7 +137,7 @@ def pixels(size):
     return " × ".join(str(v) for v in size) + " px"
 
 
-def comparison_row(device, result, names):
+def comparison_row(device, result, names, requirement):
     panel = device["panel_px"]
     measurements = []
     for label, view in result["views"].items():
@@ -191,7 +179,7 @@ def comparison_row(device, result, names):
         miniature = ""
         outcome = {"excluded": "Excluded · too few physical screens",
                    "pass": "Screen count passes · display geometry unaudited"}.get(
-                       result["gate"], "Screen count unknown · display geometry unaudited")
+                       result["gate"], (requirement if device["physical_screens"] is not None else "Handheld screen count unverified") + " · display geometry unaudited")
     panel_label = pixels(panel) if panel else "Unknown"
     if device.get("panels"):
         panel_label = "<br>".join(side.title() + " · " + (pixels(p["px"]) if p.get("px") else "Unknown")
@@ -216,15 +204,8 @@ def comparison_report(data):
             if mode.get("reference_height_lines"):
                 description += " · " + ":".join(map(str, mode["display_dar"])) + " CRT reference frame"
         else:
-            count = s["screens"]
-            if s["per_title"]:
-                description = "Screen requirements vary by title."
-            elif count is None:
-                description = "Screen requirement unknown."
-            else:
-                description = f'{count} physical screen{"s" if count != 1 else ""} required'
-            if s["screen_count_is_policy"]:
-                description += " by collection policy"
+            description = ""
+        description = " · ".join(filter(None, (description, escape(s["screen_requirement"]))))
         if s["frame_dar"] and not mode:
             label = escape(s["frame_label"] or "Monitor reference")
             description += " · " + label + " " + ":".join(map(str, s["frame_dar"]))
@@ -238,13 +219,13 @@ def comparison_report(data):
                       f'<h2>{escape(s["name"])}</h2><p>{description}</p>',
                       '<table><thead><tr><th scope="col">Handheld</th><th scope="col">Panel</th>'
                       '<th scope="col">Display result</th></tr></thead><tbody>'])
-        parts.extend(comparison_row(d, s["results"][d["id"]], names) for d in devices)
+        parts.extend(comparison_row(d, s["results"][d["id"]], names, s["screen_requirement"]) for d in devices)
         parts.append('</tbody></table>')
         for alt in s["alternate_modes"]:
             m = alt["mode"]
             parts.append(f'<details><summary>{escape(m["mode"])}</summary><p>{escape(m.get("note", ""))}</p>'
                          '<table><thead><tr><th>Handheld</th><th>Panel</th><th>Display result</th></tr></thead><tbody>')
-            parts.extend(comparison_row(d, alt["results"][d["id"]], names) for d in devices)
+            parts.extend(comparison_row(d, alt["results"][d["id"]], names, s["screen_requirement"]) for d in devices)
             parts.append('</tbody></table></details>')
         parts.append('</section>')
     parts.append('<section id="comparison-sources" class="report-section"><h2>Evidence</h2>'

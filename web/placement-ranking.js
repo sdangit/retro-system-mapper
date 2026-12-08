@@ -1,7 +1,7 @@
 "use strict";
 
 // Used both by the offline browser and by the build for its script-free first view.
-function rankPlacements(row, criteria, scaling) {
+function rankPlacements(row, criteria, scaling, sourceMode = null) {
   const states = {}, reasons = {};
   if (row.per_title_layout) {
     return {states, reasons, outside:"Screen layout varies by model", first:""};
@@ -11,6 +11,7 @@ function rankPlacements(row, criteria, scaling) {
   const useDisplay = criteria.includes("display"), usePerf = criteria.includes("performance");
   const useSupport = criteria.includes("support");
   const useController = criteria.includes("controller");
+  const mode = useDisplay && row.display_modes?.[sourceMode];
   for (const [id, f] of Object.entries(row.devices)) {
     if (f.limit) {
       states[id] = "excluded";
@@ -25,11 +26,13 @@ function rankPlacements(row, criteria, scaling) {
     const notes = [];
     let picture = [];
     if (useDisplay) {
-      picture = f.display.map(([name, aspect, integer]) => {
+      const measures = mode ? f.display.filter((_, i) => mode.measures.includes(i)) : f.display;
+      if (mode) notes.push("Placement display mode · " + mode.name + ".");
+      picture = measures.map(([name, aspect, integer]) => {
         const whole = scaling === "integer" && integer !== null;
         const score = whole ? integer : aspect;
-        notes.push(name + " · " + score + "% " + (whole ? "whole-step" : "proportional") + " panel coverage.");
-        if (scaling === "integer" && integer === null && !row.output_only) notes.push("No source pixel grid for this comparison. Using proportional fit.");
+        notes.push(name + " · " + (whole ? "Integer scale" : "Aspect fit") + " · " + score + "% panel coverage.");
+        if (scaling === "integer" && integer === null) notes.push("Only the frame shape is known. Using Aspect fit.");
         return score;
       });
       if (row.output_only && picture.length) notes.push("Coverage uses the full output. Game rendering size and borders depend on the title.");
@@ -88,7 +91,10 @@ function rankPlacements(row, criteria, scaling) {
   if (!outside && useController && criteria.length === 1) {
     const mismatch = options.some(x => x.controller === 1);
     options = options.filter(x => x.controller >= 2);
-    if (!options.length) outside = mismatch ? "Controller layout needs review" : "Controller fit unverified";
+    if (!options.length) {
+      if (row.controller_per_title) outside = "Controls depend on the game or model";
+      else outside = mismatch ? "Controller layout needs review" : "Controller fit unverified";
+    }
   }
   if (outside) {
     if (row.fallback === "reserved") outside += " · future device";
@@ -96,14 +102,6 @@ function rankPlacements(row, criteria, scaling) {
     return {states, reasons, outside, first:""};
   }
 
-  if (useDisplay && options.length && options[0].picture.length && scaling === "integer" &&
-      options.every(x => x.picture.every(n => n === 0))) {
-    // If no eligible panel fits the native grid, compare proportional fit explicitly.
-    for (const x of options) {
-      x.picture = row.devices[x.id].display.map(m => m[1]);
-      reasons[x.id] += " No whole-step fit on any eligible panel. Compared proportional coverage instead.";
-    }
-  }
   function dominates(a, b) {
     return a.picture.every((v,i) => v >= b.picture[i]) && a.picture.some((v,i) => v > b.picture[i]);
   }
@@ -150,7 +148,19 @@ function rankPlacements(row, criteria, scaling) {
     if (criterion === "display") {
       displayCandidates = pools.flat();
       pools = pools.flatMap(peers => {
-        if (row.output_only && peers[0].picture.length > 1) {
+        // Each source mode or physical screen has its own integer-fit limit.
+        if (scaling === "integer") {
+          peers[0].picture.forEach((_, i) => {
+            if (peers.every(x => x.picture[i] === 0)) {
+              for (const x of peers) {
+                const [label, aspect] = row.devices[x.id].display[mode ? mode.measures[i] : i];
+                x.picture[i] = aspect;
+                reasons[x.id] += " " + label + " · Integer scale does not fit any remaining panel. Compared Aspect fit at " + aspect + "%.";
+              }
+            }
+          });
+        }
+        if (row.output_only) {
           return peers[0].picture.map((_, i) => keepBest(peers, x => x.picture[i]));
         }
         return [peers.filter(x => !peers.some(y => dominates(y, x)))];
@@ -183,7 +193,15 @@ function rankPlacements(row, criteria, scaling) {
           x.picture.every((v,i) => v >= w.picture[i] - 5))) states[x.id] = "secondary";
     }
   }
-  return {states, reasons, first:winners[0].id, outside:""};
+  const sourceModes = {};
+  if (mode) {
+    for (const id of Object.keys(states)) sourceModes[id] = sourceMode;
+  } else if (row.output_only && useDisplay) {
+    pools.forEach((pool, i) => {
+      for (const x of pool) sourceModes[x.id] ??= i;
+    });
+  }
+  return {states, reasons, sourceModes, tied:winners.length > 1, first:winners[0].id, outside:""};
 }
 
 if (typeof module !== "undefined" && module.exports) {

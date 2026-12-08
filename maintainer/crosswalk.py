@@ -5,7 +5,7 @@ import json
 
 import yaml
 
-from .catalog import CACHE, read_json, verified
+from tools._shared.catalog import CACHE, read_json, verified
 
 
 def crosswalk(raw, entities, es_aliases, links):

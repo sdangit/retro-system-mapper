@@ -8,13 +8,13 @@ from shutil import copyfile
 import subprocess
 from urllib.parse import urlencode
 
-from .catalog import ROOT, read_json
+from .catalog import DATA, ROOT, digest, read_json
 from .performance import model_performance
 from .criteria import criteria_data
 from .collection import index, build_profiles
 from .theme import page_template
-from .explorer import WEB, display_name, render, system_folder_aliases
-from .mapping import REFERENCE_KINDS, mapping_review
+from tools.explorer import WEB, render, system_folder_aliases, system_search_names
+from tools.mapping import REFERENCE_KINDS, mapping_review
 from .review_page import discovery_page, review_page
 
 
@@ -60,12 +60,9 @@ def overview(report=None):
     report = report if report is not None else mapping_review()
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
     performance = model_performance(inventory.keys())
-    facts = criteria_data(report, performance=performance)
+    facts = criteria_data(report, [inventory[key] for key in columns], performance=performance)
     ranked = json.loads(subprocess.run(["node", str(WEB / "placement-ranking.js")], input=json.dumps(facts),
                                       capture_output=True, check=True, text=True).stdout)
-
-    def system_name(key):
-        return display_name(key, reviews[key]["name"])
 
     def device_header(device):
         scope = '<br/><small>Dual-screen only</small>' if device.get("dual_screen_only") else ""
@@ -76,8 +73,8 @@ def overview(report=None):
     other_destinations = {}
     groups = set()
     shown_states = set()
-    for key in sorted(facts, key=lambda k: system_name(k).casefold()):
-        name = escape(system_name(key))
+    for key in sorted(facts, key=lambda k: reviews[k]["name"].casefold()):
+        name = escape(reviews[key]["name"])
         kind = reviews[key]["kind"]
         groups.add(kind)
         cell_data = f'data-system="{escape(key)}" data-kind="{escape(kind)}"'
@@ -93,8 +90,11 @@ def overview(report=None):
             if state not in MARKS:
                 continue
             shown_states.add(state)
-            query = urlencode({"device": device, "system": key})
-            href = f'display.html?{escape(query)}#system-{escape(key)}'
+            query = {"device": device, "system": key, "scaling": "aspect"}
+            mode = default["sourceModes"].get(device)
+            if mode:
+                query["mode"] = mode
+            href = f'display.html?{escape(urlencode(query))}#system-{escape(key)}'
             columns[device].append(
                 f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
                 f'title="{STATE_LABELS[state]}">{MARKS[state]}</span>'
@@ -126,9 +126,11 @@ def overview(report=None):
                     f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
                     for outcome, items in sorted(other_destinations.items()))
     aliases = system_folder_aliases(devices, read_json("imports/baseline.json"))
-    search_terms = {key: sorted({key, system_name(key), reviews[key]["name"], *aliases[key]}) for key in facts}
+    search_names = system_search_names()
+    search_terms = {key: sorted({key, reviews[key]["name"], *search_names[key], *aliases[key]}) for key in facts}
     shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
-    payload = dict(handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
+    payload = dict(catalog_sha256=digest((DATA / "catalog.json").read_bytes()),
+                   handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
                    history_sources=read_json("system-history.json")["sources"], performance=performance)
     return (page_template("overview.html")
@@ -152,14 +154,15 @@ def overview(report=None):
             .replace("<!-- GROUPS -->", options))
 
 
-if __name__ == "__main__":
+def build(dist):
     from .arcade_page import arcade_page
     from .directories import directories_page
     from .discovery_audit import build_audit
 
-    dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    from .explorer import build_data
+    copyfile(ROOT / "VERSION", dist / "VERSION")
+    copyfile(ROOT / "DATA-SOURCES.txt", dist / "DATA-SOURCES.txt")
+    from tools.explorer import build_data
     report = mapping_review()
     build_profiles(dist, report, build_data()["systems"])
     discovery = build_audit()
@@ -174,3 +177,7 @@ if __name__ == "__main__":
     for name, data in [("mapping-review", report), ("discovery-review", discovery),
                        ("extra-platform-leads", read_json("imports/extra-platform-leads.json"))]:
         (dist / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build(ROOT / "dist")

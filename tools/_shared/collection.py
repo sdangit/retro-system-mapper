@@ -3,19 +3,21 @@ import json
 from .catalog import read_json
 from .criteria import criteria_data
 from .display_geometry import device_results
-from .handheld_models import LIST, SHEET
 from .performance import model_performance
 
 
 def index():
+    catalog = read_json("handheld-models.json")
+    sources = catalog["sources"]
     return [dict(id=m["id"], name=m["name"], aliases=[m.get("sheet", {}).get("name", ""), *m.get("aliases", [])],
                  chip=m["chip"], resolution=m["resolution"] or m.get("sheet",{}).get("resolution",""),
-                 os=m["os_options"], sheet=SHEET+"#gid=0&range=B"+str(m["sheet"]["row"]) if m.get("sheet") else None,
-                 hardware=m.get("hardware_source"), source=LIST+"/"+m["source_id"])
-            for m in read_json("handheld-models.json")["models"]]
+                 os=m["os_options"], sheet=sources["handhelds_sheet"]["url"]+"#gid=0&range=B"+str(m["sheet"]["row"]) if m.get("sheet") else None,
+                 hardware=m.get("hardware_source"), source=sources["retrocatalog"]["url"]+"/"+m["source_id"])
+            for m in catalog["models"]]
 
 def build_profiles(dist, report, systems):
     source = read_json("handheld-models.json")
+    sources_meta = source["sources"]
     inventory = {d["id"]:d for d in read_json("devices.json")}
     performance = model_performance({m["id"] for m in source["models"]})
     references = read_json("references.json")
@@ -30,18 +32,18 @@ def build_profiles(dist, report, systems):
         if "panels" in m:
             device["panels"] = m["panels"]
         device.update(inventory.get(key, {}))
-        url = LIST + "/" + m["source_id"]
+        url = sources_meta["retrocatalog"]["url"] + "/" + m["source_id"]
         sources = {m["source_id"]:dict(url=url,description="RetroCatalog · "+m.get("source_name", m["name"]))}
         if m.get("hardware_source"):
             sources["hardware-"+key] = dict(url=m["hardware_source"],description="Hardware construction")
         if m.get("sheet"):
-            sources["sheet-"+m["source_id"]] = dict(url=SHEET+"#gid=0&range=B"+str(m["sheet"]["row"]),description="Handhelds spreadsheet")
+            sources["sheet-"+m["source_id"]] = dict(url=sources_meta["handhelds_sheet"]["url"]+"#gid=0&range=B"+str(m["sheet"]["row"]),description="Handhelds spreadsheet")
         refs = {v["id"]:v for v in references if v["id"] in device.get("evidence", [])}
         device["evidence"] = list(sources) + list(refs)
         profile = performance["devices"].get(key)
         if profile:
             refs_used = set(profile["sources"]) | {r for entry in profile["systems"].values() for r in entry["sources"]}
-            sources.update({r:performance["sources"][r] for r in refs_used})
+            sources.update({r: performance["sources"][r] for r in sorted(refs_used)})
         extras[key] = dict(device=device,sources={**refs,**sources},performance=profile,
                            ceiling=m["performance_ceiling"])
         devices.append(device)
@@ -55,4 +57,4 @@ def build_profiles(dist, report, systems):
         payload["views"] = {s["id"]:[device_results(s,v["mode"],[d])[key] for v in [s,*s["alternate_modes"]]]
                             for s in systems}
         (folder/(key+".js")).write_text("HandheldCollection.profiles["+json.dumps(key)+"]="+
-                    json.dumps(payload,separators=(",",":"),ensure_ascii=False)+";\n")
+                    json.dumps(payload,separators=(",",":"),ensure_ascii=False)+";\n", encoding="utf-8")

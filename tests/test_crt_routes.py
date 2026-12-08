@@ -1,7 +1,8 @@
 from collections import Counter
 import unittest
 
-from tools.catalog import crt_route_observations, launch_option, read_json
+from maintainer.catalog import launch_option
+from tools._shared.catalog import crt_route_observations, read_json
 
 
 class CrtRouteTests(unittest.TestCase):

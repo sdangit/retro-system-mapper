@@ -62,6 +62,7 @@ class ArcadeOrganizerTests(unittest.TestCase):
         (self.root/"clone").mkdir()
         result = self.manifest()
         self.assertIn("clone", result["review"])
+        self.assertIn("clone", result["vertical_sets"])
         apply(self.root, result)
         self.assertTrue((self.root/"parent.zip").is_file())
         self.assertTrue((self.root/"horizontal/parent.zip").is_file())
@@ -136,3 +137,40 @@ class ArcadeOrganizerTests(unittest.TestCase):
             (self.root/"parent.zip").unlink()
             result = subprocess.run(command, check=True, capture_output=True, text=True)
             self.assertIn("0 archive placements", result.stdout)
+
+    def test_full_mame_cli_stock_paths_dependencies_and_resume(self):
+        # These real 0.289 records exercise the offline index and both kinds
+        # of portrait display. Start with one archive in the older layout.
+        (self.root / "horizontal").mkdir()
+        (self.root / "horizontal/conquest.zip").write_bytes(b"conquest")
+        for name in ("gnw_ssparky", "babypac", "vectrex", "gp32", "punchout", "galaga", "namco51", "namco54"):
+            (self.root / (name + ".zip")).write_bytes(name.encode())
+        cmd = [sys.executable, "-m", "tools.arcade_organize", str(self.root), "--catalog", "mame", "--cubexx"]
+        vertical = subprocess.check_output(cmd + ["--list-vertical"], text=True).splitlines()
+        self.assertEqual(vertical, ["babypac", "conquest", "galaga", "gnw_ssparky", "vectrex"])
+        self.assertFalse((self.root / "VARCADE").exists())
+        subprocess.run(cmd + ["--apply"], check=True, capture_output=True)
+        for name in (*vertical, "namco51", "namco54"):
+            self.assertEqual((self.root / "VARCADE" / (name + ".zip")).read_bytes(), name.encode())
+        for name in ("gp32", "punchout"):
+            self.assertTrue((self.root / "MAME" / (name + ".zip")).is_file())
+        self.assertTrue((self.root / "unknown.zip").is_file())
+        self.assertIn("0 moves, 0 dependency copies", subprocess.check_output(cmd, text=True))
+
+    def test_mame_packaging_changes_rom_dependencies_and_keeps_media_notes(self):
+        from tools._shared.catalog import read_json
+        snapshot = read_json("imports/mame-machines.json")
+        # tharrierb adds an MCU dependency to its merged parent archive.
+        for name in ("tharrier", "m68705r3", "galagao", "galaga", "namco51", "namco54", "kinst"):
+            (self.root / (name + ".zip")).touch()
+        result = plan(self.root, snapshot, "mame", cubexx=True, packaging="merged")
+        self.assertIn(["m68705r3.zip", "VARCADE/m68705r3.zip"], result["copies"])
+        nonmerged = plan(self.root, snapshot, "mame", cubexx=True, packaging="non-merged")
+        self.assertIn(["namco51.zip", "VARCADE/namco51.zip"], nonmerged["copies"])
+        (self.root / "galaga.zip").unlink()
+        split = plan(self.root, snapshot, "mame", cubexx=True, packaging="split")
+        self.assertIn("galaga", str(split["warnings"]["galagao"]))
+        full = plan(self.root, snapshot, "mame", cubexx=True, packaging="fully-non-merged")
+        self.assertNotIn("galagao", full["warnings"])
+        self.assertIn("kinst", full["warnings"])
+        self.assertEqual(full["copies"], [])

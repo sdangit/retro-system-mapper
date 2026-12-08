@@ -11,7 +11,7 @@ The [arcade lookup](../dist/arcade.html) shows the actual recorded displays for 
 | MAME 0.289, coin-input subset | 19,224 | 12,332 | 3,254 | 353 multiple displays, 104 vector, 2 LCD, 3,179 without a declared display |
 | FBNeo 1.0.0.03, arcade-only DAT | 8,815 | 6,026 | 2,687 | 102 vector |
 
-Counts include 12,410 MAME clones and 6,077 FBNeo clones. The MAME subset requires runnable, nonmechanical, non-BIOS, non-device entries declaring a coin input. This includes gambling machines and misses arcade games without a declared coin input. A runnable flag describes the machine entry. Driver completeness and title playability require separate evidence. [MAME XML command](https://docs.mamedev.org/commandline/commandline-all.html#listxml)
+Counts include 12,410 MAME clones and 6,077 FBNeo clones. The overview and arcade lookup use runnable, nonmechanical MAME entries declaring a coin input, excluding BIOS and device entries. This includes gambling machines and misses arcade games without a declared coin input. The MAME archive organizer and placement planner use the full 50,368-record index from the same XML. A runnable flag describes the machine entry. Driver completeness and title playability require separate evidence. [MAME XML command](https://docs.mamedev.org/commandline/commandline-all.html#listxml)
 
 FBNeo supplies an intended aspect independently of orientation. Across all 8,815 sets, 6,028 report 4:3 (68.4%), 2,708 report 3:4 (30.7%) and 79 report another ratio. Requiring both a single raster and matching orientation and aspect yields 5,942 horizontal 4:3 and 2,686 vertical 3:4. For example, the FBNeo Punch-Out!! driver combines the displays into a single 2:3 picture. In MAME, the machine exposes two separate displays. Both records are available in the lookup. [Pinned FBNeo arcade DAT](https://github.com/libretro/FBNeo/blob/85c89235d5358aa3282d78d837e7682f77dee82f/dats/FinalBurn%20Neo%20%28ClrMame%20Pro%20XML%2C%20Arcade%20only%29.dat)
 
@@ -34,20 +34,7 @@ python3 -m tools.arcade_plan /path/to/ROMs/mame --catalog mame
 
 Each group lists matched games and the archives needed at its destination. A dependency shared by both orientations can appear at both destinations. The manifest flags absent parent or BIOS archives, other media such as samples or CHDs, ambiguous filenames and special display layouts for review. Set verification here uses shortnames and declared dependencies. Packaged variants can differ, and a fully non-merged archive may already contain its parent or BIOS data. Gameplay and archive contents require separate checks.
 
-With the current owned inventory, horizontal sets target Pocket Nova and vertical sets target RG CubeXX. ES-DE folder names are marked as suggestions. A handheld with an unknown stock ROM path still gets its display group. Supply `--vertical-folder NAME` once its folder is confirmed to include it in the destination manifest. The corresponding horizontal option works the same way. Use `--horizontal-device ID` and `--vertical-device ID` to override the target within the eligible owned inventory. Files stay in place throughout the preview.
-
-## Reproduce the inventories
-
-A normal site build reads the committed snapshots. To refresh them with the pinned sources and MAME 0.289, run the following from the repository root.
-
-```sh
-python3 -m tools.catalog fetch
-mame -noreadconfig -listxml > .cache/mame-0.289.xml
-python3 -m tools.arcade_sets --mame .cache/mame-0.289.xml
-python3 -m tools.mapping_routes --directories > data/imports/esde-directories.json
-python3 -m tools.mapping_routes --check
-make build
-```
+With the current owned inventory, horizontal sets target Pocket Nova and vertical sets target the RG CubeXX's owner-confirmed `VARCADE` folder. ES-DE folder names are marked as suggestions. Use `--vertical-folder NAME` or `--horizontal-folder NAME` to override a folder, and `--horizontal-device ID` or `--vertical-device ID` to override the target within the eligible owned inventory. Files stay in place throughout the preview.
 
 All seven upstream ES-DE profiles are covered. They declare 195 unique directory names (194 on Haiku, where `vircon32` is absent). Of those names, 180 resolve to one canonical entry and `nds` is shared by Nintendo DS and DSi. The remaining 14 have identity review notes in the [folder index](../dist/directories.html). It distinguishes a listed launcher, a placeholder and an absent definition for each OS. [Pinned ES-DE system configurations](https://git.es-de.org/application/es-de-frontend/src/commit/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems)
 
@@ -68,6 +55,8 @@ Check cabinet controls separately. A six-button fighter can use the Pocket Class
 
 ## Organize a local ROM folder by orientation
 
+For commands specific to the collections under `/path/to/MAME` and `/path/to/FBNeo`, see the [RG CubeXX organizer guide](arcade-organizer.md).
+
 Run these commands from the repository root. The first previews the split. The second moves the archives and saves the exact move and copy paths. Use a new filename for each manifest.
 
 ```sh
@@ -81,12 +70,29 @@ The organizer scans top-level ZIP and 7z files and its own `horizontal/` and `ve
 
 Existing metadata, saves, media directories and frontend configuration stay in place. A frontend that scans only the top level needs both subfolders added to its game paths. After an interruption, rerun with the same catalog and options. The organizer checks existing shared copies and refuses conflicting destinations.
 
+### Find vertical machines in a full MAME set
+
+The following commands list vertical machine shortnames and preview an in-place split for RG CubeXX stock OS. Run each against one merged, non-merged or split **machine ROM** collection. Add `--apply` to the second command to execute it. A manifest is optional.
+
+```sh
+python3 -m tools.arcade_organize "/path/to/MAME 0.289 ROMs (merged)" --catalog mame --list-vertical
+python3 -m tools.arcade_organize "/path/to/MAME 0.289 ROMs (merged)" --catalog mame --cubexx
+```
+
+The offline index covers machines with and without coin inputs, consoles, computers, handhelds, mechanical machines, BIOSes and devices. A merged archive is placed by its own shortname. Games distributed as separate Software List cartridges or disks use their host machine and are outside this machine-ROM index.
+
+Both archive tools recognize the `(merged)`, `(split)`, and `(non-merged)` suffixes on standard `MAME <version> ROMs (...)` folder names. For a renamed folder, select `--packaging merged`, `split`, or `non-merged` explicitly. The default for an unlabeled folder is split. A split clone brings along its available parent, BIOS and device archives. A merged parent brings along BIOS and device dependencies for the family, including variants inside the parent ZIP. Non-merged assumes parent ROMs are embedded and retains separate BIOS and device archives. For collections that also embed BIOS and device ROMs, such as Pleasuredome's non-merged release, select `--packaging fully-non-merged` to skip redundant ROM copies. All four modes retain external disk and sample notes. [MAME set packaging](https://pleasuredome.github.io/pleasuredome/mame/#merging-explained)
+
+For raster CRTs and vector monitors the classifier uses the cabinet rotation. For LCD and SVG displays it applies rotation to the grid before comparing width and height. For example, Vectrex and Game & Watch *Spitball Sparky* are vertical. The GP32's 240 × 320 LCD rotates 270° and is presented horizontally. Machines with no screen, multiple screens, an ambiguous tall unrotated raster, or indeterminate geometry have no assigned orientation. The XML omits physical aspect overrides and the positions of multiple screens. [MAME screen aspect defaults](https://github.com/mamedev/mame/blob/mame0289/src/emu/screen.cpp#L729-L758)
+
+With `--cubexx`, the organizer puts identified portrait machines and their available dependencies in `VARCADE/`. Horizontal and undetermined MAME machines go in `MAME/`. The preview counts undetermined machines separately and the optional manifest gives the reason for each. Unknown shortnames and archives with companion-directory conflicts stay for review. Support archives follow dependency rules. For an FBNeo source, `--cubexx` uses `FBNEO/` and `VARCADE/`. The folder names come from the owner's stock OS. Core revision, ROM compatibility and performance on the device require separate verification. [CubeXX inventory](../data/devices.json)
+
 ### Copy one parent set per game
 
 Use `--copy-parents-to DIR` to build a smaller collection alongside the full set. The export selects the DAT parent (a playable entry without `cloneof`) and includes its available required BIOS and device archives. A missing parent has no automatic regional substitute. The parent's display determines the destination even when a clone has a different orientation. Merged ZIPs stay intact and may contain clone data internally.
 
 ```sh
-python3 -m tools.arcade_organize /path/to/ROMs/fbneo_full --catalog fbneo --verify-mame --copy-parents-to /path/to/ROMs/fbneo_parents
+python3 -m tools.arcade_organize /path/to/fbneo_full --catalog fbneo --verify-mame --copy-parents-to /path/to/fbneo_parents
 ```
 
 The command previews the export. Add `--apply` to copy and verify the archives. An existing parent-only export can be resumed. Use `--manifest FILE` for the selected games, skipped clones, required archives and review notes.

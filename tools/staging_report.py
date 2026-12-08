@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .theme import with_theme
+    from ._shared.theme import with_theme
 else:
-    from theme import with_theme
+    from _shared.theme import with_theme
 
 
 def table(headings, rows):
