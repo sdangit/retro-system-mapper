@@ -1,5 +1,6 @@
 """Compare documented original controller inputs with the target's recorded controls."""
-from .catalog import read_json
+from collections import defaultdict
+from .catalog import DATA, read_json
 
 LABELS = {"dpads": "D-pads", "face_buttons": "face buttons", "sticks": "sticks",
           "shoulders": "shoulders", "triggers": "triggers", "analog_triggers": "analog trigger support",
@@ -9,8 +10,18 @@ LABELS = {"dpads": "D-pads", "face_buttons": "face buttons", "sticks": "sticks",
           "storybook_pen": "storybook pen and page input"}
 
 
+def reviewed_core_inputs():
+    by_system = defaultdict(list)
+    for path in sorted((DATA / "core-inputs").glob("*.json")):
+        for record in read_json(path):
+            for system in record["systems"]:
+                by_system[system].append(record)
+    return by_system
+
+
 def layout_profiles():
     catalog = read_json("controller-layouts.json")
+    reviewed = reviewed_core_inputs()
     layouts = {}
     for profile in catalog["profiles"]:
         if "per_title" in profile:
@@ -19,7 +30,7 @@ def layout_profiles():
             within_pad = all(count <= catalog["baseline"].get(key, 0) for key, count in profile["needs"].items())
             family = "Gamepad" if within_pad else "Specialized controls"
         for key in profile["systems"]:
-            layouts[key] = dict(profile, family=family)
+            layouts[key] = dict(profile, family=family, core_inputs=reviewed[key])
     return layouts
 
 
@@ -39,7 +50,7 @@ def differences(needs, controls):
     return missing, unknown
 
 
-def controller_fit(profile, controls):
+def original_fit(profile, controls):
     if "per_title" in profile:
         return [None, profile["name"] + ". " + profile["per_title"]]
     missing, unknown = differences(profile["needs"], controls)
@@ -73,8 +84,41 @@ def controller_fit(profile, controls):
             note += " An original-style face-button arrangement has not been established on this handheld."
     if variant := profile.get("variant"):
         gaps, unchecked = differences(variant["needs"], controls)
-        status = "needs remapping" if gaps else "unverified" if unchecked else "fits directly"
+        status = "needs remapping" if gaps else "unverified" if unchecked else "has enough physical controls"
         note += f" {variant['name']} {status}."
     if profile.get("note"):
         note += " " + profile["note"]
     return [level, profile["family"] + " · " + note]
+
+
+def controller_fit(profile, controls):
+    level, note = original_fit(profile, controls)
+    records = profile.get("core_inputs", [])
+    if level is None or level <= 2:
+        # Only a complete, documented route can qualify a target. Optional peripherals
+        # and game-specific shortcuts remain evidence for the individual game.
+        routes = [(core, route) for core in records for route in core["routes"]
+                  if route.get("scope") != "per_title"]
+        unmet = []
+        for core, route in routes:
+            missing, unknown = differences(route["needs"], controls)
+            if not missing and not unknown:
+                level = 2
+                note = f"{profile['name']} · {core['core']} alternate binding. {route['name']}."
+                if route.get("limit"):
+                    note += " " + route["limit"]
+                break
+            unmet.append((core["core"], missing, unknown))
+        else:
+            if unmet and level != 2:
+                core_name, missing, unknown = min(unmet, key=lambda r: (bool(r[1]), len(r[1]) + len(r[2])))
+                if missing:
+                    note += f" {core_name} binding needs " + ", ".join(missing) + "."
+                if unknown:
+                    note += f" {core_name} binding still needs verification of " + ", ".join(unknown) + "."
+    for core in records:
+        for variant in core.get("variants", []):
+            if (controls.get("face_geometry") == variant.get("face_geometry")
+                    and differences(variant["needs"], controls) == ([], [])):
+                note += f" The physical layout suits the optional {variant['name']} after remapping. {variant['note']}"
+    return [level, note]

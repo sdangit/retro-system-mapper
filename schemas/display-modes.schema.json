@@ -111,6 +111,20 @@
           "output"
         ],
         "description": "The sampled grid or timing describes the panel or signal. Native game rendering and bars are unknown."
+      },
+      "lower_outputs": {
+        "description": "Verified smaller emulator frames for this same presentation, preferred first. Used only when the default has no integer fit.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "setting": {"type": "string", "minLength": 1},
+            "px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}
+          },
+          "required": ["setting", "px"],
+          "additionalProperties": false
+        }
       }
     },
     "required": [

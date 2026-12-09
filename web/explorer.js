@@ -82,6 +82,7 @@ function viewForScaling(views) {
   if (pick.scaling === "integer") {
     if (views["Integer scale"]) return "Integer scale";
     if (views["Whole scanlines"]) return "Whole scanlines";
+    return null;
   }
   return Object.keys(views).find(key => views[key].scale == null);
 }
@@ -157,7 +158,8 @@ function fact(label,value){
 function actionButton(label,pressed,onClick){
   const b=el("button",label);b.type="button";b.setAttribute("aria-pressed",String(pressed));b.onclick=onClick;return b;
 }
-function fillPct(view,d){
+function fillPct(view,d,result){
+  if (view.scale == null && result?.aspect_coverage != null) return result.aspect_coverage;
   return 100*view.active[0]*view.active[1]/(d.panel_px[0]*d.panel_px[1]);
 }
 function pc(n){return Number(n.toFixed(1))+"%";}
@@ -181,7 +183,6 @@ function renderFleet(s){
     const r=s.results[d.id], v=r.views[viewForScaling(r.views)], selected=pick.device===d.id;
     const b=actionButton("",selected,()=>{
       pick.device=d.id;pick.profile=null;render();
-      $("device-details").scrollTop = 0;
     });b.className="card";b.dataset.device=d.id;
     const wrap=el("span"),mini=el("span"),picture=el("i");
     wrap.className="mini-wrap";mini.className="mini";
@@ -193,13 +194,13 @@ function renderFleet(s){
     mini.append(picture);wrap.append(mini);
     const fit=r.views["Aspect fit"] || r.views["Reference fit"];
     const integer=r.views["Integer scale"] || r.views["Whole scanlines"];
-    let info=v ? pc(fillPct(v,d))+" panel area" : screenStatus(s,d,r.gate);
+    let info=v ? pc(fillPct(v,d,r))+" panel area" : screenStatus(s,d,r.gate);
     if (frameOnly) {
-      info=pc(fillPct(v,d))+(output ? " output" : " monitor frame");
+      info=pc(fillPct(v,d,r))+(output ? " output" : " monitor frame");
       if (example && pick.contentAspect !== "frame") info+=" · "+pc(fillPct({active:example},d))+" example";
-      info+=" · "+(v.scale != null ? v.scale + "× integer scale" : "aspect fit");
+      info+=" · "+(v.scale != null ? v.scale + (v.frame ? "× whole scanlines" : "× integer scale") : "aspect fit");
     } else if (fit) {
-      info=pc(fillPct(fit,d))+" aspect fit · "+(integer ? pc(fillPct(integer,d))+
+      info=pc(fillPct(fit,d,r))+" aspect fit · "+(integer ? pc(fillPct(integer,d))+
         (integer.frame ? " whole scanlines" : " integer scale") : "no integer fit");
     }
     if (r.screen_fits) info = Object.keys(r.screen_fits).length + " of 2 panel fits modeled";
@@ -282,7 +283,7 @@ function renderPaired(fits, d, system) {
       preview.append(el("span", label + " panel unknown"));
       continue;
     }
-    const image = pick.scaling === "integer" && fit.integer ? fit.integer : fit.aspect;
+    const image = pick.scaling === "integer" ? fit.integer : fit.aspect;
     const frame = el("span");
     frame.className = "paired-frame";
     frame.style.aspectRatio = fit.panel.join("/");
@@ -298,16 +299,15 @@ function renderPaired(fits, d, system) {
     $(metric).textContent = image ? px(image) : "No fit";
     frame.append(active);
     preview.append(frame);
-    const bounds = px(image) + " px";
+    const bounds = image ? px(image) + " px" : fit.scale == null ? "source resolution unknown" : "no integer fit";
     descriptions.push(label + " " + bounds);
     if (fit.output_dar) {
-      fact(label + " output", fit.output_dar.join(":") + " → " + px(fit.aspect) + " px aspect fit");
-      continue;
+      fact(label + " output aspect", fit.output_dar.join(":"));
     }
     fact(label + " source → panel", px(fit.source) + " → " + px(fit.panel) + " px");
     fact(label + " aspect fit", px(fit.aspect) + " px");
     fact(label + " integer scale", fit.scale ? fit.scale + "× · " + px(fit.integer) + " px" :
-      pick.scaling === "integer" ? "Does not fit. Showing Aspect fit." : "Does not fit");
+      "Does not fit");
   }
   for (const [key, label] of [["aspect", "Aspect fit"], ["integer", "Integer scale"]]) {
     const button = actionButton(label, pick.scaling === key, () => {
@@ -320,7 +320,7 @@ function renderPaired(fits, d, system) {
   $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
   $("diagram-caption").textContent = system.tv_output_panel ? "Illustration fills the TV frame above the GamePad preview" : "Illustration fitted to each original screen";
   $("panel-aspect").textContent = "";
-  $("result-note").textContent = system.tv_output_panel ? system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
+  $("result-note").textContent = system.tv_output_panel ? system.mode?.note || system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
 }
 function render(){
   const base=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
@@ -379,7 +379,7 @@ function render(){
   const illustration=$("active").classList.contains("test")?"Calibration grid":"Illustrative image";
   $("diagram-caption").textContent=excluded?ruleLabel+screenRequirement+" required":boundary?(picture?illustration+" · "+(pick.contentAspect==="frame"?"fills the reference frame":pick.contentAspect+" inside the reference frame"):"Frame outline · game picture unknown"):view?.frame?illustration+" · dashed line shows CRT frame":view?illustration:!panel?"Handheld panel dimensions unavailable":s.per_title?"Select a specific model to establish its screen shape":"Preview unavailable · original picture shape unknown";
   $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+(boundary?" display frame.":" active image."):$("diagram-caption").textContent));
-  $("metric-a").textContent=view?pc(fillPct(view,d)):(d.physical_screens ?? "Unknown");
+  $("metric-a").textContent=view?pc(fillPct(view,d,r)):(d.physical_screens ?? "Unknown");
   $("metric-a-label").textContent=view?(boundary?"Panel used by frame":"Panel area used"):"Physical screens available";
   $("metric-b").textContent=view?(view.scale!=null?(view.pixel_block?view.pixel_block.join(" × "):view.scale+"×"):(view.frame?ratio(s.mode.display_dar):ratio(s.mode?.active_dar || s.mode?.display_dar || s.frame_dar))):(s.screens ?? s.screen_requirement);
   $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":view.pixel_block?"Target pixels per source pixel":output?"Output integer scale":"Integer scale"):(view.frame||boundary?"Frame aspect":"Active aspect")):"Physical screens required";
@@ -388,6 +388,7 @@ function render(){
     fact(boundary?"Display frame":"Active image",px(view.active)+" px");
     if(view.frame)fact("CRT reference frame",px(view.frame)+" px");
     if (s.mode?.raster_px) fact(s.mode.raster_kind || "Original raster",px(s.mode.raster_px)+" px");
+    if (view.output_setting) fact("Emulator output used",view.output_setting);
     if (s.mode?.scan) fact("Output timing",s.mode.output_lines+" lines · "+s.mode.scan+" · "+s.mode.rate_class_hz+" Hz class");
     if(s.mode?.par)fact(output?"Output pixel aspect · frame aspect":"Pixel aspect · active aspect",s.mode.par.join(":")+" PAR · "+s.mode.active_dar.join(":")+" DAR");
     const proportional=r.views["Aspect fit"];
@@ -422,8 +423,11 @@ function render(){
     !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
     (viewKey==="Integer scale"?"Whole source pixels, centered with no crop.":"Aspect fit fills the largest available rectangle.");
-  if (pick.scaling === "integer" && view && view.scale == null) {
-    $("result-note").append(" " + (frameOnly ? "Only the frame shape is known." : "Integer scale does not fit this panel.") + " Showing Aspect fit.");
+  if (pick.scaling === "integer" && !view && !excluded && vkeys.length) {
+    const issue = Object.values(r.views).some(v => v.frame_only) ? "Source resolution unknown." : "Minimum aspect-correct 1× fit exceeds panel dimensions.";
+    $("result-note").textContent = issue;
+    $("diagram-caption").textContent = issue;
+    $("gate-icon").textContent = "No integer fit";
   }
   $("panel").hidden = !!r.screen_fits;
   $("paired-preview").hidden = !r.screen_fits;
@@ -548,7 +552,6 @@ function setupSystemPicker() {
       pick.contentAspect = "frame";
       pick.profile = null;
       render();
-      $("device-details").scrollTop = 0;
     }
     close();
     input.select();

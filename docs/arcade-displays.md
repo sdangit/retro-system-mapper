@@ -1,6 +1,6 @@
 # Arcade display inventory
 
-The overview compares two common single-raster layouts for each of MAME and FinalBurn Neo. Search for `mame`, `fbneo`, `FinalBurn Neo` or `TATE` in either overview table. The horizontal layout uses a 4:3 reference frame. The vertical layout uses its 3:4 portrait counterpart. The mapper measures how much of each handheld panel the picture fills in the device’s usual playing position. It makes no shared pixel-resolution or integer-scale assumption across the sets.
+The overview compares two common single-raster layouts for each of MAME and FinalBurn Neo. Search for `mame`, `fbneo`, `FinalBurn Neo` or `TATE` in either overview table. The horizontal layout uses a 4:3 reference frame. The vertical layout uses its 3:4 portrait counterpart. The mapper measures how much of each handheld panel the picture fills in the device’s usual playing position. Integer fit uses a named game in each orientation. Deathsmiles supplies a 320 × 240 landscape example. Mushihimesama supplies a 240 × 320 portrait example after cabinet rotation. The lookup gives the actual raster for each set.
 
 The [arcade lookup](../dist/arcade.html) shows the actual recorded displays for a shortname such as `pacman` or `punchout`, or a driver family such as `cps1`. These four recommendations share their parent emulator's ES-DE launch routes. The folders `arcade`, `mame` and `fbneo` retain their upstream names and identities. A launcher listing establishes a frontend route. Game speed, controls and installation depend on the board and the handheld.
 

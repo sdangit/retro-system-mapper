@@ -1,5 +1,4 @@
 import json
-from itertools import combinations
 from pathlib import Path
 import subprocess
 import unittest
@@ -14,286 +13,149 @@ class CriteriaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = criteria_data(mapping_review())
 
-    def rank(self, key, criteria, scaling="aspect", row=None, mode=None):
-        code = """const {rankPlacements} = require('./web/placement-ranking.js');
-                  const args = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-                  console.log(JSON.stringify(rankPlacements(...args)));"""
-        result = subprocess.run(["node", "-e", code], cwd=Path(__file__).resolve().parents[1],
-                                input=json.dumps([row or self.rows[key], criteria, scaling, mode]), text=True,
-                                capture_output=True, check=True)
+    def rank(self, key, mode=0, *, devices=None, pick="", **options):
+        row = self.rows[key]
+        if devices is not None:
+            row = dict(row, devices=devices)
+        result = subprocess.run(["node", "-e", """const {rankPlacements} = require('./web/placement-ranking.js');
+                console.log(JSON.stringify(rankPlacements(...JSON.parse(require('node:fs').readFileSync(0,'utf8')))));"""],
+                                cwd=Path(__file__).resolve().parents[1], input=json.dumps([row, mode, options, pick]),
+                                capture_output=True, text=True, check=True)
         return json.loads(result.stdout)
 
-    def test_arcade_models_have_title_dependent_performance_in_both_orientations(self):
-        for catalog in ("mame", "fbneo"):
-            for orientation, current in (("horizontal", "pocket-nova"), ("vertical", "cube-xx")):
-                group = "arcade." + catalog + "-" + orientation
-                got = self.rank(group, ["display", "performance"])
-                self.assertEqual(got["first"], current)
-                self.assertEqual(got["states"][current], "limited")
-                self.assertFalse(got["outside"])
-                self.assertNotIn("rg-ds", self.rows[group]["devices"])
-                for entry in self.rows[group]["devices"].values():
-                    self.assertIsNone(entry["catalog_score"])
-        fb = self.rows["arcade.fbneo-vertical"]["devices"]
-        self.assertEqual(fb["cube-xx"]["support"][0], 0)
-        self.assertIn("ROCKNIX", fb["cube-xx"]["note"])
-        self.assertIn("MAME", self.rows["arcade.mame-horizontal"]["devices"]["rg-sp"]["note"])
-        self.assertGreater(fb["pocket-classic"]["support"][0], 0)
-
-    def test_scaling_and_screen_gates_are_independent_of_model_evidence(self):
-        for key in ("snk.pocket", "snk.pocket-color"):
-            self.assertEqual(self.rank(key, ["display"])["first"], "cube-xx")
-            self.assertEqual(self.rank(key, ["display"], "integer")["first"], "pocket-classic")
-        ds = self.rank("nintendo.ds", ["display"])
-        self.assertEqual(ds["first"], "rg-ds")
-        self.assertEqual(ds["states"]["odin-3"], "excluded")
-
-    def test_game_and_watch_needs_a_model_and_virtual_boy_has_a_flat_fit(self):
-        for criteria in (["display"], ["support"], ["display", "performance", "support"]):
-            family = self.rank("nintendo.game-and-watch", criteria)
-            self.assertEqual(family["outside"], "Screen layout varies by model")
-            self.assertEqual(family["states"], {})
-        for scaling in ("aspect", "integer"):
-            vb = self.rank("nintendo.virtual-boy", ["display"], scaling)
-            self.assertEqual(vb["first"], "odin-3")
-            self.assertIn("single-eye", vb["reasons"]["odin-3"])
-            self.assertNotIn("rg-ds", vb["states"])
-
-    def test_readding_rg477v_preserves_saturn_test_without_changing_default_collection(self):
-        ids = {"rg477v", "pocket-nova", "cube-xx"}
-        devices = [d for d in read_json("devices.json") if d["id"] in ids]
-        row = criteria_data(mapping_review(), devices)["sega.saturn"]
-        self.assertNotIn("rg477v", self.rows["sega.saturn"]["devices"])
-        self.assertIn("Sega Rally", row["devices"]["rg477v"]["support"][1])
-        for ordered in (devices, list(reversed(devices))):
-            facts = dict(row, devices={d["id"]: row["devices"][d["id"]] for d in ordered})
-            self.assertEqual(self.rank("", ["display"], row=facts)["states"],
-                             {"rg477v": "equivalent", "pocket-nova": "equivalent"})
-            for criteria in (["support"], ["display", "support"], ["display", "performance", "support"]):
-                result = self.rank("", criteria, row=facts)
-                self.assertEqual(result["first"], "rg477v")
-
-    def test_user_priorities_resolve_conflicting_criteria(self):
-        for key in ("sega.saturn", "sega.mega-drive", "sega.32x"):
-            self.assertEqual(self.rank(key, ["controller", "display"])["first"], "pocket-classic")
-            self.assertEqual(self.rank(key, ["display", "controller"])["first"], "pocket-nova")
-        self.assertFalse(self.rank("nintendo.wii", ["controller"])["first"])
-        self.assertEqual(self.rank("nintendo.ds", ["controller"])["first"], "rg-ds")
-        def facts(coverage, score, support):
-            return dict(limit="", display=[["test", coverage, coverage]], tier=4,
-                        rating="comfortable", catalog_score=score, support=[support, "route"])
-        row = dict(devices={"screen": facts(100, 85, 2), "speed": facts(80, 100, 2),
-                            "route": facts(70, 85, 4)}, demand=dict(tier=4, note=""))
-        for order, expected in ((["display", "performance", "support"], "screen"),
-                                (["performance", "support", "display"], "speed"),
-                                (["support", "performance", "display"], "route")):
-            self.assertEqual(self.rank("", order, row=row)["first"], expected)
-
-    def test_controller_only_arcade_and_ordinary_handheld(self):
-        arcade = self.rank("arcade.fbneo-horizontal", ["controller"])
-        self.assertIn("depend on the game", arcade["outside"])
-        self.assertFalse(arcade["first"])
-        self.assertTrue(self.rank("arcade.fbneo-horizontal", ["display", "controller"])["first"])
-        for key in ("snk.pocket", "snk.pocket-color"):
-            result = self.rank(key, ["controller"])
-            self.assertEqual(result["states"]["pocket-classic"], "equivalent")
-            self.assertEqual(result["states"]["pocket-nova"], "equivalent")
-
-    def test_output_frames_choose_devices_by_distinct_aspect(self):
-        for key in ("microsoft.xbox", "microsoft.xbox-360", "sony.ps3"):
-            with self.subTest(system=key):
-                self.assertEqual(set(self.rows[key]["shapes"]), {"4:3", "16:9"})
-                ranked = self.rank(key, ["display"])
-                self.assertEqual({k for k, v in ranked["states"].items() if v == "mode"},
-                                 {"pocket-nova", "odin-3"})
-                self.assertEqual(ranked["states"], self.rank(key, ["display"], "integer")["states"])
-
-    def test_ngage_uses_the_same_full_panel_geometry_as_the_explorer(self):
-        key = "nokia.n-gage"
-        row = self.rows[key]
-        self.assertEqual(row["shapes"], ["11:13"])
-        for device, aspect, integer in (("cube-xx", 84.6, 63.6), ("pocket-classic", 73.7, 68.3)):
-            self.assertEqual(row["devices"][device]["display"][0][1:], [aspect, integer])
-        for scaling, winner in (("aspect", "cube-xx"), ("integer", "pocket-classic")):
-            for criteria in (["display"], ["controller", "display"]):
-                self.assertEqual(self.rank(key, criteria, scaling)["first"], winner)
-        controls = self.rank(key, ["controller"])["states"]
-        self.assertEqual(controls["cube-xx"], "equivalent")
-        self.assertEqual(controls["pocket-classic"], "equivalent")
-
-    def test_single_lynx_placement_compares_only_the_chosen_orientation(self):
+    def test_orientations_are_independent_with_or_without_overlap(self):
+        for key in ("atari.lynx", "bandai.wonderswan", "bandai.wonderswan-color"):
+            self.assertEqual([m["label"] for m in self.rows[key]["display_modes"]], ["Landscape", "Portrait"])
+            self.assertFalse(self.rank(key, 1)["states"])
+            self.assertEqual(self.rank(key, allowDifferent=True)["first"], "rg-sp")
+            self.assertEqual(self.rank(key, 1, allowDifferent=True)["states"],
+                             {"cube-xx": "primary"})
+            self.assertEqual(self.rank(key, 1, allowDifferent=True, scaling="integer")["states"],
+                             {"cube-xx": "primary"})
         key = "atari.lynx"
-        for scaling, landscape in (("integer", "pocket-nova"), ("aspect", "rg-sp")):
-            for criteria in (["controller", "display"], ["controller", "display", "performance"]):
-                result = self.rank(key, criteria, scaling, mode=0)
-                self.assertEqual(result["first"], landscape)
-                self.assertNotIn("Portrait", result["reasons"][landscape])
-                result = self.rank(key, criteria, scaling, mode=1)
-                self.assertEqual(result["first"], "cube-xx")
-                self.assertEqual(result["sourceModes"]["cube-xx"], 1)
-                self.assertNotIn("Landscape", result["reasons"]["cube-xx"])
+        self.assertFalse(self.rank(key, 1, allowDifferent=True, minimum=65)["first"])
+        self.assertIn("35.9%", self.rank(key, 1, allowDifferent=True)["reasons"]["odin-3"])
+        self.assertNotIn("odin-3", self.rank(key, 1, allowDifferent=True, pick="odin-3")["states"])
+        self.assertNotIn("pocket-classic", self.rank(key, 1, allowDifferent=True)["available"])
+        manual = self.rank(key, 1, allowDifferent=True, minimum=50, pick="pocket-classic")
+        self.assertIn("cube-xx", manual["available"])
+        self.assertEqual(manual["states"], {"pocket-classic": "primary"})
+        self.assertEqual(len(self.rows["nokia.n-gage"]["display_modes"]), 1)
 
-    def test_single_display_mode_retains_paired_screen_and_integer_fallback(self):
-        result = self.rank("nintendo.wii-u", ["display"], "integer", mode=5)
-        reason = result["reasons"]["rg-ds"]
-        self.assertIn("TV output 4:3", reason)
-        self.assertIn("GamePad panel", reason)
-        self.assertNotIn("TV output 16:9 ·", reason)
-        key = "nintendo.switch"
-        row = self.rows[key]
-        small = dict(row, devices={k:row["devices"][k] for k in ("cube-xx", "pocket-classic")})
-        result = self.rank(key, ["display"], "integer", small, mode=1)
-        self.assertEqual(result["first"], self.rank(key, ["display"], "aspect", small, mode=1)["first"])
-        self.assertIn("Compared Aspect fit", result["reasons"]["cube-xx"])
+    def test_overlap_follows_the_chosen_primary_group(self):
+        devices = {d["id"]: d for d in read_json("devices.json")}
+        ids = ["rg-sp", "pocket-nova", "rg477v", "g350"]
+        key = "nintendo.game-boy-advance"
+        facts = criteria_data(mapping_review(), devices=[devices[i] for i in ids])[key]["devices"]
+        auto = self.rank(key, devices=facts, allowDifferent=True)
+        self.assertEqual(auto["available"], ids)
+        self.assertEqual(auto["states"], {"rg-sp": "primary"})
+        manual = self.rank(key, devices=facts, allowDifferent=True, pick="rg477v")
+        self.assertEqual(manual["automatic"], "rg-sp")
+        self.assertEqual(manual["states"], {"pocket-nova": "secondary", "rg477v": "primary", "g350": "secondary"})
 
-    def test_output_modes_use_their_own_grid_and_explain_aspect_fallback(self):
-        for key in ("microsoft.xbox-one", "sony.ps4"):
-            self.assertEqual(self.rows[key]["devices"]["odin-3"]["display"][0][1:], [100.0, 100.0])
-        key = "nintendo.switch"
-        row = self.rows[key]
-        ranked = self.rank(key, ["display"], "integer")
-        self.assertEqual(ranked["sourceModes"], {"pocket-nova": 0, "odin-3": 1})
-        small = dict(row, devices={k: row["devices"][k] for k in ("cube-xx", "pocket-classic")})
-        fallback = self.rank(key, ["display"], "integer", small)
-        self.assertEqual(fallback["first"], self.rank(key, ["display"], "aspect", small)["first"])
-        self.assertIn("Compared Aspect fit", fallback["reasons"]["cube-xx"])
-        key = "gce.vectrex"
-        self.assertIsNone(self.rows[key]["devices"]["cube-xx"]["display"][0][2])
-        self.assertIn("Only the frame shape is known", self.rank(key, ["display"], "integer")["reasons"]["cube-xx"])
+    def test_display_coverage_then_resolution_and_integer_scaling(self):
+        from tools._shared.criteria import display_facts
+        key = "nintendo.game-boy-advance"
+        modes = [m for m in read_json("display-modes.json") if m["entity"] == key]
+        base = self.rows[key]["devices"]["rg-sp"]
+        def panel(w, h):
+            return dict(base, display=display_facts({"panel_px":[w,h]}, modes, {}))
+        pair = {"a":panel(840,560), "b":panel(720,500)}
+        self.assertEqual(self.rank(key, devices=pair, allowDifferent=True)["first"], "a")
+        self.assertEqual(self.rank(key, devices=pair, allowDifferent=True, scaling="integer")["first"], "b")
+        pair = {"three":panel(720,480), "four":panel(960,640)}
+        for scaling in ("aspect", "integer"):
+            self.assertEqual(self.rank(key, devices=pair, scaling=scaling)["first"], "four")
+        small = {"small":panel(120,80)}
+        self.assertIn("exceeds panel", self.rank(key, devices=small, scaling="integer")["outside"])
+        self.assertTrue(self.rank(key, devices=small)["first"])
+        self.assertEqual(self.rank("gce.vectrex", scaling="integer", allowDifferent=True,
+                         devices={"cube-xx":self.rows["gce.vectrex"]["devices"]["cube-xx"]})["first"], "cube-xx")
 
-    def test_dual_screen_reservation_applies_before_ranking(self):
-        eligible = {e["id"] for e in read_json("catalog.json") if e.get("required_physical_screens") == 2}
-        self.assertEqual({key for key, row in self.rows.items() if "rg-ds" in row["devices"]}, eligible)
-        self.assertTrue(all("Dual screen" in self.rows[key]["shapes"] for key in eligible))
-        for row in mapping_review()["records"]:
-            if row["entity"] not in eligible:
-                self.assertFalse(any(p["device"] == "rg-ds" for p in row["proposals"]))
-        self.assertEqual(self.rank("nintendo.ds", ["display","performance","support"])["first"], "rg-ds")
+    def test_psp_aspect_coverage_ties_across_4_3_panels_before_resolution(self):
+        from tools._shared.display_geometry import device_results
+        key = "sony.psp"
+        order = ["pocket-nova", "rg477v", "g350"]
+        inventory = {d["id"]: d for d in read_json("devices.json")}
+        devices = [inventory[k] for k in order]
+        row = criteria_data(mapping_review(), devices=devices)[key]
+        mode = next(m for m in read_json("display-modes.json") if m["entity"] == key)
+        explorer = device_results(dict(screens=1, per_title=False), mode, devices)
+        for ident in order:
+            measure = row["devices"][ident]["display"][0]
+            self.assertEqual(measure["aspect_coverage"], 680 / 9)
+            self.assertEqual(explorer[ident]["aspect_coverage"], measure["aspect_coverage"])
+            self.assertEqual(measure["integer_coverage"], 42.5)
+        self.assertGreater(row["devices"]["pocket-nova"]["display"][0]["pixels"],
+                           row["devices"]["g350"]["display"][0]["pixels"])
+        for minimum, expected in [(75, "pocket-nova"), (75.56, "")]:
+            result = self.rank(key, devices=row["devices"], allowDifferent=True, minimum=minimum, priority="controls")
+            self.assertEqual(result["first"], expected)
+        tate = "arcade.mame-vertical"
+        cube = {"cube-xx": self.rows[tate]["devices"]["cube-xx"]}
+        self.assertEqual(self.rank(tate, devices=cube, allowDifferent=True, minimum=75)["first"], "cube-xx")
+        self.assertFalse(self.rank(tate, devices=cube, allowDifferent=True, minimum=76)["first"])
 
-    def test_lighter_workload_uses_the_less_powerful_equally_good_screen(self):
-        def device(tier):
-            return dict(limit="", display=[["4:3", 100, 100]], tier=tier, support=[4,"Run on device."], rating=None)
-        row = dict(devices={"older": device(2), "newer": device(4)}, demand=dict(tier=2, note="Test"))
-        self.assertEqual(self.rank("", ["display"], row=row)["states"], {"older":"equivalent","newer":"equivalent"})
-        self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "older")
-        row["demand"]["tier"] = 4
-        self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "newer")
-        row["demand"]["tier"] = 6
-        self.assertFalse(self.rank("", ["performance"], row=row)["first"])
+    def test_default_output_wins_over_a_better_filling_reduced_output(self):
+        from tools._shared.criteria import display_facts
+        key = "sega.model3"
+        mode = next(m for m in read_json("display-modes.json") if m["entity"] == key)
+        device = self.rows[key]["devices"]["rg-sp"]
+        pair = {name: dict(device, display=display_facts({"panel_px": panel}, [mode], {}))
+                for name, panel in [("half", [256, 192]), ("native", [640, 480])]}
+        ranked = self.rank(key, devices=pair, scaling="integer")
+        self.assertEqual(ranked["first"], "native")
+        self.assertIn("Supermodel Half", ranked["reasons"]["half"])
+        self.assertEqual(self.rank(key, devices={"half": pair["half"]}, scaling="integer")["first"], "half")
 
-    def test_every_selected_criterion_has_evidence_on_the_placed_device(self):
-        # One Node process exercises the browser ranker for the complete catalog.
-        criteria = ["display", "performance", "support", "controller"]
-        selections = [list(c) for count in range(1, len(criteria) + 1) for c in combinations(criteria, count)]
-        script = """const {rankPlacements} = require('./web/placement-ranking.js');
-                    const [rows, selections] = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-                    const out = [];
-                    for (const c of selections) for (const s of ['aspect','integer']) {
-                      const results = Object.entries(rows).map(([key,row]) => {
-                        const r = rankPlacements(row,c,s);
-                        return [key, r.first, r.states, r.outside];
-                      });
-                      out.push([c,s,results]);
-                    }
-                    console.log(JSON.stringify(out));"""
-        result = subprocess.run(["node", "-e", script], cwd=Path(__file__).resolve().parents[1],
-                                input=json.dumps([self.rows, selections]), capture_output=True, text=True, check=True)
-        for selected, scaling, results in json.loads(result.stdout):
-            for key, first, states, outside in results:
-                with self.subTest(system=key, criteria=selected, scaling=scaling):
-                    row = self.rows[key]
-                    placed = {k:v for k,v in states.items() if v != "excluded"}
-                    self.assertEqual(bool(first), bool(placed))
-                    self.assertEqual(bool(outside), not placed)
-                    if first:
-                        self.assertIn(first, placed)
-                    if key == "runtime.z-machine":
-                        self.assertIn("Command entry unverified", outside)
-                        self.assertIn("computer fallback", outside)
-                    for device, role in placed.items():
-                        fact = row["devices"][device]
-                        self.assertFalse(fact["limit"] or fact["input_pending"])
-                        if "display" in selected:
-                            self.assertTrue(fact["display"])
-                        else:
-                            self.assertNotEqual(role, "secondary")
-                        if "support" in selected:
-                            self.assertGreater(fact["support"][0], 0)
-                            if fact["support"][0] == 1:
-                                self.assertEqual(role, "lead")
-                        if "performance" in selected:
-                            if fact["rating"]:
-                                self.assertIn(fact["rating"], ("comfortable","mixed"))
-                            elif fact.get("proxy"):
-                                self.assertGreater(fact["proxy"]["score"], 0)
-                                self.assertIn(role, ("inferred", "lead"))
-                            else:
-                                self.assertIsNotNone(row["demand"]["tier"])
-                                self.assertGreaterEqual(fact["tier"], row["demand"]["tier"])
+    def test_reference_crt_coverage_excludes_in_frame_borders(self):
+        from tools._shared.display_geometry import aspect_coverage
+        mode = next(m for m in read_json("display-modes.json") if m["entity"] == "nintendo.nes")
+        for panel in ([640, 480], [1280, 960]):
+            self.assertAlmostEqual(aspect_coverage(mode["display_dar"], panel, mode), 100 * 256 * (8/7) / 320)
 
-    def test_adding_performance_preserves_best_viable_display_and_requires_joint_evidence(self):
-        def device(display, tier):
-            return dict(display=display, tier=tier, rating=None, support=[2, "Documented route."], limit="")
-        row = dict(demand=dict(tier=2, note="Test"), devices={
-            "best_screen": device([["16:9", 100, 100]], 4),
-            "closest_tier": device([["16:9", 75, 75]], 2)})
-        self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "best_screen")
-        self.assertEqual(self.rank("", ["performance"], row=row)["states"], {"closest_tier": "primary"})
-        row["devices"]["best_screen"]["rating"] = "poor"
-        self.assertEqual(self.rank("", ["display","performance"], row=row)["first"], "closest_tier")
-        row["devices"]["closest_tier"]["display"] = []
-        self.assertFalse(self.rank("", ["display","performance"], row=row)["first"])
-        self.assertEqual(self.rank("", ["performance"], row=row)["first"], "closest_tier")
+    def test_paired_panels_and_required_controls(self):
+        self.assertEqual(self.rank("nintendo.ds", scaling="integer")["first"], "rg-ds")
+        self.assertIn("Too few", self.rank("nintendo.ds")["reasons"]["odin-3"])
+        self.assertFalse(self.rank("nintendo.wii-u", 0, scaling="integer", allowDifferent=True)["first"])
+        result = self.rank("nintendo.wii-u", allowDifferent=True, scaling="integer")
+        self.assertIn("upper framebuffer 1280 × 720", result["outside"])
+        self.assertIn("exceeds panel", result["reasons"]["rg-ds"])
+        self.assertIn("Command entry", self.rank("runtime.z-machine")["outside"])
+        self.assertIn("varies", self.rank("nintendo.game-and-watch")["outside"])
+        for key, row in self.rows.items():
+            if "rg-ds" in row["devices"]:
+                self.assertEqual(row["shapes"], ["Dual screen"], key)
+        key = "sega.saturn"
+        for i in range(len(self.rows[key]["display_modes"])):
+            for scaling in ("integer", "aspect"):
+                with self.subTest(mode=i, scaling=scaling):
+                    self.assertEqual(self.rank(key, i, allowDifferent=True, scaling=scaling, priority="controls")["first"], "pocket-classic")
+                    self.assertEqual(self.rank(key, i, allowDifferent=True, scaling=scaling, priority="display")["first"], "pocket-nova")
+        base = self.rows[key]["devices"]["pocket-nova"]
+        for level in (1, None):
+            self.assertFalse(self.rank(key, devices={"bad":dict(base,controller=[level,"Missing input"])})["first"])
 
-    def test_rg477v_and_nova_with_and_without_performance(self):
-        pair = [d for d in read_json("devices.json") if d["id"] in {"rg477v", "pocket-nova"}]
+    def test_performance_breaks_only_comparable_ties(self):
+        pair = [d for d in read_json("devices.json") if d["id"] in ("rg477v", "pocket-nova")]
         rows = criteria_data(mapping_review(), devices=pair)
-        cases = [
-            ("sony.playstation", "rg477v", "primary", 100, 100),
-            ("sony.ps2", "pocket-nova", "primary", 90, 98),
-            ("nintendo.switch", "pocket-nova", "limited", 60, 88),
-            ("sony.ps3", "pocket-nova", "limited", 10, 40),
-            ("microsoft.xbox-360", "pocket-nova", "inferred", None, None),
-            ("microsoft.xbox-one", "pocket-nova", "inferred", None, None),
-        ]
-        for key, winner, role, rg, nova in cases:
-            row = rows[key]
-            with self.subTest(system=key):
-                self.assertEqual([row["devices"][d]["catalog_score"] for d in ("rg477v", "pocket-nova")], [rg, nova])
-                for order in [pair, list(reversed(pair))]:
-                    ordered = dict(row, devices={d["id"]: row["devices"][d["id"]] for d in order})
-                    geometric = self.rank("", ["display"], row=ordered)
-                    self.assertEqual(set(geometric["states"].values()), {"equivalent"})
-                    self.assertEqual(geometric["first"], order[0]["id"])
-                    ranked = self.rank("", ["display", "performance"], row=ordered)
-                    self.assertEqual((ranked["first"], ranked["states"][winner]), (winner, role))
-        fact = rows["microsoft.xbox-360"]["devices"]["pocket-nova"]
-        self.assertEqual(fact["proxy"], dict(anchor="PlayStation 3", score=40, generation=7))
-        self.assertIsNone(fact["rating"])
-        self.assertIsNone(rows["nintendo.switch"]["devices"]["pocket-nova"]["proxy"])
-        self.assertIsNone(rows["sony.vita"]["devices"]["rg477v"]["proxy"])
-
-    def test_generation_estimate_preserves_unknown_scores_and_support(self):
-        for score, expected in [(None, ""), (0, ""), (40, "model")]:
-            proxy = None if score is None else dict(score=score, anchor="PlayStation 3", generation=7)
-            fact = dict(limit="", display=[], rating=None, tier=4, support=[0, "No route"], proxy=proxy)
-            row = dict(devices=dict(model=fact), demand=dict(tier=5, note="Advanced workload"))
-            self.assertEqual(self.rank("", ["performance"], row=row)["first"], expected)
-            self.assertFalse(self.rank("", ["performance", "support"], row=row)["first"])
-
-    def test_third_model_cannot_erase_known_score_comparisons(self):
-        devices = {k: dict(limit="", display=[["4:3", 100, 100]], rating="mixed", support=[0, ""],
-                           note="Test", tier=4, catalog_score=v)
-                   for k, v in [("lower", 20), ("higher", 88), ("ungraded", None)]}
-        row = dict(devices=devices, demand=dict(tier=3, note=""))
-        result = self.rank("", ["display", "performance"], row=row)
-        self.assertNotIn("lower", result["states"])
-        self.assertEqual(result["states"]["ungraded"], "limited")
-        for k, scores in [("lower", [90, 30, 60, 10]), ("higher", [98, 60, 88, 40]),
-                          ("ungraded", [100, 60, 80, None])]:
-            devices[k].update(rating="comfortable", catalog_score=100, headroom=scores)
-        self.assertEqual(self.rank("", ["performance"], row=row)["states"],
-                         {"lower": "equivalent", "ungraded": "equivalent"})
+        for key, mode, winner in [("sony.ps2", 0, "pocket-nova"),
+                                  ("sony.playstation", 0, "rg477v")]:
+            devices = rows[key]["devices"]
+            result = self.rank(key, mode, devices=devices)
+            self.assertEqual(result["first"], winner)
+            self.assertEqual(len(result["states"]), 2)
+        key = "atari.lynx"
+        base = dict(rows[key]["devices"]["rg477v"], catalog_score=None)
+        self.assertEqual(base["proxy"]["anchor"], "Up to SNES")
+        pair = {"old":dict(base, proxy=dict(base["proxy"], score=65)), "new":base}
+        self.assertEqual(self.rank(key, devices=pair, allowDifferent=True)["first"], "new")
+        pair["old"]["proxy"] = None
+        self.assertEqual(self.rank(key, devices=pair, allowDifferent=True)["first"], "old")
+        first = self.rank(key, devices={"only":dict(base,catalog_score=0)}, allowDifferent=True)
+        self.assertEqual(first["first"], "only")
+        self.assertIsNone(rows["arcade.mame-vertical"]["devices"]["rg477v"]["proxy"])
 
     def test_original_system_chronology(self):
         history = read_json("system-history.json")
@@ -329,6 +191,4 @@ class CriteriaTests(unittest.TestCase):
                 self.assertIn(rating["rating"], ("comfortable", "mixed", "poor"))
                 self.assertTrue(rating["note"] and rating["sources"])
                 self.assertLessEqual(set(rating["sources"]),data["sources"].keys())
-        self.assertGreaterEqual(self.rows["sony.ps3"]["devices"]["odin-3"]["support"][0], 2)
-        self.assertNotIn("route_os",data["devices"]["pocket-nova"]["systems"]["sony.ps3"])
-        self.assertEqual(self.rank("sony.ps3",["performance"])["states"]["odin-3"],"limited")
+        self.assertNotIn("route_os", data["devices"]["pocket-nova"]["systems"]["sony.ps3"])

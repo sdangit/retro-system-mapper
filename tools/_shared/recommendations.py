@@ -1,5 +1,5 @@
 """Choose an initial destination using reviewed routes, then comparable picture geometry."""
-from .display_geometry import device_results, paired_measures
+from .display_geometry import aspect_coverage, coverage as panel_coverage, device_results, paired_displays
 from .handheld_evidence import compatible_os
 
 
@@ -21,22 +21,24 @@ def display_shortlist(entity, modes, devices):
                 break
             integer = views.get("Integer scale") or views.get("Whole scanlines") or {"active": [0, 0]}
             w, h = device["panel_px"]
-            coverage[device["id"]] = [round(100 * x * y / (w * h), 1)
-                                      for x, y in (proportional["active"], integer["active"])]
+            x, y = integer["active"]
+            coverage[device["id"]] = [results[device["id"]]["aspect_coverage"], round(100 * x * y / (w * h), 1)]
         if len(coverage) == len(devices):
-            comparisons.append(dict(mode=mode["mode"], coverage=coverage))
+            displayed = {key: [round(aspect, 1), integer] for key, (aspect, integer) in coverage.items()}
+            comparisons.append(dict(mode=mode["mode"], coverage=displayed))
             for device, measures in coverage.items():
                 scores[device].extend(measures)
 
     if entity.get("screen_pixels"):
-        output_shapes = list(dict.fromkeys(tuple(m["display_dar"]) for m in modes if m.get("mode_type") == "output_frame"))
-        by_device = {d["id"]: paired_measures(entity, d, output_shapes) for d in devices}
+        by_device = {d["id"]: paired_displays(entity, d, modes) for d in devices}
         if not all(by_device.values()):
             return list(scores), []
         by_label = {}
         for device, measures in by_device.items():
-            for label, aspect, integer in measures:
-                by_label.setdefault(label, {})[device] = [aspect, integer]
+            for label, shape, fit in measures:
+                aspect = aspect_coverage(shape, fit["panel"])
+                integer = panel_coverage(fit["integer"] or [0, 0], fit["panel"]) if fit["scale"] is not None else None
+                by_label.setdefault(label, {})[device] = [round(aspect, 1), integer]
                 scores[device].append(aspect)
                 if integer is not None:
                     scores[device].append(integer)

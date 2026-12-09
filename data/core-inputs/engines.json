@@ -1,0 +1,322 @@
+[
+  {
+    "systems": [
+      "fantasy.tic-80"
+    ],
+    "core_id": "tic80",
+    "core": "TIC-80",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/tic80.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The standard TIC-80 player pad uses four directions and four action buttons.",
+    "routes": [
+      {
+        "name": "Use the four RetroPad face buttons for TIC-80 actions",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "Some cartridges also read the mouse or keyboard."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fantasy.wasm4"
+    ],
+    "core_id": "wasm4",
+    "core": "WASM-4",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/wasm-4.md#joypad-and-analog-device-type-table",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "RetroPad B and A send Z and X. Directions come from the D-pad.",
+    "routes": [
+      {
+        "name": "Use the two WASM-4 action buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Cartridges can also use a pointer."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fantasy.lowres-nx"
+    ],
+    "core_id": "lowresnx",
+    "core": "lowresnx",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/lowres_nx.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core exposes the D-pad, two action buttons, Start and Select.",
+    "routes": [
+      {
+        "name": "Use RetroPad A/B and Start/Select for the handheld gamepad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Programs that use the keyboard have additional requirements."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fantasy.vircon32"
+    ],
+    "core_id": "vircon32",
+    "core": "Vircon32",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vircon32.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The standard controller exposes directions, Start, A/B/X/Y and two shoulders.",
+    "routes": [
+      {
+        "name": "Use the Vircon32 gamepad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.palm-os"
+    ],
+    "core_id": "mu",
+    "core": "Mu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mu.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The left stick positions the stylus and R1 taps. The D-pad and four face buttons expose Palm hardware controls.",
+    "routes": [
+      {
+        "name": "Move and tap the Palm stylus",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "shoulders": 1
+        },
+        "limit": "Applications can require handwriting or text entry.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.java-me"
+    ],
+    "core_id": "freej2me",
+    "core": "FreeJ2ME",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/freej2me.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad shares phone arrows and number keys. Face and rear buttons cover the other digits, star and hash.",
+    "routes": [
+      {
+        "name": "Use the phone keypad from the digital controls",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "The right stick and Y control the pointer in pointer-driven games.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.java-me"
+    ],
+    "core_id": "freej2me_plus",
+    "core": "FreeJ2ME-Plus",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/freej2me_plus.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The left stick sends 2/4/6/8 separately from the D-pad arrows. The right stick moves the pointer, L3 presses it and R3 clears.",
+    "routes": [
+      {
+        "name": "Use the phone keypad and pointer",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        },
+        "limit": "Actions depend on the selected phone layout and game.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.easyrpg"
+    ],
+    "core_id": "easyrpg",
+    "core": "EasyRPG Player",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/easyrpg.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "RetroPad A confirms, B or X cancels and Y sends Shift. The right stick and stick clicks supply numeric inputs.",
+    "routes": [
+      {
+        "name": "Use directions, confirm, cancel and Shift",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3
+        },
+        "limit": "Games using number keys require additional bindings.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.lutro"
+    ],
+    "core_id": "lutro",
+    "core": "Lutro",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/lutro.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core exposes RetroPad controls to game scripts. Each game assigns its own actions.",
+    "routes": [],
+    "gaps": "The script determines which controls a title requires."
+  },
+  {
+    "systems": [
+      "engine.chailove"
+    ],
+    "core_id": "chailove",
+    "core": "ChaiLove",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/chailove.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core exposes D-pad, Start/Select, four face and two shoulder inputs to games.",
+    "routes": [],
+    "gaps": "Each game determines which inputs it reads."
+  },
+  {
+    "systems": [
+      "arcade.fbneo-horizontal",
+      "arcade.fbneo-vertical",
+      "capcom.cps1",
+      "capcom.cps2",
+      "capcom.cps3"
+    ],
+    "core_id": "fbneo",
+    "core": "FinalBurn Neo",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/fbneo.md#mapping",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The Classic preset uses L/R for buttons five and six in six-button games. The Modern preset uses R1/R2.",
+    "routes": [
+      {
+        "name": "Play six-button cabinet games with the Classic preset",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "Cabinet layouts vary by game. The 6-Panel preset assumes the physical top row feeds Y/X/L and the bottom row B/A/R.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "arcade.mame-horizontal",
+      "arcade.mame-vertical"
+    ],
+    "core_id": "mame2003_plus",
+    "core": "MAME 2003-Plus",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mame2003_plus.md#default-retropad-layouts",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Classic Gamepad, fightstick and six-button layouts provide cabinet control presets. The six-button preset supports a mapped arcade panel.",
+    "routes": [],
+    "gaps": "The game determines whether the cabinet needs sticks, a wheel, a trackball, a gun or other controls."
+  },
+  {
+    "systems": [
+      "sega.naomi",
+      "sega.naomi-gd",
+      "sega.naomi2",
+      "sammy.atomiswave",
+      "sega.system-sp"
+    ],
+    "core_id": "flycast",
+    "core": "Flycast",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/flycast.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Flycast exposes a RetroPad, analog stick and trigger bindings. Its system guide covers NAOMI cartridges and GD-ROM, NAOMI 2, Atomiswave and System SP.",
+    "routes": [],
+    "gaps": "The listed pad inputs alone do not establish all controls for any particular arcade cabinet."
+  },
+  {
+    "systems": [
+      "sega.model3"
+    ],
+    "core_id": "supermodel",
+    "core": "Supermodel",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/supermodel.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Supermodel offers a digital pedal layout and an alternative with analog triggers. The left stick steers.",
+    "routes": [
+      {
+        "name": "Use analog steering, D-pad pedals and rear buttons for gears",
+        "scope": "per_title",
+        "needs": {
+          "sticks": 1,
+          "dpads": 1,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "Applies to driving cabinets using the default pedal and gear layout."
+      }
+    ],
+    "gaps": "Gun titles use a separate input device."
+  },
+  {
+    "systems": [
+      "sega.st-v"
+    ],
+    "core_id": "kronos",
+    "core": "Kronos",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/kronos.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Kronos exposes controller options and separate ST-V service and test controls.",
+    "routes": [],
+    "gaps": "Specific cabinet requirements vary by game."
+  },
+  {
+    "systems": [
+      "runtime.windows-3x",
+      "runtime.windows-9x"
+    ],
+    "core_id": "dosbox_pure",
+    "core": "DOSBox Pure",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox_pure.md#on-screen-keyboard",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The on-screen keyboard and controller mapper expose guest keyboard, mouse and joystick actions.",
+    "routes": [],
+    "gaps": "The guest application determines which shortcuts, pointer actions and text entry it needs."
+  },
+  {
+    "systems": [
+      "fantasy.pico-8"
+    ],
+    "core": "FAKE-08",
+    "core_id": "fake08",
+    "source": "https://github.com/jtothebell/fake-08/blob/814991a2571ad3970e386cef48f3b148aa1c27b9/platform/libretro/libretro.cpp#L192-L198",
+    "revision": "814991a2571ad3970e386cef48f3b148aa1c27b9",
+    "note": "The first RetroPad supplies directions, B for O, A for X and Start for Pause.",
+    "routes": [
+      {
+        "name": "Use the standard PICO-8 player controls",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Carts with mouse or keyboard actions require separate bindings."
+      }
+    ]
+  }
+]

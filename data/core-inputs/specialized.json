@@ -1,0 +1,286 @@
+[
+  {
+    "systems": [
+      "atari.jaguar",
+      "atari.jaguar-cd"
+    ],
+    "core_id": "virtualjaguar",
+    "core": "Virtual Jaguar",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/virtual_jaguar.md#input-port-1",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The standard pad uses the D-pad, A/B/Y for the three fire buttons and Select/Start for Pause/Option. X and the rear buttons expose keypad 0–6 by default. Core Options Remapping exposes all twelve keypad inputs, including 7–9, star and hash.",
+    "routes": [
+      {
+        "name": "Bind the Jaguar keypad across both sticks and the spare pad buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 2
+        },
+        "limit": "Enable Core Options Remapping. For example, keep 0–4 on X and the rear buttons and assign the other seven keys to stick directions. Keypad-heavy titles may need a custom layout for chords."
+      },
+      {
+        "name": "Use the physical Jaguar controls and the touchscreen keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3,
+          "touch": 1
+        },
+        "limit": "Select Number Row Keys in the port’s Numpad Buttons to Keyboard Keys option. Enable the Atari - Jaguar overlay in RetroArch, keep it visible with a controller connected and tap its # icon to open the twelve-key pad."
+      }
+    ],
+    "variants": [
+      {
+        "name": "Jaguar Pro Controller",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 6,
+          "shoulders": 2
+        },
+        "face_geometry": "two_rows_of_three",
+        "source": "https://github.com/libretro/virtualjaguar-libretro/blob/a8311aaa666a7e5c72fc1526fa22b691bfacb533/docs/input-devices-user-guide.md#pro-controller-514",
+        "note": "In RetroArch, bind the upper three physical face buttons to logical RetroPad X, L2 and R2 in the order you want for Jaguar X, Y and Z. Then select Pro Controller in Virtual Jaguar’s port options. X/Y/Z alias keypad 9/8/7 and L1/R1 alias 4/6. Button counts do not establish the host’s printed order or cover the remaining keypad."
+      }
+    ],
+    "gaps": "Title-specific overlays label keypad actions. Optional rotary, light gun and other peripherals have separate input requirements.",
+    "sources": [
+      "https://github.com/libretro/common-overlays/blob/8cc97a529fc642ec9e40e2c2f7e7e5c53ea88428/gamepads/Named_Overlays/Atari%20-%20Jaguar.cfg"
+    ]
+  },
+  {
+    "systems": [
+      "emerson.arcadia-2001"
+    ],
+    "core_id": "amiarcadia",
+    "core": "AmiArcadia",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad supplies movement and the left stick supplies proportional paddle input. The right stick selects eight keypad digits. A duplicates the fire key, X selects 5, R selects 0, R2 enters and L3 clears. Start, Select and L provide console controls.",
+    "routes": [
+      {
+        "name": "Use both sticks and the rear buttons for AmiArcadia’s paddle and keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 1,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "Clear uses the left stick click. The right stick selects one keypad direction at a time."
+      }
+    ],
+    "gaps": "Player 1 can also use a desktop keyboard’s number row and brackets for the keypad."
+  },
+  {
+    "systems": [
+      "bally.astrocade"
+    ],
+    "core_id": "mame",
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/devices/bus/astrocde/joy.cpp#L40-L51",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "MAME emulates the eight-way grip, trigger and rotary knob. Z/X step the knob in either direction. The console keypad is a separate set of keyboard inputs.",
+    "routes": [
+      {
+        "name": "Use RetroArch’s US-101 touch keyboard for the Astrocade keypad and paddle",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1,
+          "touch": 1
+        },
+        "limit": "Select keyboards/US-101/US-101.cfg as an on-screen overlay and keep touch overlays visible when a gamepad is connected. Use the physical D-pad and fire button, touch Z/X to turn the knob, and use the keyboard for the console keypad. The knob moves in steps."
+      }
+    ],
+    "gaps": "The overlay occupies screen space. A complete physical gamepad-only assignment for both the keypad and knob is unverified.",
+    "sources": [
+      "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/bally/astrohome.cpp#L122-L159",
+      "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/osd/modules/input/input_retro.cpp#L646-L657",
+      "https://github.com/libretro/common-overlays/blob/8cc97a529fc642ec9e40e2c2f7e7e5c53ea88428/keyboards/US-101/US-101.cfg",
+      "https://github.com/libretro/RetroArch/blob/bf2763bab8b0024ae187b2ec37dab56f39a4c93e/input/input_driver.c#L7757-L7778"
+    ]
+  },
+  {
+    "systems": [
+      "sega.pico"
+    ],
+    "core_id": "picodrive",
+    "core": "PicoDrive",
+    "source": "https://github.com/libretro/picodrive/blob/1890c2932234c9d30f4cd3851d02228baae8f09e/platform/libretro/libretro.c#L2219-L2356",
+    "revision": "1890c2932234c9d30f4cd3851d02228baae8f09e",
+    "note": "X and Y switch between D-pad input and pen movement on either the drawing pad or the storybook. A presses the pen button, B presses the red button, Start raises or lowers the pen and L/R turn pages.",
+    "routes": [
+      {
+        "name": "Move the Pico pen with the D-pad and turn pages with L/R",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "Storybook activities that ask the player to point at printed objects need the matching page art. PicoDrive can load per-page PNG overlays."
+      }
+    ],
+    "gaps": "The ordinary pen and book bindings cover standard storyware. Keyboard Pico titles use an additional peripheral."
+  },
+  {
+    "systems": [
+      "sega.pico"
+    ],
+    "core_id": "genesis_plus_gx",
+    "core": "Genesis Plus GX",
+    "source": "https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro.c#L602-L622",
+    "revision": "51348f65738b0c75f4b8b4488fbc67645e3769af",
+    "note": "The core reads absolute pointer coordinates, mouse left/right for the pen and red buttons, the mouse wheel for page turns and RetroPad directions.",
+    "routes": [],
+    "gaps": "A recorded touchscreen does not establish the mouse button and wheel inputs needed for this route."
+  },
+  {
+    "systems": [
+      "coleco.colecovision"
+    ],
+    "core_id": "gearcoleco",
+    "core": "Gearcoleco",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearcoleco.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad and A/B cover the stick and side buttons. X/Y, the rear buttons, stick clicks, Start/Select and the left stick cover all twelve keypad keys.",
+    "routes": [
+      {
+        "name": "Use Gearcoleco’s direct keypad bindings",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        }
+      }
+    ],
+    "gaps": "Games using the Super Action spinner, wheel or Roller Controller need additional input. The core accepts mouse movement for these accessories."
+  },
+  {
+    "systems": [
+      "coleco.colecovision"
+    ],
+    "core_id": "jollycv",
+    "core": "JollyCV",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jollycv.md#input-devices",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "On JollyCV’s ColecoVision pad, the two triggers act as modifiers. Either trigger plus a face button enters digits 1–8. Trigger plus Select enters 9 or 0. Select and Start supply star and hash.",
+    "routes": [
+      {
+        "name": "Use JollyCV’s trigger combinations for the ColecoVision keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "triggers": 2
+        },
+        "limit": "The Super Action spinner additionally uses L and R."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "coleco.colecovision"
+    ],
+    "core_id": "bluemsx",
+    "core": "blueMSX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bluemsx.md#usage",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The pad covers direction, both buttons, keypad 1–8, star and hash. Player 1 uses keyboard 1 and 2 for keypad 0 and 9.",
+    "routes": [],
+    "gaps": "The documented pad-only layout leaves keypad 0 and 9 on the host keyboard."
+  },
+  {
+    "systems": [
+      "mattel.intellivision"
+    ],
+    "core_id": "freeintv",
+    "core": "FreeIntv",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/freeintv.md#controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The left stick preserves all sixteen disc directions. A/B/Y are the three action buttons. Hold L or R, navigate the Mini-Keypad with the D-pad and press a face button to select a key.",
+    "routes": [
+      {
+        "name": "Use the left stick for the disc and open FreeIntv’s Mini-Keypad",
+        "needs": {
+          "dpads": 1,
+          "sticks": 1,
+          "face_buttons": 3,
+          "shoulders": 1
+        },
+        "limit": "The keypad temporarily takes over the D-pad. Game-specific overlays identify the printed key functions."
+      }
+    ],
+    "gaps": "A D-pad alone gives eight of the sixteen disc directions."
+  },
+  {
+    "systems": [
+      "atari.5200"
+    ],
+    "core_id": "a5200",
+    "core": "a5200",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/a5200.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The left stick provides analog control. With the default OSD Keypad device, L toggles the keypad, the D-pad moves the cursor and A presses the selected key. A/B also operate the two fire buttons.",
+    "routes": [
+      {
+        "name": "Keep analog movement and use the a5200 on-screen keypad",
+        "needs": {
+          "dpads": 1,
+          "sticks": 1,
+          "face_buttons": 2,
+          "shoulders": 1
+        },
+        "limit": "Robotron: 2084 and Space Dungeon use a second stick. The core has a Dual Stick option for those titles."
+      },
+      {
+        "name": "Use digital movement with the a5200 on-screen keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 1
+        },
+        "scope": "per_title",
+        "limit": "The D-pad moves the analog joystick to a configured deflection. Only titles playable with digital movement fit this route."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "atari.5200"
+    ],
+    "core_id": "atari800",
+    "core": "Atari800",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/atari800.md#atari-5200-joystick",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "In ATARI 5200 Joystick mode the left stick provides analog movement. The pad directly binds both fire buttons, Start, Pause and part of the keypad. R3 opens a virtual keyboard.",
+    "routes": [],
+    "gaps": "The documented direct bindings omit several keypad digits. Exact access to the remaining digits through this virtual keyboard still needs verification."
+  },
+  {
+    "systems": [
+      "vtech.creativision"
+    ],
+    "core_id": "jollycv",
+    "core": "JollyCV",
+    "source": "https://github.com/libretro/jollycv/blob/2790d59c7194d29e83f8603ffd7e9da17f11575e/libretro/libretro.c#L294-L333",
+    "revision": "2790d59c7194d29e83f8603ffd7e9da17f11575e",
+    "note": "The CreatiVision input handler polls D-pad directions, both fire buttons and the console start keys. L2 plus Start or Select resets the machine.",
+    "routes": [
+      {
+        "name": "Play CreatiVision cartridges that use the two-button joystick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "triggers": 1
+        },
+        "scope": "per_title",
+        "limit": "The poller exposes individual start keys from the split keyboard. Software that requires typing needs additional keyboard input."
+      }
+    ],
+    "gaps": "This Libretro port has no general CreatiVision keyboard binding in its input handler."
+  }
+]

@@ -17,6 +17,9 @@ The following modules regenerate or verify inputs used by that build. Run them w
 | `arcade_sets` | Builds `arcade-displays.json` for the arcade comparison and `mame-machines.json` for organizing full machine ROM collections from the same MAME XML. |
 | `extra_platform_leads` | Reproduces the platform evidence report distributed with the site. |
 | `handheld_models` | Builds the handheld catalog used to generate the browser picker and model profiles. |
+| `core_inputs` | Reads the Libretro core-info and docs GitHub tarballs at the revisions in the module, in that order, plus the locked ES-DE cache. Rebuilds the core index, system associations and documented RetroPad tables in `data/imports/libretro-cores.json`. |
+
+The database-name crosswalk lives in `data/libretro-databases.json`. Files in `data/core-inputs/` record reviewed system/core pairs. Each route names the physical controls needed and cites the source through its record. A route scoped to `per_title` and an optional controller in `variants` are informational. An empty route list records an unresolved binding. The offline review page and its downloadable corpus include the evidence used for these decisions.
 
 The public commands live in [tools](../tools/). Their shared implementation and the site builder live in [tools/_shared](../tools/_shared/). The [test suite](../tests/) validates the build and commands. The [archive](archive/) holds the dated research ledger and a one-time staging audit.
 

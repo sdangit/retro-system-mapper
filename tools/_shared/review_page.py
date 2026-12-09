@@ -3,6 +3,7 @@ from collections import defaultdict
 from html import escape
 
 from .catalog import read_json
+from .controllers import LABELS, reviewed_core_inputs
 from .handheld_evidence import LEVEL_LABELS, RESULT_LABELS
 from tools.explorer import WEB
 from tools.mapping import REFERENCE_KINDS
@@ -54,9 +55,64 @@ def handheld_section(research, sources):
     return "".join(content)
 
 
+def input_tables(tables):
+    parts = []
+    for table in tables:
+        headers = "".join(f'<th scope="col">{escape(c)}</th>' for c in table["columns"])
+        rows = []
+        for row in table["rows"]:
+            cells = "".join(f'<td>{escape(c)}</td>' for c in row)
+            rows.append(f"<tr>{cells}</tr>")
+        parts.append(f'<table><caption>{escape(table["section"])}</caption><thead><tr>{headers}</tr></thead>'
+                     f'<tbody>{"".join(rows)}</tbody></table>')
+    return '<details><summary>Documented input tables</summary>' + "".join(parts) + '</details>'
+
+
+def input_section(records, candidates, library):
+    items = []
+    for record in records:
+        parts = [f'<strong>{escape(record["core"])}</strong> · {escape(record["note"])}']
+        for route in record["routes"]:
+            needs = ", ".join(f"{count} × {LABELS[key]}" for key, count in route["needs"].items())
+            label = "Title-specific" if route.get("scope") == "per_title" else "Controls"
+            parts.append(f'<p>{label} · {escape(route["name"])} ({escape(needs)}). {escape(route.get("limit", ""))}</p>')
+        for v in record.get("variants", []):
+            parts.append(f'<p>Optional controller · {escape(v["name"])}. {escape(v["note"])} '
+                         f'<a href="{escape(v["source"])}">Controller bindings</a></p>')
+        if record.get("gaps"):
+            parts.append(f'<p>{escape(record["gaps"])}</p>')
+        parts.append(f'<a href="{escape(record["source"])}">Core input evidence</a>')
+        for i, url in enumerate(record.get("sources", []), 1):
+            parts.append(f' · <a href="{escape(url)}">Binding reference {i}</a>')
+        items.append("<li>" + "".join(parts) + "</li>")
+    content = '<h3>Core input bindings</h3>'
+    content += '<ul>' + "".join(items) + '</ul>' if items else '<p>Core bindings await review.</p>'
+    if candidates:
+        links = []
+        for key, entry in sorted(candidates):
+            url = f'https://github.com/libretro/libretro-core-info/blob/{library["info_revision"]}/{key}_libretro.info'
+            item = f'<a href="{escape(url)}">{escape(entry["name"])} ({escape(key)})</a>'
+            if "doc" in entry:
+                doc = f'https://github.com/libretro/docs/blob/{library["docs_revision"]}/docs/library/{entry["doc"]}.md'
+                item += f' · <a href="{escape(doc)}">Core guide</a>'
+            if entry.get("tables"):
+                item += input_tables(entry["tables"])
+            links.append('<li>' + item + '</li>')
+        content += (f'<details><summary>Indexed core candidates ({len(links)})</summary>'
+                    '<p>Libretro database associations and ES-DE core listings identify candidates for input research.</p>'
+                    '<ul>' + "".join(links) + '</ul></details>')
+    return content
+
+
 def review_page(report):
     devices = {d["id"]: d["name"] for d in read_json("devices.json")}
     history = read_json("system-history.json")
+    reviewed = reviewed_core_inputs()
+    library = read_json("imports/libretro-cores.json")
+    candidates = defaultdict(list)
+    for core_id, entry in library["cores"].items():
+        for system in entry["systems"]:
+            candidates[system].append((core_id, entry))
     sources = report["sources"]
     sections, groups = [], defaultdict(list)
     model_index = defaultdict(lambda: defaultdict(set))
@@ -98,6 +154,8 @@ def review_page(report):
             profiles.append(f'<details><summary>{PROFILES[profile]}</summary><ul>{"".join(rows)}</ul></details>')
         section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
                    f'<p>{OUTCOMES[r["outcome"]]}</p>']
+        if r["kind"] not in REFERENCE_KINDS:
+            section.append(input_section(reviewed[key], candidates[key], library))
         dates = history["systems"].get(key, {})
         details = []
         for field, label in (("year", "Source-listed release"), ("generation", "Generation")):

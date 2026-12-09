@@ -21,30 +21,24 @@
       <label>Matching models <select id="model-results" size="5"></select></label>
       <div id="model-details"></div><button type="button" id="add-model">Add handheld</button><p id="collection-status" role="status"></p>
       <h2>Collection order</h2>
-      <p>Earlier handhelds win ties in single-device placement.</p>
+      <p>Earlier handhelds win remaining ties for primary.</p>
       <label class="order-toggle"><input type="checkbox" id="group-collection" checked="checked"/> Group by aspect ratio</label>
+      <button type="button" id="sort-aspect">Sort groups by aspect ratio</button>
       <ol id="owned-models" aria-label="Collection order"></ol></div>
     </details>
-    <fieldset id="criteria" hidden="hidden"><legend>Rank by</legend>
-      <label><input type="checkbox" value="display" checked="checked"/> Display fit</label>
-      <label><input type="checkbox" value="performance"/> Performance</label>
-      <label><input type="checkbox" value="support"/> Emulator support</label>
-      <label><input type="checkbox" value="controller"/> Controller fit</label>
-      <label class="scaling-control">Scaling <select id="scaling"><option value="aspect">Aspect fit</option><option value="integer">Integer scale</option></select></label>
+    <fieldset id="criteria" hidden="hidden"><legend>Mapping preferences</legend>
+      <label>Priority <select id="priority"><option value="display">Display first</option><option value="controls">Controls first</option></select></label>
+      <label>Scaling <select id="scaling"><option value="aspect">Aspect fit</option><option value="integer">Integer fit</option></select></label>
+      <label><input type="checkbox" id="allow-different"/> Allow different aspect ratios</label>
+      <label>Minimum aspect-fit coverage for different ratios (%) <input type="number" id="minimum" min="0" max="100" step="1" value="60" disabled="disabled"/></label>
     </fieldset>
     <details class="preferences" hidden="hidden">
       <summary>Recommendation settings</summary>
-      <h2>Priority order</h2>
-      <p>Among eligible handhelds, each enabled criterion breaks ties from the one above. Controller fit compares physical inputs, button arrangement and documented alternate bindings.</p>
-      <ol id="priority-order" aria-label="Criterion priority"></ol>
-      <button type="button" id="priority-reset">Restore default order</button>
-      <h2>Placement</h2>
-      <p>Overlap compares all display modes. One handheld per system uses the default Display Explorer mode unless you choose another below. Set the final tie-break order in Edit my handhelds.</p>
       <label>System placement
-        <select id="placement"><option value="overlap">Allow overlap</option><option value="single">One handheld per system</option></select>
+        <select id="placement"><option value="overlap">Allow overlap within the primary’s aspect-ratio group</option><option value="single">Primary only</option></select>
       </label>
-      <details id="display-modes" hidden="hidden"><summary>System display modes</summary><div id="mode-choices"></div></details>
-      <div id="choices"></div>
+      <details><summary>Preferred handheld by mode</summary>
+      <div id="choices"></div></details>
       <button type="button" id="export-mapping" disabled="disabled">Export folder mapping</button>
     </details>
     <div class="table-tools">
@@ -61,7 +55,7 @@
         <select id="group"><option value="">All systems</option><!-- GROUPS --></select>
       </label>
     </div>
-    <details id="performance-guide" hidden="hidden">
+    <details id="performance-guide">
       <summary>Handheld performance research</summary>
       <label>Handheld <select id="performance-device"></select></label>
       <div id="performance-profile"></div>

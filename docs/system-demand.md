@@ -1,6 +1,6 @@
 # Estimating original-system demand
 
-The performance criterion compares an original system’s estimated demand with the target handheld’s demonstrated range. The estimates assume ordinary play at the original rendering resolution. Exact handheld and emulator observations take precedence over estimates. The separate emulator-support criterion accounts for the available software route.
+Workload tiers describe the original system at its native rendering resolution. My Handhelds uses the tier together with generation to select a comparable performance estimate when display and control fit are tied. Gameplay observations and emulator routes remain available in the evidence views. [Performance tie-breaks](performance.md)
 
 | Tier | Reference workload |
 | --- | --- |

@@ -136,7 +136,7 @@
         cells.push({cell, role});
         if (!tableLabels.has(role)) tableLabels.set(role, label);
       }
-      return {row, cells, other:outsideSystems.has(row.dataset.system) || cells.length === 0};
+      return {row, cells, other:!!row.querySelector("th small")};
     });
     const available = matrixView() ? new Set(tableLabels.keys()) :
       new Set(list.filter(item => !item.hidden).map(item => item.dataset.state));

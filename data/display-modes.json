@@ -968,9 +968,11 @@
     ],
     "overscan": "Uncropped reference mode",
     "evidence": [
-      "dosbox-vga-par"
+      "dosbox-vga-par",
+      "geometry-dosbox-pure"
     ],
-    "note": "One common DOS graphics mode. Text, EGA, VGA and SVGA modes differ."
+    "note": "DOSBox Pure single-scan aspect correction presents this 320 × 200 VGA mode on a 4:3 monitor. Integer fit preserves whole rows of the core output.",
+    "reference_height_lines": 200
   },
   {
     "entity": "microsoft.xbox",
@@ -1592,7 +1594,8 @@
     ],
     "overscan": "Full output frame for this comparison",
     "raster_kind": "Output raster",
-    "basis": "output"
+    "basis": "output",
+    "reference_height_lines": 480
   },
   {
     "entity": "microsoft.xbox",
@@ -1605,14 +1608,31 @@
       4,
       3
     ],
-    "mode_type": "output_frame",
     "evidence": [
       "nxdk-video-modes",
       "xbox-dashboard-modes",
       "xbox-hd-pack"
     ],
-    "note": "PAL50 television output. The game can render a different framebuffer.",
-    "basis": "output"
+    "note": "The nxdk PAL50 mode table includes a 640 × 480 framebuffer. Integer fit uses this buffer in the selected TV aspect. The PAL television signal has 576 picture lines.",
+    "basis": "output",
+    "active_px": [
+      640,
+      480
+    ],
+    "raster_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "microsoft.xbox",
@@ -1625,14 +1645,32 @@
       16,
       9
     ],
-    "mode_type": "output_frame",
     "evidence": [
       "nxdk-video-modes",
       "xbox-dashboard-modes",
       "xbox-hd-pack"
     ],
-    "note": "PAL50 television output. The game can render a different framebuffer. Select this for widescreen-compatible content.",
-    "basis": "output"
+    "note": "The nxdk PAL50 mode table includes a 720 × 480 framebuffer. Integer fit uses this buffer in the selected TV aspect. The PAL television signal has 576 picture lines.",
+    "basis": "output",
+    "active_px": [
+      720,
+      480
+    ],
+    "raster_px": [
+      720,
+      480
+    ],
+    "par": [
+      32,
+      27
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer",
+    "reference_height_lines": 480
   },
   {
     "entity": "microsoft.xbox",
@@ -1706,7 +1744,8 @@
     ],
     "overscan": "Full output frame for this comparison",
     "raster_kind": "Output raster",
-    "basis": "output"
+    "basis": "output",
+    "reference_height_lines": 480
   },
   {
     "entity": "microsoft.xbox",
@@ -1780,7 +1819,8 @@
     ],
     "overscan": "Full output frame for this comparison",
     "raster_kind": "Output raster",
-    "basis": "output"
+    "basis": "output",
+    "reference_height_lines": 480
   },
   {
     "entity": "microsoft.xbox",
@@ -1867,12 +1907,30 @@
       4,
       3
     ],
-    "mode_type": "output_frame",
     "evidence": [
-      "xbox360-video"
+      "xbox360-video",
+      "xenia-edge-sd-grid"
     ],
-    "note": "TV output example. Available settings depend on the connection, display and software.",
-    "basis": "output"
+    "note": "Xenia Edge offers a 640 × 480 internal display setting. This reference compares its full 4:3 frame. Game rendering can vary.",
+    "basis": "output",
+    "active_px": [
+      640,
+      480
+    ],
+    "raster_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "microsoft.xbox-360",
@@ -1920,12 +1978,31 @@
       4,
       3
     ],
-    "mode_type": "output_frame",
     "evidence": [
-      "ps3-output"
+      "ps3-output",
+      "rpcs3-video-grid"
     ],
-    "note": "TV output example. Available settings depend on the connection, display and software.",
-    "basis": "output"
+    "note": "RPCS3 declares a 720 × 480 output grid for this mode. The 4:3 reference preserves whole rows of the full frame.",
+    "basis": "output",
+    "active_px": [
+      720,
+      480
+    ],
+    "raster_px": [
+      720,
+      480
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer",
+    "reference_height_lines": 480
   },
   {
     "entity": "sony.ps3",
@@ -1938,12 +2015,31 @@
       4,
       3
     ],
-    "mode_type": "output_frame",
     "evidence": [
-      "ps3-output"
+      "ps3-output",
+      "rpcs3-video-grid"
     ],
-    "note": "TV output example. Available settings depend on the connection, display and software.",
-    "basis": "output"
+    "note": "RPCS3 declares a 720 × 576 output grid for this mode. The 4:3 reference preserves whole rows of the full frame.",
+    "basis": "output",
+    "active_px": [
+      720,
+      576
+    ],
+    "raster_px": [
+      720,
+      576
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer",
+    "reference_height_lines": 576
   },
   {
     "entity": "sony.ps3",
@@ -2289,9 +2385,20 @@
     "overscan": "Cabinet adjustment varies.",
     "evidence": [
       "supermodel-geometry",
-      "mame-display-0289"
+      "mame-display-0289",
+      "supermodel-video-output"
     ],
-    "note": "All 62 sets in MAME 0.289’s Model 3 driver report one horizontal 496 × 384 screen. The Supermodel core presents it at 4:3. Cabinet adjustments and renderer settings can differ."
+    "note": "All 62 sets in the MAME 0.289 Model 3 driver report one horizontal 496 × 384 screen. Supermodel defaults to that raster at 4:3. Half outputs 248 × 192. The 2×, 3× and 4× options output 992 × 768, 1488 × 1152 and 1984 × 1536. Integer fit uses whole output scanlines at the selected aspect.",
+    "reference_height_lines": 384,
+    "lower_outputs": [
+      {
+        "setting": "Supermodel Half (248 × 192)",
+        "px": [
+          248,
+          192
+        ]
+      }
+    ]
   },
   {
     "entity": "nintendo.wii-u",
@@ -2304,14 +2411,32 @@
       16,
       9
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 1280 × 720 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      1280,
+      720
+    ],
+    "raster_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.wii-u",
@@ -2324,14 +2449,32 @@
       16,
       9
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 1920 × 1080 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      1920,
+      1080
+    ],
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.wii-u",
@@ -2344,14 +2487,32 @@
       16,
       9
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 1920 × 1080 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      1920,
+      1080
+    ],
+    "raster_px": [
+      1920,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.wii-u",
@@ -2364,14 +2525,32 @@
       16,
       9
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 854 × 480 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      854,
+      480
+    ],
+    "raster_px": [
+      854,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      427,
+      240
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.wii-u",
@@ -2384,14 +2563,32 @@
       16,
       9
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 854 × 480 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      854,
+      480
+    ],
+    "raster_px": [
+      854,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      427,
+      240
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.wii-u",
@@ -2404,14 +2601,32 @@
       4,
       3
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 640 × 480 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      640,
+      480
+    ],
+    "raster_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.wii-u",
@@ -2424,14 +2639,32 @@
       4,
       3
     ],
-    "mode_type": "output_frame",
     "basis": "output",
     "evidence": [
       "wiiu-gamepad-display",
       "wiiu-tv",
-      "wiiu-tv-aspect"
+      "wiiu-tv-aspect",
+      "wiiu-whb-tv-grid"
     ],
-    "note": "TV on the upper panel and the 854 × 480 touch GamePad on the lower panel. HD TV output is 16:9. At 480i/p the TV can also use 4:3. Game rendering and borders vary by title."
+    "note": "The WHB graphics library selects a 640 × 480 TV framebuffer for this scan mode and aspect. The GamePad uses a separate 854 × 480 framebuffer. Games can render at other resolutions.",
+    "active_px": [
+      640,
+      480
+    ],
+    "raster_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference framebuffer",
+    "raster_kind": "Reference framebuffer"
   },
   {
     "entity": "nintendo.virtual-boy",
@@ -2465,5 +2698,4317 @@
       "libretro-beetle-vb",
       "mednafen-vb-display"
     ]
+  },
+  {
+    "entity": "coleco.colecovision",
+    "mode": "Gearcoleco · overscan off",
+    "region": null,
+    "raster_px": [
+      256,
+      192
+    ],
+    "active_px": [
+      256,
+      192
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-gearcoleco"
+    ],
+    "note": "The selected Gearcoleco · overscan off reference outputs a 256 × 192 frame."
+  },
+  {
+    "entity": "sega.master-system",
+    "mode": "Gearsystem · standard 192 lines",
+    "region": null,
+    "raster_px": [
+      256,
+      192
+    ],
+    "active_px": [
+      256,
+      192
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-gearsystem"
+    ],
+    "note": "The selected Gearsystem · standard 192 lines reference outputs a 256 × 192 frame."
+  },
+  {
+    "entity": "sega.sg-1000",
+    "mode": "Gearsystem · standard 192 lines",
+    "region": null,
+    "raster_px": [
+      256,
+      192
+    ],
+    "active_px": [
+      256,
+      192
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-gearsystem"
+    ],
+    "note": "The selected Gearsystem · standard 192 lines reference outputs a 256 × 192 frame."
+  },
+  {
+    "entity": "tsukuda.multivision",
+    "mode": "Gearsystem · standard 192 lines",
+    "region": null,
+    "raster_px": [
+      256,
+      192
+    ],
+    "active_px": [
+      256,
+      192
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-gearsystem"
+    ],
+    "note": "The selected Gearsystem · standard 192 lines reference outputs a 256 × 192 frame."
+  },
+  {
+    "entity": "sega.master-system",
+    "mode": "Gearsystem · extended 224 lines",
+    "region": null,
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      7,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-gearsystem"
+    ],
+    "note": "Extended Master System mode with the 4:3 DAR option.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "epoch.cassette-vision",
+    "mode": "PD777 · base frame",
+    "region": null,
+    "raster_px": [
+      375,
+      240
+    ],
+    "active_px": [
+      375,
+      240
+    ],
+    "par": [
+      64,
+      75
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-pd777"
+    ],
+    "note": "The selected PD777 · base frame reference outputs a 375 × 240 frame.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "epoch.super-cassette-vision",
+    "mode": "EmuSCV · Low output",
+    "region": null,
+    "raster_px": [
+      288,
+      216
+    ],
+    "active_px": [
+      288,
+      216
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-emuscv"
+    ],
+    "note": "Default framing at Low. Auto can select a higher resolution for overlays."
+  },
+  {
+    "entity": "sega.32x",
+    "mode": "PicoDrive · 4:3 output",
+    "region": null,
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      14,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-picodrive"
+    ],
+    "note": "The selected PicoDrive · 4:3 output reference outputs a 320 × 224 frame.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "atari.5200",
+    "mode": "Atari800 · default output",
+    "region": null,
+    "raster_px": [
+      336,
+      240
+    ],
+    "active_px": [
+      336,
+      240
+    ],
+    "par": [
+      20,
+      21
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-atari800"
+    ],
+    "note": "The selected Atari800 · default output reference outputs a 336 × 240 frame.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "atari.800",
+    "mode": "Atari800 · default output",
+    "region": null,
+    "raster_px": [
+      336,
+      240
+    ],
+    "active_px": [
+      336,
+      240
+    ],
+    "par": [
+      20,
+      21
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-atari800"
+    ],
+    "note": "The selected Atari800 · default output reference outputs a 336 × 240 frame.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "atari.xe",
+    "mode": "Atari800 · default output",
+    "region": null,
+    "raster_px": [
+      336,
+      240
+    ],
+    "active_px": [
+      336,
+      240
+    ],
+    "par": [
+      20,
+      21
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-atari800"
+    ],
+    "note": "The selected Atari800 · default output reference outputs a 336 × 240 frame.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "atari.7800",
+    "mode": "ProSystem · NTSC",
+    "region": "NTSC",
+    "raster_px": [
+      320,
+      223
+    ],
+    "active_px": [
+      320,
+      223
+    ],
+    "par": [
+      223,
+      240
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-prosystem"
+    ],
+    "note": "The selected ProSystem · NTSC reference outputs a 320 × 223 frame.",
+    "reference_height_lines": 223
+  },
+  {
+    "entity": "atari.7800",
+    "mode": "ProSystem · PAL",
+    "region": "PAL",
+    "raster_px": [
+      320,
+      272
+    ],
+    "active_px": [
+      320,
+      272
+    ],
+    "par": [
+      17,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-prosystem"
+    ],
+    "note": "The selected ProSystem · PAL reference outputs a 320 × 272 frame.",
+    "reference_height_lines": 272
+  },
+  {
+    "entity": "emerson.arcadia-2001",
+    "mode": "AmiArcadia · NTSC",
+    "region": "NTSC",
+    "raster_px": [
+      164,
+      226
+    ],
+    "active_px": [
+      164,
+      226
+    ],
+    "par": [
+      226,
+      123
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-amiarcadia"
+    ],
+    "note": "Home-console output presented in the catalog’s 4:3 TV reference.",
+    "reference_height_lines": 226
+  },
+  {
+    "entity": "emerson.arcadia-2001",
+    "mode": "AmiArcadia · PAL",
+    "region": "PAL",
+    "raster_px": [
+      164,
+      269
+    ],
+    "active_px": [
+      164,
+      269
+    ],
+    "par": [
+      269,
+      123
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-amiarcadia"
+    ],
+    "note": "Home-console output presented in the catalog’s 4:3 TV reference.",
+    "reference_height_lines": 269
+  },
+  {
+    "entity": "magnavox.odyssey2",
+    "mode": "O2EM · base frame",
+    "region": null,
+    "raster_px": [
+      340,
+      250
+    ],
+    "active_px": [
+      340,
+      250
+    ],
+    "par": [
+      50,
+      51
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-o2em"
+    ],
+    "note": "The selected O2EM · base frame reference outputs a 340 × 250 frame.",
+    "reference_height_lines": 250
+  },
+  {
+    "entity": "philips.videopac-plus",
+    "mode": "O2EM · base frame",
+    "region": null,
+    "raster_px": [
+      340,
+      250
+    ],
+    "active_px": [
+      340,
+      250
+    ],
+    "par": [
+      50,
+      51
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-o2em"
+    ],
+    "note": "The selected O2EM · base frame reference outputs a 340 × 250 frame.",
+    "reference_height_lines": 250
+  },
+  {
+    "entity": "philips.cd-i",
+    "mode": "ZCDi · TV output",
+    "region": null,
+    "raster_px": [
+      768,
+      280
+    ],
+    "active_px": [
+      768,
+      280
+    ],
+    "par": [
+      35,
+      72
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-zcdi"
+    ],
+    "note": "The selected ZCDi · TV output reference outputs a 768 × 280 frame.",
+    "reference_height_lines": 280
+  },
+  {
+    "entity": "acorn.bbc-micro",
+    "mode": "b2 · base frame",
+    "region": null,
+    "raster_px": [
+      768,
+      288
+    ],
+    "active_px": [
+      768,
+      288
+    ],
+    "par": [
+      1,
+      2
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-b2"
+    ],
+    "note": "The selected b2 · base frame reference outputs a 768 × 288 frame.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "uzebox.uzebox",
+    "mode": "Uzem · base frame",
+    "region": null,
+    "raster_px": [
+      360,
+      224
+    ],
+    "active_px": [
+      360,
+      224
+    ],
+    "par": [
+      7,
+      8
+    ],
+    "display_dar": [
+      45,
+      32
+    ],
+    "active_dar": [
+      45,
+      32
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-uzem"
+    ],
+    "note": "The selected Uzem · base frame reference outputs a 360 × 224 frame.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "sharp.x68000",
+    "mode": "PX68k · base frame",
+    "region": null,
+    "raster_px": [
+      800,
+      600
+    ],
+    "active_px": [
+      800,
+      600
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-px68k"
+    ],
+    "note": "The selected PX68k · base frame reference outputs a 800 × 600 frame."
+  },
+  {
+    "entity": "nec.pc-8800",
+    "mode": "QUASI88 · base frame",
+    "region": null,
+    "raster_px": [
+      640,
+      400
+    ],
+    "active_px": [
+      640,
+      400
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      8,
+      5
+    ],
+    "active_dar": [
+      8,
+      5
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-quasi88"
+    ],
+    "note": "The selected QUASI88 · base frame reference outputs a 640 × 400 frame."
+  },
+  {
+    "entity": "fujitsu.fm-towns",
+    "mode": "Geartowns · starting video mode",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geartowns"
+    ],
+    "note": "The core starts at 640 × 480 and follows the game’s CRTC mode."
+  },
+  {
+    "entity": "commodore.c64",
+    "mode": "VICE · PAL",
+    "region": "PAL",
+    "raster_px": [
+      384,
+      272
+    ],
+    "active_px": [
+      384,
+      272
+    ],
+    "par": [
+      17,
+      18
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-vice"
+    ],
+    "note": "Documented regional core frame in the catalog’s 4:3 monitor reference. Cropping and the VICE aspect setting affect the visible area.",
+    "reference_height_lines": 272
+  },
+  {
+    "entity": "commodore.c64",
+    "mode": "VICE · NTSC",
+    "region": "NTSC",
+    "raster_px": [
+      384,
+      247
+    ],
+    "active_px": [
+      384,
+      247
+    ],
+    "par": [
+      247,
+      288
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-vice"
+    ],
+    "note": "Documented regional core frame in the catalog’s 4:3 monitor reference. Cropping and the VICE aspect setting affect the visible area.",
+    "reference_height_lines": 247
+  },
+  {
+    "entity": "commodore.vic20",
+    "mode": "VICE · PAL",
+    "region": "PAL",
+    "raster_px": [
+      448,
+      284
+    ],
+    "active_px": [
+      448,
+      284
+    ],
+    "par": [
+      71,
+      84
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-vice"
+    ],
+    "note": "Documented regional core frame in the catalog’s 4:3 monitor reference. Cropping and the VICE aspect setting affect the visible area.",
+    "reference_height_lines": 284
+  },
+  {
+    "entity": "commodore.vic20",
+    "mode": "VICE · NTSC",
+    "region": "NTSC",
+    "raster_px": [
+      400,
+      234
+    ],
+    "active_px": [
+      400,
+      234
+    ],
+    "par": [
+      39,
+      50
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-vice"
+    ],
+    "note": "Documented regional core frame in the catalog’s 4:3 monitor reference. Cropping and the VICE aspect setting affect the visible area.",
+    "reference_height_lines": 234
+  },
+  {
+    "entity": "commodore.amiga-family",
+    "mode": "PUAE · PAL LoRes",
+    "region": "PAL",
+    "raster_px": [
+      360,
+      288
+    ],
+    "active_px": [
+      360,
+      288
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "commodore.amiga-600",
+    "mode": "PUAE · PAL LoRes",
+    "region": "PAL",
+    "raster_px": [
+      360,
+      288
+    ],
+    "active_px": [
+      360,
+      288
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "commodore.amiga-1200",
+    "mode": "PUAE · PAL LoRes",
+    "region": "PAL",
+    "raster_px": [
+      360,
+      288
+    ],
+    "active_px": [
+      360,
+      288
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "commodore.cdtv",
+    "mode": "PUAE · PAL LoRes",
+    "region": "PAL",
+    "raster_px": [
+      360,
+      288
+    ],
+    "active_px": [
+      360,
+      288
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "commodore.cd32",
+    "mode": "PUAE · PAL LoRes",
+    "region": "PAL",
+    "raster_px": [
+      360,
+      288
+    ],
+    "active_px": [
+      360,
+      288
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "commodore.amiga-family",
+    "mode": "PUAE · NTSC LoRes",
+    "region": "NTSC",
+    "raster_px": [
+      360,
+      240
+    ],
+    "active_px": [
+      360,
+      240
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "commodore.amiga-600",
+    "mode": "PUAE · NTSC LoRes",
+    "region": "NTSC",
+    "raster_px": [
+      360,
+      240
+    ],
+    "active_px": [
+      360,
+      240
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "commodore.amiga-1200",
+    "mode": "PUAE · NTSC LoRes",
+    "region": "NTSC",
+    "raster_px": [
+      360,
+      240
+    ],
+    "active_px": [
+      360,
+      240
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "commodore.cdtv",
+    "mode": "PUAE · NTSC LoRes",
+    "region": "NTSC",
+    "raster_px": [
+      360,
+      240
+    ],
+    "active_px": [
+      360,
+      240
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "commodore.cd32",
+    "mode": "PUAE · NTSC LoRes",
+    "region": "NTSC",
+    "raster_px": [
+      360,
+      240
+    ],
+    "active_px": [
+      360,
+      240
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-puae"
+    ],
+    "note": "Single-line LoRes in the catalog’s 4:3 monitor reference. PUAE also offers HiRes, SuperHires and double-line output.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "thomson.to8",
+    "mode": "Theodore · TO8 reference",
+    "region": null,
+    "raster_px": [
+      672,
+      432
+    ],
+    "active_px": [
+      672,
+      432
+    ],
+    "par": [
+      6,
+      7
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-theodore"
+    ],
+    "note": "Documented core frame in the catalog’s 4:3 monitor reference.",
+    "reference_height_lines": 432
+  },
+  {
+    "entity": "nec.pc-engine",
+    "mode": "Geargrafx · 256-wide",
+    "region": null,
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      5,
+      4
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.supergrafx",
+    "mode": "Geargrafx · 256-wide",
+    "region": null,
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      5,
+      4
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.pc-engine-cd",
+    "mode": "Geargrafx · 256-wide",
+    "region": null,
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      5,
+      4
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.pc-engine",
+    "mode": "Geargrafx · 341-wide",
+    "region": null,
+    "raster_px": [
+      341,
+      240
+    ],
+    "active_px": [
+      341,
+      240
+    ],
+    "par": [
+      320,
+      341
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.supergrafx",
+    "mode": "Geargrafx · 341-wide",
+    "region": null,
+    "raster_px": [
+      341,
+      240
+    ],
+    "active_px": [
+      341,
+      240
+    ],
+    "par": [
+      320,
+      341
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.pc-engine-cd",
+    "mode": "Geargrafx · 341-wide",
+    "region": null,
+    "raster_px": [
+      341,
+      240
+    ],
+    "active_px": [
+      341,
+      240
+    ],
+    "par": [
+      320,
+      341
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.pc-engine",
+    "mode": "Geargrafx · 512-wide",
+    "region": null,
+    "raster_px": [
+      512,
+      240
+    ],
+    "active_px": [
+      512,
+      240
+    ],
+    "par": [
+      5,
+      8
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.supergrafx",
+    "mode": "Geargrafx · 512-wide",
+    "region": null,
+    "raster_px": [
+      512,
+      240
+    ],
+    "active_px": [
+      512,
+      240
+    ],
+    "par": [
+      5,
+      8
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "nec.pc-engine-cd",
+    "mode": "Geargrafx · 512-wide",
+    "region": null,
+    "raster_px": [
+      512,
+      240
+    ],
+    "active_px": [
+      512,
+      240
+    ],
+    "par": [
+      5,
+      8
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "note": "240-line setting, overscan disabled and 4:3 DAR selected. Dot clock determines the frame width. Mixed-resolution games can differ.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "sony.playstation",
+    "mode": "Beetle PSX · base frame",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-beetle-psx"
+    ],
+    "note": "Base geometry with 4:3 presentation. The loaded game can change its display mode."
+  },
+  {
+    "entity": "sega.naomi",
+    "mode": "Flycast · standard cabinet",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-flycast"
+    ],
+    "note": "The selected Flycast · standard cabinet reference outputs a 640 × 480 frame."
+  },
+  {
+    "entity": "sega.naomi2",
+    "mode": "Flycast · standard cabinet",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-flycast"
+    ],
+    "note": "The selected Flycast · standard cabinet reference outputs a 640 × 480 frame."
+  },
+  {
+    "entity": "sammy.atomiswave",
+    "mode": "Flycast · standard cabinet",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-flycast"
+    ],
+    "note": "The selected Flycast · standard cabinet reference outputs a 640 × 480 frame."
+  },
+  {
+    "entity": "bandai.playdia",
+    "mode": "PlaydiaEmu · video output",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-playdiaemu"
+    ],
+    "note": "The selected PlaydiaEmu · video output reference outputs a 320 × 240 frame."
+  },
+  {
+    "entity": "wqx.dictionary",
+    "mode": "WQXEmu · LCD output",
+    "region": null,
+    "raster_px": [
+      160,
+      80
+    ],
+    "active_px": [
+      160,
+      80
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      2,
+      1
+    ],
+    "active_dar": [
+      2,
+      1
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-wqxemu"
+    ],
+    "note": "Full emulator framebuffer, using square output pixels."
+  },
+  {
+    "entity": "runtime.palm-os",
+    "mode": "Mu · Palm m515 frame",
+    "region": null,
+    "raster_px": [
+      160,
+      220
+    ],
+    "active_px": [
+      160,
+      220
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      8,
+      11
+    ],
+    "active_dar": [
+      8,
+      11
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-mu"
+    ],
+    "note": "Full emulated device frame including the input area."
+  },
+  {
+    "entity": "runtime.java-me",
+    "mode": "FreeJ2ME-Plus · default phone",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-freej2me-plus"
+    ],
+    "note": "Default phone resolution. Some applications require another phone size."
+  },
+  {
+    "entity": "runtime.java-me",
+    "mode": "FreeJ2ME-Plus · landscape phone",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-freej2me-plus"
+    ],
+    "note": "Selectable landscape phone resolution. The application must support the selected dimensions."
+  },
+  {
+    "entity": "gce.vectrex",
+    "mode": "VecX · software renderer 1×",
+    "region": null,
+    "raster_px": [
+      330,
+      410
+    ],
+    "active_px": [
+      330,
+      410
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      33,
+      41
+    ],
+    "active_dar": [
+      33,
+      41
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "vecx-viewport"
+    ],
+    "note": "The original display is vector. The software renderer at multiplier 1 submits a 330 × 410 raster to RetroArch."
+  },
+  {
+    "entity": "nintendo.64dd",
+    "mode": "320 × 240 framebuffer",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "libdragon-display"
+    ],
+    "note": "Selected N64 framebuffer mode. Software controls the VI output."
+  },
+  {
+    "entity": "engine.ags",
+    "mode": "AGS · 320 × 240 game frame",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "ags-display"
+    ],
+    "note": "Example game project with a 320 × 240 frame. Room and game dimensions can differ."
+  },
+  {
+    "entity": "atari.jaguar",
+    "mode": "Virtual Jaguar · initial 1× frame",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "virtualjaguar-video-output",
+      "geometry-virtual-jaguar"
+    ],
+    "note": "320 × 240 initialization at the native multiplier and 4:3 setting. Games can change both dimensions."
+  },
+  {
+    "entity": "bbk.dictionary",
+    "mode": "BBKEmu · base LCD frame",
+    "region": null,
+    "raster_px": [
+      159,
+      96
+    ],
+    "active_px": [
+      159,
+      96
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      53,
+      32
+    ],
+    "active_dar": [
+      53,
+      32
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "bbkemu-video-output"
+    ],
+    "note": "159 × 96 base geometry before model selection. The loaded model supplies its own screen dimensions."
+  },
+  {
+    "entity": "atari.st",
+    "mode": "ST · low colour",
+    "region": null,
+    "raster_px": [
+      320,
+      200
+    ],
+    "active_px": [
+      320,
+      200
+    ],
+    "par": [
+      5,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "hatari-st-modes"
+    ],
+    "note": "ST colour graphics in the catalog’s 4:3 monitor reference. Borders depend on the display setup.",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "atari.st",
+    "mode": "ST · medium colour",
+    "region": null,
+    "raster_px": [
+      640,
+      200
+    ],
+    "active_px": [
+      640,
+      200
+    ],
+    "par": [
+      5,
+      12
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "hatari-st-modes"
+    ],
+    "note": "ST colour graphics in the catalog’s 4:3 monitor reference. Borders depend on the display setup.",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "acorn.atom",
+    "mode": "MAME · atom output",
+    "region": null,
+    "raster_px": [
+      372,
+      243
+    ],
+    "active_px": [
+      372,
+      243
+    ],
+    "par": [
+      27,
+      31
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Atom (atom, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 243
+  },
+  {
+    "entity": "acorn.electron",
+    "mode": "MAME · electron output",
+    "region": null,
+    "raster_px": [
+      640,
+      256
+    ],
+    "active_px": [
+      640,
+      256
+    ],
+    "par": [
+      8,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Acorn Electron (electron, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 256
+  },
+  {
+    "entity": "amstrad.cpc",
+    "mode": "MAME · cpc464 output",
+    "region": null,
+    "raster_px": [
+      704,
+      144
+    ],
+    "active_px": [
+      704,
+      144
+    ],
+    "par": [
+      3,
+      11
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Amstrad CPC464 (cpc464, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 144
+  },
+  {
+    "entity": "amstrad.gx4000",
+    "mode": "MAME · gx4000 output",
+    "region": null,
+    "raster_px": [
+      704,
+      144
+    ],
+    "active_px": [
+      704,
+      144
+    ],
+    "par": [
+      3,
+      11
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Amstrad GX4000 (gx4000, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 144
+  },
+  {
+    "entity": "apple.ii",
+    "mode": "MAME · apple2 output",
+    "region": null,
+    "raster_px": [
+      560,
+      192
+    ],
+    "active_px": [
+      560,
+      192
+    ],
+    "par": [
+      16,
+      35
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Apple ][ (apple2, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 192
+  },
+  {
+    "entity": "apple.iigs",
+    "mode": "MAME · apple2gs output",
+    "region": null,
+    "raster_px": [
+      704,
+      231
+    ],
+    "active_px": [
+      704,
+      231
+    ],
+    "par": [
+      7,
+      16
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Apple IIgs (ROM03) (apple2gs, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 231
+  },
+  {
+    "entity": "apple.macintosh-family",
+    "mode": "MAME · macplus output",
+    "region": null,
+    "raster_px": [
+      512,
+      342
+    ],
+    "active_px": [
+      512,
+      342
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      256,
+      171
+    ],
+    "active_dar": [
+      256,
+      171
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Macintosh Plus (macplus, good driver). The comparison assumes square output pixels. Borders and game modes can change the visible picture."
+  },
+  {
+    "entity": "atari.2600",
+    "mode": "MAME · a2600 output",
+    "region": null,
+    "raster_px": [
+      176,
+      223
+    ],
+    "active_px": [
+      176,
+      223
+    ],
+    "par": [
+      223,
+      132
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Atari 2600 (NTSC) (a2600, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 223
+  },
+  {
+    "entity": "bally.astrocade",
+    "mode": "MAME · astrocde output",
+    "region": null,
+    "raster_px": [
+      352,
+      240
+    ],
+    "active_px": [
+      352,
+      240
+    ],
+    "par": [
+      10,
+      11
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Bally Professional Arcade (astrocde, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "capcom.cps1",
+    "mode": "MAME · sf2 output",
+    "region": null,
+    "raster_px": [
+      384,
+      224
+    ],
+    "active_px": [
+      384,
+      224
+    ],
+    "par": [
+      7,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Street Fighter II: The World Warrior (World 910522) (sf2, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "capcom.cps2",
+    "mode": "MAME · ssf2 output",
+    "region": null,
+    "raster_px": [
+      384,
+      224
+    ],
+    "active_px": [
+      384,
+      224
+    ],
+    "par": [
+      7,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Super Street Fighter II: The New Challengers (World 931005) (ssf2, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "capcom.cps3",
+    "mode": "MAME · sfiii3 output",
+    "region": null,
+    "raster_px": [
+      384,
+      224
+    ],
+    "active_px": [
+      384,
+      224
+    ],
+    "par": [
+      7,
+      9
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Street Fighter III 3rd Strike: Fight for the Future (Europe 990608) (sfiii3, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "casio.pv1000",
+    "mode": "MAME · pv1000 output",
+    "region": null,
+    "raster_px": [
+      224,
+      244
+    ],
+    "active_px": [
+      224,
+      244
+    ],
+    "par": [
+      61,
+      42
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for PV-1000 (pv1000, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 244
+  },
+  {
+    "entity": "cave.cv1000",
+    "mode": "MAME · mushisam output",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Mushihime-Sama (Japan, 2004/10/12.MASTER VER.) (mushisam, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture."
+  },
+  {
+    "entity": "coleco.adam",
+    "mode": "MAME · adam output",
+    "region": null,
+    "raster_px": [
+      280,
+      216
+    ],
+    "active_px": [
+      280,
+      216
+    ],
+    "par": [
+      36,
+      35
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Adam (adam, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 216
+  },
+  {
+    "entity": "commodore.pet",
+    "mode": "MAME · pet2001 output",
+    "region": null,
+    "raster_px": [
+      320,
+      200
+    ],
+    "active_px": [
+      320,
+      200
+    ],
+    "par": [
+      5,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for PET 2001-4 (pet2001, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "commodore.plus4",
+    "mode": "MAME · plus4 output",
+    "region": null,
+    "raster_px": [
+      336,
+      216
+    ],
+    "active_px": [
+      336,
+      216
+    ],
+    "par": [
+      6,
+      7
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Plus/4 (NTSC) (plus4, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 216
+  },
+  {
+    "entity": "dragon-data.dragon-32",
+    "mode": "MAME · dragon32 output",
+    "region": null,
+    "raster_px": [
+      372,
+      293
+    ],
+    "active_px": [
+      372,
+      293
+    ],
+    "par": [
+      293,
+      279
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Dragon 32 (dragon32, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 293
+  },
+  {
+    "entity": "fairchild.channel-f",
+    "mode": "MAME · channelf output",
+    "region": null,
+    "raster_px": [
+      204,
+      232
+    ],
+    "active_px": [
+      204,
+      232
+    ],
+    "par": [
+      232,
+      153
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Channel F (channelf, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 232
+  },
+  {
+    "entity": "fujitsu.fm7",
+    "mode": "MAME · fm7 output",
+    "region": null,
+    "raster_px": [
+      640,
+      200
+    ],
+    "active_px": [
+      640,
+      200
+    ],
+    "par": [
+      5,
+      12
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for FM-7 (fm7, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "funtech.super-acan",
+    "mode": "MAME · supracan output",
+    "region": null,
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      7,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Super A'Can (supracan, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "hartung.game-master",
+    "mode": "MAME · gmaster output",
+    "region": null,
+    "raster_px": [
+      61,
+      64
+    ],
+    "active_px": [
+      61,
+      64
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      61,
+      64
+    ],
+    "active_dar": [
+      61,
+      64
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Game Master (gmaster, good driver). The comparison assumes square output pixels. Borders and game modes can change the visible picture."
+  },
+  {
+    "entity": "mattel.intellivision",
+    "mode": "MAME · intv output",
+    "region": null,
+    "raster_px": [
+      189,
+      240
+    ],
+    "active_px": [
+      189,
+      240
+    ],
+    "par": [
+      320,
+      189
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Intellivision (intv, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "mgt.sam-coupe",
+    "mode": "MAME · samcoupe output",
+    "region": null,
+    "raster_px": [
+      576,
+      275
+    ],
+    "active_px": [
+      576,
+      275
+    ],
+    "par": [
+      275,
+      432
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for SAM Coupé (samcoupe, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 275
+  },
+  {
+    "entity": "msx.msx1",
+    "mode": "MAME · hx10 output",
+    "region": null,
+    "raster_px": [
+      280,
+      216
+    ],
+    "active_px": [
+      280,
+      216
+    ],
+    "par": [
+      36,
+      35
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for HX-10AA (MSX1, Europe) (hx10, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 216
+  },
+  {
+    "entity": "msx.msx2",
+    "mode": "MAME · hbf1 output",
+    "region": null,
+    "raster_px": [
+      543,
+      465
+    ],
+    "active_px": [
+      543,
+      465
+    ],
+    "par": [
+      620,
+      543
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for HB-F1 (MSX2, Japan) (hbf1, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 465
+  },
+  {
+    "entity": "msx.msx2-plus",
+    "mode": "MAME · hbf1xdj output",
+    "region": null,
+    "raster_px": [
+      543,
+      465
+    ],
+    "active_px": [
+      543,
+      465
+    ],
+    "par": [
+      620,
+      543
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for HB-F1XDJ (MSX2+, Japan) (hbf1xdj, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 465
+  },
+  {
+    "entity": "oric.atmos",
+    "mode": "MAME · orica output",
+    "region": null,
+    "raster_px": [
+      240,
+      224
+    ],
+    "active_px": [
+      240,
+      224
+    ],
+    "par": [
+      56,
+      45
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Oric Atmos (orica, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "sega.model1",
+    "mode": "MAME · vr output",
+    "region": null,
+    "raster_px": [
+      496,
+      384
+    ],
+    "active_px": [
+      496,
+      384
+    ],
+    "par": [
+      32,
+      31
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Virtua Racing (vr, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 384
+  },
+  {
+    "entity": "sega.model2",
+    "mode": "MAME · daytona output",
+    "region": null,
+    "raster_px": [
+      496,
+      384
+    ],
+    "active_px": [
+      496,
+      384
+    ],
+    "par": [
+      32,
+      31
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Daytona USA (Revision A) (daytona, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 384
+  },
+  {
+    "entity": "sega.st-v",
+    "mode": "MAME · diehard output",
+    "region": null,
+    "raster_px": [
+      352,
+      224
+    ],
+    "active_px": [
+      352,
+      224
+    ],
+    "par": [
+      28,
+      33
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Die Hard Arcade (UET 960515 V1.000) (diehard, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "sharp.x1",
+    "mode": "MAME · x1 output",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for X1 (CZ-800C) (x1, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture."
+  },
+  {
+    "entity": "sinclair.zx-spectrum",
+    "mode": "MAME · spectrum output",
+    "region": null,
+    "raster_px": [
+      352,
+      296
+    ],
+    "active_px": [
+      352,
+      296
+    ],
+    "par": [
+      37,
+      33
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for ZX Spectrum (spectrum, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 296
+  },
+  {
+    "entity": "sinclair.zx-spectrum-next",
+    "mode": "MAME · specnext_ks1 output",
+    "region": null,
+    "raster_px": [
+      720,
+      288
+    ],
+    "active_px": [
+      720,
+      288
+    ],
+    "par": [
+      8,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for ZX Spectrum Next: KS1 (specnext_ks1, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 288
+  },
+  {
+    "entity": "sinclair.zx81",
+    "mode": "MAME · zx81 output",
+    "region": null,
+    "raster_px": [
+      384,
+      311
+    ],
+    "active_px": [
+      384,
+      311
+    ],
+    "par": [
+      311,
+      288
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for ZX-81 (zx81, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 311
+  },
+  {
+    "entity": "tandy.color-computer",
+    "mode": "MAME · coco output",
+    "region": null,
+    "raster_px": [
+      372,
+      243
+    ],
+    "active_px": [
+      372,
+      243
+    ],
+    "par": [
+      27,
+      31
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for Color Computer 1/2 (coco, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 243
+  },
+  {
+    "entity": "vtech.creativision",
+    "mode": "MAME · crvision output",
+    "region": null,
+    "raster_px": [
+      280,
+      216
+    ],
+    "active_px": [
+      280,
+      216
+    ],
+    "par": [
+      36,
+      35
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for CreatiVision (crvision, good driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture.",
+    "reference_height_lines": 216
+  },
+  {
+    "entity": "vtech.vsmile",
+    "mode": "MAME · vsmile output",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "MAME 0.289 reports this frame for V.Smile (vsmile, imperfect driver). The comparison uses the catalog’s monitor aspect. Borders and game modes can change the visible picture."
+  },
+  {
+    "entity": "arcade.mame-vertical",
+    "mode": "mushisam · cabinet example",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "fbneo-arcade-dat",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "The selected mushisam cabinet outputs 240 × 320 after orientation. Other sets have their own raster in the arcade lookup."
+  },
+  {
+    "entity": "arcade.mame-horizontal",
+    "mode": "deathsml · cabinet example",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "fbneo-arcade-dat",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "The selected deathsml cabinet outputs 320 × 240 after orientation. Other sets have their own raster in the arcade lookup."
+  },
+  {
+    "entity": "arcade.fbneo-vertical",
+    "mode": "mushisam · cabinet example",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "fbneo-arcade-dat",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "The selected mushisam cabinet outputs 240 × 320 after orientation. Other sets have their own raster in the arcade lookup."
+  },
+  {
+    "entity": "arcade.fbneo-horizontal",
+    "mode": "deathsml · cabinet example",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "fbneo-arcade-dat",
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "The selected deathsml cabinet outputs 320 × 240 after orientation. Other sets have their own raster in the arcade lookup."
+  },
+  {
+    "entity": "atari.jaguar-cd",
+    "mode": "Virtual Jaguar · initial 1× frame",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "virtualjaguar-video-output",
+      "geometry-virtual-jaguar"
+    ],
+    "note": "320 × 240 initialization at the native multiplier and 4:3 setting. Games can change both dimensions."
+  },
+  {
+    "entity": "nintendo.wii",
+    "mode": "libogc · NTSC 480p",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "libogc-video"
+    ],
+    "note": "TVNtsc480Prog framebuffer in a 4:3 setup. Games can select different buffers and widescreen presentation."
+  },
+  {
+    "entity": "sony.ps2",
+    "mode": "gsKit · NTSC frame",
+    "region": "NTSC",
+    "raster_px": [
+      640,
+      448
+    ],
+    "active_px": [
+      640,
+      448
+    ],
+    "par": [
+      14,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "ps2-gskit-frame"
+    ],
+    "note": "gsKit interlaced framebuffer with the 4:3 display setting, measured as a full deinterlaced frame. Individual games select their own output.",
+    "reference_height_lines": 448
+  },
+  {
+    "entity": "sony.ps2",
+    "mode": "gsKit · PAL frame",
+    "region": "PAL",
+    "raster_px": [
+      640,
+      512
+    ],
+    "active_px": [
+      640,
+      512
+    ],
+    "par": [
+      16,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "ps2-gskit-frame"
+    ],
+    "note": "gsKit interlaced framebuffer with the 4:3 display setting, measured as a full deinterlaced frame. Individual games select their own output.",
+    "reference_height_lines": 512
+  },
+  {
+    "entity": "snk.neo-geo-cd",
+    "mode": "NeoCD · 4:3 DAR",
+    "region": null,
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      14,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-neocd",
+      "mame-display-0289",
+      "neocd-raster"
+    ],
+    "note": "320 × 224 raster with the NeoCD 4:3 DAR option.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "nintendo.super-game-boy",
+    "mode": "Super Game Boy · bordered output",
+    "region": null,
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      7,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "gbdk-sgb-border",
+      "snesdev-ppu"
+    ],
+    "note": "160 × 144 game window inside the 256 × 224 border. Fit measures the bordered TV output.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "casio.loopy",
+    "mode": "Loopy · 224-line output",
+    "region": null,
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      7,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "loopy-display",
+      "mame-display-0289"
+    ],
+    "note": "Progressive Loopy output using the catalog’s TV aspect. Software selects the line count.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "casio.loopy",
+    "mode": "Loopy · 240-line output",
+    "region": null,
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      5,
+      4
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "loopy-display",
+      "mame-display-0289"
+    ],
+    "note": "Progressive Loopy output using the catalog’s TV aspect. Software selects the line count.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "sega.naomi-gd",
+    "mode": "Flycast · Ikaruga cabinet",
+    "region": null,
+    "raster_px": [
+      480,
+      640
+    ],
+    "active_px": [
+      480,
+      640
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-flycast",
+      "mame-display-0289"
+    ],
+    "note": "Flycast’s standard 640 × 480 frame presented vertically for Ikaruga, matching the cabinet rotation."
+  },
+  {
+    "entity": "commodore.c128",
+    "mode": "MAME · C128 VDC output",
+    "region": null,
+    "raster_px": [
+      640,
+      200
+    ],
+    "active_px": [
+      640,
+      200
+    ],
+    "par": [
+      5,
+      12
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "note": "C128 80-column VDC output presented on one 4:3 monitor. The VIC-II output is a separate signal.",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "nec.pc-9800",
+    "mode": "PC-9801 · 640 × 400 mode",
+    "region": null,
+    "raster_px": [
+      640,
+      400
+    ],
+    "active_px": [
+      640,
+      400
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      8,
+      5
+    ],
+    "active_dar": [
+      8,
+      5
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "geometry-neko-project-ii-kai"
+    ],
+    "note": "MAME PC-9801 reference raster with Neko Project II Kai’s documented 8:5 presentation."
+  },
+  {
+    "entity": "sega.pico",
+    "mode": "NTSC · 256-wide picture",
+    "region": "NTSC",
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      7,
+      6
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "sega-pico-raster",
+      "mame-display-0289"
+    ],
+    "note": "NTSC progressive picture in the catalog’s 4:3 TV reference.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "sega.pico",
+    "mode": "NTSC · 320-wide picture",
+    "region": "NTSC",
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      14,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "sega-pico-raster",
+      "mame-display-0289"
+    ],
+    "note": "NTSC progressive picture in the catalog’s 4:3 TV reference.",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "engine.scummvm",
+    "mode": "ScummVM · 320 × 240 game",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-scummvm"
+    ],
+    "note": "Example of a supported game size. ScummVM games also use 320 × 200, 640 × 400 and 640 × 480."
+  },
+  {
+    "entity": "nec.pc-fx",
+    "mode": "PC-FX · 256 × 240 picture",
+    "region": null,
+    "raster_px": [
+      256,
+      240
+    ],
+    "active_px": [
+      256,
+      240
+    ],
+    "par": [
+      5,
+      4
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "pcfx-video",
+      "pcfx-modes",
+      "geometry-beetle-pc-fx"
+    ],
+    "note": "256 × 240 PC-FX example with the core’s 4:3 presentation. Software can change the dot clock.",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "acorn.archimedes",
+    "mode": "RISC OS · mode 12",
+    "region": null,
+    "raster_px": [
+      640,
+      256
+    ],
+    "active_px": [
+      640,
+      256
+    ],
+    "par": [
+      8,
+      15
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "riscos-vdu"
+    ],
+    "note": "Mode 12 in a 4:3 monitor reference. Other monitor types and modes are selectable.",
+    "reference_height_lines": 256
+  },
+  {
+    "entity": "msx.turbo-r",
+    "mode": "V9958 · 256 × 212 mode",
+    "region": null,
+    "raster_px": [
+      256,
+      212
+    ],
+    "active_px": [
+      256,
+      212
+    ],
+    "par": [
+      53,
+      48
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "v9958-modes"
+    ],
+    "note": "Selected 256 × 212 picture in the catalog’s 4:3 monitor reference. The VDP also supports 512-wide output.",
+    "reference_height_lines": 212
+  },
+  {
+    "entity": "arcade.triforce",
+    "mode": "F-Zero AX · cabinet reference",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "fzeroax-cabinet"
+    ],
+    "note": "The F-Zero AX MAME driver reports 640 × 480. This example compares the full square-pixel VGA frame. Driver status is preliminary."
+  },
+  {
+    "entity": "sega.hikaru",
+    "mode": "Star Wars Racer Arcade · cabinet reference",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "swracer-cabinet"
+    ],
+    "note": "The Star Wars Racer Arcade MAME driver reports 640 × 480. This example compares the full square-pixel VGA frame. Driver status is preliminary."
+  },
+  {
+    "entity": "sega.chihiro",
+    "mode": "OutRun 2 · cabinet reference",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "outrun2-cabinet"
+    ],
+    "note": "The OutRun 2 MAME driver reports 640 × 480. This example compares the full square-pixel VGA frame. Driver status is preliminary."
+  },
+  {
+    "entity": "sega.system-sp",
+    "mode": "Flycast · native System SP frame",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "mame-display-0289",
+      "geometry-flycast",
+      "system-sp-video"
+    ],
+    "note": "Flycast’s native System SP setting matches the Love And Berry driver raster. The cabinet example uses 4:3."
+  },
+  {
+    "entity": "runtime.windows-3x",
+    "mode": "Windows 3.1 · VGA desktop",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "win31-vga"
+    ],
+    "note": "Windows 3.1 VGA desktop example. The guest display driver and game choose the actual mode."
+  },
+  {
+    "entity": "runtime.windows-9x",
+    "mode": "Windows 95 · SVGA desktop",
+    "region": null,
+    "raster_px": [
+      800,
+      600
+    ],
+    "active_px": [
+      800,
+      600
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Reference output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "win95-svga"
+    ],
+    "note": "800 × 600 SVGA setup from the hardware design guide. Games may switch away from the desktop mode."
+  },
+  {
+    "entity": "sony.ps4",
+    "mode": "720p HDMI output",
+    "region": null,
+    "raster_px": [
+      1280,
+      720
+    ],
+    "active_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "ps4-output"
+    ],
+    "raster_kind": "Output raster",
+    "note": "Selectable 1280 × 720 HDMI output. The game’s internal rendering resolution can differ.",
+    "basis": "output"
+  },
+  {
+    "entity": "microsoft.xbox-one",
+    "mode": "720p HDMI output",
+    "region": null,
+    "raster_px": [
+      1280,
+      720
+    ],
+    "active_px": [
+      1280,
+      720
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Uncropped reference mode",
+    "evidence": [
+      "xboxone-video",
+      "xbox-one-tv-resolution"
+    ],
+    "raster_kind": "Output raster",
+    "note": "Selectable 1280 × 720 HDMI output. The game’s internal rendering resolution can differ.",
+    "basis": "output"
   }
 ]

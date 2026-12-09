@@ -1,7 +1,7 @@
 import unittest
 
 from tools._shared.catalog import read_json
-from tools._shared.controllers import LABELS, controller_fit, layout_profiles, target_controls
+from tools._shared.controllers import LABELS, controller_fit, layout_profiles, reviewed_core_inputs, target_controls
 from tools.mapping import REFERENCE_KINDS
 
 
@@ -29,7 +29,52 @@ class ControllerProfiles(unittest.TestCase):
                                 ("sega.mega-drive", "sega.32x"), ("nintendo.snes", "bandai.sufami-turbo"),
                                 ("nec.pc-engine", "nec.pc-engine-cd"), ("atari.jaguar", "atari.jaguar-cd"),
                                 ("snk.pocket", "snk.pocket-color")):
-            self.assertEqual(profiles[host], profiles[expansion])
+            # Hardware is shared; firmware/media commands and supported cores can differ.
+            self.assertEqual({k: v for k, v in profiles[host].items() if k != "core_inputs"},
+                             {k: v for k, v in profiles[expansion].items() if k != "core_inputs"})
+
+    def test_core_inputs_resolve_to_catalog_and_document_their_scope(self):
+        cores = read_json("imports/libretro-cores.json")["cores"]
+        systems = {e["id"] for e in read_json("catalog.json")}
+        for entry in cores.values():
+            self.assertLessEqual(entry["systems"].keys(), systems)
+        for system, records in reviewed_core_inputs().items():
+            self.assertIn(system, systems)
+            self.assertEqual(len(records), len({r["core_id"] for r in records}))
+            for r in records:
+                with self.subTest(system=system, core=r["core"]):
+                    if r["core_id"] not in cores:
+                        self.assertTrue(any(url.endswith("/" + r["core_id"] + "_libretro.info")
+                                            for url in r.get("sources", [])))
+                    self.assertTrue(r["note"] and r["source"].startswith("https://") and r["revision"])
+                    self.assertTrue(r["routes"] or r["gaps"])
+                    for route in r["routes"]:
+                        self.assertTrue(route["needs"] and route["name"])
+                        self.assertLessEqual(route["needs"].keys(), LABELS.keys())
+                        self.assertTrue(all(type(v) is int and v > 0 for v in route["needs"].values()))
+                        self.assertIn(route.get("scope"), (None, "per_title"))
+
+    def test_optional_controller_preserves_standard_fit_and_reports_remap(self):
+        profile = layout_profiles()["atari.jaguar"]
+        models = target_controls([{"id": k} for k in ("pocket-classic", "pocket-classic-4", "rg477v")])
+        level, detail = controller_fit(profile, models["pocket-classic"])
+        self.assertEqual(level, 2)
+        self.assertIn("touchscreen keypad", detail)
+        self.assertIn("RetroPad X, L2 and R2", detail)
+        self.assertNotIn("optional Jaguar Pro Controller after remapping", controller_fit(profile, models["pocket-classic-4"])[1])
+        self.assertNotEqual(controller_fit(profile, dict(models["pocket-classic"], touch=False))[0], 2)
+        self.assertEqual(controller_fit(profile, models["rg477v"])[0], 2)
+        self.assertEqual(controller_fit(profile, profile["needs"])[0], 3)
+
+    def test_title_only_and_unreviewed_cores_cannot_qualify_a_fit(self):
+        profile = layout_profiles()["sega.pico"]
+        controls = {"dpads": 1, "face_buttons": 4, "shoulders": 2, "storybook_pen": False}
+        self.assertEqual(controller_fit(profile, controls)[0], 2)
+        self.assertEqual(controller_fit(profile, dict(controls, shoulders=0))[0], 1)
+        partial = dict(profile, core_inputs=[{"core": "Title-specific", "routes": [
+            {"name": "Custom binding", "needs": {"dpads": 1}, "scope": "per_title"}]}])
+        self.assertEqual(controller_fit(partial, controls)[0], 1)
+        self.assertEqual(controller_fit(dict(profile, core_inputs=[]), controls)[0], 1)
 
     def test_keypads_and_special_bindings_are_distinct_from_direct_fit(self):
         profiles = layout_profiles()

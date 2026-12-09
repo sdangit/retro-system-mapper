@@ -1,6 +1,7 @@
 import json
 from html.parser import HTMLParser
 import unittest
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from tools.explorer import build_data, render
@@ -102,10 +103,13 @@ class ExplorerTests(unittest.TestCase):
     def test_system_names_match_the_catalog_and_matrix(self):
         page = overview()
         main = ElementTree.fromstring("<main>" + page.split("<main>", 1)[1].split("</main>", 1)[0] + "</main>")
-        matrix = {row.get("data-system"): row.findtext("th/a")
-                  for row in main.findall('.//section[@id="matrix"]//tbody/tr')}
+        rows = main.findall('.//section[@id="matrix"]//tbody/tr')
         catalog = {e["id"]: e["name"] for e in read_json("catalog.json") if e["kind"] not in REFERENCE_KINDS}
-        self.assertEqual(matrix, catalog)
+        self.assertEqual({row.get("data-system") for row in rows}, set(catalog))
+        for row in rows:
+            key = row.get("data-system")
+            name = row.findtext("th/a")
+            self.assertTrue(name == catalog[key] or name.startswith(catalog[key] + " ("))
         self.assertEqual({key: s["name"] for key, s in self.systems.items()}, catalog)
         self.assertEqual(catalog["sega.32x"], "Sega 32X")
         self.assertEqual(catalog["sony.ps2"], "Sony PlayStation 2")
@@ -132,6 +136,18 @@ class ExplorerTests(unittest.TestCase):
             self.assertEqual(final["esde-android"], ["FinalBurn Neo"])
             self.assertIn("FinalBurn Neo (Standalone)", final["esde-linux"])
 
+    def test_arcade_examples_use_the_oriented_grid_of_the_named_set(self):
+        inventory = read_json("imports/arcade-displays.json")
+        for catalog in ("mame", "fbneo"):
+            for side, game in [("vertical", "mushisam"), ("horizontal", "deathsml")]:
+                system = self.systems[f"arcade.{catalog}-{side}"]
+                group, = [g for g in inventory[catalog]["groups"] if game in g["sets"]]
+                screen, = group["displays"]
+                grid = screen["grid"][::-1] if screen["rotate"] in (90, 270) else screen["grid"]
+                self.assertIn(game, system["mode"]["mode"])
+                self.assertEqual(system["mode"]["raster_px"], grid)
+                self.assertEqual(system["results"]["cube-xx"]["views"]["Integer scale"]["scale"], 2)
+
     def test_expanded_system_display_modes(self):
         for key in ("nintendo.game-boy", "nintendo.game-boy-color"):
             views = self.systems[key]["results"]["pocket-nova"]["views"]
@@ -151,8 +167,9 @@ class ExplorerTests(unittest.TestCase):
             self.assertEqual(system["mode"]["raster_px"], [160, 152])
             self.assertEqual(system["results"]["cube-xx"]["views"]["Integer scale"]["active"], [640, 608])
         c64 = self.systems["commodore.c64"]
-        self.assertIsNone(c64["mode"])
-        self.assertTrue(c64["results"]["pocket-nova"]["views"]["Monitor fit"]["frame_only"])
+        self.assertEqual(c64["mode"]["raster_px"], [384, 272])
+        self.assertEqual(c64["results"]["pocket-nova"]["views"]["Whole scanlines"]["scale"], 3)
+        self.assertEqual(c64["alternate_modes"][0]["mode"]["raster_px"], [384, 247])
         self.assertIn("403 × 284", c64["raster_example"])
 
     def test_saturn_screen_requirement_and_crt_modes(self):
@@ -183,7 +200,12 @@ class ExplorerTests(unittest.TestCase):
         variants = {v["mode"]["mode"]: v for v in [xbox, *xbox["alternate_modes"]]}
         pal = variants["PAL · 576i · 4:3"]
         self.assertEqual(pal["mode"]["rate_class_hz"], 50)
-        self.assertEqual(pal["results"]["pocket-nova"]["views"], {"Output frame": {"active": [1280, 960], "frame_only": True, "basis": "output"}})
+        self.assertEqual(pal["mode"]["output_lines"], 576)
+        self.assertEqual(pal["mode"]["active_px"], [640, 480])
+        self.assertEqual(pal["results"]["pocket-nova"]["views"]["Integer scale"]["scale"], 2)
+        for label, w, h in [("NTSC · 480i · 16:9", 1707, 960), ("PAL · 576i · 16:9", 1707, 960)]:
+            fit = variants[label]["results"]["odin-3"]["views"]["Whole scanlines"]
+            self.assertEqual((fit["scale"], fit["active"]), (2, (w, h)))
         for label in ("NTSC · 720p · 16:9", "NTSC · 1080i · 16:9"):
             views = variants[label]["results"]["pocket-nova"]["views"]
             self.assertEqual(views["Aspect fit"]["active"], [1280, 720])
@@ -204,32 +226,24 @@ class ExplorerTests(unittest.TestCase):
             self.assertEqual([(g.text, int(g.get("colspan"))) for g in groups], expected_groups)
             self.assertEqual([th.get("data-device") for th in table.findall(".//thead/tr/th[@data-device]")], devices)
         rows = matrix.findall("tbody/tr")
-        names = [r.findtext("th/a") for r in rows]
-        self.assertEqual(names, sorted(names, key=str.casefold))
-        reports = {r["entity"]: r for r in mapping_review()["records"] if r["kind"] not in REFERENCE_KINDS}
-        self.assertEqual({r.get("data-system") for r in rows}, set(reports))
+        keys = list(dict.fromkeys(r.get("data-system") for r in rows))
+        self.assertEqual(keys, sorted(self.systems, key=lambda k: self.systems[k]["name"].casefold()))
         for idx, column in enumerate(handheld.findall("tbody/tr/td")):
-            device = devices[idx]
-            expected = []
-            for row in rows:
-                key = row.get("data-system")
-                state = row.findall("td")[idx].get("data-state")
-                if state and state != "excluded":
-                    expected.append(row.findtext("th/a"))
-            self.assertEqual([li.findtext("a") for li in column.findall("ul/li")], expected)
+            expected = {(r.get("data-system"), int(r.get("data-mode"))): r.findall("td")[idx].get("data-state")
+                        for r in rows if r.findall("td")[idx].get("data-state")}
+            actual = {}
             for item in column.findall("ul/li"):
-                key = item.get("data-system")
-                matrix_row = next(r for r in rows if r.get("data-system") == key)
-                state = matrix_row.findall("td")[idx].get("data-state")
-                self.assertEqual(item.get("data-state"), state)
-                self.assertEqual(item.find("a").get("aria-describedby"), "key-" + state)
-                legend = main.find(f'.//li[@data-key="{state}"]')
-                self.assertEqual(item.findtext("span"), legend.findtext("span"))
-                link = item.find("a").get("href")
-                if key in self.systems and state not in ("conditional", "first_try", "trial_option"):
-                    self.assertIn("device=" + device + "&system=" + key, link)
-                else:
-                    self.assertEqual(link, "review.html#" + key)
+                key, state = item.get("data-system"), item.get("data-state")
+                self.assertIn(state, {"primary", "secondary"})
+                for link in item.findall(".//a"):
+                    self.assertEqual(link.get("aria-describedby"), "key-" + state)
+                    params = parse_qs(urlsplit(link.get("href")).query)
+                    self.assertEqual(params["device"], [devices[idx]])
+                    self.assertEqual(params["system"], [key])
+                    pair = key, int(params["mode"][0])
+                    self.assertNotIn(pair, actual)
+                    actual[pair] = state
+            self.assertEqual(actual, expected)
 
     def test_scoped_evidence_and_portable_export(self):
         parser = EmbeddedData()

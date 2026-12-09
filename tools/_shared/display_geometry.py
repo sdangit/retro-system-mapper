@@ -2,7 +2,22 @@
 from fractions import Fraction
 
 from .policy import display_gate
-from .presentation import crt_view
+
+
+def crt_view(mode, panel):
+    """Fit the reference CRT aperture, then place its active picture at the same scale."""
+    width, height = panel
+    aspect = Fraction(*mode["display_dar"])
+    frame_h = min(Fraction(height), width / aspect)
+    scale = frame_h / mode["reference_height_lines"]
+    active_w, active_h = mode["active_px"]
+    par = Fraction(*mode["par"])
+    return {
+        "frame": (round(frame_h * aspect), round(frame_h)),
+        "active": (round(active_w * par * scale), round(active_h * scale)),
+        "integer_height": int(scale),
+        "integer_active": (round(active_w * par * int(scale)), active_h * int(scale)),
+    }
 
 
 def integer_geometry(active_px, par, panel_px):
@@ -22,7 +37,22 @@ def aspect_fit(aspect, panel):
     return [round(height * w / h), round(height)]
 
 
-def geometry(mode, panel):
+def aspect_coverage(shape, panel, mode=None):
+    """Continuous active-picture area as a percentage of the target panel."""
+    picture = Fraction(*shape)
+    active_fraction = 1
+    if mode and "reference_height_lines" in mode:
+        # The CRT reference aperture fits the panel. Only its active raster counts.
+        w, h = mode["active_px"]
+        aperture_area = picture * mode["reference_height_lines"] ** 2
+        active_fraction = w * h * Fraction(*mode["par"]) / aperture_area
+    elif mode and mode.get("active_dar"):
+        picture = Fraction(*mode["active_dar"])
+    target = Fraction(*panel)
+    return float(100 * active_fraction * min(picture, target) / max(picture, target))
+
+
+def _base_geometry(mode, panel):
     if not mode or not panel:
         return {}
     if mode.get("mode_type") == "output_frame":
@@ -46,8 +76,28 @@ def geometry(mode, panel):
     return views
 
 
-def paired_fit(source, device, output_panel=None, output_dar=None):
-    """Map each original display to its physical target. A TV output has only a frame aspect."""
+def geometry(mode, panel):
+    views = _base_geometry(mode, panel)
+    if not panel or not mode or "Whole scanlines" in views or "Integer scale" in views:
+        return views
+    # Only documented smaller frontend outputs qualify. Keep the default for aspect fit.
+    for option in mode.get("lower_outputs", []):
+        w, h = option["px"]
+        par = Fraction(*mode["display_dar"]) / Fraction(w, h)
+        output = dict(mode, active_px=[w, h], active_dar=mode["display_dar"],
+                      par=[par.numerator, par.denominator])
+        if "reference_height_lines" in mode:
+            output["reference_height_lines"] = h
+        alternate = _base_geometry(output, panel)
+        for name in ("Whole scanlines", "Integer scale"):
+            if name in alternate:
+                views[name] = dict(alternate[name], output_setting=option["setting"], output_px=[w, h])
+                return views
+    return views
+
+
+def paired_fit(source, device, output_panel=None, output_mode=None):
+    """Map each original display and the selected TV framebuffer to its physical target."""
     fits = {}
     for side, native in source.items():
         panel = device.get("panels", {}).get(side, {}).get("px")
@@ -55,11 +105,16 @@ def paired_fit(source, device, output_panel=None, output_dar=None):
             k, w, h = integer_geometry(native, [1, 1], panel)
             fits[side] = dict(source=native, panel=panel, aspect=aspect_fit(native, panel),
                               integer=[w, h] if k else None, scale=k)
-    if output_panel and output_dar:
+    if output_panel and output_mode:
         panel = device.get("panels", {}).get(output_panel, {}).get("px")
         if panel:
-            fits[output_panel] = dict(panel=panel, source=None, output_dar=output_dar,
-                                      aspect=aspect_fit(output_dar, panel), integer=None, scale=None)
+            dar = output_mode["display_dar"]
+            views = geometry(output_mode, panel)
+            whole = views.get("Integer scale") or views.get("Whole scanlines") or {}
+            source_px = output_mode.get("active_px")
+            fits[output_panel] = dict(panel=panel, source=source_px, output_dar=dar,
+                                      aspect=aspect_fit(dar, panel), integer=whole.get("active"),
+                                      scale=whole.get("scale", 0 if source_px else None))
     return fits
 
 
@@ -67,27 +122,29 @@ def coverage(size, panel):
     return round(100 * size[0] * size[1] / (panel[0] * panel[1]), 1)
 
 
-def paired_measures(observation, device, output_shapes):
-    """Return comparable percentages only when both target panels have known geometry."""
+def paired_displays(observation, device, modes):
+    """Collect one TV fit per source mode, then the fixed physical screens."""
     source = observation["screen_pixels"]
     tv_side = observation.get("tv_output_panel")
     measures = []
     if tv_side:
-        if not output_shapes:
+        if not modes:
             return []
-        for dar in output_shapes:
-            tv = paired_fit({}, device, tv_side, dar).get(tv_side)
-            if not tv:
+        for mode in modes:
+            fit = paired_fit({}, device, tv_side, mode).get(tv_side)
+            if not fit:
                 return []
-            label = f"TV output {dar[0]}:{dar[1]}"
-            measures.append([label, coverage(tv["aspect"], tv["panel"]), None])
+            label = mode["mode"].removesuffix(" + GamePad")
+            if fit["source"]:
+                w, h = fit["source"]
+                label += f" · upper framebuffer {w} × {h}"
+            measures.append((label, mode["display_dar"], fit))
     fits = paired_fit(source, device)
     if fits.keys() != source.keys():
         return []
     for side, fit in fits.items():
         label = "GamePad panel" if tv_side else side.title()
-        measures.append([label, coverage(fit["aspect"], fit["panel"]),
-                         coverage(fit["integer"] or [0, 0], fit["panel"])])
+        measures.append((label, fit["source"], fit))
     return measures
 
 
@@ -96,17 +153,20 @@ def device_results(system, mode, devices):
     for d in devices:
         gate = display_gate(system["screens"], d["physical_screens"], per_title=system["per_title"])
         views = {}
+        result = dict(gate=gate, views=views)
         if gate != "excluded" and d["panel_px"] and not system.get("screen_pixels"):
             if mode and (gate == "pass" or mode.get("mode_type") == "output_frame"):
-                views = geometry(mode, d["panel_px"])
+                views.update(geometry(mode, d["panel_px"]))
+                result["aspect_coverage"] = aspect_coverage(mode.get("display_dar") or mode["active_dar"], d["panel_px"], mode)
             elif system["frame_dar"]:
                 views["Monitor fit"] = dict(active=aspect_fit(system["frame_dar"], d["panel_px"]), frame_only=True)
+                result["aspect_coverage"] = aspect_coverage(system["frame_dar"], d["panel_px"])
         if mode and mode.get("basis") == "output":
             for view in views.values():
                 view["basis"] = "output"
-        results[d["id"]] = dict(gate=gate, views=views)
+        results[d["id"]] = result
         if system.get("screen_pixels") and gate == "pass":
-            results[d["id"]]["screen_fits"] = paired_fit(system["screen_pixels"], d, system.get("tv_output_panel"), (mode or {}).get("display_dar"))
+            results[d["id"]]["screen_fits"] = paired_fit(system["screen_pixels"], d, system.get("tv_output_panel"), mode)
     for d in devices:
         result = results[d["id"]]
         if result["views"]:

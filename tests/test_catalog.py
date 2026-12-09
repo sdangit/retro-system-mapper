@@ -80,6 +80,11 @@ class CatalogTests(unittest.TestCase):
                 self.assertNotIn("active_px", row)
                 continue
             self.assertEqual(Fraction(*row["active_px"]) * Fraction(*row["par"]), Fraction(*row["active_dar"]))
+            previous = row["active_px"]
+            for output in row.get("lower_outputs", []):
+                self.assertTrue(all(0 < x <= limit for x, limit in zip(output["px"], previous)))
+                self.assertNotEqual(output["px"], previous)
+                previous = output["px"]
         nes = next(r for r in read_json("display-modes.json") if r["entity"] == "nintendo.nes")
         self.assertNotEqual(Fraction(*nes["active_dar"]), Fraction(*nes["display_dar"]))
 

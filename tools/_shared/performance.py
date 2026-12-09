@@ -20,9 +20,13 @@ GENERATION_ANCHORS = {
 
 
 def generation_estimate(kind, generation, tier, profile):
-    if kind != "console":
-        return None
-    anchor = GENERATION_ANCHORS.get((generation, tier))
+    early_band = (generation in (1, 2, 3, 4) and tier in (1, 2)) or (generation == 5 and tier == 1)
+    if kind in ("console", "handheld") and early_band:
+        anchor = ("snes", "Up to SNES")
+    elif kind == "console":
+        anchor = GENERATION_ANCHORS.get((generation, tier))
+    else:
+        anchor = None
     if anchor:
         code, label = anchor
         score = profile.get("anchor_scores", {}).get(code)
@@ -57,8 +61,7 @@ def model_performance(ids):
                                                            systems={}, sources=[source]))
         profile["catalog_upcoming"] = model["upcoming"]
         profile["score_source"] = source
-        profile["anchor_scores"] = {code: scores[code] for code, _ in GENERATION_ANCHORS.values() if code in scores}
-        profile["headroom_scores"] = [scores.get(code) for code in ("ps2", "wiiu", "switch", "ps3")]
+        profile["anchor_scores"] = {code: scores[code] for code in ("snes", "ps2", "ps3", "currentGen") if code in scores}
         for layout, family in layouts:
             assessment = arcade["devices"].get(ident, {}).get(family)
             if not assessment:

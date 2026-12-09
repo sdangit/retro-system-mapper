@@ -12,22 +12,22 @@
     anchor.href = url;
     return anchor;
   }
-  const criteria = Array.from($("criteria").querySelectorAll("input"));
-  const storage = "retro-system-mapper:criteria:v1:" + location.pathname;
+  const storage = "retro-system-mapper:criteria:v2:" + location.pathname;
   let saved = {};
+  const pickKey = (key, mode) => JSON.stringify([key, mode.name]);
   try {
     saved = JSON.parse(localStorage.getItem(storage)) || {};
     if (!saved.picks) {
-      const old = JSON.parse(localStorage.getItem("retro-system-mapper:placement:v1:" + location.pathname));
-      if (old) Object.assign(saved,{placement:old.placement,picks:old.picks});
+      const old = JSON.parse(localStorage.getItem("retro-system-mapper:criteria:v1:" + location.pathname))
+        || JSON.parse(localStorage.getItem("retro-system-mapper:placement:v1:" + location.pathname)) || {};
+      const priorities = (old.priority || []).filter(c => c === "controller" || c === "display");
+      saved = {placement:old.placement, scaling:old.scaling, priority:priorities[0] === "controller" ? "controls" : "display", picks:{}};
+      for (const [key,id] of Object.entries(old.picks || {})) {
+        const modes = db.rows[key]?.display_modes;
+        if (modes) saved.picks[pickKey(key, modes.find(m => m.name === old.modeOverrides?.[key]) || modes[0])] = id;
+      }
     }
-  } catch { /* Keep offline defaults if the browser disables storage. */ }
-  const inputs = new Map(criteria.map(c => [c.value, c]));
-  const defaultOrder = [...inputs.keys()];
-  const storedOrder = Array.isArray(saved.priority) ? saved.priority.filter(id => inputs.has(id)) : [];
-  let priority = [...new Set([...storedOrder, ...defaultOrder])];
-  const criterionName = id => inputs.get(id).parentElement.textContent.trim();
-  const enabledOrder = () => priority.filter(id => inputs.get(id).checked);
+  } catch { /* Session defaults apply if storage is unavailable. */ }
   function moveButtons(name, items, index, applyOrder) {
     return [-1, 1].map(step => {
       const position = index + step;
@@ -48,28 +48,19 @@
       return button;
     });
   }
-  function showPriority() {
-    let previous = $("criteria").querySelector("legend");
-    for (const id of priority) {
-      const label = inputs.get(id).parentElement;
-      if (previous.nextElementSibling !== label) previous.after(label);
-      previous = label;
-    }
-    const list = $("priority-order");
-    const rows = priority.map((id, index) => {
-      const item = element("li");
-      const name = criterionName(id);
-      item.append(element("span", name + (inputs.get(id).checked ? "" : " · off")));
-      item.append(...moveButtons(name, priority, index, next => { priority = next; save(); }));
-      return item;
-    });
-    list.replaceChildren(...rows);
-  }
-  $("priority-reset").onclick = () => { priority = [...defaultOrder]; save(); };
   const picks = new Map(Object.entries(saved.picks || {}));
-  if (Array.isArray(saved.criteria) && criteria.some(c => saved.criteria.includes(c.value))) {
-    for (const c of criteria) c.checked = saved.criteria.includes(c.value);
+  // Carry a monitor-only manual choice forward to the first documented output.
+  for (const [key,row] of Object.entries(db.rows)) {
+    const oldKey = pickKey(key,{name:""});
+    const current = pickKey(key,row.display_modes[0]);
+    if (oldKey !== current && picks.has(oldKey)) {
+      if (!picks.has(current)) picks.set(current,picks.get(oldKey));
+      picks.delete(oldKey);
+    }
   }
+  $("priority").value = saved.priority === "controls" ? "controls" : "display";
+  $("allow-different").checked = saved.allowDifferent === true;
+  $("minimum").value = Number.isFinite(saved.minimum) ? Math.min(100, Math.max(0, saved.minimum)) : DEFAULT_MINIMUM_COVERAGE;
   $("scaling").value = saved.scaling === "integer" ? "integer" : "aspect";
   $("placement").value = saved.placement === "single" ? "single" : "overlap";
   const columns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
@@ -82,28 +73,7 @@
   let collectionOrder = collection.order;
   let selected = collection.ids.filter(id => modelIndex.has(id) || defaults.includes(id));
   const table = document.querySelector("#matrix tbody");
-  const names = new Map(Array.from(table.rows, tr => [tr.dataset.system,tr.querySelector("th a").textContent]));
-  const modeOverrides = new Map();
-  for (const [key, name] of names) {
-    const modes = db.rows[key].display_modes;
-    if (!modes.length) continue;
-    const label = element("label", name);
-    const select = element("select");
-    select.setAttribute("aria-label", "Display mode for " + name);
-    modes.forEach((mode, i) => select.add(new Option((i === 0 ? "Default · " : "") + mode.name, mode.name)));
-    const savedMode = saved.modeOverrides?.[key];
-    if (modes.slice(1).some(mode => mode.name === savedMode)) {
-      modeOverrides.set(key, savedMode);
-      select.value = savedMode;
-    }
-    select.onchange = () => {
-      if (select.selectedIndex === 0) modeOverrides.delete(key);
-      else modeOverrides.set(key, select.value);
-      save();
-    };
-    label.append(select);
-    $("mode-choices").append(label);
-  }
+  const names = new Map(Array.from(table.rows, tr => [tr.dataset.system,db.rows[tr.dataset.system].name]));
   const labels = db.labels;
   const deviceName = id => db.devices[id];
   const tierNames = ["", "Early 2D", "Late 2D and PlayStation", "N64, Dreamcast and PSP",
@@ -145,30 +115,36 @@
     panel.append(observations);
   }
   profilePicker.onchange = showProfile;
-  function labeledItem(key, role, target, reason) {
+  function labeledItem(key, role, entries) {
     const item = element("li");
     Object.assign(item.dataset,{system:key,kind:db.rows[key].kind,state:role});
-    const a = link(names.get(key),target);
-    a.title = reason;
     if (db.marks[role]) {
       const mark = element("span",db.marks[role]);
       mark.className = "assignment-mark";
       mark.setAttribute("aria-hidden","true");
       mark.title = labels[role];
-      a.setAttribute("aria-describedby","key-" + role);
       item.append(mark);
     }
-    item.append(a);
+    const text = element("span");
+    if (entries.length > 1) text.append(names.get(key) + " (");
+    entries.forEach(({name, label, target, reason}, i) => {
+      if (i) text.append(", ");
+      const a = link(entries.length > 1 ? label : name,target);
+      a.title = reason;
+      if (db.marks[role]) a.setAttribute("aria-describedby","key-" + role);
+      text.append(a);
+    });
+    if (entries.length > 1) text.append(")");
+    item.append(text);
     return item;
   }
-  function inspect(key, id, reason, sourceMode) {
+  function inspect(key, id, reason, sourceMode, name) {
     const dialog = $("fit-info");
-    dialog.querySelector("h2").textContent = names.get(key) + " · " + deviceName(id);
+    dialog.querySelector("h2").textContent = name + " · " + deviceName(id);
     dialog.querySelector("p").textContent = reason;
     const links = dialog.querySelector("div");
-    links.replaceChildren(link("Compare displays",displayLink(key,id,sourceMode)), " · ",link("System evidence","review.html#" + key));
-    const active = enabledOrder();
-    if (active.includes("controller") && db.rows[key].controller_source) {
+    links.replaceChildren(link("Compare displays",displayLink(key,id,sourceMode)), " · ",link("Core bindings and system evidence","review.html#" + key));
+    if (db.rows[key].controller_source) {
       links.append(" · ",link("Original controller and bindings", db.rows[key].controller_source));
       if (db.rows[key].binding_source)
         links.append(" · ",link("Emulator key mapping", db.rows[key].binding_source));
@@ -176,20 +152,14 @@
       if (model?.hardware) links.append(" · ", link("Handheld hardware", model.hardware));
       if (model?.sheet) links.append(" · ", link("Handheld controls", model.sheet));
     }
-    dialog.querySelector("p").append(" Priority order: " + active.map(criterionName).join(" → ") + ".");
     const history = db.rows[key].history;
     if (history.year) links.append(" · ", link("Release year " + history.year, db.history_sources[history.year_source.split("#")[0]]));
     if (history.generation) {
       links.append(" · ", link("Gen " + history.generation + " · " + history.generation_family, db.history_sources[history.generation_source]));
       if (history.generation_note) dialog.querySelector("p").append(" " + history.generation_note);
     }
-    const evidenceProfile = db.performance.devices[id];
-    if (criteria.find(c => c.value === "performance").checked ||
-        (criteria.find(c => c.value === "support").checked && (evidenceProfile?.systems[key]?.route_os || evidenceProfile?.systems[key]?.support_note))) {
-      const profile = db.performance.devices[id];
-      const refs = profile?.systems[key]?.sources || profile?.sources || [];
-      sourceLinks(links,new Set([...refs, ...(profile?.score_source ? [profile.score_source] : [])]));
-    }
+    const profile = db.performance.devices[id];
+    if (profile?.score_source) sourceLinks(links,[profile.score_source]);
     dialog.showModal();
   }
   function displayLink(key, id, sourceMode) {
@@ -197,7 +167,7 @@
     if (!key) return "display.html?" + params;
     params.set("system", key);
     params.set("device", id);
-    if (sourceMode > 0) params.set("mode", sourceMode);
+    if (sourceMode != null) params.set("mode", sourceMode);
     return "display.html?" + params + "#system-" + key;
   }
   const exportButton = $("export-mapping");
@@ -211,107 +181,111 @@
     download.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+  function settings() {
+    return {priority:$("priority").value, scaling:$("scaling").value, allowDifferent:$("allow-different").checked,
+      minimum:$("minimum").valueAsNumber, placement:$("placement").value, picks:Object.fromEntries(picks)};
+  }
+
   function draw() {
-    const active = enabledOrder();
-    if (!active.length) {
-      criteria[0].checked = true;
-      active.push("display");
-    }
+    const options = settings();
+    $("minimum").disabled = !options.allowDifferent;
     document.querySelector('.mast nav a[href^="display.html"]').href = displayLink();
-    showPriority();
-    for (const c of criteria) c.disabled = active.length === 1 && c.checked;
-    $("performance-guide").hidden = !active.includes("performance");
-    $("scaling").disabled = !active.includes("display");
-    const single = $("placement").value === "single";
-    $("display-modes").hidden = !single || !active.includes("display");
     snapshot = {format:"retro-system-mapper/folders-v1", catalog_sha256:db.catalog_sha256,
-      devices:[...selected], collectionOrder, modeOverrides:Object.fromEntries(modeOverrides), criteria:active, priority:[...priority], scaling:$("scaling").value,
-      placement:$("placement").value, picks:Object.fromEntries(picks), systems:{}};
-    const buckets = new Map();
-    const visibleRoles = new Set();
+      devices:[...selected], collectionOrder, ...options, systems:{}};
+    const buckets = new Map(), visibleRoles = new Set();
     const lists = columns.map(() => element("ul"));
     const matrix = document.createDocumentFragment();
     const choices = document.createDocumentFragment();
     const previousChoice = document.activeElement?.dataset.preference;
-    for (const [key,name] of names) {
+    for (const [key,base] of names) {
       const facts = db.rows[key];
-      const sourceMode = single && facts.display_modes.length
-        ? Math.max(0, facts.display_modes.findIndex(mode => mode.name === modeOverrides.get(key))) : null;
-      const result = rankPlacements(facts,active,$("scaling").value,sourceMode);
-      const available = devices.filter(id => db.marks[result.states[id]]);
-      const manual = single && available.includes(picks.get(key));
-      const chosen = manual ? picks.get(key) : result.first;
-      const destinations = available.filter(id => !single || chosen === id);
-      snapshot.systems[key] = {targets:Object.fromEntries(destinations.map(id =>
-        [id, manual ? "selected" : result.states[id]])), outside:result.outside};
-      if ($("shape").value && !facts.shapes.includes($("shape").value)) continue;
-      const row = element("tr");
-      Object.assign(row.dataset,{system:key,kind:facts.kind,default:result.first});
-      const header = element("th");
-      header.scope = "row";
-      header.append(link(name,"review.html#" + key));
-      if (result.outside) {
-        header.append(element("small",result.outside));
-        if (!buckets.has(result.outside)) buckets.set(result.outside,[]);
-        buckets.get(result.outside).push(key);
-      }
-      row.append(header);
-      if (single && available.length > 1) {
-        const label = element("label",name);
-        label.dataset.kind = facts.kind;
-        const select = element("select");
-        select.dataset.preference = key;
-        select.setAttribute("aria-label","Preferred handheld for " + name);
-        select.add(new Option("Default · " + deviceName(result.first),""));
-        for (const id of available) select.add(new Option(deviceName(id),id));
-        select.value = manual ? chosen : "";
-        select.onchange = () => {
-          if (select.value) picks.set(key,select.value);
-          else picks.delete(key);
-          save();
-        };
-        label.append(select);
-        choices.append(label);
-      }
-      devices.forEach((id,index) => {
-        const cell = element("td");
-        const state = result.states[id];
-        if (state && (!single || chosen === id || state === "excluded")) {
-          const role = manual && chosen === id ? "selected" : state;
-          let reason = result.reasons[id];
-          if (single && !manual && id === chosen && result.tied) reason += " First in your collection order among the remaining tied handhelds.";
-          cell.dataset.state = role;
-          cell.title = reason;
-          const button = element("button",labels[role]);
-          button.type = "button";
-          button.className = "fit-button";
-          button.setAttribute("aria-label",name + " on " + deviceName(id) + " · " + labels[role]);
-          button.onclick = () => inspect(key,id,reason,result.sourceModes?.[id]);
-          cell.append(button);
-          if (db.marks[role]) {
-            visibleRoles.add(role);
-            lists[index].append(labeledItem(key,role,displayLink(key,id,result.sourceModes?.[id]),reason));
-          }
+      const system = {targets:{}, modes:[], outside:""};
+      snapshot.systems[key] = system;
+      const assignments = devices.map(() => new Map());
+      for (const [i,mode] of facts.display_modes.entries()) {
+        const name = mode.label ? base + " (" + mode.label + ")" : base;
+        const preference = pickKey(key,mode);
+        const result = rankPlacements(facts,i,options,picks.get(preference));
+        const targets = Object.fromEntries(Object.entries(result.states).filter(
+          ([,role]) => options.placement === "overlap" || role === "primary"));
+        system.modes.push({index:i, name:mode.name, primary:result.first, targets, outside:result.outside});
+        for (const [id,role] of Object.entries(targets)) {
+          if (!system.targets[id] || role === "primary") system.targets[id] = role;
         }
-        row.append(cell);
+        if ($("shape").value && $("shape").value !== (mode.shape || "Unknown / title-specific")) continue;
+        const row = element("tr");
+        Object.assign(row.dataset,{system:key,kind:facts.kind,mode:i,default:result.first});
+        const header = element("th");
+        header.scope = "row";
+        header.append(link(name,"review.html#" + key));
+        if (result.outside) {
+          header.append(element("small", result.outside));
+          if (!buckets.has(result.outside)) buckets.set(result.outside,[]);
+          buckets.get(result.outside).push([key,{name,target:"review.html#" + key,reason:result.outside}]);
+        }
+        row.append(header);
+        const available = result.available;
+        if (available.length > 1) {
+          const label = element("label",name);
+          label.dataset.kind = facts.kind;
+          const select = element("select");
+          select.dataset.preference = preference;
+          select.setAttribute("aria-label","Preferred handheld for " + name);
+          select.add(new Option("Automatic · " + deviceName(result.automatic),""));
+          for (const id of available) select.add(new Option(deviceName(id),id));
+          select.value = available.includes(picks.get(preference)) ? picks.get(preference) : "";
+          select.onchange = () => {
+            if (select.value) picks.set(preference,select.value);
+            else picks.delete(preference);
+            save();
+          };
+          label.append(select);
+          choices.append(label);
+        }
+        devices.forEach((id,index) => {
+          const cell = element("td"), role = targets[id];
+          const reason = result.reasons[id] || "Outside this device’s placement scope.";
+          if (role || !result.states[id]) {
+            const button = element("button",role ? labels[role] : "—");
+            button.type = "button";
+            button.className = "fit-button";
+            button.title = reason;
+            button.setAttribute("aria-label",name + " on " + deviceName(id) + " · " + (labels[role] || reason));
+            button.onclick = () => inspect(key,id,reason,i,name);
+            cell.append(button);
+          }
+          if (role) {
+            cell.dataset.state = role;
+            visibleRoles.add(role);
+            if (!assignments[index].has(role)) assignments[index].set(role,[]);
+            assignments[index].get(role).push({name,label:mode.label,target:displayLink(key,id,i),reason});
+          }
+          row.append(cell);
+        });
+        matrix.append(row);
+      }
+      if (!Object.keys(system.targets).length) {
+        const issues = new Set(system.modes.map(m => m.outside));
+        system.outside = issues.size === 1 ? system.modes[0].outside : "No qualifying mode.";
+      }
+      assignments.forEach((roles,index) => {
+        for (const [role,entries] of roles) lists[index].append(labeledItem(key,role,entries));
       });
-      matrix.append(row);
     }
     table.replaceChildren(matrix);
     columns.forEach((col,index) => col.replaceChildren(lists[index]));
     $("choices").replaceChildren(choices);
-    $("choices").hidden = !single;
     if (previousChoice) Array.from($("choices").querySelectorAll("select")).find(s => s.dataset.preference === previousChoice)?.focus({preventScroll:true});
     $("outside").replaceChildren();
-    for (const [label,ids] of buckets) {
+    for (const [label,entries] of buckets) {
       const section = element("details");
       section.className = "outside";
       const summary = element("summary",label + " ");
-      const count = element("span","(" + ids.length + ")");
+      const count = element("span","(" + entries.length + ")");
       count.className = "total";
       summary.append(count);
       const ul = element("ul");
-      for (const id of ids) ul.append(labeledItem(id,"unplaced","review.html#" + id,label));
+      for (const [key,entry] of entries) ul.append(labeledItem(key,"unplaced",[entry]));
       section.append(summary,ul);
       $("outside").append(section);
     }
@@ -319,10 +293,11 @@
     document.dispatchEvent(new Event("placements-updated"));
   }
   function save() {
+    const minimum = $("minimum");
+    if (!minimum.value || !minimum.checkValidity()) minimum.value = snapshot?.minimum ?? DEFAULT_MINIMUM_COVERAGE;
     draw();
     try {
-      localStorage.setItem(storage,JSON.stringify({priority, criteria:enabledOrder(), modeOverrides:Object.fromEntries(modeOverrides),
-        placement:$("placement").value,scaling:$("scaling").value,picks:Object.fromEntries(picks)}));
+      localStorage.setItem(storage,JSON.stringify(settings()));
     } catch { /* Session-only changes still apply. */ }
   }
   $("criteria").onchange = save;
@@ -354,6 +329,8 @@
     status.textContent = results.length ? results.length + " matching models" : "No matching models";
   }
   const aspectOf = new Map(db.handheld_groups.flatMap(g => g.devices.map(id => [id,g.label])));
+  const aspectRank = new Map(db.handheld_groups.map((g, i) => [g.label,i]));
+  const rankOf = id => aspectRank.get(aspectOf.get(id));
   function collectionGroups(ids, order) {
     if (order === "aspect") {
       const included = new Set(ids);
@@ -402,6 +379,8 @@
   }
   $("group-collection").onchange = () =>
     updateCollection(selected, true, $("group-collection").checked ? "grouped" : "individual");
+  $("sort-aspect").onclick = () =>
+    updateCollection([...selected].sort((a,b) => rankOf(a) - rankOf(b)), true, "grouped");
 
   async function updateCollection(requested, persist, order = collectionOrder) {
     const editor = $("collection");
@@ -472,7 +451,14 @@
   search.oninput = filterModels;
   $("add-model").onclick = () => {
     const id=results.value;
-    if (id && !selected.includes(id)) updateCollection([...selected,id],true);
+    if (!id || selected.includes(id)) return;
+    const ranks = selected.map(rankOf);
+    const rank = rankOf(id);
+    const lastPeer = ranks.lastIndexOf(rank);
+    const position = lastPeer >= 0 ? lastPeer + 1 : ranks.findIndex(r => r > rank);
+    const next = [...selected];
+    next.splice(position < 0 ? next.length : position, 0, id);
+    updateCollection(next,true);
   };
   search.onkeydown = event => {
     if (event.key==="ArrowDown") { event.preventDefault(); results.focus(); }

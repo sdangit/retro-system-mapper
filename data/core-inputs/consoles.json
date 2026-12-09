@@ -1,0 +1,1341 @@
+[
+  {
+    "systems": [
+      "fairchild.channel-f"
+    ],
+    "core": "FreeChaF",
+    "source": "https://github.com/libretro/FreeChaF/blob/76c7a84f1f7e80f3e6f2bba96fe100cb24e99124/README.md#controls",
+    "revision": "76c7a84f1f7e80f3e6f2bba96fe100cb24e99124",
+    "note": "Start opens the console-button overlay. Use left/right and a face button to operate it.",
+    "routes": [
+      {
+        "name": "Use four face buttons for twist left/right and grip pull/push",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        }
+      },
+      {
+        "name": "Twist with L/R and pull or push with X/B",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "freechaf"
+  },
+  {
+    "systems": [
+      "epoch.super-cassette-vision"
+    ],
+    "core": "EmuSCV",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/emuscv.md#control-device-types",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the keypad, directions choose a key, and A or R1 presses it.",
+    "routes": [
+      {
+        "name": "Use the on-screen keypad and two controller buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Close the keypad to resume joystick control."
+      }
+    ],
+    "core_id": "emuscv"
+  },
+  {
+    "systems": [
+      "epoch.cassette-vision"
+    ],
+    "core": "PD777",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/pd777.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Lever 1 and course selection use the D-pad, the push buttons use the face buttons, AUX uses R1 and paddles 1/2 use the left stick axes.",
+    "routes": [
+      {
+        "name": "Map the first lever, four push buttons and paddles to a RetroPad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "shoulders": 1
+        },
+        "limit": "Games that assign actions across both players also need the second controller."
+      }
+    ],
+    "gaps": "Lever 2 and paddles 3/4 are on the second RetroPad.",
+    "core_id": "pd777"
+  },
+  {
+    "systems": [
+      "gce.vectrex"
+    ],
+    "core": "VecX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vecx.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core maps directions to the D-pad and buttons 1–4 to A, B, X and Y.",
+    "routes": [
+      {
+        "name": "Use the D-pad for the Vectrex joystick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "Digital directions lose the original stick’s variable travel."
+      }
+    ],
+    "core_id": "vecx"
+  },
+  {
+    "systems": [
+      "magnavox.odyssey2",
+      "philips.videopac-plus"
+    ],
+    "core": "O2EM",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/o2em.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select toggles the virtual keyboard. B activates the highlighted key or fires during play. Y moves the keyboard overlay.",
+    "routes": [
+      {
+        "name": "Operate the joystick and virtual keyboard with a RetroPad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "gaps": "Some games expect the joystick on port 2. O2EM documents using a per-game controller remap.",
+    "core_id": "o2em"
+  },
+  {
+    "systems": [
+      "philips.cd-i"
+    ],
+    "core": "zcdi",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/zcdi.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The CD-i gamepad has two buttons and a pointer. The core documents horizontal and vertical pointer movement on the left stick.",
+    "routes": [
+      {
+        "name": "Use the emulated CD-i gamepad and stick pointer",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "sticks": 1
+        }
+      }
+    ],
+    "gaps": "Mouse and light-gun games have separate device types.",
+    "core_id": "zcdi"
+  },
+  {
+    "systems": [
+      "bandai.wonderswan",
+      "bandai.wonderswan-color"
+    ],
+    "core": "Beetle Cygne",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_cygne.md#controller-tables",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad drives the X cursor. L1/R1/L2/R2 drive all four Y directions. Select rotates the screen and active D-pad.",
+    "routes": [
+      {
+        "name": "Map the second direction cluster to four rear buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "core_id": "mednafen_wswan"
+  },
+  {
+    "systems": [
+      "nintendo.virtual-boy"
+    ],
+    "core": "Beetle VB",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_vb.md#controller-tables",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Set Right Analog to Digital to use the right stick as the second D-pad. L/R remain separate.",
+    "routes": [
+      {
+        "name": "Drive the right D-pad with the right stick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2,
+          "sticks": 2
+        }
+      },
+      {
+        "name": "Drive the right D-pad with L2, R2, L3 and R3",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2,
+          "triggers": 2,
+          "stick_clicks": 2
+        }
+      }
+    ],
+    "core_id": "mednafen_vb"
+  },
+  {
+    "systems": [
+      "nintendo.pokemon-mini"
+    ],
+    "core": "PokeMini",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/pokemini.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "L1 simulates the shake input and R1 supplies C. Select operates the power button.",
+    "routes": [
+      {
+        "name": "Bind shake and C to the two shoulders",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "pokemini"
+  },
+  {
+    "systems": [
+      "atari.lynx"
+    ],
+    "core": "Beetle Lynx",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_lynx.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "A and B use the face buttons, Pause uses Start, and Option 1/2 use L1/R1.",
+    "routes": [
+      {
+        "name": "Use shoulder buttons for Option 1 and Option 2",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "mednafen_lynx"
+  },
+  {
+    "systems": [
+      "nec.pc-fx"
+    ],
+    "core": "Beetle PC-FX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_pc_fx.md#controller-tables",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Four face buttons and L1/R1 carry I–VI. The two pad mode switches use L2/R2.",
+    "routes": [
+      {
+        "name": "Use rear buttons for V, VI and the mode switches",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "gaps": "The PC-FX mouse is a separate device type.",
+    "core_id": "mednafen_pcfx"
+  },
+  {
+    "systems": [
+      "sega.saturn"
+    ],
+    "core": "Beetle Saturn",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_saturn.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "On the Control Pad, Z/C use L1/R1 and the Saturn L/R buttons use L2/R2.",
+    "routes": [
+      {
+        "name": "Use four rear buttons with the digital Saturn pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "gaps": "The 3D Control Pad, steering wheel, mission sticks, mouse and light gun have different bindings.",
+    "core_id": "mednafen_saturn"
+  },
+  {
+    "systems": [
+      "nintendo.n64",
+      "nintendo.64dd"
+    ],
+    "core": "Mupen64Plus-Next",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mupen64plus.md#joypad-and-analog-device-type-table",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The left stick drives the Control Stick. The right stick supplies the four C directions. L1, R1 and L2 supply L, R and Z.",
+    "routes": [
+      {
+        "name": "Use the right stick as the C-button cluster",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "sticks": 2,
+          "shoulders": 2,
+          "triggers": 1
+        }
+      },
+      {
+        "name": "Hold R2 for C-button mode on the four face buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "Sharing face buttons can complicate simultaneous A/B and C input."
+      }
+    ],
+    "core_id": "mupen64plus_next"
+  },
+  {
+    "systems": [
+      "nintendo.ds",
+      "nintendo.dsi"
+    ],
+    "core": "melonDS DS",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/melonds_ds.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The right stick moves a virtual stylus and R3 touches the screen. L2 controls the emulated microphone and L3 closes the lid.",
+    "routes": [
+      {
+        "name": "Point and tap with the right stick and R3",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        },
+        "limit": "Rapid handwriting and gestures can be difficult. The microphone and lid have separate bindings."
+      }
+    ],
+    "core_id": "melondsds"
+  },
+  {
+    "systems": [
+      "nintendo.3ds"
+    ],
+    "core": "Citra",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/citra.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the Touchscreen Pointer right-analog function and R3 to press. The left stick remains the Circle Pad.",
+    "routes": [
+      {
+        "name": "Use the right stick and R3 as a stylus",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        },
+        "limit": "The pointer shares the right stick with the optional C-stick. ZL/ZR are separate New 3DS inputs."
+      }
+    ],
+    "core_id": "citra"
+  },
+  {
+    "systems": [
+      "nintendo.gamecube"
+    ],
+    "core": "Dolphin",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dolphin.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Z uses R1. L/R use L2/R2. L3/R3 supply fixed half-presses for titles such as Super Mario Sunshine.",
+    "routes": [
+      {
+        "name": "Use stick clicks for the half-pressed L/R positions",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "shoulders": 1,
+          "triggers": 2,
+          "stick_clicks": 2
+        },
+        "limit": "A fixed half-press and full press cannot reproduce continuous trigger travel."
+      }
+    ],
+    "core_id": "dolphin"
+  },
+  {
+    "systems": [
+      "nintendo.wii"
+    ],
+    "core": "Dolphin",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dolphin.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Dolphin documents separate profiles for the Remote, sideways Remote, Nunchuk and Classic Controller.",
+    "routes": [
+      {
+        "name": "Use the Classic Controller Pro layout",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "Requires a title with Classic Controller support.",
+        "scope": "per_title"
+      },
+      {
+        "name": "Use sticks for Wii Remote tilt and IR, and R2 for shake",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "triggers": 1,
+          "stick_clicks": 2
+        },
+        "limit": "Applies to games using the documented Remote actions. It does not cover MotionPlus or all extension inputs.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "dolphin"
+  },
+  {
+    "systems": [
+      "nintendo.wii-u"
+    ],
+    "core": "Cemu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/cemu.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "GamePad touch uses a touchscreen or mouse. Games supporting a Pro Controller can use its documented dual-stick layout.",
+    "routes": [
+      {
+        "name": "Use the Wii U Pro Controller profile",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 2,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "The game must support a Pro Controller.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "cemu"
+  },
+  {
+    "systems": [
+      "microsoft.xbox"
+    ],
+    "core": "xemu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/xemu.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "L1/R1 supply the Xbox white/black buttons. The triggers, stick clicks and both analog sticks retain their own bindings.",
+    "routes": [
+      {
+        "name": "Move white and black to the shoulders",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 2,
+          "shoulders": 2,
+          "triggers": 2,
+          "analog_triggers": 1
+        }
+      }
+    ],
+    "core_id": "xemu"
+  },
+  {
+    "systems": [
+      "nintendo.game-and-watch"
+    ],
+    "core": "GW",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gw.md#controller-tables",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core runs converted MADrigal simulators. Start shows the selected simulator’s controls.",
+    "routes": [],
+    "gaps": "Each simulator assigns its own actions. The core’s generic list of RetroPad inputs does not establish one common layout.",
+    "core_id": "gw"
+  },
+  {
+    "systems": [
+      "nintendo.nes"
+    ],
+    "core": "FCEUmm",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/fceumm.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core maps the D-pad, A/B, Start and Select directly.",
+    "routes": [
+      {
+        "name": "Use the NES joypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "gaps": "The Zapper has a separate device type.",
+    "core_id": "fceumm"
+  },
+  {
+    "systems": [
+      "nintendo.fds"
+    ],
+    "core": "FCEUmm",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/fceumm.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "L1 changes disk side and R1 inserts or ejects the disk.",
+    "routes": [
+      {
+        "name": "Use the NES joypad with disk controls",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "fceumm"
+  },
+  {
+    "systems": [
+      "nintendo.game-boy",
+      "nintendo.game-boy-color"
+    ],
+    "core": "Gambatte",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gambatte.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad, A/B, Start and Select are mapped directly. L1/R1 cycle optional color palettes.",
+    "routes": [
+      {
+        "name": "Use the Game Boy buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "gambatte"
+  },
+  {
+    "systems": [
+      "nintendo.game-boy-advance"
+    ],
+    "core": "mGBA",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mgba.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "A/B and L/R retain their original positions. The core also documents optional turbo and solar-sensor bindings.",
+    "routes": [
+      {
+        "name": "Use the GBA buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "mgba"
+  },
+  {
+    "systems": [
+      "nintendo.snes",
+      "nintendo.satellaview",
+      "bandai.sufami-turbo"
+    ],
+    "core": "Snes9x",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/snes9x.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad, four SNES face buttons and L/R have individual bindings.",
+    "routes": [
+      {
+        "name": "Use the SNES joypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "gaps": "Mouse, Super Scope and Justifier games use separate controller profiles.",
+    "core_id": "snes9x"
+  },
+  {
+    "systems": [
+      "nintendo.super-game-boy"
+    ],
+    "core": "bsnes",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bsnes.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "bsnes loads the Super Game Boy boot image and exposes the host SNES controller.",
+    "routes": [
+      {
+        "name": "Use the SNES joypad with the Super Game Boy subsystem",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "bsnes"
+  },
+  {
+    "systems": [
+      "sega.master-system",
+      "sega.game-gear",
+      "sega.sg-1000",
+      "tsukuda.multivision"
+    ],
+    "core": "Gearsystem",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearsystem.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "RetroPad B/A provide buttons 1/2. Start supplies Pause or Start on the emulated system.",
+    "routes": [
+      {
+        "name": "Use the two-button digital pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "gaps": "Light Phaser, paddle and trackball software use accessory-specific mappings.",
+    "core_id": "gearsystem"
+  },
+  {
+    "systems": [
+      "sega.mega-drive",
+      "sega.mega-cd",
+      "sega.32x"
+    ],
+    "core": "PicoDrive",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/picodrive.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The three-button pad maps A/B/C to Y/B/A. The six-button pad adds Y on X and X/Z on L1/R1.",
+    "routes": [
+      {
+        "name": "Use the standard three-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3
+        }
+      },
+      {
+        "name": "Use four face buttons and two shoulders for the six-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "For games using the six-button controller.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "picodrive"
+  },
+  {
+    "systems": [
+      "sega.dreamcast"
+    ],
+    "core": "Flycast",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/flycast.md#joypad-and-analog-device-type-table",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Face buttons, D-pad and Start retain distinct bindings. The left stick and L2/R2 supply the analog stick and triggers.",
+    "routes": [
+      {
+        "name": "Use the Dreamcast pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "triggers": 2,
+          "analog_triggers": 1
+        }
+      }
+    ],
+    "core_id": "flycast"
+  },
+  {
+    "systems": [
+      "nec.pc-engine",
+      "nec.pc-engine-cd"
+    ],
+    "core": "Beetle PCE Fast",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_pce_fast.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "I and II use A and B. The SELECT and RUN buttons remain separately bound.",
+    "routes": [
+      {
+        "name": "Use the PC Engine two-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "gaps": "The six-button Avenue Pad and mouse have different requirements.",
+    "core_id": "mednafen_pce_fast"
+  },
+  {
+    "systems": [
+      "nec.supergrafx"
+    ],
+    "core": "Beetle SuperGrafx",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_sgx.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The controller table distinguishes the standard two-button pad from the six-button pad and mouse.",
+    "routes": [
+      {
+        "name": "Use the SuperGrafx two-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "mednafen_supergrafx"
+  },
+  {
+    "systems": [
+      "snk.pocket",
+      "snk.pocket-color"
+    ],
+    "core": "RACE",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/race.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "RetroPad B/A supply buttons A/B. Start supplies Option.",
+    "routes": [
+      {
+        "name": "Use the Neo Geo Pocket pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "race"
+  },
+  {
+    "systems": [
+      "creatronic.mega-duck"
+    ],
+    "core": "SameDuck",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/sameduck.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad, A/B, Start and Select have individual bindings.",
+    "routes": [
+      {
+        "name": "Use the Mega Duck buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "sameduck"
+  },
+  {
+    "systems": [
+      "atari.7800"
+    ],
+    "core": "ProSystem",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/prosystem.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core exposes separate directions and two fire buttons. Console switches have their own bindings.",
+    "routes": [
+      {
+        "name": "Use the two-button ProLine controller",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "prosystem"
+  },
+  {
+    "systems": [
+      "atari.2600"
+    ],
+    "core": "Stella",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/stella.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Directions and fire are sufficient for standard joystick games. Console switches have separate bindings.",
+    "routes": [
+      {
+        "name": "Use the one-button joystick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        }
+      }
+    ],
+    "gaps": "Paddles, driving controllers, keyboard controllers and other device types have separate input requirements.",
+    "core_id": "stella"
+  },
+  {
+    "systems": [
+      "platform.3do"
+    ],
+    "core": "Opera",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/opera.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "RetroPad Y/B/A supply A/B/C. The shoulders supply L/R. Select and Start supply Stop and Play/Pause.",
+    "routes": [
+      {
+        "name": "Use the 3DO control pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "opera"
+  },
+  {
+    "systems": [
+      "sony.playstation"
+    ],
+    "core": "Beetle PSX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_psx.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The digital pad maps four directional buttons, four face buttons, L1/R1 and L2/R2.",
+    "routes": [
+      {
+        "name": "Use the PlayStation digital pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "gaps": "Analog-only games and peripherals require their corresponding controller types.",
+    "core_id": "mednafen_psx"
+  },
+  {
+    "systems": [
+      "sony.psp"
+    ],
+    "core": "PPSSPP",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ppsspp.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad, four face buttons, L/R and left-stick axes are mapped separately.",
+    "routes": [
+      {
+        "name": "Use the PSP buttons and analog nub",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "sticks": 1
+        }
+      }
+    ],
+    "core_id": "ppsspp"
+  },
+  {
+    "systems": [
+      "sony.ps2"
+    ],
+    "core": "LRPS2",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/lrps2.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core lists the two analog sticks and their clicks, both sets of rear buttons and the four face buttons.",
+    "routes": [
+      {
+        "name": "Use the DualShock 2 layout",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 2,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "gaps": "Button counts alone do not establish pressure sensitivity.",
+    "core_id": "pcsx2"
+  },
+  {
+    "systems": [
+      "sony.vita"
+    ],
+    "core": "Vita3K",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vita3k.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The frontend pointer operates the front touchscreen. Holding L2 switches it to the rear pad.",
+    "routes": [
+      {
+        "name": "Use the Vita controls and touch input",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "shoulders": 2,
+          "touch": 1,
+          "triggers": 1
+        }
+      }
+    ],
+    "gaps": "Motion sensors depend on frontend accelerometer and gyroscope input. The pointer selects one touch surface at a time.",
+    "core_id": "vita3k"
+  },
+  {
+    "systems": [
+      "microsoft.xbox-360"
+    ],
+    "core": "Xenia Edge",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/xenia_edge.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The controller table maps both sticks and clicks, four face buttons, shoulders and triggers.",
+    "routes": [
+      {
+        "name": "Use the Xbox 360 controller layout",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 2,
+          "shoulders": 2,
+          "triggers": 2,
+          "analog_triggers": 1
+        }
+      }
+    ],
+    "core_id": "xenia_edge"
+  },
+  {
+    "systems": [
+      "commodore.cd32"
+    ],
+    "core": "PUAE",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/puae.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The four colored buttons map to B/A/Y/X. L1/R1 rewind and advance, and Start supplies Play.",
+    "routes": [
+      {
+        "name": "Use the CD32 Pad profile",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "puae"
+  },
+  {
+    "systems": [
+      "commodore.cdtv"
+    ],
+    "core": "PUAE",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/puae.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "PUAE includes a CDTV model, a RetroPad virtual keyboard and joystick and mouse modes.",
+    "routes": [
+      {
+        "name": "Use the RetroPad for CDTV joystick games",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "For titles operated with a joystick.",
+        "scope": "per_title"
+      },
+      {
+        "name": "Control a CDTV mouse with a stick and trigger buttons",
+        "needs": {
+          "sticks": 1,
+          "triggers": 2
+        },
+        "limit": "For titles operated with the mouse.",
+        "scope": "per_title"
+      }
+    ],
+    "gaps": "The documented joystick and mouse bindings do not establish coverage of the CDTV remote for every title.",
+    "core_id": "puae"
+  },
+  {
+    "systems": [
+      "arduboy.arduboy"
+    ],
+    "core": "Ardens",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ardens.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The four directions, A and B each have a RetroPad binding.",
+    "routes": [
+      {
+        "name": "Use the Arduboy directional pad and A/B",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "ardens"
+  },
+  {
+    "systems": [
+      "aquaplus.piece"
+    ],
+    "core": "PIECE",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/piece.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The four directions, A/B, Start and Select each have a RetroPad binding.",
+    "routes": [
+      {
+        "name": "Use the P/ECE buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "piece"
+  },
+  {
+    "systems": [
+      "bandai.playdia"
+    ],
+    "core": "PlaydiaEmu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/playdiaemu.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core lists A/B, Start/Select and four directions.",
+    "routes": [
+      {
+        "name": "Use the Playdia pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "playdiaemu"
+  },
+  {
+    "systems": [
+      "mattel.hyperscan"
+    ],
+    "core": "HyperScanEmu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hyperscanemu.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The four colors use the face buttons. The left stick, both shoulders and both triggers have separate assignments.",
+    "routes": [
+      {
+        "name": "Use the emulated HyperScan pad",
+        "needs": {
+          "sticks": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "gaps": "The pad mapping covers controller input. Scanning cards is separate.",
+    "core_id": "hyperscanemu"
+  },
+  {
+    "systems": [
+      "nokia.n-gage"
+    ],
+    "core": "EKA2L1",
+    "source": "https://github.com/WizzardSK/eka2l1-libretro/blob/62806f739d9346556e9af3ffa80894d8b14eb049/src/emu/libretro/src/main.cpp#L156-L184",
+    "revision": "62806f739d9346556e9af3ffa80894d8b14eb049",
+    "note": "The RetroPad bindings include directional keys, numeric 5 and 7, and several additional phone functions.",
+    "routes": [
+      {
+        "name": "Use the D-pad and numeric 5/7 for two-button games",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Games using other numeric or phone keys need additional bindings.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "eka2l1"
+  },
+  {
+    "systems": [
+      "watara.supervision"
+    ],
+    "core": "Potator",
+    "source": "https://github.com/libretro/potator/blob/227c5f6f3ce74d32e9002ce24c1420288559a860/platform/libretro/libretro.c#L257-L264",
+    "revision": "227c5f6f3ce74d32e9002ce24c1420288559a860",
+    "note": "The core polls four directions, A, B, Start and Select.",
+    "routes": [
+      {
+        "name": "Use the Supervision buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "potator"
+  },
+  {
+    "systems": [
+      "sony.pocketstation"
+    ],
+    "core": "PokketStation",
+    "source": "https://github.com/mentalfoundry/pokketstation/blob/4bf542953909c4efee926b9a344831f331b7de45/frontends/libretro/libretro.c#L279-L287",
+    "revision": "4bf542953909c4efee926b9a344831f331b7de45",
+    "note": "The core polls the four directions and maps RetroPad A to the PocketStation fire button.",
+    "routes": [
+      {
+        "name": "Use the directional pad and action button",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        }
+      }
+    ],
+    "core_id": "pokket"
+  },
+  {
+    "systems": [
+      "snk.neo-geo-cd"
+    ],
+    "core": "NeoCD",
+    "source": "https://github.com/libretro/neocd_libretro/blob/b1e04c738cb48a1dae0574b8877f6a116d270ca1/src/libretro_input.cpp#L49-L70",
+    "revision": "b1e04c738cb48a1dae0574b8877f6a116d270ca1",
+    "note": "RetroPad B/A/Y/X supply the four Neo Geo buttons. Start and Select are separate.",
+    "routes": [
+      {
+        "name": "Use the Neo Geo CD four-button pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        }
+      }
+    ],
+    "core_id": "neocd"
+  },
+  {
+    "systems": [
+      "uzebox.uzebox"
+    ],
+    "core": "Uzem",
+    "source": "https://github.com/libretro/libretro-uzem/blob/d991ee94547c8294abc1c4cb73d63116aa58b5bc/input_driver_libretro.cpp#L42-L53",
+    "revision": "d991ee94547c8294abc1c4cb73d63116aa58b5bc",
+    "note": "The input handler maps Start, Select, directions, all four SNES face buttons and both shoulders.",
+    "routes": [
+      {
+        "name": "Use the SNES pad inputs",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "uzem"
+  },
+  {
+    "systems": [
+      "sony.ps3"
+    ],
+    "core": "RPCS3",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/rpcs3.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core lists individual bindings for the D-pad, four face buttons, shoulders, triggers, sticks and clicks.",
+    "routes": [
+      {
+        "name": "Use the DualShock 3 pad inputs",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "shoulders": 2,
+          "triggers": 2,
+          "stick_clicks": 2,
+          "analog_triggers": 1
+        }
+      }
+    ],
+    "gaps": "The digital control table does not establish pressure-sensitive face buttons or motion input for games that require them.",
+    "core_id": "rpcs3"
+  },
+  {
+    "systems": [
+      "amstrad.gx4000"
+    ],
+    "core": "Caprice32",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/caprice32.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The default joystick table maps four directions and FIRE1/2 to the RetroPad.",
+    "routes": [
+      {
+        "name": "Use the Amstrad Joystick device",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "cap32"
+  },
+  {
+    "systems": [
+      "bitcorp.gamate"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/bitcorp/gamate.cpp#L139-L148",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Gamate driver exposes four directions, A/B, Start/Pause and Select.",
+    "routes": [
+      {
+        "name": "Assign the Gamate inputs in MAME",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "hartung.game-master"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/handheld/gmaster.cpp#L204-L213",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Game Master driver exposes four directions, A/B, Select and Start.",
+    "routes": [
+      {
+        "name": "Assign the Game Master inputs in MAME",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "casio.pv1000"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/casio/pv1000.cpp#L350-L373",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "Each player has an eight-way joystick, two buttons, Start and Select.",
+    "routes": [
+      {
+        "name": "Assign the PV-1000 joystick and fire buttons in MAME",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "casio.loopy"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/casio/casloopy.cpp#L1929-L1961",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The pad has A/B/C/D, L/R, Start and a directional control. The driver also defines a separate mouse.",
+    "routes": [
+      {
+        "name": "Assign the Casio Loopy gamepad in MAME",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "gaps": "This layout covers games using the pad. The mouse and printer are separate peripherals.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "funtech.super-acan"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/umc/supracan.cpp#L2076-L2089",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The driver exposes A/B/X/Y, L/R, Start, Select and the directional pad.",
+    "routes": [
+      {
+        "name": "Assign the Super A’Can pad in MAME",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "vtech.vsmile"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/devices/bus/vsmile/pad.cpp#L251-L269",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The standard pad driver exposes the four directions and eight distinct buttons for the four colors and four activity controls.",
+    "routes": [
+      {
+        "name": "Assign the four colors to face buttons and the other four actions to the rear buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2
+        }
+      }
+    ],
+    "gaps": "Keyboard, dance mat and motion-controller software require their corresponding peripherals.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "tiger.game-com"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/tiger/gamecom.cpp#L57-L87",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The driver exposes four directions, A/B/C/D and a stylus press. Stylus position uses the emulated grid artwork.",
+    "routes": [],
+    "gaps": "A pad-only substitute for targeting and pressing the stylus grid has not been verified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "gamepark.gp32"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/gamepark/gp32.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The GP32 driver defines the digital controls but marks the emulated machine MACHINE_NOT_WORKING.",
+    "routes": [],
+    "gaps": "This driver does not establish a usable game control route.",
+    "core_id": "mame"
+  }
+]

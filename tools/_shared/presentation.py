@@ -1,24 +1,8 @@
 """Original display geometry and arcade control comparisons from committed metadata."""
-from fractions import Fraction
 
 from .catalog import read_json
+from .display_geometry import crt_view, geometry
 from .policy import display_gate
-
-
-def crt_view(mode, panel):
-    """Fit the reference CRT aperture, then place its active picture at the same scale."""
-    width, height = panel
-    aspect = Fraction(*mode["display_dar"])
-    frame_h = min(Fraction(height), width / aspect)
-    scale = frame_h / mode["reference_height_lines"]
-    active_w, active_h = mode["active_px"]
-    par = Fraction(*mode["par"])
-    return {
-        "frame": (round(frame_h * aspect), round(frame_h)),
-        "active": (round(active_w * par * scale), round(active_h * scale)),
-        "integer_height": int(scale),
-        "integer_active": (round(active_w * par * int(scale)), active_h * int(scale)),
-    }
 
 
 def dimensions(pair):
@@ -26,10 +10,11 @@ def dimensions(pair):
 
 
 def compare_crt(entity, mode, devices):
+    dar = ":".join(map(str, mode["display_dar"]))
     lines = [f"## {entity['name']} · {mode['mode']}", "",
              f"Active raster {dimensions(mode['active_px'])}, pixel aspect {mode['par'][0]}:{mode['par'][1]}, "
              f"active image {mode['active_dar'][0]}:{mode['active_dar'][1]}.",
-             f"The 4:3 reference frame uses {mode['reference_height_lines']} scanlines before TV-specific overscan.",
+             f"The {dar} reference frame uses {mode['reference_height_lines']} scanlines.",
              "", "| Handheld | Reference frame | Corrected active image | Whole scanline fit · active image |",
              "| --- | --- | --- | --- |"]
     for d in devices:
@@ -37,8 +22,11 @@ def compare_crt(entity, mode, devices):
         if gate != "pass" or not d["panel_px"]:
             lines.append(f"| {d['name']} | {gate if gate != 'pass' else 'Unknown panel'} | — | — |")
             continue
-        fit = crt_view(mode, d["panel_px"])
-        integer = f"{fit['integer_height']}× · {dimensions(fit['integer_active'])}" if fit['integer_height'] else "No integer fit"
+        views = geometry(mode, d["panel_px"])
+        fit, whole = views["Reference fit"], views.get("Whole scanlines")
+        integer = f"{whole['scale']}× · {dimensions(whole['active'])}" if whole else "No integer fit"
+        if whole and "output_setting" in whole:
+            integer += " · " + whole["output_setting"]
         lines.append(f"| {d['name']} | {dimensions(fit['frame'])} | {dimensions(fit['active'])} | {integer} |")
     lines.extend(["", "Image dimensions are rounded to panel pixels. The reference frame includes border.",
                   "An on-device test is needed for actual overscan, controls and gameplay."])

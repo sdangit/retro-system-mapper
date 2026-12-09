@@ -18,9 +18,8 @@ from tools.mapping import REFERENCE_KINDS, mapping_review
 from .review_page import discovery_page, review_page
 
 
-STATE_LABELS = {"remap": "Alternate binding", "control_gap": "Layout mismatch", "primary": "Best fit", "secondary": "Other fit", "equivalent": "Equal fit",
-                "mode": "Varies by mode", "limited": "Title-dependent", "inferred": "Generation estimate", "lead": "Emulator lead", "selected": "Selected", "excluded": "Excluded"}
-MARKS = {"remap": "↔", "control_gap": "!", "primary": "★", "secondary": "◎", "equivalent": "=", "mode": "≈", "limited": "△", "inferred": "~", "lead": "?", "selected": "✓"}
+STATE_LABELS = {"primary": "Primary", "secondary": "Also fits"}
+MARKS = {"primary": "★", "secondary": "◎"}
 GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
                 "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
                 "arcade_layout": "Arcade layouts", "arcade_board": "Arcade boards"}
@@ -74,39 +73,42 @@ def overview(report=None):
     groups = set()
     shown_states = set()
     for key in sorted(facts, key=lambda k: reviews[k]["name"].casefold()):
-        name = escape(reviews[key]["name"])
-        kind = reviews[key]["kind"]
+        base = escape(facts[key]["name"])
+        kind = facts[key]["kind"]
         groups.add(kind)
         cell_data = f'data-system="{escape(key)}" data-kind="{escape(kind)}"'
-        default = ranked[key]
-        cells = []
-        for device in columns:
-            state = default["states"].get(device)
-            if not state:
-                cells.append("<td></td>")
-                continue
-            reason = default["reasons"][device]
-            cells.append(f'<td data-state="{state}" title="{escape(reason)}">{STATE_LABELS[state]}</td>')
-            if state not in MARKS:
-                continue
-            shown_states.add(state)
-            query = {"device": device, "system": key, "scaling": "aspect"}
-            mode = default["sourceModes"].get(device)
-            if mode:
-                query["mode"] = mode
-            href = f'display.html?{escape(urlencode(query))}#system-{escape(key)}'
-            columns[device].append(
-                f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
-                f'title="{STATE_LABELS[state]}">{MARKS[state]}</span>'
-                f'<a href="{href}" aria-describedby="key-{state}" title="{escape(reason)}">{name}</a></li>')
-        row_label = f'<a href="review.html#{escape(key)}">{name}</a>'
-        outcome = default["outside"]
-        if outcome:
-            other_destinations.setdefault(outcome, []).append(
-                f'<li {cell_data} data-state="unplaced"><a href="review.html#{escape(key)}">{name}</a></li>')
-            row_label += f'<small>{escape(outcome)}</small>'
-        first = escape(default.get("first", ""))
-        rows.append(f'<tr {cell_data} data-default="{first}"><th scope="row">{row_label}</th>{"".join(cells)}</tr>')
+        assignments = {device: {} for device in columns}
+        for i, (mode, default) in enumerate(zip(facts[key]["display_modes"], ranked[key])):
+            label = escape(mode["label"])
+            name = f"{base} ({label})" if label else base
+            cells = []
+            for device in columns:
+                state = default["states"].get(device)
+                reason = escape(default["reasons"].get(device, "Outside this device’s placement scope."))
+                if not state:
+                    cells.append(f'<td title="{reason}">—</td>')
+                    continue
+                cells.append(f'<td data-state="{state}" title="{reason}">{STATE_LABELS[state]}</td>')
+                shown_states.add(state)
+                query = {"device": device, "system": key, "scaling": "aspect", "mode": i}
+                href = f'display.html?{escape(urlencode(query))}#system-{escape(key)}'
+                assignments[device].setdefault(state, []).append((label, name, href, reason))
+            row_label = f'<a href="review.html#{escape(key)}">{name}</a>'
+            outcome = default["outside"]
+            if outcome:
+                other_destinations.setdefault(outcome, []).append(
+                    f'<li {cell_data} data-state="unplaced"><a href="review.html#{escape(key)}">{name}</a></li>')
+                row_label += f'<small>{escape(outcome)}</small>'
+            rows.append(f'<tr {cell_data} data-mode="{i}" data-default="{escape(default["first"])}">'
+                        f'<th scope="row">{row_label}</th>{"".join(cells)}</tr>')
+        for device, placements in assignments.items():
+            for state, entries in placements.items():
+                links = [f'<a href="{href}" aria-describedby="key-{state}" title="{reason}">'
+                         f'{name if len(entries) == 1 else label}</a>' for label, name, href, reason in entries]
+                display = links[0] if len(links) == 1 else f'{base} ({", ".join(links)})'
+                columns[device].append(
+                    f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
+                    f'title="{STATE_LABELS[state]}">{MARKS[state]}</span><span>{display}</span></li>')
 
     names = "".join(f'<td data-device="{escape(device)}"><ul>{"".join(items)}</ul></td>'
                     for device, items in columns.items())
@@ -156,6 +158,7 @@ def overview(report=None):
 
 def build(dist):
     from .arcade_page import arcade_page
+    from .controllers import reviewed_core_inputs
     from .directories import directories_page
     from .discovery_audit import build_audit
 
@@ -175,6 +178,7 @@ def build(dist):
     for filename in ("arcade-displays.json", "esde-directories.json"):
         copyfile(ROOT / "data" / "imports" / filename, dist / filename)
     for name, data in [("mapping-review", report), ("discovery-review", discovery),
+                       ("core-inputs", dict(**read_json("imports/libretro-cores.json"), reviewed=reviewed_core_inputs())),
                        ("extra-platform-leads", read_json("imports/extra-platform-leads.json"))]:
         (dist / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

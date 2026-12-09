@@ -1,0 +1,375 @@
+{
+  "Amstrad - CPC": [
+    "amstrad.cpc"
+  ],
+  "Amstrad - GX4000": [
+    "amstrad.gx4000"
+  ],
+  "Apple - II": [
+    "apple.ii"
+  ],
+  "Arduboy Inc - Arduboy": [
+    "arduboy.arduboy"
+  ],
+  "Atari - 2600": [
+    "atari.2600"
+  ],
+  "Atari - 5200": [
+    "atari.5200"
+  ],
+  "Atari - 7800": [
+    "atari.7800"
+  ],
+  "Atari - 8-bit Family": [
+    "atari.800",
+    "atari.xe"
+  ],
+  "Atari - Jaguar": [
+    "atari.jaguar"
+  ],
+  "Atari - Jaguar CD": [
+    "atari.jaguar-cd"
+  ],
+  "Atari - Lynx": [
+    "atari.lynx"
+  ],
+  "Atari - ST": [
+    "atari.st"
+  ],
+  "Atomiswave": [
+    "sammy.atomiswave"
+  ],
+  "BBK": [
+    "bbk.dictionary"
+  ],
+  "Bandai - WonderSwan": [
+    "bandai.wonderswan"
+  ],
+  "Bandai - WonderSwan Color": [
+    "bandai.wonderswan-color"
+  ],
+  "ChaiLove": [
+    "engine.chailove"
+  ],
+  "Coleco - ColecoVision": [
+    "coleco.colecovision"
+  ],
+  "Commodore - 64": [
+    "commodore.c64"
+  ],
+  "Commodore - Amiga": [
+    "commodore.amiga-family"
+  ],
+  "Commodore - CD32": [
+    "commodore.cd32"
+  ],
+  "Commodore - CDTV": [
+    "commodore.cdtv"
+  ],
+  "Commodore - PET": [
+    "commodore.pet"
+  ],
+  "Commodore - Plus-4": [
+    "commodore.plus4"
+  ],
+  "Commodore - VIC-20": [
+    "commodore.vic20"
+  ],
+  "DOS": [
+    "runtime.dos"
+  ],
+  "Emerson - Arcadia 2001": [
+    "emerson.arcadia-2001"
+  ],
+  "Epoch - Cassette Vision": [
+    "epoch.cassette-vision"
+  ],
+  "Epoch - Super Cassette Vision": [
+    "epoch.super-cassette-vision"
+  ],
+  "FBNeo - Arcade Games": [
+    "set.fbneo"
+  ],
+  "Fairchild - Channel F": [
+    "fairchild.channel-f"
+  ],
+  "Fujitsu - FM Towns": [
+    "fujitsu.fm-towns"
+  ],
+  "GCE - Vectrex": [
+    "gce.vectrex"
+  ],
+  "HyperScan": [
+    "mattel.hyperscan"
+  ],
+  "Infocom - Z-Machine": [
+    "runtime.z-machine"
+  ],
+  "J2ME": [
+    "runtime.java-me"
+  ],
+  "LowRes NX": [
+    "fantasy.lowres-nx"
+  ],
+  "Lutro": [
+    "engine.lutro"
+  ],
+  "MAME": [
+    "set.mame"
+  ],
+  "MAME 2000": [
+    "set.mame"
+  ],
+  "MAME 2003": [
+    "set.mame"
+  ],
+  "MAME 2003 (Midway)": [
+    "set.mame"
+  ],
+  "MAME 2003-Plus": [
+    "set.mame"
+  ],
+  "MAME 2009": [
+    "set.mame"
+  ],
+  "MAME 2010": [
+    "set.mame"
+  ],
+  "MAME 2015": [
+    "set.mame"
+  ],
+  "MAME 2016": [
+    "set.mame"
+  ],
+  "Magnavox - Odyssey2": [
+    "magnavox.odyssey2"
+  ],
+  "Mattel - Intellivision": [
+    "mattel.intellivision"
+  ],
+  "Microsoft - MSX": [
+    "msx.msx1"
+  ],
+  "Microsoft - MSX2": [
+    "msx.msx2"
+  ],
+  "Microsoft - Xbox": [
+    "microsoft.xbox"
+  ],
+  "Microsoft - Xbox 360": [
+    "microsoft.xbox-360"
+  ],
+  "Mobile - J2ME": [
+    "runtime.java-me"
+  ],
+  "NEC - PC Engine - TurboGrafx 16": [
+    "nec.pc-engine"
+  ],
+  "NEC - PC Engine CD - TurboGrafx-CD": [
+    "nec.pc-engine-cd"
+  ],
+  "NEC - PC Engine SuperGrafx": [
+    "nec.supergrafx"
+  ],
+  "NEC - PC-88": [
+    "nec.pc-8800"
+  ],
+  "NEC - PC-98": [
+    "nec.pc-9800"
+  ],
+  "NEC - PC-FX": [
+    "nec.pc-fx"
+  ],
+  "Nintendo - Family Computer Disk System": [
+    "nintendo.fds"
+  ],
+  "Nintendo - Game Boy": [
+    "nintendo.game-boy"
+  ],
+  "Nintendo - Game Boy Advance": [
+    "nintendo.game-boy-advance"
+  ],
+  "Nintendo - Game Boy Advance (e-Cards)": [
+    "nintendo.game-boy-advance"
+  ],
+  "Nintendo - Game Boy Color": [
+    "nintendo.game-boy-color"
+  ],
+  "Nintendo - GameCube": [
+    "nintendo.gamecube"
+  ],
+  "Nintendo - Nintendo 3DS": [
+    "nintendo.3ds"
+  ],
+  "Nintendo - Nintendo 64": [
+    "nintendo.n64"
+  ],
+  "Nintendo - Nintendo 64DD": [
+    "nintendo.64dd"
+  ],
+  "Nintendo - Nintendo DS": [
+    "nintendo.ds"
+  ],
+  "Nintendo - Nintendo DS (Download Play)": [
+    "nintendo.ds"
+  ],
+  "Nintendo - Nintendo DSi": [
+    "nintendo.dsi"
+  ],
+  "Nintendo - Nintendo DSi (Digital)": [
+    "nintendo.dsi"
+  ],
+  "Nintendo - Nintendo DSi Decrypted": [
+    "nintendo.dsi"
+  ],
+  "Nintendo - Nintendo Entertainment System": [
+    "nintendo.nes"
+  ],
+  "Nintendo - Pokemon Mini": [
+    "nintendo.pokemon-mini"
+  ],
+  "Nintendo - Satellaview": [
+    "nintendo.satellaview"
+  ],
+  "Nintendo - Sufami Turbo": [
+    "bandai.sufami-turbo"
+  ],
+  "Nintendo - Super Nintendo Entertainment System": [
+    "nintendo.snes"
+  ],
+  "Nintendo - Virtual Boy": [
+    "nintendo.virtual-boy"
+  ],
+  "Nintendo - Wii": [
+    "nintendo.wii"
+  ],
+  "Nintendo - Wii (Digital)": [
+    "nintendo.wii"
+  ],
+  "Nintendo - Wii U": [
+    "nintendo.wii-u"
+  ],
+  "PICO-8": [
+    "fantasy.pico-8"
+  ],
+  "Philips - CD-i": [
+    "philips.cd-i"
+  ],
+  "Philips - Videopac+": [
+    "philips.videopac-plus"
+  ],
+  "Playdia": [
+    "bandai.playdia"
+  ],
+  "SAM coupe": [
+    "mgt.sam-coupe"
+  ],
+  "SNK - Neo Geo CD": [
+    "snk.neo-geo-cd"
+  ],
+  "SNK - Neo Geo Pocket": [
+    "snk.pocket"
+  ],
+  "SNK - Neo Geo Pocket Color": [
+    "snk.pocket-color"
+  ],
+  "ScummVM": [
+    "engine.scummvm"
+  ],
+  "Sega - 32X": [
+    "sega.32x"
+  ],
+  "Sega - Dreamcast": [
+    "sega.dreamcast"
+  ],
+  "Sega - Game Gear": [
+    "sega.game-gear"
+  ],
+  "Sega - Master System - Mark III": [
+    "sega.master-system"
+  ],
+  "Sega - Mega Drive - Genesis": [
+    "sega.mega-drive"
+  ],
+  "Sega - Mega-CD - Sega CD": [
+    "sega.mega-cd"
+  ],
+  "Sega - Model 3": [
+    "sega.model3"
+  ],
+  "Sega - Naomi": [
+    "sega.naomi"
+  ],
+  "Sega - Naomi 2": [
+    "sega.naomi2"
+  ],
+  "Sega - PICO": [
+    "sega.pico"
+  ],
+  "Sega - SG-1000": [
+    "sega.sg-1000"
+  ],
+  "Sega - ST-V": [
+    "sega.st-v"
+  ],
+  "Sega - Saturn": [
+    "sega.saturn"
+  ],
+  "Sharp - X1": [
+    "sharp.x1"
+  ],
+  "Sharp - X68000": [
+    "sharp.x68000"
+  ],
+  "Sinclair - ZX 81": [
+    "sinclair.zx81"
+  ],
+  "Sinclair - ZX Spectrum": [
+    "sinclair.zx-spectrum"
+  ],
+  "Sinclair - ZX Spectrum +3": [
+    "sinclair.zx-spectrum"
+  ],
+  "Sony - PlayStation": [
+    "sony.playstation"
+  ],
+  "Sony - PlayStation 2": [
+    "sony.ps2"
+  ],
+  "Sony - PlayStation 3": [
+    "sony.ps3"
+  ],
+  "Sony - PlayStation Portable": [
+    "sony.psp"
+  ],
+  "Sony - PlayStation Vita": [
+    "sony.vita"
+  ],
+  "Sony - PocketStation": [
+    "sony.pocketstation"
+  ],
+  "TIC-80": [
+    "fantasy.tic-80"
+  ],
+  "The 3DO Company - 3DO": [
+    "platform.3do"
+  ],
+  "Thomson - MOTO": [
+    "thomson.to8"
+  ],
+  "Uzebox": [
+    "uzebox.uzebox"
+  ],
+  "Vircon32": [
+    "fantasy.vircon32"
+  ],
+  "WASM-4": [
+    "fantasy.wasm4"
+  ],
+  "Watara - Supervision": [
+    "watara.supervision"
+  ],
+  "Wenquxing": [
+    "wqx.dictionary"
+  ]
+}

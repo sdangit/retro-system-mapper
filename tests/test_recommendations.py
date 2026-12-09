@@ -18,7 +18,7 @@ class RecommendationTests(unittest.TestCase):
         root = ElementTree.fromstring("<main>" + html.split("<main>")[1].split("</main>")[0] + "</main>")
         handhelds = root.find(".//section[@id='by-handheld']")
         self.assertEqual({i.get("data-system") for i in handhelds.findall(".//li[@data-system]")}, set(self.rows))
-        xbox = handhelds.find(".//td[@data-device='odin-3']//li[@data-system='microsoft.xbox']/a")
+        xbox = handhelds.find(".//td[@data-device='odin-3']//li[@data-system='microsoft.xbox']//a")
         self.assertEqual(parse_qs(urlsplit(xbox.attrib["href"]).query),
                          {"system": ["microsoft.xbox"], "device": ["odin-3"], "scaling": ["aspect"], "mode": ["1"]})
         for tr in root.findall(".//section[@id='matrix']//tbody/tr"):
@@ -34,7 +34,7 @@ class RecommendationTests(unittest.TestCase):
         default = self.rows["snk.pocket-color"]["default_destination"]
         self.assertEqual((default["state"], default["devices"]), ("first_try", ["cube-xx"]))
         coverage = default["display_comparison"][0]["coverage"]
-        self.assertEqual(coverage, {"rg-sp": [70.1, 63.3], "cube-xx": [95.0, 75.1]})
+        self.assertEqual(coverage, {"rg-sp": [70.2, 63.3], "cube-xx": [95.0, 75.1]})
         mono = self.rows["snk.pocket"]["default_destination"]
         self.assertEqual((mono["state"], mono["first"]), ("first_try", "pocket-classic"))
         self.assertIn("unverified", mono["reason"])

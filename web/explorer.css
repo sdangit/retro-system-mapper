@@ -83,7 +83,7 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
 #criteria{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;border:1px solid var(--hair);border-radius:.4rem;margin:0 0 .8rem;padding:.45rem .8rem .65rem}
 #criteria legend{font-size:.85rem;color:var(--muted);padding:0 .3rem}
 #criteria label{display:inline-flex;align-items:center;gap:.3rem}
-#criteria .scaling-control{margin-inline-start:auto}
+#criteria input[type="number"]{width:4.5rem}
 #criteria input{accent-color:var(--pine)}
 #matrix .fit-button{appearance:none;color:inherit;background:none;border:0;padding:0;text-align:left;font:inherit;text-decoration:underline dotted;text-underline-offset:.2em}
 #fit-info{width:min(32rem,90vw);border:1px solid var(--hair);border-radius:.6rem;padding:1.2rem;background:var(--surface,#fff);color:var(--ink)}
@@ -104,19 +104,9 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
 
 .paired-active canvas{position:absolute;inset:0}.paired-active b{position:relative;background:#14201fde;color:#fff;padding:.1rem .35rem;border-radius:.2rem}
 
-/* Keep the comparison cards in place as device facts and controls change. */
-.inspector .details {
-  block-size: clamp(28rem, 60svh, 40rem);
-  overflow: auto;
-  scrollbar-gutter: stable;
-}
-.inspector .details:focus-visible {
-  outline: 3px solid #da7337;
-  outline-offset: -3px;
-}
+.inspector .preview { min-block-size: clamp(32rem, 65svh, 44rem); }
 @media (max-width: 720px) {
-  .inspector .preview { block-size: 19rem; }
+  .inspector .preview { min-block-size: 21rem; }
   .inspector .stage { flex: 1; min-height: 0; height: auto; }
-  .inspector .details { block-size: clamp(22rem, 55svh, 32rem); }
 }
 .explorer-footer{padding:0 clamp(18px,4.8vw,76px) 1rem}

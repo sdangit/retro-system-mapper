@@ -144,6 +144,8 @@ def comparison_row(device, result, names, requirement):
         active = pixels(view["active"])
         frame = f' · {pixels(view["frame"])} CRT frame' if view.get("frame") else ""
         scale = f' ({view["scale"]}×)' if "scale" in view else ""
+        if view.get("output_setting"):
+            scale += " · " + escape(view["output_setting"])
         if "pixel_block" in view:
             scale = " (" + " × ".join(map(str, view["pixel_block"])) + " px per source pixel)"
         extent = "frame" if view.get("frame_only") or view.get("basis") == "output" else "active"
@@ -155,11 +157,11 @@ def comparison_row(device, result, names, requirement):
             if not fit:
                 lines.append(side.title() + " panel dimensions unknown")
                 continue
+            integral = f'{fit["scale"]}× · {pixels(fit["integer"])}' if fit["scale"] else "no integer fit"
             if fit.get("output_dar"):
                 dar = ":".join(map(str, fit["output_dar"]))
-                lines.append(f'{side.title()} TV · {dar} output · {pixels(fit["aspect"])} aspect fit · game raster varies')
+                lines.append(f'{side.title()} TV · {dar} output · {pixels(fit["aspect"])} aspect fit · {integral} · game raster varies')
                 continue
-            integral = f'{fit["scale"]}× · {pixels(fit["integer"])}' if fit["scale"] else "no integer fit"
             label = "GamePad (lower)" if result["screen_fits"].get("upper", {}).get("output_dar") else side.title()
             lines.append(f'{label} · {pixels(fit["source"])} source · {pixels(fit["aspect"])} aspect fit · {integral}')
         miniature, outcome = "", "<br>".join(lines)

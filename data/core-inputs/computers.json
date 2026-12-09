@@ -1,0 +1,874 @@
+[
+  {
+    "systems": [
+      "acorn.archimedes"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/acorn/aa310.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The A310-family driver connects an Archimedes keyboard and describes joystick ports for certain models.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "acorn.atom"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/acorn/atom.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Atom driver defines individual matrix keys, including shifted symbols and Escape.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "acorn.bbc-micro"
+    ],
+    "core": "b2",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/b2.md#keyboard",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core allows every joypad control to be assigned to a BBC key. Physical keyboard mappings include Break, Copy, function keys and modifiers.",
+    "routes": [
+      {
+        "name": "Assign BBC game keys to the pad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Choose a title whose simultaneous keys fit the available buttons. The core documents no general pad-driven keyboard here.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "b2"
+  },
+  {
+    "systems": [
+      "acorn.electron"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/acorn/electron.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Electron driver exposes its keyboard matrix, including the cursor symbols and Copy.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "amstrad.cpc"
+    ],
+    "core": "Caprice32",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/caprice32.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select Amstrad Joystick to expose two fire buttons. Select opens the virtual keyboard, where the D-pad moves and A presses a key. The Amstrad Keyboard device also allows per-game key bindings.",
+    "routes": [
+      {
+        "name": "CPC joystick and virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Keyboard-controlled action games can require per-game key assignments."
+      }
+    ],
+    "core_id": "cap32"
+  },
+  {
+    "systems": [
+      "amstrad.cpc"
+    ],
+    "core": "CrocoDS",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/crocods.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Port 1 maps A/B to the CPC fire buttons, the D-pad to joystick directions and Start to Return.",
+    "routes": [
+      {
+        "name": "CPC two-button joystick and Return",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Only for titles using these controls. Arbitrary keyboard inputs are outside this preset.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "crocods"
+  },
+  {
+    "systems": [
+      "apple.ii"
+    ],
+    "core": "AppleWin",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/applewin.md#retropad-mapping",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad supplies the two paddle axes in the standard layout and A/B supply the two buttons. Each can also send a letter, digit or common key.",
+    "routes": [
+      {
+        "name": "Digital paddle axes and two joystick buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "For joystick or remappable key-based games. Software using continuous analog positioning, a mouse or a full keyboard has different requirements.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "applewin"
+  },
+  {
+    "systems": [
+      "apple.iigs"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/apple/apple2gs.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The IIGS driver reads keyboard and mouse events through its GLU interface and supports joystick axes.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "apple.macintosh-family"
+    ],
+    "core": "Mini vMac",
+    "source": "https://github.com/libretro/libretro-minivmac/blob/babdf7b53d361a7225858b68a8a64efe8b06f5e5/libretro/retrostubs.c#L229-L376",
+    "revision": "babdf7b53d361a7225858b68a8a64efe8b06f5e5",
+    "note": "Select switches to emulated mouse input. The D-pad moves the pointer and holding A holds the Macintosh mouse button for dragging. L toggles the on-screen keyboard.",
+    "routes": [
+      {
+        "name": "Macintosh D-pad mouse and keyboard overlay",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 1
+        },
+        "limit": "Covers the classic Macintosh models emulated by Mini vMac. Other Macintosh models and titles may need different controls.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "minivmac"
+  },
+  {
+    "systems": [
+      "atari.800",
+      "atari.xe"
+    ],
+    "core": "Atari800",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/atari800.md#atari-joystick",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "With the 8-bit computer joystick selected, the D-pad moves and B fires. Start, Select and L1 supply the console keys. Enable the virtual keyboard option and open it with L3.",
+    "routes": [
+      {
+        "name": "Atari joystick, console keys and virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 1,
+          "stick_clicks": 1
+        },
+        "limit": "The virtual keyboard is off by default. Paddle and multi-joystick titles use other inputs."
+      }
+    ],
+    "core_id": "atari800"
+  },
+  {
+    "systems": [
+      "atari.st"
+    ],
+    "core": "Hatari",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatari.md#controller-tables",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "In Hatari, Start opens the keyboard overlay, Select switches the controller to mouse mode, A fires and the D-pad moves. L switches joystick ports.",
+    "routes": [
+      {
+        "name": "Switch between ST joystick, mouse and keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3
+        },
+        "limit": "Reserve separate bindings for Start and Select when using a custom controller."
+      }
+    ],
+    "core_id": "hatari"
+  },
+  {
+    "systems": [
+      "atari.st"
+    ],
+    "core": "HatariB",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatarib.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad controls the ST joystick, B fires, the right stick moves the mouse and Y/X click. L1 opens the keyboard and presses a highlighted key. R1 closes it.",
+    "routes": [
+      {
+        "name": "ST joystick, two-button mouse and on-screen keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3,
+          "sticks": 1,
+          "shoulders": 2
+        },
+        "limit": "Assign the available stick to mouse movement. Simultaneous joysticks and special peripherals depend on the title."
+      }
+    ],
+    "core_id": "hatarib"
+  },
+  {
+    "systems": [
+      "bbk.dictionary"
+    ],
+    "core": "BBKEmu",
+    "source": "https://github.com/AloysHF/BBKEmu/blob/371e0ff2965752c2a58e15031303921ed81cc6f8/crates/bbkemu-libretro/src/lib.rs#L970-L1059",
+    "revision": "371e0ff2965752c2a58e15031303921ed81cc6f8",
+    "note": "Directions, Enter, Exit and page keys have controller bindings. Other buttons send model-specific keys. The core handles one joypad key at a time.",
+    "routes": [
+      {
+        "name": "Dictionary navigation, Enter, Exit and page keys",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        },
+        "limit": "Games requiring other letter keys or simultaneous presses need individual review.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "bbkemu"
+  },
+  {
+    "systems": [
+      "coleco.adam"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/coleco/adam.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The ADAM driver models the ADAMnet keyboard and separate Coleco controller ports.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "commodore.amiga-family"
+    ],
+    "core": "Amiberry",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiberry.md#core-options",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Joystick as Mouse can be enabled per port. The optional on-screen Amiga keyboard uses a button to open it, a D-pad or stick to select a key and another button to press it.",
+    "routes": [
+      {
+        "name": "Operate the on-screen Amiga keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Set a toggle and keypress button. Game-specific joystick and mouse buttons also need to be bound.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "amiberry"
+  },
+  {
+    "systems": [
+      "commodore.amiga-family",
+      "commodore.amiga-600",
+      "commodore.amiga-1200"
+    ],
+    "core": "PUAE",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/puae.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad and B/A supply a two-button joystick. Select opens a virtual keyboard. Its J/M key switches the D-pad to mouse movement, and L2/R2 provide the two mouse buttons.",
+    "routes": [
+      {
+        "name": "Amiga joystick, switchable D-pad mouse and virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "triggers": 2
+        },
+        "limit": "Switch modes for the pointer. Games needing simultaneous joystick and mouse input need separate bindings."
+      }
+    ],
+    "core_id": "puae"
+  },
+  {
+    "systems": [
+      "commodore.c128"
+    ],
+    "core": "VICE (x128)",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the machine’s virtual keyboard, the D-pad moves and B presses a key. Long presses latch keys. With the keyboard closed the D-pad moves the joystick and B fires.",
+    "routes": [
+      {
+        "name": "Joystick and virtual Commodore keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Select the joyport used by the game. Mouse and paddle games use a different port type and analog input."
+      }
+    ],
+    "core_id": "vice_x128"
+  },
+  {
+    "systems": [
+      "commodore.c64"
+    ],
+    "core": "VICE (x64)",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the machine’s virtual keyboard, the D-pad moves and B presses a key. Long presses latch keys. With the keyboard closed the D-pad moves the joystick and B fires.",
+    "routes": [
+      {
+        "name": "Joystick and virtual Commodore keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Select the joyport used by the game. Mouse and paddle games use a different port type and analog input."
+      }
+    ],
+    "core_id": "vice_x64"
+  },
+  {
+    "systems": [
+      "commodore.c64"
+    ],
+    "core": "VICE (x64sc)",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the machine’s virtual keyboard, the D-pad moves and B presses a key. Long presses latch keys. With the keyboard closed the D-pad moves the joystick and B fires.",
+    "routes": [
+      {
+        "name": "Joystick and virtual Commodore keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Select the joyport used by the game. Mouse and paddle games use a different port type and analog input."
+      }
+    ],
+    "core_id": "vice_x64sc"
+  },
+  {
+    "systems": [
+      "commodore.pet"
+    ],
+    "core": "VICE (xpet)",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md#virtual-keyboard",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "VICE exposes a virtual PET keyboard. B selects a key, and the virtual keyboard can hold two keys. Keys used during play can be mapped to spare RetroPad buttons.",
+    "routes": [
+      {
+        "name": "Virtual PET keyboard with game-key remapping",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Configure frequently used keys for action games. Long passages are entered one character at a time."
+      }
+    ],
+    "core_id": "vice_xpet"
+  },
+  {
+    "systems": [
+      "commodore.plus4"
+    ],
+    "core": "VICE (xplus4)",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the machine’s virtual keyboard, the D-pad moves and B presses a key. Long presses latch keys. With the keyboard closed the D-pad moves the joystick and B fires.",
+    "routes": [
+      {
+        "name": "Joystick and virtual Commodore keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Select the joyport used by the game. Mouse and paddle games use a different port type and analog input."
+      }
+    ],
+    "core_id": "vice_xplus4"
+  },
+  {
+    "systems": [
+      "commodore.vic20"
+    ],
+    "core": "VICE (xvic)",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md#default-controls",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the machine’s virtual keyboard, the D-pad moves and B presses a key. Long presses latch keys. With the keyboard closed the D-pad moves the joystick and B fires.",
+    "routes": [
+      {
+        "name": "Joystick and virtual Commodore keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Select the joyport used by the game. Mouse and paddle games use a different port type and analog input."
+      }
+    ],
+    "core_id": "vice_xvic"
+  },
+  {
+    "systems": [
+      "dragon-data.dragon-32"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/trs/dragon.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Dragon 32 driver declares the keyboard matrix and includes CoCo-family joystick inputs.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "engine.scummvm"
+    ],
+    "core": "ScummVM",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/scummvm.md#default-retropad-mapping",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad or left stick moves the cursor. L/R click and Select opens the virtual keyboard when its data files are installed.",
+    "routes": [
+      {
+        "name": "D-pad pointer, two mouse buttons and virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        },
+        "limit": "Adventure engines can require different shortcuts. Include the virtual keyboard resources when text entry is needed."
+      }
+    ],
+    "core_id": "scummvm"
+  },
+  {
+    "systems": [
+      "fujitsu.fm-towns"
+    ],
+    "core": "GearTowns",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geartowns.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The original pad maps directions and A/B. Analog Stick Mouse uses one stick and L2/R2 for clicks. Keyboard-port mode can assign individual FM Towns keys to pad buttons.",
+    "routes": [
+      {
+        "name": "FM Towns pad and analog-stick mouse",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "sticks": 1,
+          "triggers": 2
+        },
+        "limit": "Suitable for gamepad and mouse titles. A full FM Towns keyboard or game-specific keys can also be required.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "geartowns"
+  },
+  {
+    "systems": [
+      "fujitsu.fm7"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/fujitsu/fm7.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The FM-7 driver defines Escape, alphanumerics and function keys in its keyboard matrix.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "mgt.sam-coupe"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/samcoupe/samcoupe.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The SAM Coupé driver maps its keyboard matrix, including shifted keys.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "msx.msx1",
+      "msx.msx2",
+      "msx.msx2-plus",
+      "msx.turbo-r"
+    ],
+    "core": "blueMSX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bluemsx.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core offers MSX, MSX2, MSX2+ and turbo R machines. The D-pad and A/B send joystick directions and buttons 1/2. The keyboard device accepts direct keyboard input and key remaps.",
+    "routes": [
+      {
+        "name": "Two-button MSX joystick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Joystick games only. Games that use the computer keyboard also require their keys to be available.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "bluemsx"
+  },
+  {
+    "systems": [
+      "msx.msx1",
+      "msx.msx2",
+      "msx.msx2-plus"
+    ],
+    "core": "fMSX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/fmsx.md#controller-tables",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The joystick-plus-keyboard preset adds Space, F1–F5, Graph, Ctrl, Enter and Escape to two joystick fire buttons. The keyboard-only preset changes the D-pad to cursor keys.",
+    "routes": [
+      {
+        "name": "Two-button MSX joystick with keyboard shortcuts",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Other keys or continuous typing may require the keyboard device.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "fmsx"
+  },
+  {
+    "systems": [
+      "nec.pc-8800"
+    ],
+    "core": "QUASI88",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/quasi88.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The Retro Joypad preset sends numeric keypad directions, Z, X, Space, I and Return. The Retro Keyboard device supports full remapping.",
+    "routes": [
+      {
+        "name": "PC-88 keypad directions and action shortcuts",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3
+        },
+        "limit": "The preset is intended for simple games using those keys. Use Game Focus with a keyboard for full typing.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "quasi88"
+  },
+  {
+    "systems": [
+      "nec.pc-9800"
+    ],
+    "core": "Neko Project II Kai",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/neko_project_ii_kai.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Joy2Key maps the pad to arrows or keypad directions and common action keys. Joy2Mouse maps the D-pad to mouse motion and B/A to the left and right buttons.",
+    "routes": [
+      {
+        "name": "PC-98 mouse or keypad preset",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Choose the profile for the game. The documented presets alone do not supply arbitrary typed commands.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "np2kai"
+  },
+  {
+    "systems": [
+      "oric.atmos"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/tangerine/oric.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Oric driver defines the Atmos keyboard matrix, including shifted and control characters.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "runtime.dos"
+    ],
+    "core": "DOSBox",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox.md#controllers",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core documents two- and four-button joystick profiles, Esc/Enter/direction keys, and a right-stick mouse with trigger clicks.",
+    "routes": [
+      {
+        "name": "DOS gamepad or stick mouse preset",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "triggers": 2
+        },
+        "limit": "Button and cursor presets cover a subset of games. Full keyboard commands need separate input.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "dosbox"
+  },
+  {
+    "systems": [
+      "runtime.dos"
+    ],
+    "core": "DOSBox-core",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox_core.md#gamepadjoystick-1-keyboard-mappings",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core offers a virtual keyboard and independent per-port assignments from RetroPad directions and buttons to DOS keys.",
+    "routes": [
+      {
+        "name": "Assign a DOS game’s commands to RetroPad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "Set key mappings in the core options. Games with more simultaneous actions can need additional buttons.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "dosbox_core"
+  },
+  {
+    "systems": [
+      "runtime.dos"
+    ],
+    "core": "DOSBox Pure",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox_pure.md#mouse-emulation",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The controller mapper can bind joystick, mouse and keyboard actions. The left-stick mouse preset uses B/A for its buttons. L3 accesses the menu or virtual keyboard, which can latch held keys.",
+    "routes": [
+      {
+        "name": "DOS gamepad mapper, emulated mouse and virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 1,
+          "stick_clicks": 1
+        },
+        "limit": "Choose a preset or map the game manually. Automatic mappings cover detected titles and text-heavy games still need frequent keyboard use."
+      }
+    ],
+    "core_id": "dosbox_pure"
+  },
+  {
+    "systems": [
+      "runtime.dos"
+    ],
+    "core": "DOSBox-SVN",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox_svn.md#core-options",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The emulated mouse option uses the right stick. The input options also support timed joystick intervals.",
+    "routes": [],
+    "gaps": "The reviewed mouse option does not establish the full pad bindings for DOS keyboard input.",
+    "core_id": "dosbox_svn"
+  },
+  {
+    "systems": [
+      "runtime.z-machine"
+    ],
+    "core": "MojoZork",
+    "source": "https://github.com/icculus/mojozork/blob/ff7e00742a00acec8e175ddefb97520fb270df2d/mojozork-libretro.c#L941-L1065",
+    "revision": "ff7e00742a00acec8e175ddefb97520fb270df2d",
+    "note": "Controller input opens a keyboard. The D-pad highlights letters, B enters them, A inserts a space, Y deletes and X submits a command. This supports entering successive parser commands.",
+    "routes": [
+      {
+        "name": "Enter and submit commands on the virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "Character-by-character input can be slow. The mapper retains its practical text-entry requirement."
+      }
+    ],
+    "gaps": "MojoZork covers a subset of Z-machine story formats. This character picker does not establish practical text entry on the target.",
+    "core_id": "mojozork"
+  },
+  {
+    "systems": [
+      "sharp.x1"
+    ],
+    "core": "X Millennium",
+    "source": "https://github.com/libretro/xmil-libretro/blob/3106aa54ffb244cca4019a6e95dacaa698781bc3/libretro/joymng.c#L26-L45",
+    "revision": "3106aa54ffb244cca4019a6e95dacaa698781bc3",
+    "note": "The core reads all four D-pad directions and routes A, B, X and Y to four joystick button bits.",
+    "routes": [
+      {
+        "name": "X1 directional joystick and fire buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "For joystick-driven games. The joystick input handler does not supply a full X1 keyboard.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "x1"
+  },
+  {
+    "systems": [
+      "sharp.x68000"
+    ],
+    "core": "PX68k",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/px68k.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The two-button joystick maps the directions and both triggers to the pad. Select can send a keyboard key. Keyboard and mouse support are separate.",
+    "routes": [
+      {
+        "name": "X68000 two-button joystick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Use with titles supporting this joystick. Keyboard, mouse and six-button titles need their corresponding bindings.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "px68k"
+  },
+  {
+    "systems": [
+      "sinclair.zx-spectrum"
+    ],
+    "core": "Fuse",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/fuse.md#controllers-usage",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Choose a joystick interface in port 1. A fires, L/R send Return/Space and Select opens a virtual keyboard. For full physical keyboard mode the core recommends disabling the joystick ports.",
+    "routes": [
+      {
+        "name": "Spectrum joystick and embedded keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 2
+        },
+        "limit": "Choose the interface supported by the game. Use the separate keyboard configuration for text-heavy games."
+      }
+    ],
+    "core_id": "fuse"
+  },
+  {
+    "systems": [
+      "sinclair.zx-spectrum-next"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/sinclair/next/specnext.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The Spectrum Next driver defines extra keyboard functions such as Edit, Graph and Break.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "sinclair.zx81"
+    ],
+    "core": "EightyOne",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/eightyone.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Cursor Joystick maps directions and buttons to ZX81 keys. Select opens the keyboard overlay. The core offers individual key assignments for each direction and action button.",
+    "routes": [
+      {
+        "name": "Cursor joystick, remapped keys and keyboard overlay",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Set the cursor and action keys to match the game."
+      }
+    ],
+    "core_id": "81"
+  },
+  {
+    "systems": [
+      "tandy.color-computer"
+    ],
+    "core": "MAME",
+    "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/trs/coco.cpp",
+    "revision": "cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde",
+    "note": "The CoCo driver polls keyboard rows and analog joystick positions and buttons.",
+    "routes": [],
+    "gaps": "The machine driver establishes the original inputs. A title-independent RetroPad binding for this machine remains unverified.",
+    "core_id": "mame"
+  },
+  {
+    "systems": [
+      "thomson.to8"
+    ],
+    "core": "Theodore",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/theodore.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select toggles the keyboard. The D-pad moves the highlight and B presses or latches a key. With the keyboard closed B fires. Start attempts to launch the program.",
+    "routes": [
+      {
+        "name": "Thomson joystick and sticky virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "Light-pen titles use the separate mouse-backed light-pen device."
+      }
+    ],
+    "core_id": "theodore"
+  },
+  {
+    "systems": [
+      "wqx.dictionary"
+    ],
+    "core": "WQXEmu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/wqxemu.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad supplies directions. A/B give Enter/Escape, X/Y give F1/F4 and L/R turn pages. Select/Start send F11/F10.",
+    "routes": [
+      {
+        "name": "Dictionary cursor, page and function keys",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "Applies to software using those keys. The documented controller map does not provide the alphabet.",
+        "scope": "per_title"
+      }
+    ],
+    "core_id": "wqxemu"
+  },
+  {
+    "systems": [
+      "msx.msx1",
+      "msx.msx2",
+      "msx.msx2-plus",
+      "msx.turbo-r"
+    ],
+    "core": "openMSX",
+    "core_id": "openmsx",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/openmsx.md#controllers",
+    "sources": [
+      "https://github.com/WizzardSK/openmsx-libretro/blob/15a40474811af89bac4be02d657905284bda975f/openmsx_libretro.info"
+    ],
+    "note": "MSX Joystick uses the D-pad or left stick and A/B as triggers. Cursor Keys mode maps arrows, Space and M. Additional shortcuts include Return, F1 and F5.",
+    "routes": [
+      {
+        "name": "Use the two-button MSX joystick",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "scope": "per_title",
+        "limit": "Keyboard-driven games can need other keys. Mouse and paddle games use a separate mouse input path."
+      }
+    ]
+  }
+]

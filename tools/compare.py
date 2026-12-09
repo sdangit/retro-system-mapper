@@ -48,7 +48,7 @@ def compare(entity_id):
                 screens += " · reference cabinet"
             fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and mode.get("active_px") and d["panel_px"] else "Unknown"
             if source_screens:
-                fits = paired_fit(source_screens, d, observation.get("tv_output_panel"), (mode or {}).get("display_dar"))
+                fits = paired_fit(source_screens, d, observation.get("tv_output_panel"), mode)
                 rows = []
                 for side in ("upper", "lower"):
                     measure = fits.get(side)
@@ -58,7 +58,8 @@ def compare(entity_id):
                     w, h = measure["aspect"]
                     if measure.get("output_dar"):
                         dar = ":".join(map(str, measure["output_dar"]))
-                        rows.append(f'TV · {dar} output · {w} × {h} aspect fit')
+                        scale = f'{measure["scale"]}× integer' if measure["scale"] else "no integer fit"
+                        rows.append(f'TV · {dar} output · {w} × {h} aspect fit · {scale}')
                     else:
                         label = "GamePad" if observation.get("tv_output_panel") else side.title()
                         scale = f'{measure["scale"]}× integer' if measure["scale"] else "no integer fit"

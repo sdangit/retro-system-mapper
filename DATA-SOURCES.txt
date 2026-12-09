@@ -27,6 +27,11 @@ core identifiers, supported extensions and firmware metadata.
   https://github.com/batocera-linux/batocera.linux/blob/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/LICENSE-NOTICE
   https://github.com/libretro/libretro-core-info/tree/eac3a2784d428444aa2bd472039b5c5540141af1
 
+Libretro Docs and the individual core repositories supply input mappings.
+The core index transcribes RetroPad tables, retaining their port and device
+headings. Reviewed bindings identify their source revisions and limitations.
+  https://github.com/libretro/docs/tree/54c0f6dd30f01b01af6323b8ea089230bcea6895
+
 The EmuDeck Wiki's Nintendo cheat sheet supplies selected folder, launcher
 and format fields. The Libretro database supplies the Arduboy index reference.
 The mapper selects fields and adds its own system identifiers and review
@@ -60,7 +65,7 @@ data/references.json and the research files in data/ link individual claims
 to their sources. Third-party material remains subject to applicable
 upstream terms.
 
-MIT notices for ES-DE Frontend and Libretro core-info
+MIT notices for ES-DE Frontend, Libretro core-info and Libretro Docs
 
 ES-DE Frontend
 Copyright (c) 2024-2026 Northwestern Software AB
@@ -69,6 +74,9 @@ Copyright (c) 2014 Alec Lofquist
 
 Libretro core-info
 Copyright (c) 2019 The RetroArch team
+
+Libretro Docs
+Copyright (c) 2017 libretro
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

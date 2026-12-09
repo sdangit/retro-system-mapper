@@ -586,5 +586,335 @@
     "url": "https://www.scribd.com/document/743083558/Future-Pinball-v1-9-1-20101231-Manual",
     "description": "Future Pinball 1.9.1 manual, video settings for desktop, arcade and optional second-monitor backbox.",
     "accessed": "2026-11-27"
+  },
+  {
+    "id": "supermodel-video-output",
+    "url": "https://github.com/sgiannop/Libretro-Supermodel/blob/9b4aece23e968207b69dd662c0e5b7d2dbce39a9/Src/OSD/libretro/libretro.cpp#L624-L648",
+    "description": "Supermodel scales the native dimensions and passes the resulting frame size to the frontend in retro_run.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-gearcoleco",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearcoleco.md",
+    "description": "Libretro gearcoleco core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-gearsystem",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearsystem.md",
+    "description": "Libretro gearsystem core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-pd777",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/pd777.md",
+    "description": "Libretro pd777 core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-emuscv",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/emuscv.md",
+    "description": "Libretro emuscv core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-picodrive",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/picodrive.md",
+    "description": "Libretro picodrive core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-atari800",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/atari800.md",
+    "description": "Libretro atari800 core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-prosystem",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/prosystem.md",
+    "description": "Libretro prosystem core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-amiarcadia",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md",
+    "description": "Libretro amiarcadia core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-o2em",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/o2em.md",
+    "description": "Libretro o2em core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-zcdi",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/zcdi.md",
+    "description": "Libretro zcdi core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-b2",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/b2.md",
+    "description": "Libretro b2 core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-uzem",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/uzem.md",
+    "description": "Libretro uzem core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-px68k",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/px68k.md",
+    "description": "Libretro px68k core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-quasi88",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/quasi88.md",
+    "description": "Libretro quasi88 core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-geartowns",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geartowns.md",
+    "description": "Libretro geartowns core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-vice",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+    "description": "Libretro vice core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-puae",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/puae.md",
+    "description": "Libretro puae core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-theodore",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/theodore.md",
+    "description": "Libretro theodore core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-geargrafx",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geargrafx.md",
+    "description": "Libretro geargrafx core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-beetle-psx",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_psx.md",
+    "description": "Libretro beetle_psx core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-flycast",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/flycast.md",
+    "description": "Libretro flycast core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-playdiaemu",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/playdiaemu.md",
+    "description": "Libretro playdiaemu core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-wqxemu",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/wqxemu.md",
+    "description": "Libretro wqxemu core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-mu",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mu.md",
+    "description": "Libretro mu core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-freej2me-plus",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/freej2me_plus.md",
+    "description": "Libretro freej2me_plus core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "virtualjaguar-video-output",
+    "url": "https://github.com/libretro/virtualjaguar-libretro/blob/a8311aaa666a7e5c72fc1526fa22b691bfacb533/libretro.c#L7097-L7098",
+    "description": "Virtual Jaguar initializes 320 × 240 at native multiplier, then updates the frame as the video registers change.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-virtual-jaguar",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/virtual_jaguar.md",
+    "description": "Libretro virtual_jaguar core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "bbkemu-video-output",
+    "url": "https://github.com/AloysHF/BBKEmu/blob/371e0ff2965752c2a58e15031303921ed81cc6f8/crates/bbkemu-libretro/src/lib.rs#L741-L754",
+    "description": "BBKEmu base geometry, aspect and per-model display dimensions.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "hatari-st-modes",
+    "url": "https://github.com/hatari/hatari/blob/main/doc/hatari.1",
+    "description": "Hatari standard Atari ST low, medium and high resolution modes.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "libogc-video",
+    "url": "https://github.com/devkitPro/libogc/blob/master/libogc/video.c",
+    "description": "libogc video mode tables, including the 640 × 480 progressive framebuffer.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "ps2-gskit-frame",
+    "url": "https://github.com/ps2dev/gsKit/blob/master/ee/gs/src/gsInit.c",
+    "description": "gsKit sets default regional framebuffer dimensions and supports 4:3 and 16:9.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-neocd",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/neocd.md",
+    "description": "Libretro neocd core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "neocd-raster",
+    "url": "https://reglinux.org/wiki/systems/neogeocd/",
+    "description": "Neo Geo CD display raster.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "gbdk-sgb-border",
+    "url": "https://github.com/gbdk-2020/CrossZGB",
+    "description": "Super Game Boy border dimensions and Game Boy window.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "loopy-display",
+    "url": "https://casioloopy.wiki/doku.php?id=techspecs",
+    "description": "Casio Loopy video rasters.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-neko-project-ii-kai",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/neko_project_ii_kai.md",
+    "description": "Libretro neko_project_ii_kai core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "sega-pico-raster",
+    "url": "https://en.wikipedia.org/wiki/Sega_Pico",
+    "description": "Pico NTSC and PAL raster modes.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-scummvm",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/scummvm.md",
+    "description": "Libretro scummvm core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "pcfx-video",
+    "url": "https://mednafen.github.io/documentation/pcfx.html",
+    "description": "Mednafen PC-FX video width and scanline settings.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "pcfx-modes",
+    "url": "https://en.wikipedia.org/wiki/PC-FX",
+    "description": "PC-FX video modes and 240-line picture.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-beetle-pc-fx",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/beetle_pc_fx.md",
+    "description": "Libretro beetle_pc_fx core video geometry and options.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "riscos-vdu",
+    "url": "https://riscos.com/support/developers/prm/vdu.html",
+    "description": "RISC OS numbered display modes and monitor selection.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "v9958-modes",
+    "url": "https://www.msx.org/wiki/Yamaha_V9958",
+    "description": "V9958 resolution modes for MSX2+ and turbo R.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "fzeroax-cabinet",
+    "url": "https://www.arcade-museum.com/tech-center/machine/fzeroax",
+    "description": "F-Zero AX cabinet video reference.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "swracer-cabinet",
+    "url": "https://www.arcade-museum.com/Videogame/star-wars-racer-arcade",
+    "description": "Star Wars Racer Arcade cabinet video reference.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "outrun2-cabinet",
+    "url": "https://gamesdb.launchbox-app.com/games/details/37988-outrun-2-sp-sdx",
+    "description": "OutRun 2 cabinet video reference.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "system-sp-video",
+    "url": "https://wiki.batocera.org/systems:systemsp",
+    "description": "Batocera Flycast render sizes for Sega System SP.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "win31-vga",
+    "url": "https://jeffpar.github.io/kbarchive/kb/083/Q83888/",
+    "description": "Microsoft KB 83888 documents the 640 × 480 VGA driver in Windows 3.1.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "win95-svga",
+    "url": "https://www.bitsavers.org/pdf/microsoft/windows_95/Hardware_Design_Guide_for_Windows_95_1994.pdf#page=85",
+    "description": "Microsoft Windows 95 Hardware Design Guide SVGA reference.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "geometry-dosbox-pure",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox_pure.md#video",
+    "description": "DOSBox Pure base geometry and single-scan aspect correction.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "xbox-one-tv-resolution",
+    "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1461090/download-documents?artifactId=xGohOyi2gtIAOe5Pjy52kBfP6Z3G87XoWG3Zw3G6HygVChUns6419AE",
+    "description": "Archived Microsoft Xbox One support instructions for selecting 720p or 1080p TV output.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "xenia-edge-sd-grid",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/xenia_edge.md",
+    "description": "Xenia Edge internal display resolutions, including the 640 × 480 option.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "rpcs3-video-grid",
+    "url": "https://github.com/RPCS3/rpcs3/blob/b42e424bfda29b12c35a9f7f704d5a4edb304e01/rpcs3/Emu/Cell/Modules/cellVideoOut.cpp#L15-L24",
+    "description": "RPCS3 video output mode table for the PS3 SD and HD resolutions.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "wiiu-whb-tv-grid",
+    "url": "https://github.com/devkitPro/wut/blob/e278713e089927d330f52955db1fa53507bbed72/libraries/libwhb/src/gfx.c",
+    "description": "Wii U WHB TV framebuffers by scan mode and television aspect, and separate GamePad framebuffer.",
+    "accessed": "2026-12-08"
   }
 ]

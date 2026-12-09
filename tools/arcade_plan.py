@@ -37,13 +37,13 @@ def recommend(catalog, device_choices, folder_choices):
     keys = {layout: f"arcade.{catalog}-{layout}" for layout in LAYOUTS}
     rows = [r for r in mapping_review()["records"] if r["entity"] in keys.values()]
     facts = criteria_data({"records": rows}, list(devices.values()))
-    result = subprocess.run(["node", str(ROOT / "web" / "placement-ranking.js")],
+    result = subprocess.run(["node", str(ROOT / "web" / "placement-ranking.js"), "--allow-different"],
                             input=json.dumps(facts), capture_output=True, check=True, text=True)
     ranked = json.loads(result.stdout)
     targets = {}
     for layout, key in keys.items():
-        row = ranked[key]
-        winners = sorted(k for k, v in row["states"].items() if v in {"primary", "equivalent", "mode"})
+        row = ranked[key][0]
+        winners = sorted(row["leaders"])
         ident = device_choices.get(layout)
         if ident:
             if ident not in facts[key]["devices"] or facts[key]["devices"][ident]["limit"]:

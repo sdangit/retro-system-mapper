@@ -2,14 +2,14 @@
   "sources": {
     "retrocatalog": {
       "url": "https://retrocatalog.com/retro-handhelds",
-      "sha256": "5c2d8cc7395885b16f84aaa8d17aa32a5dd8eae7362fc06f0854fdceac64100d"
+      "sha256": "cbce305ae45744ec94a977375aa24a2733ed62aae8fb0c6828a5ec7318c59859"
     },
     "handhelds_sheet": {
       "url": "https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/edit?gid=0",
-      "sha256": "5c592a2e6a9cbb144bc6be52ad185d3b47261111f29c4429e8972dc14d9d949f"
+      "sha256": "f37712ba7f043dab90658494c4bd1ae895064a6a11532c8a451d9f5ec42bd12d"
     }
   },
-  "checked": "2026-12-02",
+  "checked": "2026-12-07",
   "models": [
     {
       "id": "cube-xx",
@@ -690,6 +690,67 @@
       }
     },
     {
+      "id": "rc-acer-predator-atlas-8",
+      "name": "Acer Predator Atlas 8",
+      "brand": "Acer",
+      "source_id": "acer-predator-atlas-8",
+      "os_options": [
+        "Windows"
+      ],
+      "chip": "Intel Arc G3 Extreme",
+      "ram": "24 GB",
+      "resolution": "1920 x 1200",
+      "aspect": "16:10",
+      "size": "8.0",
+      "form": "Horizontal",
+      "released": "2026 / 11",
+      "upcoming": false,
+      "controls": {
+        "sticks": 2,
+        "touch": true,
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
+      },
+      "physical_screens": 1,
+      "performance_ceiling": "currentGen",
+      "performance_scores": {
+        "gb": 100,
+        "nes": 100,
+        "genesis": 100,
+        "gba": 100,
+        "snes": 100,
+        "ps": 100,
+        "ds": 100,
+        "n64": 100,
+        "dreamcast": 100,
+        "psp": 100,
+        "saturn": 90,
+        "gamecube": 100,
+        "3ds": 100,
+        "wii": 100,
+        "ps2": 100,
+        "switch": 96,
+        "wiiu": 100,
+        "ps3": 93,
+        "currentGen": 90
+      },
+      "panel_px": [
+        1920,
+        1200
+      ],
+      "sheet": {
+        "row": 7,
+        "name": "Acer Predator Atlas 8",
+        "resolution": "1920 x 1200",
+        "analogs": "Dual thumbsticks (L3/R3, TMR)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
+    },
+    {
       "id": "rc-action-pi",
       "name": "Helegaly Action Pi",
       "brand": "Helegaly",
@@ -996,7 +1057,7 @@
         }
       },
       "sheet": {
-        "row": 2,
+        "row": 6,
         "name": "RG DDS",
         "resolution": "Primary: \n1200 x 720\nSecondary: \n960 x 720",
         "analogs": "Dual thumbsticks (L3/R3, Capacitive)\nLeft: Upper placement\nRight: Lower placement",
@@ -6553,7 +6614,7 @@
       "aspect": "16:9",
       "size": "5.5",
       "form": "Horizontal",
-      "released": "2027 / 10",
+      "released": "2027 / 11",
       "upcoming": true,
       "controls": {
         "sticks": 2,
@@ -6593,7 +6654,7 @@
         1080
       ],
       "sheet": {
-        "row": 4,
+        "row": 3,
         "name": "Mangmi Air X Pro",
         "resolution": "1920 x 1080",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
