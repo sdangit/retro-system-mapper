@@ -20,10 +20,82 @@
   let highlighted;
   let hovered;
   let focused;
+  let scroller, compact, columns = [];
+  let headerFrame;
 
   const matrixView = () => location.hash === "#matrix";
   const matchesGroup = node => !group.value || node.dataset.kind === group.value;
   const allows = role => allowed === null || allowed.has(role);
+
+  function scheduleHeaders() {
+    if (!headerFrame) headerFrame = requestAnimationFrame(updateHeaders);
+  }
+
+  function readHeaders() {
+    if (compact) compact.classList.remove("is-pinned");
+    for (const {header} of columns) {
+      delete header.dataset.offscreen;
+      header.removeAttribute("aria-description");
+    }
+    const section = document.getElementById(matrixView() ? "matrix" : "by-handheld");
+    scroller = section.querySelector(".table-scroll");
+    compact = section.querySelector(".compact-headers");
+    columns = Array.from(scroller.querySelectorAll('thead th[scope="col"]'), header => {
+      const label = document.createElement("span");
+      // The device name precedes the optional second line for dual-screen handhelds.
+      label.textContent = header.firstChild.textContent;
+      if (!header.dataset.device) label.className = "system-column";
+      return {header, label};
+    });
+    compact.replaceChildren(...columns.map(column => column.label));
+    scheduleHeaders();
+  }
+
+  function updateHeaders() {
+    headerFrame = null;
+    const pin = compact.getBoundingClientRect();
+    const head = scroller.querySelector("thead").getBoundingClientRect();
+    const pinned = head.bottom <= pin.height && pin.bottom > 0 && head.height > 0;
+    const top = pinned ? pin.bottom : 0;
+    const bottom = document.documentElement.clientHeight;
+    const above = new Set(), below = new Set();
+    for (const node of systemNodes.get(highlighted) || []) {
+      if (!scroller.contains(node)) continue;
+      const rect = node.getBoundingClientRect();
+      if (!rect.height) continue; // Excludes filtered rows and list entries.
+      const offscreen = rect.bottom <= top ? above : rect.top >= bottom ? below : null;
+      if (!offscreen) continue;
+      if (node.tagName === "LI") {
+        offscreen.add(node.closest("td").cellIndex);
+      } else {
+        for (const cell of node.querySelectorAll("td[data-state]:not(.placement-filter-masked)")) {
+          if (cell.dataset.state !== "no_proposal") offscreen.add(cell.cellIndex);
+        }
+      }
+    }
+    // Read table geometry before positioning labels to avoid reflow per column.
+    const origin = pin.left + compact.clientLeft;
+    const bounds = pinned ? columns.map(({header}) => header.getBoundingClientRect()) : [];
+    compact.classList.toggle("is-pinned", pinned);
+    columns.forEach(({header, label}, index) => {
+      if (pinned) {
+        label.style.left = (bounds[index].left - origin) + "px";
+        label.style.width = bounds[index].width + "px";
+      }
+      const up = above.has(index), down = below.has(index);
+      const arrow = up && down ? "↕" : up ? "↑" : down ? "↓" : undefined;
+      if (header.dataset.offscreen === arrow) return;
+      if (arrow) {
+        header.dataset.offscreen = label.dataset.offscreen = arrow;
+        const direction = up && down ? "above and below" : up ? "above" : "below";
+        header.setAttribute("aria-description", "Highlighted system has placements " + direction + " the viewport.");
+      } else {
+        delete header.dataset.offscreen;
+        delete label.dataset.offscreen;
+        header.removeAttribute("aria-description");
+      }
+    });
+  }
 
   function renderFilters() {
     const query = normalize(search.value);
@@ -71,6 +143,7 @@
     summary.textContent = allowed === null ? "· All" : allowed.size === 1
       ? "· " + labels.get(Array.from(allowed)[0]) : "· " + allowed.size + " selected";
     empty.hidden = visible > 0;
+    scheduleHeaders();
   }
 
   function showOptions() {
@@ -157,6 +230,7 @@
       if (!labels.has(role)) labels.set(role, previous.get(role) || role);
     }
     highlighted = null;
+    readHeaders();
     focused = systemAt(document.activeElement);
     hovered = null;
     updateHighlight();
@@ -174,6 +248,7 @@
     for (const node of systemNodes.get(highlighted) || []) node.classList.remove("system-highlight");
     for (const node of systemNodes.get(id) || []) node.classList.add("system-highlight");
     highlighted = id;
+    scheduleHeaders();
   }
 
   views.addEventListener("pointerover", event => { hovered = systemAt(event.target); updateHighlight(); });
@@ -207,6 +282,15 @@
   window.addEventListener("hashchange", syncView);
   search.addEventListener("input", renderFilters);
   group.addEventListener("change", renderFilters);
+  window.addEventListener("scroll", scheduleHeaders, {passive:true});
+  window.addEventListener("resize", scheduleHeaders);
+  for (const region of views.querySelectorAll(".table-scroll"))
+    region.addEventListener("scroll", scheduleHeaders, {passive:true});
+  if (window.ResizeObserver) {
+    const resize = new ResizeObserver(scheduleHeaders);
+    resize.observe(document.querySelector("main"));
+    for (const head of views.querySelectorAll("thead")) resize.observe(head);
+  }
   syncView();
   controls.hidden = false;
   document.getElementById("system-search-field").hidden = false;
