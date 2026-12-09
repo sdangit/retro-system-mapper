@@ -101,6 +101,16 @@ class ControllerProfiles(unittest.TestCase):
         self.assertIsNone(score)
         self.assertIn("needs verification of analog trigger support", reason)
 
+    def test_calculator_overlay_and_my_vision_key_chords(self):
+        profiles = layout_profiles()
+        self.assertEqual(controller_fit(profiles["ti.ti83"], {"touch": True})[0], 2)
+        self.assertEqual(controller_fit(profiles["ti.ti83"], {"dpads": 1, "face_buttons": 1})[0], 2)
+        profile = profiles["nichibutsu.my-vision"]
+        controls = dict(dpads=1, face_buttons=4, shoulders=1, triggers=2)
+        self.assertEqual(controller_fit(profile, controls)[0], 2)
+        self.assertEqual(controller_fit(profile, dict(controls, triggers=1))[0], 1)
+        self.assertEqual(controller_fit(profiles["bandai.tamagotchi-p1"], {"face_buttons": 3})[0], 3)
+
     def test_n_gage_uses_two_primary_game_keys(self):
         profile = layout_profiles()["nokia.n-gage"]
         for buttons in (2, 4, 6):

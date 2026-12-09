@@ -64,7 +64,7 @@ def overview(report=None):
                                       capture_output=True, check=True, text=True).stdout)
 
     def device_header(device):
-        scope = '<br/><small>Dual-screen only</small>' if device.get("dual_screen_only") else ""
+        scope = '<br/><small>Dual-screen handheld</small>' if device.get("dual_screen_only") else ""
         return f'<th scope="col" data-device="{escape(device["id"])}">{escape(device["name"])}{scope}</th>'
 
     headers = "".join(device_header(inventory[key]) for key in columns)

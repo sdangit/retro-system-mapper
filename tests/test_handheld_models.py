@@ -75,5 +75,5 @@ class ModelCollectionTests(unittest.TestCase):
                     self.assertNotIn("classic-te", payload["performance"]["systems"]["sega.saturn"]["sources"])
                 if key=="rc-thor":
                     self.assertEqual(payload["device"]["panel_arrangement"], "stacked")
-                    self.assertNotIn("nintendo.snes", payload["facts"])
+                    self.assertTrue(payload["facts"]["nintendo.snes"]["fallback_only"])
                     self.assertEqual(len(payload["facts"]["nintendo.ds"]["display"]),2)

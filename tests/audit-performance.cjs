@@ -26,7 +26,7 @@ for (const model of scores) {
   for (const [key,row] of Object.entries(db.rows)) {
     const inScope = !dualOnly || originals.get(key).required_physical_screens === 2 ||
       row.display_modes.some(m => m.layout === "stacked" || m.layout === "side_by_side");
-    assert.equal(Object.hasOwn(row.devices, model.id), inScope, model.id + " scope " + key);
+    assert.equal(Boolean(row.devices[model.id] && !row.devices[model.id].fallback_only), inScope, model.id + " scope " + key);
   }
   assert.ok(profile, model.id + " missing performance profile");
   assert.equal(profile.catalog_upcoming, model.upcoming);

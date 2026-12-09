@@ -2825,6 +2825,24 @@
           }
         ]
       }
+    },
+    "runtime.uxn": {
+      "note": "Varvara programs can resize the screen during playback. The core submits new geometry when the program changes the screen dimensions.",
+      "evidence": [
+        "uxn-viewport"
+      ]
+    },
+    "engine.omicron": {
+      "note": "Cartridges declare the viewport at load time. The core reports the requested width and height to the frontend.",
+      "evidence": [
+        "omicron-viewport"
+      ]
+    },
+    "engine.puzzlescript": {
+      "note": "A game can set its viewport in tiles with flickscreen or zoomscreen. Level layouts and tile counts differ.",
+      "evidence": [
+        "puzzlescript-viewport"
+      ]
     }
   }
 }

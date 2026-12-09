@@ -2,6 +2,16 @@
 
 const DEFAULT_MINIMUM_COVERAGE = 60;
 
+const layoutLabels = {stacked:"stacked", side_by_side:"side by side", upper:"upper panel",
+  lower:"lower panel", left:"left panel", right:"right panel"};
+
+function compareFit(a, b) {
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
 // Assess a system mode on one target before comparing it with the collection.
 function assessFit(row, mode, facts, settings) {
   if (row.per_title_layout) return {issue:"Screen layout varies by model."};
@@ -49,8 +59,24 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
   const mode = row.display_modes[modeIndex];
   const eligible = [], reasons = {}, states = {};
   let ratioMismatches = 0;
+  const layouts = {};
   for (const [id,facts] of Object.entries(row.devices)) {
-    const result = assessFit(row, mode, facts, settings);
+    const alternatives = facts.fallbacks?.[modeIndex];
+    const candidates = Object.entries(alternatives || {}).filter(([name]) =>
+      ["stacked", "side_by_side"].includes(name) ? settings.combineScreens : settings.useOnePanel);
+    if (facts.fallback_only && !candidates.length) continue;
+    let result = assessFit(row, mode, facts, settings);
+    if (candidates.length) {
+      const fits = candidates.map(([name, measure]) => {
+        const label = layoutLabels[name];
+        const fit = assessFit(row, {...mode, measures:[0]}, {...facts, limit:facts.fallback_limit,
+          display:[{...measure,label}]}, settings);
+        return {...fit, layout:name};
+      });
+      const passing = fits.filter(f => !f.issue).sort((a,b) => compareFit(b.fit, a.fit));
+      result = passing[0] || {issue:[...new Set(fits.map(f => f.issue))].join(" "), mismatch:fits.every(f => f.mismatch)};
+      if (passing.length) layouts[id] = result.layout;
+    }
     reasons[id] = result.issue || result.reason;
     if (result.mismatch) ratioMismatches++;
     if (!result.issue) eligible.push({id, facts, ...result});
@@ -65,8 +91,9 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
     }
     return {first:"", available:[], leaders:[], states, reasons, outside};
   }
-  let peers = eligible;
-  for (let i = 0; i < eligible[0].fit.length && peers.length > 1; i++) {
+  const original = eligible.filter(p => !p.layout);
+  let peers = original.length ? original : eligible;
+  for (let i = 0; i < peers[0].fit.length && peers.length > 1; i++) {
     const best = Math.max(...peers.map(p => p.fit[i]));
     peers = peers.filter(p => p.fit[i] === best);
   }
@@ -103,10 +130,12 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
   if (manual) reasons[first] += " Chosen by you.";
   else if (leaders.size > 1) reasons[first] += " Collection order decided the remaining tie.";
   for (const p of eligible) {
-    if (p.group === primary.group) states[p.id] = p.id === first ? "primary" : "secondary";
+    if (Boolean(p.layout) !== Boolean(primary.layout)) {
+      reasons[p.id] += p.layout ? " Available as a screen-layout fallback." : " Uses the original physical screen arrangement.";
+    } else if (p.group === primary.group) states[p.id] = p.id === first ? "primary" : "secondary";
     else reasons[p.id] += " Eligible for a manual primary pick. Automatic overlap is limited to the primary’s " + primary.group + " group.";
   }
-  return {first, automatic:automatic.id, available:eligible.map(p => p.id), leaders:[...leaders], states, reasons, outside:""};
+  return {first, automatic:automatic.id, available:eligible.map(p => p.id), leaders:[...leaders], states, reasons, layouts, outside:""};
 }
 
 if (typeof module !== "undefined" && module.exports) {

@@ -125,6 +125,10 @@
           "touch": {
             "type": "boolean"
           },
+          "mouse_buttons": {
+            "type": "integer",
+            "minimum": 0
+          },
           "analog_triggers": {
             "type": "boolean"
           },

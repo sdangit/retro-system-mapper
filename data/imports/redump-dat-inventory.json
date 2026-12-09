@@ -1,0 +1,1795 @@
+{
+  "source": "https://redump.info/downloads",
+  "checked": "2026-12-09",
+  "record_elements_and_attributes": {
+    "category": [],
+    "description": [],
+    "game": [
+      "id",
+      "name"
+    ],
+    "rom": [
+      "crc",
+      "md5",
+      "name",
+      "sha1",
+      "size"
+    ],
+    "serial": [],
+    "version": []
+  },
+  "downloads": [
+    {
+      "system": "3DO",
+      "label": "3DO Interactive Multiplayer",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/3DO",
+      "version": "2026-11-25 23-19-10",
+      "dat_sha256": "984bcc28eb404361d89dc5dbdef48ea461e88a476acdc8ee5e2b91f7bab1c208",
+      "records": 669,
+      "categories": {
+        "Add-Ons": 5,
+        "Applications": 11,
+        "Bonus Discs": 3,
+        "Coverdiscs": 12,
+        "Demos": 48,
+        "Educational": 49,
+        "Games": 460,
+        "Multimedia": 39,
+        "Preproduction": 25,
+        "Video": 17
+      },
+      "file_records": 1338,
+      "related_catalog_id": "platform.3do"
+    },
+    {
+      "system": "ARCH",
+      "label": "Acorn Archimedes & Risc PC",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ARCH",
+      "version": "2026-11-15 13-52-22",
+      "dat_sha256": "8884fce18a475d532a727c24a8d6e2916920ab83bb8ca47c36afdd9d3f65841d",
+      "records": 79,
+      "categories": {
+        "Applications": 14,
+        "Coverdiscs": 19,
+        "Educational": 22,
+        "Games": 7,
+        "Multimedia": 17
+      },
+      "file_records": 226,
+      "related_catalog_id": "acorn.archimedes"
+    },
+    {
+      "system": "3DOARCADE",
+      "label": "American Laser Games 3DO-based Arcade",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/3DOARCADE",
+      "version": "2026-10-23 10-16-23",
+      "dat_sha256": "afb7fa46a947a4a7048574b9917ae9b8cd48fe2fdfe797bdbb83ee0ef33fffc4",
+      "records": 4,
+      "categories": {
+        "Games": 4
+      },
+      "file_records": 8
+    },
+    {
+      "system": "MAC",
+      "label": "Apple Macintosh",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/MAC",
+      "version": "2026-12-08 18-34-02",
+      "dat_sha256": "b15903baa54bebc0c827e92d1aa382b6592a3c611647a8b066d36cd297a08bfc",
+      "records": 1540,
+      "categories": {
+        "Add-Ons": 39,
+        "Applications": 11,
+        "Audio": 101,
+        "Bonus Discs": 5,
+        "Coverdiscs": 319,
+        "Demos": 31,
+        "Educational": 92,
+        "Games": 812,
+        "Multimedia": 121,
+        "Preproduction": 9
+      },
+      "file_records": 4624,
+      "related_catalog_id": "apple.macintosh-family"
+    },
+    {
+      "system": "NEWTON",
+      "label": "Apple Newton",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NEWTON",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "0b7af0567fe77576096dbb248ec4006d65f76e788479b6abb12290533172a394",
+      "records": 1,
+      "categories": {
+        "Multimedia": 1
+      },
+      "file_records": 2
+    },
+    {
+      "system": "PIPPIN",
+      "label": "Apple Pippin",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PIPPIN",
+      "version": "2026-11-26 14-51-46",
+      "dat_sha256": "14cae8c81902158fe5833661433d0c847c5912366d24499dc210f6eaabc515ee",
+      "records": 34,
+      "categories": {
+        "Applications": 19,
+        "Educational": 2,
+        "Games": 10,
+        "Preproduction": 3
+      },
+      "file_records": 68
+    },
+    {
+      "system": "AJCD",
+      "label": "Atari Jaguar CD Interactive Multimedia System",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/AJCD",
+      "version": "2026-10-23 10-16-24",
+      "dat_sha256": "b658591678fccec7a2c1d018ec910bec1515a62391cd23d982bbd21bfcff8fa3",
+      "records": 40,
+      "categories": {
+        "Demos": 4,
+        "Games": 33,
+        "Preproduction": 2,
+        "Video": 1
+      },
+      "file_records": 533,
+      "related_catalog_id": "atari.jaguar-cd"
+    },
+    {
+      "system": "ATARIST",
+      "label": "Atari ST series",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ATARIST",
+      "version": "2026-10-28 16-38-24",
+      "dat_sha256": "6ad8923c67adcbfb77ee8556be9ee2cf41054390e49d0942efd44037acd67aa1",
+      "records": 4,
+      "categories": {
+        "Demos": 1,
+        "Multimedia": 3
+      },
+      "file_records": 8,
+      "related_catalog_id": "atari.st"
+    },
+    {
+      "system": "AUDIO-CD",
+      "label": "Audio CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/AUDIO-CD",
+      "version": "2026-12-09 00-23-38",
+      "dat_sha256": "6f7b43bdb62eadde3286504af717e31fc437495d2db656dc40c2114077cf3b3b",
+      "records": 7778,
+      "categories": {
+        "Audio": 5068,
+        "Bonus Discs": 2611,
+        "Coverdiscs": 89,
+        "Educational": 1,
+        "Games": 6,
+        "Multimedia": 1,
+        "Preproduction": 2
+      },
+      "file_records": 169321
+    },
+    {
+      "system": "AUDIO-CD",
+      "label": "Audio CD",
+      "kind": "extras",
+      "url": "https://redump.info/extras/AUDIO-CD",
+      "version": "2026-12-09 00-23-38",
+      "dat_sha256": "f7de5375d4a97d748e4646bea6776d560995b2508addd4de09303918ee3fdb2a",
+      "records": 213,
+      "categories": {
+        "Audio": 153,
+        "Bonus Discs": 58,
+        "Coverdiscs": 1,
+        "Multimedia": 1
+      },
+      "file_records": 237
+    },
+    {
+      "system": "QIS",
+      "label": "Bandai Playdia Quick Interactive System",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/QIS",
+      "version": "2026-10-23 10-18-56",
+      "dat_sha256": "f9ffdc5c247aaa8b58e163b613908955459ba8e8fcb2610e7ac55669a3db646c",
+      "records": 38,
+      "categories": {
+        "Bonus Discs": 1,
+        "Demos": 1,
+        "Educational": 3,
+        "Games": 29,
+        "Multimedia": 4
+      },
+      "file_records": 112,
+      "related_catalog_id": "bandai.playdia"
+    },
+    {
+      "system": "BD-VIDEO",
+      "label": "BD-Video",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/BD-VIDEO",
+      "version": "2026-12-03 04-42-38",
+      "dat_sha256": "73c4f545a1abd0bc2da4ac66e9ce43deeb6bd9e4a822e2129aa9d5dc0b4e4c66",
+      "records": 270,
+      "categories": {
+        "Applications": 1,
+        "Audio": 23,
+        "Bonus Discs": 109,
+        "Demos": 16,
+        "Games": 34,
+        "Multimedia": 1,
+        "Video": 86
+      },
+      "file_records": 270
+    },
+    {
+      "system": "CPS3",
+      "label": "Capcom Play System III",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CPS3",
+      "version": "2026-10-23 10-16-42",
+      "dat_sha256": "3f2991547c20b0b3b93e70684f1406793bbb443fe887cf3f16f299b77f7da4cf",
+      "records": 3,
+      "categories": {
+        "Games": 3
+      },
+      "file_records": 6,
+      "related_catalog_id": "capcom.cps3"
+    },
+    {
+      "system": "ACD",
+      "label": "Commodore Amiga CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ACD",
+      "version": "2026-11-24 05-41-48",
+      "dat_sha256": "9655ec16c95a25fad7242845b45bc4b2255a2d477a04cf33de25de8676b779ca",
+      "records": 605,
+      "categories": {
+        "Add-Ons": 1,
+        "Applications": 192,
+        "Coverdiscs": 281,
+        "Demos": 5,
+        "Educational": 2,
+        "Games": 79,
+        "Multimedia": 45
+      },
+      "file_records": 1556,
+      "related_catalog_id": "commodore.amiga-family"
+    },
+    {
+      "system": "CD32",
+      "label": "Commodore Amiga CD32",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CD32",
+      "version": "2026-10-23 10-16-37",
+      "dat_sha256": "78fd98c04188172936449b77cf6494683c6c14e937b797918553a91a42a7ffcd",
+      "records": 208,
+      "categories": {
+        "Applications": 2,
+        "Coverdiscs": 24,
+        "Demos": 2,
+        "Educational": 1,
+        "Games": 173,
+        "Multimedia": 6
+      },
+      "file_records": 1756,
+      "related_catalog_id": "commodore.cd32"
+    },
+    {
+      "system": "CDTV",
+      "label": "Commodore Amiga CDTV",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CDTV",
+      "version": "2026-10-23 10-16-41",
+      "dat_sha256": "a0975aebab7f90c8b14e60517f35c3a0072aebc6c73e24d57e5b12d09ba096e0",
+      "records": 65,
+      "categories": {
+        "Applications": 8,
+        "Demos": 1,
+        "Educational": 5,
+        "Games": 30,
+        "Multimedia": 21
+      },
+      "file_records": 316,
+      "related_catalog_id": "commodore.cdtv"
+    },
+    {
+      "system": "CYBIKO",
+      "label": "Cybiko",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CYBIKO",
+      "version": "2026-11-20 10-38-33",
+      "dat_sha256": "8341adfc32ada578d8fc44abcbaf0cc2da899f8ed27ba2cea1f181afd9933a79",
+      "records": 2,
+      "categories": {
+        "Applications": 1,
+        "Games": 1
+      },
+      "file_records": 5
+    },
+    {
+      "system": "PSXGS",
+      "label": "Datel PlayStation Cheat Device Updates",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PSXGS",
+      "version": "2026-10-23 10-18-55",
+      "dat_sha256": "6da0867cd6e9e74279ac469144b0602245cb993b6f6d79f507157af3422199c9",
+      "records": 34,
+      "categories": {
+        "Applications": 34
+      },
+      "file_records": 1283
+    },
+    {
+      "system": "DVD-VIDEO",
+      "label": "DVD-Video",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/DVD-VIDEO",
+      "version": "2026-12-09 10-14-57",
+      "dat_sha256": "2c23f7da29b21ba3cb862084cd0299ce503bbd8eb837040f080680a2ebe90676",
+      "records": 3743,
+      "categories": {
+        "Add-Ons": 1,
+        "Applications": 3,
+        "Audio": 1,
+        "Bonus Discs": 717,
+        "Coverdiscs": 1160,
+        "Demos": 122,
+        "Educational": 17,
+        "Games": 478,
+        "Multimedia": 31,
+        "Preproduction": 1,
+        "Video": 1212
+      },
+      "file_records": 3743
+    },
+    {
+      "system": "ENHANCED-CD",
+      "label": "Enhanced CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ENHANCED-CD",
+      "version": "2026-12-08 16-43-38",
+      "dat_sha256": "b508fb6036d80805892751326091515818d27ee528e2830ce11820bd42e31d59",
+      "records": 265,
+      "categories": {
+        "Audio": 109,
+        "Bonus Discs": 59,
+        "Coverdiscs": 11,
+        "Demos": 5,
+        "Games": 1,
+        "Multimedia": 78,
+        "Preproduction": 1,
+        "Video": 1
+      },
+      "file_records": 4326
+    },
+    {
+      "system": "FMT",
+      "label": "Fujitsu FM Towns series",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/FMT",
+      "version": "2026-11-29 17-50-28",
+      "dat_sha256": "525b4e8cdc7b0ae10875010927c50bdd9b3d757230a564455c3cf7b1e17e91d8",
+      "records": 949,
+      "categories": {
+        "Applications": 145,
+        "Coverdiscs": 5,
+        "Demos": 41,
+        "Educational": 68,
+        "Games": 581,
+        "Multimedia": 109
+      },
+      "file_records": 13378,
+      "related_catalog_id": "fujitsu.fm-towns"
+    },
+    {
+      "system": "FPP",
+      "label": "Funworld Photo Play",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/FPP",
+      "version": "2026-10-23 10-16-49",
+      "dat_sha256": "e168affcc7dcaafc20383b2c8622b2e908250d1f09629bdb270af2538624ac49",
+      "records": 17,
+      "categories": {
+        "Games": 9,
+        "Multimedia": 8
+      },
+      "file_records": 34
+    },
+    {
+      "system": "ION",
+      "label": "Hasbro iON Educational Gaming System",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ION",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "df9fd1109228b8c523fe23e032bf247dae99684a18071e3af5e7f3a25d70de69",
+      "records": 4,
+      "categories": {
+        "Educational": 4
+      },
+      "file_records": 16
+    },
+    {
+      "system": "HVN",
+      "label": "Hasbro VideoNow",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/HVN",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "cd85a45ce78cc2c345e11316f13abe1fbd6c540a20651fb237f5aadabed00474",
+      "records": 34,
+      "categories": {
+        "Video": 34
+      },
+      "file_records": 427
+    },
+    {
+      "system": "HVNC",
+      "label": "Hasbro VideoNow Color",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/HVNC",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "d1f768d4813c1a4c259713287c7e42ec5886a05f779901f802a75d50ef348618",
+      "records": 101,
+      "categories": {
+        "Bonus Discs": 1,
+        "Video": 100
+      },
+      "file_records": 1685
+    },
+    {
+      "system": "HVNJR",
+      "label": "Hasbro VideoNow Jr.",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/HVNJR",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "621309324d85919f1eb9da18871c9c939981ce701ae8f6893b24bb8b1c7542a2",
+      "records": 7,
+      "categories": {
+        "Video": 7
+      },
+      "file_records": 120
+    },
+    {
+      "system": "HVNXP",
+      "label": "Hasbro VideoNow XP",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/HVNXP",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "f520f089074bf0bf3a7d5703f1151c6aa95f1c8af62f7f330cc7b25f8c658a7c",
+      "records": 6,
+      "categories": {
+        "Games": 2,
+        "Multimedia": 4
+      },
+      "file_records": 426
+    },
+    {
+      "system": "HDDVD-VIDEO",
+      "label": "HD DVD-Video",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/HDDVD-VIDEO",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "0b4f20bc2f0b2ed388dd937385587aed775915c22d2816e1bc8c03702b4f87d7",
+      "records": 7,
+      "categories": {
+        "Coverdiscs": 1,
+        "Games": 1,
+        "Video": 5
+      },
+      "file_records": 7
+    },
+    {
+      "system": "PC",
+      "label": "IBM PC compatible",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PC",
+      "version": "2026-12-09 19-04-57",
+      "dat_sha256": "0d141f1921d5350f5717ad0dcfdf290ee5dfb4156bd6da621064b7b8086e4b33",
+      "records": 62717,
+      "categories": {
+        "Add-Ons": 2341,
+        "Applications": 416,
+        "Audio": 35,
+        "Bonus Discs": 625,
+        "Coverdiscs": 9456,
+        "Demos": 1768,
+        "Educational": 2335,
+        "Games": 43670,
+        "Multimedia": 1791,
+        "Preproduction": 222,
+        "Video": 58
+      },
+      "file_records": 203665,
+      "related_catalog_id": "computer.ibm-pc"
+    },
+    {
+      "system": "ITE",
+      "label": "Incredible Technologies Eagle",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ITE",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "b32388c3666ce1740e24d3b1b9abaa33939b2b8732bada1103ae752638d1c304",
+      "records": 7,
+      "categories": {
+        "Add-Ons": 7
+      },
+      "file_records": 14
+    },
+    {
+      "system": "KEA",
+      "label": "Konami e-Amusement",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KEA",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "08b3598c675afc9de13ea80b00289f372b78e4cc75cc5d5fe555892069b627ad",
+      "records": 49,
+      "categories": {
+        "Add-Ons": 4,
+        "Games": 45
+      },
+      "file_records": 73
+    },
+    {
+      "system": "KFB",
+      "label": "Konami FireBeat",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KFB",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "6dd11e4496b3c11021f52a251ef47093d51c7c9148b7701d97ece66c5e11b26c",
+      "records": 10,
+      "categories": {
+        "Games": 10
+      },
+      "file_records": 16
+    },
+    {
+      "system": "KM2",
+      "label": "Konami M2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KM2",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "59af159d87acbcea9677fa4e695480d1d6736c331e6ab6e4d3544f3b6f82f6d2",
+      "records": 10,
+      "categories": {
+        "Games": 10
+      },
+      "file_records": 185
+    },
+    {
+      "system": "KP2",
+      "label": "Konami Python 2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KP2",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "320af9393074539b3fddf87457ca979f0160ef1c4597ac247304825b084c74aa",
+      "records": 4,
+      "categories": {
+        "Games": 4
+      },
+      "file_records": 4
+    },
+    {
+      "system": "KS573",
+      "label": "Konami System 573",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KS573",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "39db64ecf7dbd3c0e40f42e6af4c6c9d4b391a3fbc66a675fc285f9ac7a0726b",
+      "records": 44,
+      "categories": {
+        "Add-Ons": 8,
+        "Applications": 2,
+        "Games": 34
+      },
+      "file_records": 325
+    },
+    {
+      "system": "KSGV",
+      "label": "Konami System GV",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KSGV",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "263e992ad5c4126d29d42784e145ae50853e761420d1e00cc136d881a9593d2f",
+      "records": 3,
+      "categories": {
+        "Games": 3
+      },
+      "file_records": 121
+    },
+    {
+      "system": "IXL",
+      "label": "Mattel Fisher-Price iXL",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/IXL",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "58347eb9edb6c64654d946bf5f55709354411f6c5d3d5c8addc59be3e69855b5",
+      "records": 26,
+      "categories": {
+        "Applications": 2,
+        "Games": 24
+      },
+      "file_records": 52
+    },
+    {
+      "system": "HS",
+      "label": "Mattel HyperScan",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/HS",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "b3122b7ad0a5288160f64d8282eb92c17bb0d1428c527084cbf25b582a05cfec",
+      "records": 8,
+      "categories": {
+        "Games": 8
+      },
+      "file_records": 16,
+      "related_catalog_id": "mattel.hyperscan"
+    },
+    {
+      "system": "VIS",
+      "label": "Memorex Visual Information System",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/VIS",
+      "version": "2026-10-23 10-19-01",
+      "dat_sha256": "4279f4c9e17b453eec9a008ad8bb6ae90b3038e63dd2ac862601b2b380573765",
+      "records": 72,
+      "categories": {
+        "Demos": 2,
+        "Educational": 42,
+        "Games": 6,
+        "Multimedia": 22
+      },
+      "file_records": 198
+    },
+    {
+      "system": "MION",
+      "label": "Merit Industries Megatouch ION",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/MION",
+      "version": "2026-10-23 10-16-54",
+      "dat_sha256": "1a51bbf5c3b205c68360a7fe457761bf8e7da2567306a8ca7f657c9848bacd61",
+      "records": 2,
+      "categories": {
+        "Games": 2
+      },
+      "file_records": 2
+    },
+    {
+      "system": "PPC",
+      "label": "Microsoft Pocket PC",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PPC",
+      "version": "2026-11-24 01-10-58",
+      "dat_sha256": "a329399f3eb17648b607c512870268c9792e23afbd56f6cb3a6c1cccf4dd877a",
+      "records": 82,
+      "categories": {
+        "Applications": 29,
+        "Educational": 2,
+        "Games": 41,
+        "Multimedia": 9,
+        "Preproduction": 1
+      },
+      "file_records": 164
+    },
+    {
+      "system": "XBOX",
+      "label": "Microsoft Xbox",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/XBOX",
+      "version": "2026-12-09 00-34-06",
+      "dat_sha256": "1ac512ba671a209174b9583c543032253031cf3c6472a36f734417ec404025ea",
+      "records": 2691,
+      "categories": {
+        "Add-Ons": 2,
+        "Applications": 10,
+        "Bonus Discs": 5,
+        "Coverdiscs": 228,
+        "Demos": 165,
+        "Games": 2216,
+        "Preproduction": 65
+      },
+      "file_records": 2697,
+      "related_catalog_id": "microsoft.xbox"
+    },
+    {
+      "system": "XBOX",
+      "label": "Microsoft Xbox",
+      "kind": "extras",
+      "url": "https://redump.info/extras/XBOX",
+      "version": "2026-12-09 00-34-06",
+      "dat_sha256": "c1a80c860109b1b4d510ee6bb5ee6add4a6e6d6508e5b740a315650e3d6ac449",
+      "records": 2635,
+      "categories": {
+        "Add-Ons": 2,
+        "Applications": 6,
+        "Bonus Discs": 5,
+        "Coverdiscs": 228,
+        "Demos": 165,
+        "Games": 2216,
+        "Preproduction": 13
+      },
+      "file_records": 8420
+    },
+    {
+      "system": "XBOX360",
+      "label": "Microsoft Xbox 360",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/XBOX360",
+      "version": "2026-12-09 10-25-21",
+      "dat_sha256": "0dece629713131d18287bc2d35cf96e68e4935d1ab9a9835df2102d023b5204c",
+      "records": 3750,
+      "categories": {
+        "Add-Ons": 35,
+        "Applications": 18,
+        "Bonus Discs": 24,
+        "Coverdiscs": 206,
+        "Demos": 103,
+        "Games": 3310,
+        "Preproduction": 54
+      },
+      "file_records": 3760,
+      "related_catalog_id": "microsoft.xbox-360"
+    },
+    {
+      "system": "XBOX360",
+      "label": "Microsoft Xbox 360",
+      "kind": "extras",
+      "url": "https://redump.info/extras/XBOX360",
+      "version": "2026-12-09 10-25-21",
+      "dat_sha256": "e113587fe14c5dbe0ff6b5a3c468230778fa3898baa5c4ab7ca7c9bab39c5849",
+      "records": 3691,
+      "categories": {
+        "Add-Ons": 35,
+        "Applications": 8,
+        "Bonus Discs": 24,
+        "Coverdiscs": 206,
+        "Demos": 102,
+        "Games": 3310,
+        "Preproduction": 6
+      },
+      "file_records": 15297
+    },
+    {
+      "system": "XBOXONE",
+      "label": "Microsoft Xbox One",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/XBOXONE",
+      "version": "2026-12-06 05-44-28",
+      "dat_sha256": "6bf1721c859010b73099616d207f50b5cdfec7d480a9f701f1ca9c00e7c2294e",
+      "records": 1211,
+      "categories": {
+        "Demos": 6,
+        "Games": 1205
+      },
+      "file_records": 1211,
+      "related_catalog_id": "microsoft.xbox-one"
+    },
+    {
+      "system": "XBOXSX",
+      "label": "Microsoft Xbox Series X",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/XBOXSX",
+      "version": "2026-12-09 10-15-32",
+      "dat_sha256": "a7bc4ad8cb3337baf9555e435e6a4b6ccfbfb1708aca09db22226119dcc17fba",
+      "records": 166,
+      "categories": {
+        "Games": 166
+      },
+      "file_records": 166
+    },
+    {
+      "system": "MP3",
+      "label": "MP3 Audio Disc",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/MP3",
+      "version": "2026-10-23 10-16-54",
+      "dat_sha256": "34dba6ef7f92e72aa6f5743ce0b0476d6e30acc084a63d87b2868c8eca863bb9",
+      "records": 49,
+      "categories": {
+        "Audio": 33,
+        "Bonus Discs": 15,
+        "Multimedia": 1
+      },
+      "file_records": 90
+    },
+    {
+      "system": "NS12",
+      "label": "Namco System 12",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NS12",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "ec5b9be0c2aefee676cc9d1274e431cac7f39c0183e30e626468f8c64b5960bb",
+      "records": 1,
+      "categories": {
+        "Games": 1
+      },
+      "file_records": 2
+    },
+    {
+      "system": "NS22",
+      "label": "Namco System 22",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NS22",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "24c1ed83f66c9eb2780f9c183de34ec6da56f0608faeae7e32da8a1659aa6d3e",
+      "records": 1,
+      "categories": {
+        "Educational": 1
+      },
+      "file_records": 2
+    },
+    {
+      "system": "NS246",
+      "label": "Namco System 246",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NS246",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "0591ef1283053efd9f228612662bed95255696e6f655b93d050ca06910707aea",
+      "records": 11,
+      "categories": {
+        "Games": 11
+      },
+      "file_records": 14
+    },
+    {
+      "system": "NS256",
+      "label": "Namco System 256",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NS256",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "2bdd01646df7f3977b032439f4566ced926f96cccac09dc3a61737fc814e1246",
+      "records": 5,
+      "categories": {
+        "Games": 5
+      },
+      "file_records": 5
+    },
+    {
+      "system": "TRF",
+      "label": "Namco · Sega · Nintendo Triforce",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/TRF",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "be92e114034b81ddc79165b7720c67b259a00482751f446feb64e20a379f67f5",
+      "records": 22,
+      "categories": {
+        "Applications": 1,
+        "Games": 21
+      },
+      "file_records": 88,
+      "related_catalog_id": "arcade.triforce"
+    },
+    {
+      "system": "NAVI",
+      "label": "Navisoft Naviken",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NAVI",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "a6e5b267022fa09f6a4c6259a7ab7ceab3a2c38a6b348a77f9379aed9c4a2079",
+      "records": 11,
+      "categories": {
+        "Applications": 6,
+        "Educational": 1,
+        "Games": 4
+      },
+      "file_records": 31
+    },
+    {
+      "system": "PCE",
+      "label": "NEC PC Engine CD & TurboGrafx CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PCE",
+      "version": "2026-11-29 17-50-55",
+      "dat_sha256": "d69c7d1399ae359677496d72735e2a279ffb3db6c6354657659d86e82754eb78",
+      "records": 551,
+      "categories": {
+        "Applications": 2,
+        "Bonus Discs": 1,
+        "Coverdiscs": 11,
+        "Demos": 24,
+        "Games": 488,
+        "Multimedia": 25
+      },
+      "file_records": 16311,
+      "related_catalog_id": "nec.pc-engine-cd"
+    },
+    {
+      "system": "PC-88",
+      "label": "NEC PC-88 series",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PC-88",
+      "version": "2026-10-23 10-18-15",
+      "dat_sha256": "a1f0e31d06f0b7ed195466e9de3372f5c4aee8b85b33a2d6e84f3a82c02f3f01",
+      "records": 4,
+      "categories": {
+        "Demos": 2,
+        "Games": 2
+      },
+      "file_records": 104,
+      "related_catalog_id": "nec.pc-8800"
+    },
+    {
+      "system": "PC-98",
+      "label": "NEC PC-98 series",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PC-98",
+      "version": "2026-11-29 17-50-55",
+      "dat_sha256": "f40286c05b8655f6a752c94fbaa617ca5684d4b7baff993ec27dd9d7b5997903",
+      "records": 145,
+      "categories": {
+        "Applications": 10,
+        "Bonus Discs": 2,
+        "Coverdiscs": 4,
+        "Demos": 2,
+        "Games": 125,
+        "Multimedia": 2
+      },
+      "file_records": 1436,
+      "related_catalog_id": "nec.pc-9800"
+    },
+    {
+      "system": "PC-FX",
+      "label": "NEC PC-FX & PC-FXGA",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PC-FX",
+      "version": "2026-11-29 17-50-55",
+      "dat_sha256": "2164916e50df3032156e804eeac05ba9b8a23bcebfdadd5ff97b957e67bc2595",
+      "records": 79,
+      "categories": {
+        "Coverdiscs": 4,
+        "Demos": 1,
+        "Games": 66,
+        "Multimedia": 8
+      },
+      "file_records": 946,
+      "related_catalog_id": "nec.pc-fx"
+    },
+    {
+      "system": "NEWJATRE",
+      "label": "New Jatre CD-i based Arcade",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NEWJATRE",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "81e709c53c02f7f5d36cbad24468e5531ed85eea0311108ebb4d990a65d247cc",
+      "records": 5,
+      "categories": {
+        "Games": 5
+      },
+      "file_records": 15
+    },
+    {
+      "system": "GC",
+      "label": "Nintendo GameCube",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/GC",
+      "version": "2026-12-06 05-43-39",
+      "dat_sha256": "48aab9ad2d01ad2ca3b560f66ac9c987d1dac1d892651a1c71816f61bbef6eb4",
+      "records": 2022,
+      "categories": {
+        "Applications": 73,
+        "Bonus Discs": 8,
+        "Coverdiscs": 21,
+        "Demos": 166,
+        "Games": 1717,
+        "Preproduction": 36,
+        "Video": 1
+      },
+      "file_records": 2022,
+      "related_catalog_id": "nintendo.gamecube"
+    },
+    {
+      "system": "WII",
+      "label": "Nintendo Wii",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/WII",
+      "version": "2026-12-06 05-44-21",
+      "dat_sha256": "903f1f9ca47d4dc5a3069aeb21a0f34be74e695d7c8079d7770c9a7e06a7340f",
+      "records": 3782,
+      "categories": {
+        "Applications": 15,
+        "Bonus Discs": 1,
+        "Demos": 36,
+        "Educational": 15,
+        "Games": 3598,
+        "Preproduction": 117
+      },
+      "file_records": 3782,
+      "related_catalog_id": "nintendo.wii"
+    },
+    {
+      "system": "WIIU",
+      "label": "Nintendo Wii U",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/WIIU",
+      "version": "2026-12-06 05-44-23",
+      "dat_sha256": "5a596c037440811cebcb97ec3800d7f2096134c6dd1ab6527daf01fa8f2dace0",
+      "records": 542,
+      "categories": {
+        "Applications": 34,
+        "Demos": 2,
+        "Games": 504,
+        "Preproduction": 2
+      },
+      "file_records": 542,
+      "related_catalog_id": "nintendo.wii-u"
+    },
+    {
+      "system": "PALM",
+      "label": "Palm OS",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PALM",
+      "version": "2026-12-01 16-47-35",
+      "dat_sha256": "d213560ec9f7d376db38652f3cd78aec4decea8042c54bccb90bbd72eed1f43a",
+      "records": 162,
+      "categories": {
+        "Add-Ons": 2,
+        "Applications": 32,
+        "Bonus Discs": 1,
+        "Coverdiscs": 12,
+        "Demos": 5,
+        "Educational": 1,
+        "Games": 94,
+        "Multimedia": 15
+      },
+      "file_records": 323,
+      "related_catalog_id": "runtime.palm-os"
+    },
+    {
+      "system": "M2",
+      "label": "Panasonic M2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/M2",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "de9e4d35e121d53a025f62e22ae6dba83330731cc9e0fb82e0ed95a958100bd6",
+      "records": 1,
+      "categories": {
+        "Multimedia": 1
+      },
+      "file_records": 2
+    },
+    {
+      "system": "PCARCADE",
+      "label": "PC-based Arcade",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PCARCADE",
+      "version": "2026-10-23 10-18-16",
+      "dat_sha256": "1ace1504792e3acd202bd4912c7822f718057a0f899349f8508e09fd8e83d371",
+      "records": 21,
+      "categories": {
+        "Applications": 14,
+        "Games": 7
+      },
+      "file_records": 37
+    },
+    {
+      "system": "CDI",
+      "label": "Philips CD-i",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CDI",
+      "version": "2026-12-08 23-23-38",
+      "dat_sha256": "1a40a19ff7039ba0db8f54e6133c0b45a34eee84f36980de492622d4c91e81ef",
+      "records": 2447,
+      "categories": {
+        "Applications": 35,
+        "Audio": 1,
+        "Demos": 42,
+        "Educational": 364,
+        "Games": 353,
+        "Multimedia": 1316,
+        "Preproduction": 145,
+        "Video": 191
+      },
+      "file_records": 6348,
+      "related_catalog_id": "philips.cd-i"
+    },
+    {
+      "system": "PHOTO-CD",
+      "label": "Photo CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PHOTO-CD",
+      "version": "2026-11-26 01-29-34",
+      "dat_sha256": "36d955b94dc34cbd84d7121755423b39145abf0291b280c0df0038e002762f6a",
+      "records": 322,
+      "categories": {
+        "Applications": 4,
+        "Bonus Discs": 3,
+        "Demos": 1,
+        "Games": 12,
+        "Multimedia": 298,
+        "Preproduction": 4
+      },
+      "file_records": 3190
+    },
+    {
+      "system": "POLYMEGA",
+      "label": "Playmaji Polymega",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/POLYMEGA",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "30017064c6013c9e2645b58d9140461082a6e8cee779238db92d2f958807e13f",
+      "records": 2,
+      "categories": {
+        "Games": 2
+      },
+      "file_records": 2
+    },
+    {
+      "system": "PSION",
+      "label": "Psion",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PSION",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "608c9eb4da5dace0aa224535a0a2cc9200f069e2181ef735f6f0c5b2606d58a6",
+      "records": 3,
+      "categories": {
+        "Applications": 2,
+        "Demos": 1
+      },
+      "file_records": 6
+    },
+    {
+      "system": "PURI",
+      "label": "Purikura",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PURI",
+      "version": "2026-11-22 20-08-54",
+      "dat_sha256": "a656d7caa362f61cc22bf6f5c3f7a54f4a398313d9352aa4c8e9766b1136af5b",
+      "records": 19,
+      "categories": {
+        "Applications": 19
+      },
+      "file_records": 32
+    },
+    {
+      "system": "ALLS",
+      "label": "Sega ALLS",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ALLS",
+      "version": "2026-11-01 15-58-06",
+      "dat_sha256": "40327597b32e3d4fe123cdb1b80e8c5acea3f97013f39732f6c2d91da43624cd",
+      "records": 34,
+      "categories": {
+        "Games": 34
+      },
+      "file_records": 34
+    },
+    {
+      "system": "CHIHIRO",
+      "label": "Sega Chihiro",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CHIHIRO",
+      "version": "2026-10-23 10-16-41",
+      "dat_sha256": "7134513496e7bde345b8af0a9d2707020b7e86ad486666a2767193554b28b0bd",
+      "records": 19,
+      "categories": {
+        "Applications": 2,
+        "Games": 17
+      },
+      "file_records": 76,
+      "related_catalog_id": "sega.chihiro"
+    },
+    {
+      "system": "CHIHIROPC",
+      "label": "Sega Chihiro Satellite Terminal PC",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CHIHIROPC",
+      "version": "2026-10-23 10-16-42",
+      "dat_sha256": "c89b06ab3b92df92c60feac9abb59d3f50ecb4b5cbd34187804c7c40a76a7b53",
+      "records": 1,
+      "categories": {
+        "Applications": 1
+      },
+      "file_records": 1
+    },
+    {
+      "system": "DC",
+      "label": "Sega Dreamcast",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/DC",
+      "version": "2026-12-09 03-03-38",
+      "dat_sha256": "c5fae9645f985ed4d044972fe9e65f5e908fef1b99d24bb7e8cc233924f79d3f",
+      "records": 1525,
+      "categories": {
+        "Add-Ons": 1,
+        "Applications": 87,
+        "Bonus Discs": 15,
+        "Coverdiscs": 51,
+        "Demos": 132,
+        "Games": 1183,
+        "Multimedia": 24,
+        "Preproduction": 26,
+        "Video": 6
+      },
+      "file_records": 12675,
+      "related_catalog_id": "sega.dreamcast"
+    },
+    {
+      "system": "LINDBERGH",
+      "label": "Sega Lindbergh",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/LINDBERGH",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "c6636bd2e943323540176157054eddc15e1e8d8a211bde8f8cb9ad2c889dc7f1",
+      "records": 71,
+      "categories": {
+        "Applications": 5,
+        "Games": 66
+      },
+      "file_records": 71,
+      "related_catalog_id": "sega.lindbergh"
+    },
+    {
+      "system": "LINDPC",
+      "label": "Sega Lindbergh Satellite Terminal PC",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/LINDPC",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "5b0528e644292a92c4e6aec27cb9968231c554fd391fe57754aff2dbff0a6a46",
+      "records": 5,
+      "categories": {
+        "Applications": 5
+      },
+      "file_records": 5
+    },
+    {
+      "system": "MCD",
+      "label": "Sega Mega CD & Sega CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/MCD",
+      "version": "2026-11-29 17-50-29",
+      "dat_sha256": "0ad9c1a01b66931f4160b83548263103fef1ea673a1b3b3ee01d724605d67ae7",
+      "records": 549,
+      "categories": {
+        "Applications": 2,
+        "Audio": 2,
+        "Demos": 43,
+        "Games": 468,
+        "Multimedia": 15,
+        "Preproduction": 19
+      },
+      "file_records": 8426,
+      "related_catalog_id": "sega.mega-cd"
+    },
+    {
+      "system": "MCD",
+      "label": "Sega Mega CD & Sega CD",
+      "kind": "extras",
+      "url": "https://redump.info/extras/MCD",
+      "version": "2026-11-29 17-50-29",
+      "dat_sha256": "0843ab7ffb03883a39d1169e40b6e6f7cdf9b0cfe6ac93a0ab25d97ee44cf15f",
+      "records": 1,
+      "categories": {
+        "Games": 1
+      },
+      "file_records": 1
+    },
+    {
+      "system": "NAOMI",
+      "label": "Sega Naomi",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NAOMI",
+      "version": "2026-12-09 16-04-57",
+      "dat_sha256": "540c7a1af783c6780f846dbcca52b3c4c6485bc4456544d89e97d8bba47f5421",
+      "records": 54,
+      "categories": {
+        "Applications": 3,
+        "Games": 51
+      },
+      "file_records": 216,
+      "related_catalog_id": "sega.naomi-gd"
+    },
+    {
+      "system": "NAOMI2",
+      "label": "Sega Naomi 2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NAOMI2",
+      "version": "2026-10-29 19-28-06",
+      "dat_sha256": "76c36338a098bbcac63946847b26fa4dfb45f72b862ac74020924a6caa6e11e9",
+      "records": 13,
+      "categories": {
+        "Games": 13
+      },
+      "file_records": 52,
+      "related_catalog_id": "sega.naomi2"
+    },
+    {
+      "system": "NAOMIPC",
+      "label": "Sega Naomi Satellite Terminal PC",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NAOMIPC",
+      "version": "2026-10-23 10-16-54",
+      "dat_sha256": "4122b5ff9a7a95be3ba567e19a524c16d1c5738ecb4d2c3ecaf6ed9b0944fb03",
+      "records": 6,
+      "categories": {
+        "Applications": 6
+      },
+      "file_records": 12
+    },
+    {
+      "system": "NU",
+      "label": "Sega Nu",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NU",
+      "version": "2026-11-16 00-13-57",
+      "dat_sha256": "940119492a24702f3dfcafdc5145e30616cb05ac6578a73ebbc4182046f0eb9e",
+      "records": 35,
+      "categories": {
+        "Games": 35
+      },
+      "file_records": 35
+    },
+    {
+      "system": "NU11",
+      "label": "Sega Nu 1.1",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NU11",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "2b59548f5d2ae87cfcc8eab5c114cd993ab2324c10142090a5af82da70795fae",
+      "records": 11,
+      "categories": {
+        "Games": 11
+      },
+      "file_records": 11
+    },
+    {
+      "system": "NU2",
+      "label": "Sega Nu 2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NU2",
+      "version": "2026-11-15 19-03-57",
+      "dat_sha256": "9e805c0904eee85a330ae4f63e65db89841cb3ff6b6dde712b7d8632b1b28515",
+      "records": 24,
+      "categories": {
+        "Games": 24
+      },
+      "file_records": 24
+    },
+    {
+      "system": "NUSX",
+      "label": "Sega Nu SX",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NUSX",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "64cf92886e578f261ba97de69368d12e70c4b41d701c197416309533c8e19bd4",
+      "records": 1,
+      "categories": {
+        "Games": 1
+      },
+      "file_records": 1
+    },
+    {
+      "system": "SP21",
+      "label": "Sega Prologue 21 Multimedia Karaoke System",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SP21",
+      "version": "2026-10-23 10-18-56",
+      "dat_sha256": "d9ba5dad58959a439df49f8be36b806e67b416c6c75f9c46d416e1c11cdb0e0b",
+      "records": 30,
+      "categories": {
+        "Applications": 1,
+        "Audio": 5,
+        "Games": 1,
+        "Video": 23
+      },
+      "file_records": 926
+    },
+    {
+      "system": "SRE",
+      "label": "Sega RingEdge",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SRE",
+      "version": "2026-10-26 14-12-50",
+      "dat_sha256": "8e70f300d2558a2730c47b2e78ae91b90285be1b0fe08bc5661b4a8f03b2764d",
+      "records": 55,
+      "categories": {
+        "Games": 55
+      },
+      "file_records": 55
+    },
+    {
+      "system": "SRE2",
+      "label": "Sega RingEdge 2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SRE2",
+      "version": "2026-11-16 00-13-57",
+      "dat_sha256": "dbb89104989e39a5452f0bafd7f8c0669b4f32820dc3a442bad099660e3a3a77",
+      "records": 45,
+      "categories": {
+        "Applications": 4,
+        "Games": 41
+      },
+      "file_records": 45
+    },
+    {
+      "system": "SRW",
+      "label": "Sega RingWide",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SRW",
+      "version": "2026-10-23 10-18-56",
+      "dat_sha256": "adbc1f9e16240a72af8ccea99440f170b87823e6ca2b09162fee66e08821ff11",
+      "records": 9,
+      "categories": {
+        "Games": 9
+      },
+      "file_records": 9
+    },
+    {
+      "system": "SS",
+      "label": "Sega Saturn",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SS",
+      "version": "2026-11-29 23-40-47",
+      "dat_sha256": "4540e1163b4dfb2a2f9fe27f659baa84a86020be77286b75e55c34e1b5e8a5e5",
+      "records": 2464,
+      "categories": {
+        "Add-Ons": 6,
+        "Applications": 28,
+        "Audio": 2,
+        "Bonus Discs": 13,
+        "Coverdiscs": 41,
+        "Demos": 205,
+        "Educational": 11,
+        "Games": 2000,
+        "Multimedia": 93,
+        "Preproduction": 63,
+        "Video": 2
+      },
+      "file_records": 30673,
+      "related_catalog_id": "sega.saturn"
+    },
+    {
+      "system": "SS",
+      "label": "Sega Saturn",
+      "kind": "extras",
+      "url": "https://redump.info/extras/SS",
+      "version": "2026-11-29 23-40-47",
+      "dat_sha256": "c2fcb5b3e175777ad72b54ba64f31733430f62380611f793f40ca99be8a13158",
+      "records": 2,
+      "categories": {
+        "Audio": 2
+      },
+      "file_records": 2
+    },
+    {
+      "system": "CATS",
+      "label": "Seibu CATS E-Touch",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/CATS",
+      "version": "2026-10-23 10-16-37",
+      "dat_sha256": "6420a081a21753e3e97042b2e02b195133c04d8eda866ac7247346c6340e59ba",
+      "records": 1,
+      "categories": {
+        "Games": 1
+      },
+      "file_records": 1
+    },
+    {
+      "system": "INDIGO",
+      "label": "SGI Indigo series",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/INDIGO",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "4fe5ad3e572e96573809021a5685403165a6a4b1394b087a9994fea783da27a4",
+      "records": 1,
+      "categories": {
+        "Multimedia": 1
+      },
+      "file_records": 2
+    },
+    {
+      "system": "X68K",
+      "label": "Sharp X68000",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/X68K",
+      "version": "2026-11-01 15-59-29",
+      "dat_sha256": "2b738e38f9239135b9d77bfb5c18de4a75c288ca04dee2bf6d6544fdc80db8e1",
+      "records": 32,
+      "categories": {
+        "Add-Ons": 1,
+        "Bonus Discs": 1,
+        "Coverdiscs": 10,
+        "Educational": 1,
+        "Games": 1,
+        "Multimedia": 17,
+        "Video": 1
+      },
+      "file_records": 187,
+      "related_catalog_id": "sharp.x68000"
+    },
+    {
+      "system": "ZAURUS",
+      "label": "Sharp Zaurus",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ZAURUS",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "d8cfbf56b3717abe91b8df1daa06c882adda9b8ca788aeac3df6195fc9ea7f46",
+      "records": 2,
+      "categories": {
+        "Applications": 1,
+        "Multimedia": 1
+      },
+      "file_records": 4
+    },
+    {
+      "system": "NGCD",
+      "label": "SNK Neo Geo CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NGCD",
+      "version": "2026-11-16 07-03-53",
+      "dat_sha256": "7cd06a576a099bf1c36640bb7beb16f6768c6f66a66a40874867befcb25ae1b1",
+      "records": 113,
+      "categories": {
+        "Demos": 1,
+        "Games": 111,
+        "Multimedia": 1
+      },
+      "file_records": 3392,
+      "related_catalog_id": "snk.neo-geo-cd"
+    },
+    {
+      "system": "SEB",
+      "label": "Sony Electronic Book",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SEB",
+      "version": "2026-10-23 10-18-56",
+      "dat_sha256": "b7316aa8d8be97787f39461d66e955e3bcc2de45a91951861e217a408df1d03d",
+      "records": 4,
+      "categories": {
+        "Games": 1,
+        "Multimedia": 3
+      },
+      "file_records": 8
+    },
+    {
+      "system": "PSX",
+      "label": "Sony PlayStation",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PSX",
+      "version": "2026-12-09 14-34-57",
+      "dat_sha256": "2f5343444ac27e0727d055d0acae2c7fc04b0c4ce4c1baa372f4879fcaef1184",
+      "records": 10987,
+      "categories": {
+        "Add-Ons": 35,
+        "Applications": 195,
+        "Audio": 1,
+        "Bonus Discs": 59,
+        "Coverdiscs": 262,
+        "Demos": 1383,
+        "Educational": 187,
+        "Games": 8565,
+        "Multimedia": 52,
+        "Preproduction": 246,
+        "Video": 2
+      },
+      "file_records": 60514,
+      "related_catalog_id": "sony.playstation"
+    },
+    {
+      "system": "PS2",
+      "label": "Sony PlayStation 2",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PS2",
+      "version": "2026-12-09 16-14-57",
+      "dat_sha256": "5850949701b3b2448771cfb6723dd599381a175141678e7d44ca515d3b12c04e",
+      "records": 11846,
+      "categories": {
+        "Add-Ons": 10,
+        "Applications": 502,
+        "Bonus Discs": 37,
+        "Coverdiscs": 439,
+        "Demos": 1017,
+        "Educational": 4,
+        "Games": 9505,
+        "Multimedia": 18,
+        "Preproduction": 311,
+        "Video": 3
+      },
+      "file_records": 15081,
+      "related_catalog_id": "sony.ps2"
+    },
+    {
+      "system": "PS3",
+      "label": "Sony PlayStation 3",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PS3",
+      "version": "2026-12-09 04-04-57",
+      "dat_sha256": "aed8690dc5bbe2ee6d5fa6d4a816be4d024b9679e7914ac69d6393d04553b70a",
+      "records": 4524,
+      "categories": {
+        "Add-Ons": 14,
+        "Applications": 21,
+        "Coverdiscs": 77,
+        "Demos": 69,
+        "Games": 4281,
+        "Multimedia": 1,
+        "Preproduction": 61
+      },
+      "file_records": 4537,
+      "related_catalog_id": "sony.ps3"
+    },
+    {
+      "system": "PS4",
+      "label": "Sony PlayStation 4",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PS4",
+      "version": "2026-12-09 12-44-57",
+      "dat_sha256": "bb179c1327007c60d7bf4e05b4c76e7877336da8313ebc6f5b2bca3d60703a79",
+      "records": 3747,
+      "categories": {
+        "Add-Ons": 4,
+        "Demos": 42,
+        "Games": 3700,
+        "Multimedia": 1
+      },
+      "file_records": 3747,
+      "related_catalog_id": "sony.ps4"
+    },
+    {
+      "system": "PS5",
+      "label": "Sony PlayStation 5",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PS5",
+      "version": "2026-12-08 17-03-39",
+      "dat_sha256": "311edeb5b076419f3d46fd809dcee68ac6b15b3d7628f719a9119dc60a942bf3",
+      "records": 597,
+      "categories": {
+        "Games": 597
+      },
+      "file_records": 597
+    },
+    {
+      "system": "PSP",
+      "label": "Sony PlayStation Portable",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/PSP",
+      "version": "2026-12-07 12-13-38",
+      "dat_sha256": "a011f1066544f20086dcb33243fa3444b711c563e2d5693673db5b170eef2560",
+      "records": 3547,
+      "categories": {
+        "Applications": 34,
+        "Bonus Discs": 9,
+        "Demos": 91,
+        "Educational": 34,
+        "Games": 3271,
+        "Preproduction": 107,
+        "Video": 1
+      },
+      "file_records": 3547,
+      "related_catalog_id": "sony.psp"
+    },
+    {
+      "system": "ULTRA",
+      "label": "Sun Microsystems Ultra",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/ULTRA",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "d69a4a46ddcb1433aee62a10245713dcd106cded67b097965b0d615692b3b89b",
+      "records": 9,
+      "categories": {
+        "Applications": 3,
+        "Multimedia": 6
+      },
+      "file_records": 18
+    },
+    {
+      "system": "SYMBIAN",
+      "label": "Symbian",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/SYMBIAN",
+      "version": "2026-11-20 10-38-34",
+      "dat_sha256": "154043768755637b564cc025d5bbdeac169c92ba23eb4e457b8a9a2a604ee4fd",
+      "records": 3,
+      "categories": {
+        "Applications": 2,
+        "Games": 1
+      },
+      "file_records": 6,
+      "related_catalog_id": "runtime.symbian"
+    },
+    {
+      "system": "QUIZARD",
+      "label": "TAB-Austria Quizard",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/QUIZARD",
+      "version": "2026-10-23 10-18-56",
+      "dat_sha256": "b41cc49e416ec4adc2ff631ec60cf5f04c9ba6c33c6d1a6432bf4803f792bc87",
+      "records": 10,
+      "categories": {
+        "Games": 10
+      },
+      "file_records": 20
+    },
+    {
+      "system": "TI",
+      "label": "Texas Instruments TI series",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/TI",
+      "version": "2026-11-21 19-59-23",
+      "dat_sha256": "f023427b60713ecc17fc00c64dad83d9a6c049da30fb91c5dc877e557e57b79f",
+      "records": 6,
+      "categories": {
+        "Multimedia": 6
+      },
+      "file_records": 12
+    },
+    {
+      "system": "KSITE",
+      "label": "Tomy Kiss-Site",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/KSITE",
+      "version": "2026-10-23 10-16-51",
+      "dat_sha256": "001cecd9bb739611ca55cbdf9d7be888d2ebc45ebf287f15ecb8b227bfd8f4b7",
+      "records": 30,
+      "categories": {
+        "Video": 30
+      },
+      "file_records": 172
+    },
+    {
+      "system": "VCD",
+      "label": "Video CD",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/VCD",
+      "version": "2026-12-01 16-47-34",
+      "dat_sha256": "98fb6b68c46d9479e07800f719411e1b58067a5310a1364aa40bfb6b4426859c",
+      "records": 624,
+      "categories": {
+        "Bonus Discs": 3,
+        "Coverdiscs": 13,
+        "Educational": 4,
+        "Games": 3,
+        "Multimedia": 35,
+        "Video": 566
+      },
+      "file_records": 2690
+    },
+    {
+      "system": "NUON",
+      "label": "VM Labs Nuon",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/NUON",
+      "version": "2026-10-23 10-16-55",
+      "dat_sha256": "dae1759c37e0e06847c85daafb990f7ef0126b25f683902693377c3063c7559c",
+      "records": 11,
+      "categories": {
+        "Demos": 2,
+        "Games": 9
+      },
+      "file_records": 11,
+      "related_catalog_id": "vm-labs.nuon"
+    },
+    {
+      "system": "VFLASH",
+      "label": "VTech V.Flash & V.Smile Pro",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/VFLASH",
+      "version": "2026-11-12 14-12-35",
+      "dat_sha256": "0e7470ec46ffa8e3c48f8c7f1b91f7cc01e00df3f9b8abd5b0c3e9962e29fd5d",
+      "records": 51,
+      "categories": {
+        "Games": 51
+      },
+      "file_records": 102
+    },
+    {
+      "system": "GAMEWAVE",
+      "label": "ZAPiT Games Game Wave Family Entertainment System",
+      "kind": "datfile",
+      "url": "https://redump.info/datfile/GAMEWAVE",
+      "version": "2026-10-30 13-28-06",
+      "dat_sha256": "da29a36b87dc37aa783f0d6757ce68559ef63ce79b20a92e4fa6923d27122fef",
+      "records": 17,
+      "categories": {
+        "Applications": 1,
+        "Games": 16
+      },
+      "file_records": 18
+    }
+  ]
+}

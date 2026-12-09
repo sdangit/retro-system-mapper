@@ -5,7 +5,7 @@ from math import prod
 
 from .catalog import read_json
 from .controllers import controller_fit, layout_profiles, target_controls
-from .display_geometry import LCD_PANELS, aspect_coverage, aspect_fit, geometry, lcd_layout_result, paired_displays
+from .display_geometry import LCD_PANELS, aspect_coverage, aspect_fit, geometry, lcd_layout_result, paired_displays, fallback_layouts
 from .performance import generation_estimate, model_performance
 from .policy import display_gate, in_placement_scope
 from tools.mapping import REFERENCE_KINDS
@@ -63,8 +63,33 @@ def display_facts(device, modes, observation):
     return measures
 
 
-def hardware_limit(entity, device):
-    if display_gate(entity.get("required_physical_screens"), device.get("physical_screens")) == "excluded":
+def fallback_measures(entity, device, modes, observation):
+    options = {}
+    for i, mode in enumerate(modes or [None]):
+        alternatives = fallback_layouts(entity.get("required_physical_screens"), observation.get("screen_pixels"),
+                                        observation.get("frame_dar"), mode, device)
+        for name, result in alternatives.items():
+            views = result["views"]
+            aspect = next(v for v in views.values() if v.get("scale") is None)
+            whole = views.get("Whole scanlines") or views.get("Integer scale") or {}
+            panel = result["panel"]
+            fact = dict(source=ratio(result["shape"]), target=ratio(panel), aspect_coverage=result["aspect_coverage"],
+                        pixels=aspect.get("pixels", prod(aspect["active"])), scale=whole.get("scale"),
+                        integer_coverage=None)
+            if whole:
+                fact["integer_coverage"] = 100 * whole.get("pixels", prod(whole["active"])) / prod(panel)
+                if "output_setting" in whole:
+                    fact["output_setting"] = whole["output_setting"]
+                if "Whole scanlines" in views:
+                    fact["whole_lines"] = True
+            elif not result["lcd"] and not aspect.get("frame_only"):
+                fact["scale"] = 0
+            options.setdefault(i, {})[name] = fact
+    return options
+
+
+def hardware_limit(entity, device, *, check_count=True):
+    if check_count and display_gate(entity.get("required_physical_screens"), device.get("physical_screens")) == "excluded":
         return "Too few independent physical screens."
     if entity.get("input_requirement") == "typed_commands" and not device.get("controls", {}).get("text_entry"):
         return "Command entry unverified."
@@ -129,7 +154,9 @@ def criteria_data(report, devices=None, performance=None):
         choices = placement_modes(available, obs)
         data = {}
         for d in devices:
-            if not obs.get("lcd_layouts") and not in_placement_scope(d, entity.get("required_physical_screens")):
+            alternatives = fallback_measures(entity, d, available, obs)
+            outside = not obs.get("lcd_layouts") and not in_placement_scope(d, entity.get("required_physical_screens"))
+            if outside and not alternatives:
                 continue
             model = performance["devices"].get(d["id"], {})
             score = model.get("systems", {}).get(key, {}).get("catalog_score")
@@ -138,6 +165,12 @@ def criteria_data(report, devices=None, performance=None):
             data[d["id"]] = dict(limit=hardware_limit(entity, d), display=display_facts(d, available, obs),
                                  controller=controller_fit(layout, controls[d["id"]]), catalog_score=score,
                                  proxy=proxy, catalog_upcoming=model.get("catalog_upcoming", False))
+            if alternatives:
+                fact = data[d["id"]]
+                fact["fallbacks"] = alternatives
+                fact["fallback_limit"] = hardware_limit(entity, d, check_count=False)
+                if outside:
+                    fact.update(fallback_only=True, display=[], limit="Reserved for two-screen originals.")
         rows[key] = dict(name=row["name"], devices=data, display_modes=choices,
                          shapes=list(dict.fromkeys(m["shape"] or "Unknown / title-specific" for m in choices)),
                          history=historical, kind=row["kind"], controller_source=layout["source"],

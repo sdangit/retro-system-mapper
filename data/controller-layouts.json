@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-27",
+  "checked": "2026-12-09",
   "baseline": {
     "dpads": 1,
     "face_buttons": 4,
@@ -1344,73 +1344,97 @@
       "systems": [
         "terak.8510a"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bk.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://www.threedee.com/jcm/terak/docs/52-0006-001%208532-2%20Keyboard%20Spec%20and%20Use.pdf",
+      "name": "Terak terminal keyboard",
+      "needs": {
+        "text_entry": 1
+      }
     },
     {
       "systems": [
         "vm-labs.nuon"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/nuance.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://www.nuon-dome.com/files/n2000manual.pdf#page=12",
+      "name": "NUON N2000 gamepad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 2,
+        "c_cluster": 1
+      },
+      "note": "Samsung’s N2000 pad has directional input, A/B, L/R, Start and a C-button cluster. Other NUON controller models offered analog input."
     },
     {
       "systems": [
         "enterprise.64-128"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ep128emu.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "Enterprise keyboard and joystick",
+      "per_title": "Games can use the internal joystick and Space for fire, an external joystick, or their own keyboard controls."
     },
     {
       "systems": [
         "videoton.tvc"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ep128emu.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "Videoton TV Computer keyboard and joystick",
+      "per_title": "Games can use the internal joystick and Space for fire, an external joystick, or their own keyboard controls."
     },
     {
       "systems": [
         "spectravideo.svi-318-328"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bluemsx.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "Spectravideo keyboard and joystick",
+      "per_title": "Cassette loading uses typed commands. The controls during play depend on the program."
     },
     {
       "systems": [
         "interton.vc4000"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/interton/vc4000.cpp",
+      "name": "VC 4000 analog controller and keypad",
+      "needs": {
+        "sticks": 1,
+        "keypad": 1
+      },
+      "note": "The fire control shares the keypad 2 contact. The twelve-key pad includes Clear and Enter."
     },
     {
       "systems": [
         "elektor.tvgc"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/interton/vc4000.cpp",
+      "name": "Elektor monitor keys and game controls",
+      "per_title": "The TV Games Computer adds hexadecimal entry and monitor commands such as MEM and REG. Game controls depend on the loaded program."
     },
     {
       "systems": [
         "nichibutsu.my-vision"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jollycv.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jollycv.md#input-devices",
+      "name": "My Vision five lettered and fourteen numbered keys",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 1,
+        "triggers": 2
+      },
+      "binding_only": true,
+      "note": "JollyCV uses both triggers as modifiers. Select, Start and R1 also carry individual keys."
     },
     {
       "systems": [
         "coleco.sgm"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearcoleco.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://opcodegames.com/supergamemodule/",
+      "name": "ColecoVision joystick and keypad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "keypad": 1
+      },
+      "note": "The Super Game Module adds memory and sound through the expansion port. The game still uses a ColecoVision controller."
     },
     {
       "systems": [
@@ -1436,17 +1460,21 @@
       "systems": [
         "commodore.c64dtv"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://pelrun.github.io/dtvwiki/Joystick_port",
+      "name": "C64 Direct-to-TV joystick",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 6
+      },
+      "note": "The digital stick has two fire positions and four auxiliary buttons. The right fire and A–D contacts share the second set of joystick lines."
     },
     {
       "systems": [
         "commodore.supercpu"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "SuperCPU host keyboard and game controllers",
+      "per_title": "The accelerator uses the C64 host’s keyboard and joystick ports. Games select the controls they read."
     },
     {
       "systems": [
@@ -1464,9 +1492,14 @@
       "systems": [
         "gemei.a330"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dingooemu.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://gbatemp.net/threads/gemei-tech-a330-review.277717/",
+      "name": "Gemei A330 controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      },
+      "note": "The original handheld also has Start and Select."
     },
     {
       "systems": [
@@ -1494,8 +1527,13 @@
         "ti.ti83"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/numero.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "TI-83 calculator keyboard",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1
+      },
+      "binding_only": true,
+      "note": "In Numero’s Joypad scheme the D-pad moves the virtual mouse and A presses the selected calculator key."
     },
     {
       "systems": [
@@ -1512,9 +1550,12 @@
       "systems": [
         "bandai.tamagotchi-p1"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/tamalibretro.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://www.bandai.com/amfile/file/download/file/504/product/1304760/",
+      "name": "Tamagotchi three-button controls",
+      "needs": {
+        "face_buttons": 3
+      },
+      "note": "A selects, B confirms and C cancels."
     },
     {
       "systems": [
@@ -1541,8 +1582,8 @@
         "rumbledethumps.rp6502"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/rp6502.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "Picocomputer input devices",
+      "per_title": "Programs can request a keyboard, mouse, tablet or gamepad. Keyboard software uses Game Focus in RetroArch."
     },
     {
       "systems": [
@@ -1571,48 +1612,62 @@
         "pioneer.ld-rom2"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geargrafx.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "LaserActive PC Engine module pad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "note": "The standard pad has I, II, Run and Select. The LD-ROM² entry covers the NEC module."
     },
     {
       "systems": [
         "fujitsu.fm-towns-marty"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geartowns.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://wiki.mamedev.org/index.php/Driver:FMTowns",
+      "name": "FM Towns Marty pad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 1
+      },
+      "note": "Choose Marty gamepad in GearTowns for A, B, Run, Select and Zoom. The core puts Zoom on R1."
     },
     {
       "systems": [
         "sega.sc-3000"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/blastem.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://www.sega.jp/history/hard/sc3000/",
+      "name": "SC-3000 keyboard and game controls",
+      "per_title": "Keyboard software uses the built-in keyboard. Joystick cartridge controls depend on the game."
     },
     {
       "systems": [
         "yamaha.copera"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/blastem.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/segapico.cpp",
+      "name": "Copera pen and picture book",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 1,
+        "storybook_pen": 1
+      },
+      "note": "The MAME machine definition selects the Pico input ports for the Copera, including pen position and page changes."
     },
     {
       "systems": [
         "atari.tt"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatari.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatarib.md",
+      "name": "Atari TT keyboard, mouse and joystick",
+      "per_title": "Games may read a joystick, keyboard or mouse. HatariB also provides a pad-operated keyboard and mouse."
     },
     {
       "systems": [
         "atari.falcon"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatari.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatarib.md",
+      "name": "Atari Falcon keyboard, mouse and joystick",
+      "per_title": "Games may read a joystick, keyboard or mouse. HatariB also provides a pad-operated keyboard and mouse."
     },
     {
       "systems": [
@@ -1648,65 +1703,95 @@
       "systems": [
         "computer.oberon-risc"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/oberon.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://bitsavers.org/pdf/eth/ceres/Reiser_The_Oberon_System_1991.pdf#page=34",
+      "name": "Oberon keyboard and three-button mouse",
+      "needs": {
+        "text_entry": 1,
+        "mouse_buttons": 3
+      },
+      "note": "Oberon uses button chords for editing and executing commands."
     },
     {
       "systems": [
         "computer.ibm-pc"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/pcem.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/my386.md",
+      "name": "IBM PC keyboard, mouse and game port",
+      "per_title": "Games may use keyboard commands, a mouse or a game-port joystick. My386 exposes each separately."
     },
     {
       "systems": [
         "runtime.chip8"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jaxe.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/kurtjd/jaxe/blob/c767afd785e01a15bcd575a2d93b737add82b675/src/libretro.c",
+      "name": "CHIP-8 sixteen-key hexadecimal pad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2,
+        "triggers": 2,
+        "stick_clicks": 2
+      },
+      "binding_only": true,
+      "note": "JAXE assigns all sixteen keys across the RetroPad, including Start, Select and both stick clicks. Individual programs can use smaller subsets."
     },
     {
       "systems": [
         "runtime.native32"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/native32emu.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "Native32 direction and action keys",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "binding_only": true,
+      "note": "The core maps direction and both action keys."
     },
     {
       "systems": [
         "runtime.spmp8000"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/spmp8000emu.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "SPMP8000 direction and action keys",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      },
+      "binding_only": true,
+      "note": "The core maps O, X, directions, Start and Select."
     },
     {
       "systems": [
         "runtime.coolbar"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/coolbaremu.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/AloysHF/CoolbarEmu/blob/9292e8984abdbfc7e06715c4eb99ad95808840f8/docs/RetroArch-Core.md",
+      "name": "CBE phone keypad and touch input",
+      "needs": {
+        "keypad": 1,
+        "touch": 1
+      },
+      "note": "CoolbarEmu, previously named NicaiEmu, supports both the keypad and pointer. Games differ in their use of touch."
     },
     {
       "systems": [
         "runtime.nicai"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/nicaiemu_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/AloysHF/CoolbarEmu/blob/a8ff7d0f2f93c3c6f3e5296b84d8c42212e58ade/docs/RetroArch-Core.md",
+      "name": "CBE phone keypad and touch input",
+      "needs": {
+        "keypad": 1,
+        "touch": 1
+      },
+      "note": "CoolbarEmu, previously named NicaiEmu, supports both the keypad and pointer. Games differ in their use of touch."
     },
     {
       "systems": [
         "runtime.uxn"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/uxn_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://codeberg.org/iyzsong/uxn-libretro/src/commit/2037b34ee0bf5f3914c38e0aafd145ece170b0f6/src/libretro.zig",
+      "name": "Varvara controller, keyboard and mouse",
+      "per_title": "A ROM selects its input devices. Controller-only programs use directions, Ctrl, Alt, Shift and Start. Other programs use a keyboard or mouse."
     },
     {
       "systems": [
@@ -1723,65 +1808,78 @@
       "systems": [
         "fantasy.eternal"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/eternal_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://codeberg.org/iyzsong/eternal-libretro/src/commit/13adf143aea822ebc1ee23722a80e93a7979e4c9/libretro.c",
+      "name": "Eternal Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
     },
     {
       "systems": [
         "fantasy.vaporspec"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vaporspec.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "VaporSpec four-button pad",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      },
+      "binding_only": true,
+      "note": "The core binds directions and the virtual Z, X, A and S keys."
     },
     {
       "systems": [
         "engine.omicron"
       ],
-      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/omicron.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/libretro/Omicron/blob/0181fbad079addb1fca895325c711f8f91397be4/libretro/LibretroOmicronCore/omicron_libretro.c",
+      "name": "Omicron controller and mouse",
+      "per_title": "Cartridges read four directions and four action buttons, or use mouse motion and buttons."
     },
     {
       "systems": [
         "engine.gamemaker"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/anygm_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/retrodiv/AnyGM-libretro/blob/959649bd1849c39c3641c5d04da9272629785818/src/adapters/libretro/libretro_input.c",
+      "name": "GameMaker project controls",
+      "per_title": "Each GameMaker project selects its input events. AnyGM exposes the RetroPad, sticks and other input interfaces to the runtime."
     },
     {
       "systems": [
         "engine.bennugd"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/bennugd_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/diekleinekuh/BennuGD_libretro/blob/5fba764ac709545d4b0d3b28deff2ec0c7d1a91b/libretro/libretro.c",
+      "name": "BennuGD program controls",
+      "per_title": "Scripts select the keyboard, joystick or mouse. The core also offers configurable stick-driven mouse input."
     },
     {
       "systems": [
         "engine.onscripter"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/onscripter_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/iyzsong/onscripter-libretro/blob/ec4ff1842d498faaa844d570becf561d088deea0/libretro.cpp",
+      "name": "ONScripter visual novel controls",
+      "per_title": "The core translates pad buttons to navigation keys. A script can also require pointing or additional keys."
     },
     {
       "systems": [
         "engine.puzzlescript"
       ],
-      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/puzzlescript_libretro.info",
-      "name": "Controls await review",
-      "unreviewed": true
+      "source": "https://github.com/amberwhitehead/pzretro/blob/6d859b47092f585a7ec05804c1d51a1676a06531/README.md",
+      "name": "PuzzleScript movement and commands",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2,
+        "shoulders": 1
+      },
+      "binding_only": true,
+      "note": "pzretro uses A for Action, Y for Undo, Start for Restart and L for Escape."
     },
     {
       "systems": [
         "engine.rgss"
       ],
       "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mkxp-z.md",
-      "name": "Controls await review",
-      "unreviewed": true
+      "name": "RGSS game input",
+      "per_title": "Standard RPG Maker actions use the RetroPad. Scripts can also read modifiers or mouse input."
     },
     {
       "systems": [

@@ -7,7 +7,7 @@ LABELS = {"dpads": "D-pads", "face_buttons": "face buttons", "sticks": "sticks",
           "stick_clicks": "stick clicks", "touch": "touch input", "c_cluster": "dedicated C-button cluster",
           "motion": "motion input", "keypad": "numeric keypad", "text_entry": "practical text entry",
           "disc16": "16-direction disc", "twist_grip": "push/pull and twist grip", "paddle": "rotary paddle",
-          "storybook_pen": "storybook pen and page input"}
+          "storybook_pen": "storybook pen and page input", "mouse_buttons": "mouse buttons"}
 
 
 def reviewed_core_inputs():

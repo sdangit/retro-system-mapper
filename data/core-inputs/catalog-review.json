@@ -1,0 +1,1229 @@
+[
+  {
+    "systems": [
+      "amstrad.pcw"
+    ],
+    "core_id": "zesarpcw",
+    "core": "ZEsarPCW",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/zesarpcw.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select toggles the virtual keyboard. The core also supports direct typing and disk-specific pad remaps.",
+    "routes": [
+      {
+        "name": "Select opens the on-screen keyboard, D-pad moves and A presses a key",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "Repeated command entry is slower than a physical keyboard."
+      },
+      {
+        "name": "Use a keyboard in Game Focus",
+        "needs": {
+          "text_entry": 1
+        }
+      },
+      {
+        "name": "Use a disk-specific gamepad mapping",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "The core chooses mappings by disk fingerprint.",
+        "scope": "per_title"
+      }
+    ],
+    "sources": [
+      "https://github.com/retrodiv/ZEsarPCW-libretro/blob/23af8913c0ff22b9d89646ca9f98660db17f0057/src/libretro/pcw_osk.c"
+    ]
+  },
+  {
+    "systems": [
+      "arcade.triforce"
+    ],
+    "core_id": "dolphin",
+    "core": "Dolphin",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dolphin.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Triforce cabinets use per-game inputs. The core guide lists the conventional GameCube/Wii pad.",
+    "routes": [],
+    "sources": [
+      "https://github.com/RetroBat-Official/retrobat-wiki/blob/master/lang/en/systems-and-emulators/supported-game-systems/arcade/sega/triforce.md"
+    ],
+    "gaps": "The GameCube controller table alone does not establish a wheel, pedal or card-reader binding for each Triforce cabinet."
+  },
+  {
+    "systems": [
+      "atari.tt",
+      "atari.falcon"
+    ],
+    "core_id": "hatarib",
+    "core": "hatarib",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatarib.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "L1 opens the virtual keyboard. The D-pad selects keys and the right stick drives the mouse.",
+    "routes": [
+      {
+        "name": "Use the joystick, on-screen keyboard and two mouse buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "shoulders": 2
+        },
+        "limit": "Software using other peripherals needs its own configuration."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "bandai.tamagotchi-p1"
+    ],
+    "core_id": "tamalibretro",
+    "core": "TamaLIBretro",
+    "source": "https://github.com/celerizer/tamalibretro/blob/ea8dd612eaab375a04f976149dc693cb5d208b27/main.c",
+    "revision": "ea8dd612eaab375a04f976149dc693cb5d208b27",
+    "note": "Y selects, B executes and A cancels",
+    "routes": [
+      {
+        "name": "Y selects, B executes and A cancels",
+        "needs": {
+          "face_buttons": 3
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "cave.cv1000"
+    ],
+    "core_id": "mame",
+    "core": "MAME",
+    "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/cave/cv1k.cpp",
+    "revision": "mame0289",
+    "note": "The CV1000 driver defines digital movement, player buttons, coin and start.",
+    "routes": [],
+    "gaps": "The CV1000 machine inputs can be configured in MAME. The driver alone does not specify the active frontend remap."
+  },
+  {
+    "systems": [
+      "clydeware.gametank"
+    ],
+    "core_id": "gametank",
+    "core": "GameTank",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gametank.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the D-pad, A, B and C plus Start",
+    "routes": [
+      {
+        "name": "Use the D-pad, A, B and C plus Start",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "coleco.adam"
+    ],
+    "core_id": "gearcoleco",
+    "core": "Gearcoleco",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearcoleco.md#adam-keyboard",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "In ADAM mode Gearcoleco requests the host keyboard and maps printable keys, arrows and modifiers.",
+    "routes": [
+      {
+        "name": "Use ADAM keyboard input through Game Focus",
+        "needs": {
+          "text_entry": 1
+        },
+        "limit": "Spinner and controller games still select their own inputs."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "coleco.sgm"
+    ],
+    "core_id": "gearcoleco",
+    "core": "Gearcoleco",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearcoleco.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad and A/B cover the stick and side buttons. X/Y, the rear buttons, stick clicks, Start/Select and the left stick cover all twelve keypad keys.",
+    "routes": [
+      {
+        "name": "Use Gearcoleco’s direct keypad bindings",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 2,
+          "stick_clicks": 2
+        }
+      }
+    ],
+    "gaps": "Games using the Super Action spinner, wheel or Roller Controller need additional input. The core accepts mouse movement for these accessories."
+  },
+  {
+    "systems": [
+      "commander.x16"
+    ],
+    "core_id": "x16emu",
+    "core": "x16emu",
+    "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/x16emu_libretro.info",
+    "revision": "eac3a2784d428444aa2bd472039b5c5540141af1",
+    "note": "The core metadata documents Game Focus keyboard input plus mouse and up to four SNES controllers.",
+    "routes": [
+      {
+        "name": "Type on the X16 keyboard using Game Focus",
+        "needs": {
+          "text_entry": 1
+        }
+      }
+    ],
+    "sources": [
+      "https://github.com/X16Community/x16-emulator/blob/15ebcbbf4529117a1101a783e6146b5b0dca7995/README.md"
+    ],
+    "gaps": "The metadata gives no individual SNES-to-RetroPad button table."
+  },
+  {
+    "systems": [
+      "commodore.c64dtv"
+    ],
+    "core_id": "vice_x64dtv",
+    "core": "VICE x64dtv",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "VICE offers joystick input and a Select-operated virtual keyboard for its DTV machine.",
+    "routes": [
+      {
+        "name": "Joystick movement and primary fire",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "Games that use the auxiliary A–D contacts need their own bindings.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "commodore.cbm-ii"
+    ],
+    "core_id": "vice_xcbm2",
+    "core": "VICE xcbm2",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the VICE virtual keyboard. The D-pad moves between keys and B presses a key.",
+    "routes": [
+      {
+        "name": "Enter keys on the VICE virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "Repeated typing is slower than a physical keyboard. Joystick and mouse support depend on the selected machine."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "commodore.cbm-ii-500"
+    ],
+    "core_id": "vice_xcbm5x0",
+    "core": "VICE xcbm5x0",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the VICE virtual keyboard. The D-pad moves between keys and B presses a key.",
+    "routes": [
+      {
+        "name": "Enter keys on the VICE virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "Repeated typing is slower than a physical keyboard. Joystick and mouse support depend on the selected machine."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "commodore.supercpu"
+    ],
+    "core_id": "vice_xscpu64",
+    "core": "VICE xscpu64",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select opens the VICE virtual keyboard. The D-pad moves between keys and B presses a key.",
+    "routes": [
+      {
+        "name": "Enter keys on the VICE virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "Repeated typing is slower than a physical keyboard. Joystick and mouse support depend on the selected machine."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "computer.ibm-pc"
+    ],
+    "core_id": "my386",
+    "core": "My386",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/my386.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "My386 exposes the host keyboard, a PS/2 mouse and configurable game-port joysticks.",
+    "routes": [
+      {
+        "name": "Use a PC game-port joystick",
+        "needs": {
+          "sticks": 1,
+          "face_buttons": 2
+        },
+        "limit": "Select the two-button joystick. Other titles can require typing, a mouse or a second joystick.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "computer.oberon-risc"
+    ],
+    "core_id": "oberon",
+    "core": "Oberon",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/oberon.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the keyboard and a three-button pointer",
+    "routes": [
+      {
+        "name": "Use the keyboard and a three-button pointer",
+        "needs": {
+          "text_entry": 1,
+          "mouse_buttons": 3
+        }
+      }
+    ],
+    "sources": [
+      "https://bitsavers.org/pdf/eth/ceres/Reiser_The_Oberon_System_1991.pdf#page=34",
+      "https://github.com/libretro/oberon-risc-emu/blob/5be71d885b87b7cd7c635bf330764fcc4f3905fe/Libretro/libretro.c"
+    ]
+  },
+  {
+    "systems": [
+      "dingoo.a320",
+      "gemei.a330"
+    ],
+    "core_id": "dingooemu",
+    "core": "dingooemu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dingooemu.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Map directions, A/B/X/Y, L/R, Start and Select to their handheld equivalents",
+    "routes": [
+      {
+        "name": "Map directions, A/B/X/Y, L/R, Start and Select to their handheld equivalents",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        }
+      }
+    ],
+    "sources": [
+      "https://github.com/jiangxincode/DingooEmu/blob/806795fe1bb236280bf8f34f99678f45fc80a538/README.md"
+    ]
+  },
+  {
+    "systems": [
+      "elektor.tvgc"
+    ],
+    "core_id": "amiarcadia",
+    "core": "AmiArcadia",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The guide lists the Elektor machine and a shared joystick/keypad table.",
+    "routes": [],
+    "sources": [
+      "https://github.com/mamedev/mame/blob/mame0289/src/mame/interton/vc4000.cpp"
+    ],
+    "gaps": "The Elektor monitor adds hexadecimal and control keys. The shared table does not identify bindings for MEM, REG or the full monitor keyboard."
+  },
+  {
+    "systems": [
+      "elektronika.bk",
+      "terak.8510a"
+    ],
+    "core_id": "bk",
+    "core": "bk",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bk.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Type through the core’s RetroKeyboard interface",
+    "routes": [
+      {
+        "name": "Type through the core’s RetroKeyboard interface",
+        "needs": {
+          "text_entry": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.ags"
+    ],
+    "core_id": "scummvm",
+    "core": "ScummVM",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/scummvm.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "ScummVM supports a subset of AGS games. Its core emulates cursor movement and both mouse buttons.",
+    "routes": [
+      {
+        "name": "Point and click in a supported AGS game",
+        "needs": {
+          "dpads": 1,
+          "shoulders": 2
+        },
+        "limit": "L/R click. An individual game may also use typing.",
+        "scope": "per_title"
+      }
+    ],
+    "sources": [
+      "https://www.scummvm.org/compatibility/2.8.0/ags%3Aags/"
+    ]
+  },
+  {
+    "systems": [
+      "engine.bennugd"
+    ],
+    "core_id": "bennugd",
+    "core": "BennuGD",
+    "source": "https://github.com/diekleinekuh/BennuGD_libretro/blob/5fba764ac709545d4b0d3b28deff2ec0c7d1a91b/libretro/libretro.c",
+    "revision": "5fba764ac709545d4b0d3b28deff2ec0c7d1a91b",
+    "note": "The port exposes joystick hats and buttons, keyboard and configurable mouse emulation.",
+    "routes": [
+      {
+        "name": "Use the joystick hat and game-defined actions",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "Scripts choose joystick, mouse or keyboard events.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.gamemaker"
+    ],
+    "core_id": "anygm",
+    "core": "AnyGM",
+    "source": "https://github.com/retrodiv/AnyGM-libretro/blob/959649bd1849c39c3641c5d04da9272629785818/src/adapters/libretro/libretro_input.c",
+    "revision": "959649bd1849c39c3641c5d04da9272629785818",
+    "note": "The adapter reads digital pad buttons, two sticks, pointer presses and mouse buttons.",
+    "routes": [
+      {
+        "name": "Use a gamepad-aware GameMaker project",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "The project defines the actions and additional axes or buttons it reads.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.omicron"
+    ],
+    "core_id": "omicron",
+    "core": "Omicron",
+    "source": "https://github.com/libretro/Omicron/blob/0181fbad079addb1fca895325c711f8f91397be4/libretro/LibretroOmicronCore/omicron_libretro.c",
+    "revision": "0181fbad079addb1fca895325c711f8f91397be4",
+    "note": "The core polls directions and A/B/X/Y for each player and mouse motion and three mouse buttons for player one.",
+    "routes": [
+      {
+        "name": "Play a controller-driven cartridge",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "limit": "Mouse-driven cartridges require a pointer.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.onscripter"
+    ],
+    "core_id": "onscripter",
+    "core": "ONScripter",
+    "source": "https://github.com/iyzsong/onscripter-libretro/blob/ec4ff1842d498faaa844d570becf561d088deea0/libretro.cpp",
+    "revision": "ec4ff1842d498faaa844d570becf561d088deea0",
+    "note": "The core translates RetroPad input to key events and supports a host keyboard.",
+    "routes": [
+      {
+        "name": "Navigate keyboard-driven choices and advance dialogue",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "A sends Return and B sends Space. Scripts can require additional input.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.openbor"
+    ],
+    "core_id": "anybor",
+    "core": "AnyBOR",
+    "source": "https://github.com/retrodiv/AnyBOR-libretro/blob/a5a2e0831a510208cf2619097df0d9023f84d073/src/glue/libretro.cpp",
+    "revision": "a5a2e0831a510208cf2619097df0d9023f84d073",
+    "note": "AnyBOR translates directions, attacks, jump, special, start and escape to OpenBOR actions.",
+    "routes": [
+      {
+        "name": "Use the standard OpenBOR action set",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "Modules define which actions they use.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.puzzlescript"
+    ],
+    "core_id": "puzzlescript",
+    "core": "puzzlescript",
+    "source": "https://github.com/amberwhitehead/pzretro/blob/6d859b47092f585a7ec05804c1d51a1676a06531/README.md",
+    "revision": "6d859b47092f585a7ec05804c1d51a1676a06531",
+    "note": "Move, act, undo, restart and escape using the default pzretro bindings",
+    "routes": [
+      {
+        "name": "Move, act, undo, restart and escape using the default pzretro bindings",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "engine.rgss"
+    ],
+    "core_id": "mkxp-z",
+    "core": "mkxp-z",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mkxp-z.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "mkxp-z maps RGSS Input constants and mouse events. Scripts determine which are used.",
+    "routes": [
+      {
+        "name": "Use the standard RGSS button mappings",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "stick_clicks": 2
+        },
+        "limit": "Custom mouse-driven scripts need a pointer.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "enterprise.64-128",
+      "videoton.tvc"
+    ],
+    "core_id": "ep128emu_core",
+    "core": "ep128emu-core",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ep128emu.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core has machine-specific keyboard tables and an internal joystick setting.",
+    "routes": [
+      {
+        "name": "Use the internal joystick and fire",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "D-pad and X operate the joystick and Space. Other game keys need individual assignments.",
+        "scope": "per_title"
+      },
+      {
+        "name": "Type using the machine keyboard",
+        "needs": {
+          "text_entry": 1
+        },
+        "limit": "External joysticks and pointer accessories depend on the program.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fantasy.eternal"
+    ],
+    "core_id": "eternal",
+    "core": "Eternal Computer",
+    "source": "https://codeberg.org/iyzsong/eternal-libretro/src/commit/13adf143aea822ebc1ee23722a80e93a7979e4c9/libretro.c",
+    "revision": "13adf143aea822ebc1ee23722a80e93a7979e4c9",
+    "note": "Send key presses and releases through the core keyboard callback",
+    "routes": [
+      {
+        "name": "Send key presses and releases through the core keyboard callback",
+        "needs": {
+          "text_entry": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fantasy.microw8"
+    ],
+    "core_id": "uw8",
+    "core": "MicroW8",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/microw8.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use directions and the four virtual action buttons",
+    "routes": [
+      {
+        "name": "Use directions and the four virtual action buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fantasy.vaporspec"
+    ],
+    "core_id": "vaporspec",
+    "core": "VaporSpec",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vaporspec.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use directions and the virtual Z/X/A/S buttons",
+    "routes": [
+      {
+        "name": "Use directions and the virtual Z/X/A/S buttons",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "fujitsu.fm-towns-marty"
+    ],
+    "core_id": "geartowns",
+    "core": "Geartowns",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geartowns.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Select the Marty pad for directions, A/B, Run, Select and R1 for Zoom",
+    "routes": [
+      {
+        "name": "Select the Marty pad for directions, A/B, Run, Select and R1 for Zoom",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2,
+          "shoulders": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "galaksija.galaksija"
+    ],
+    "core_id": "galaksija",
+    "core": "galaksija",
+    "source": "https://github.com/libretro/galaxy-libretro/blob/185758296c17f59cba832511139381a197986474/src/libretro.c",
+    "revision": "185758296c17f59cba832511139381a197986474",
+    "note": "Type using the core keyboard callback",
+    "routes": [
+      {
+        "name": "Type using the core keyboard callback",
+        "needs": {
+          "text_entry": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "interton.vc4000"
+    ],
+    "core_id": "amiarcadia",
+    "core": "AmiArcadia",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md#joypad",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad supplies movement and the left stick supplies proportional paddle input. The right stick selects eight keypad digits. A duplicates the fire key, X selects 5, R selects 0, R2 enters and L3 clears. Start, Select and L provide console controls.",
+    "routes": [
+      {
+        "name": "Use both sticks and the rear buttons for AmiArcadia’s paddle and keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "stick_clicks": 1,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "Clear uses the left stick click. The right stick selects one keypad direction at a time."
+      }
+    ],
+    "gaps": "Player 1 can also use a desktop keyboard’s number row and brackets for the keypad."
+  },
+  {
+    "systems": [
+      "nichibutsu.my-vision"
+    ],
+    "core_id": "jollycv",
+    "core": "JollyCV",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jollycv.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Reach A–E and 1–14 with the D-pad, face buttons, R1, triggers, Start and Select",
+    "routes": [
+      {
+        "name": "Reach A–E and 1–14 with the D-pad, face buttons, R1, triggers, Start and Select",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "pioneer.ld-rom2"
+    ],
+    "core_id": "geargrafx",
+    "core": "Geargrafx",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geargrafx.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the two-button PC Engine pad with Run and Select",
+    "routes": [
+      {
+        "name": "Use the two-button PC Engine pad with Run and Select",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "rumbledethumps.rp6502"
+    ],
+    "core_id": "rp6502",
+    "core": "Picocomputer 6502",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/rp6502.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The game chooses among pad, keyboard, mouse and tablet interfaces.",
+    "routes": [
+      {
+        "name": "Use Game Focus for keyboard software",
+        "needs": {
+          "text_entry": 1
+        },
+        "limit": "Gamepad and tablet programs have separate input paths.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.chip8"
+    ],
+    "core_id": "jaxe",
+    "core": "JAXE",
+    "source": "https://github.com/kurtjd/jaxe/blob/c767afd785e01a15bcd575a2d93b737add82b675/src/libretro.c",
+    "revision": "c767afd785e01a15bcd575a2d93b737add82b675",
+    "note": "Reach hexadecimal keys 0–F with all sixteen RetroPad digital inputs",
+    "routes": [
+      {
+        "name": "Reach hexadecimal keys 0–F with all sixteen RetroPad digital inputs",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "stick_clicks": 2
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.coolbar"
+    ],
+    "core_id": "coolbaremu",
+    "core": "coolbaremu",
+    "source": "https://github.com/AloysHF/CoolbarEmu/blob/9292e8984abdbfc7e06715c4eb99ad95808840f8/docs/RetroArch-Core.md",
+    "revision": "9292e8984abdbfc7e06715c4eb99ad95808840f8",
+    "note": "The upstream core was renamed from NicaiEmu to CoolbarEmu. It supports keypad events and pointer input.",
+    "routes": [
+      {
+        "name": "Use the RetroPad number layer and touch for pointer actions",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2,
+          "touch": 1
+        },
+        "limit": "Hold Select for digits. L2 and R2 supply star and hash."
+      },
+      {
+        "name": "Use the number layer for keypad-only games",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2
+        },
+        "limit": "Touch-driven titles also require a pointer.",
+        "scope": "per_title"
+      }
+    ],
+    "sources": [
+      "https://github.com/AloysHF/CoolbarEmu/blob/9292e8984abdbfc7e06715c4eb99ad95808840f8/README.md"
+    ]
+  },
+  {
+    "systems": [
+      "runtime.lavax"
+    ],
+    "core_id": "lavaxemu",
+    "core": "LavaXEmu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/lavaxemu.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The pad sends directions and selected letter keys. The host keyboard also sends letters and editing keys.",
+    "routes": [
+      {
+        "name": "Use the documented pad shortcuts",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "Other guest keys require keyboard input.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.native32"
+    ],
+    "core_id": "native32emu",
+    "core": "native32emu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/native32emu.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core also handles the guest back action on Select.",
+    "routes": [
+      {
+        "name": "Use directions and the A and B/Menu keys",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ],
+    "sources": [
+      "https://github.com/jiangxincode/Native32Emu/blob/7cb94f903c5e0c9a6721a1cef66c6d00c756dffa/crates/native32emu-libretro/src/libretro/api.rs"
+    ]
+  },
+  {
+    "systems": [
+      "runtime.nicai"
+    ],
+    "core_id": "nicaiemu",
+    "core": "NicaiEmu",
+    "source": "https://github.com/AloysHF/CoolbarEmu/blob/a8ff7d0f2f93c3c6f3e5296b84d8c42212e58ade/docs/RetroArch-Core.md",
+    "revision": "a8ff7d0f2f93c3c6f3e5296b84d8c42212e58ade",
+    "note": "The NicaiEmu guide documents the keypad number layer and touch pointer before the rename to CoolbarEmu.",
+    "routes": [
+      {
+        "name": "Use the RetroPad number layer and touch for pointer actions",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2,
+          "touch": 1
+        },
+        "limit": "Hold Select for digits. L2 and R2 supply star and hash."
+      },
+      {
+        "name": "Use the number layer for keypad-only games",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2
+        },
+        "limit": "Touch-driven titles also require a pointer.",
+        "scope": "per_title"
+      }
+    ],
+    "sources": [
+      "https://github.com/AloysHF/CoolbarEmu/blob/9292e8984abdbfc7e06715c4eb99ad95808840f8/README.md"
+    ]
+  },
+  {
+    "systems": [
+      "runtime.snowfish"
+    ],
+    "core_id": "snowfishemu",
+    "core": "SnowFishEmu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/snowfishemu.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the phone number layer, confirm, soft keys and menu",
+    "routes": [
+      {
+        "name": "Use the phone number layer, confirm, soft keys and menu",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.spmp8000"
+    ],
+    "core_id": "spmp8000emu",
+    "core": "spmp8000emu",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/spmp8000emu.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use directions, O/X, Start and Select",
+    "routes": [
+      {
+        "name": "Use directions, O/X, Start and Select",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.symbian"
+    ],
+    "core_id": "eka2l1",
+    "core": "EKA2L1",
+    "source": "https://github.com/WizzardSK/eka2l1-libretro/blob/27ea00953f469a1f4c78812a373b89eb9f6ce29e/src/emu/libretro/src/main.cpp",
+    "revision": "27ea00953f469a1f4c78812a373b89eb9f6ce29e",
+    "note": "The EKA2L1 core maps directions, soft keys and selected phone keys to the pad.",
+    "routes": [
+      {
+        "name": "Use the default Symbian handset key subset",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2
+        },
+        "limit": "Only selected digits are mapped. Touchscreen and keypad needs depend on the application.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.uxn"
+    ],
+    "core_id": "uxn",
+    "core": "Uxn / Varvara (zuxn)",
+    "source": "https://codeberg.org/iyzsong/uxn-libretro/src/commit/2037b34ee0bf5f3914c38e0aafd145ece170b0f6/src/libretro.zig",
+    "revision": "2037b34ee0bf5f3914c38e0aafd145ece170b0f6",
+    "note": "The core forwards controller flags separately from key events and mouse motion, clicks and scroll.",
+    "routes": [
+      {
+        "name": "Use the Varvara controller device",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        },
+        "limit": "A, B, Select and Start supply Ctrl, Alt, Shift and Start. Check whether the ROM also reads the mouse or keyboard.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "runtime.windows"
+    ],
+    "core_id": "dosbox_pure",
+    "core": "DOSBox-pure",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dosbox_pure.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "DOSBox Pure can boot legacy Windows guests and exposes keyboard, pointer and joystick input.",
+    "routes": [],
+    "gaps": "This path covers software compatible with the installed guest and its emulated hardware. Windows applications do not share one controller layout."
+  },
+  {
+    "systems": [
+      "sega.chihiro"
+    ],
+    "core_id": "xemu",
+    "core": "xemu",
+    "source": "https://github.com/WizzardSK/xemu-libretro/blob/557fabc7af89c5e0a7fc70e6e8a3c3aade2cd26d/ui/libretro-chihiro.c",
+    "revision": "557fabc7af89c5e0a7fc70e6e8a3c3aade2cd26d",
+    "note": "xemu selects a Chihiro JVS profile for each game and exposes cabinet-specific RetroPad descriptors.",
+    "routes": [
+      {
+        "name": "Virtua Cop 3 with stick aim",
+        "needs": {
+          "sticks": 1,
+          "shoulders": 2,
+          "triggers": 2
+        },
+        "limit": "The left stick aims, R2 fires, R reloads, L changes weapon and L2 presses the pedal.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "sega.hikaru",
+      "gaelco.powervr"
+    ],
+    "core_id": "odin",
+    "core": "Odin",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/odin.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Odin publishes cabinet inputs for the supported games, including button lines and two analog sticks.",
+    "routes": [
+      {
+        "name": "Use the analog sticks for cabinet stick inputs",
+        "needs": {
+          "sticks": 2
+        },
+        "limit": "Directions, buttons and other cabinet inputs depend on the selected game.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "sega.lindbergh"
+    ],
+    "core_id": "linuxloader",
+    "core": "Linux Loader",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/linuxloader.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The core labels controls for the running game and has separate gun, driving and touch paths.",
+    "routes": [
+      {
+        "name": "Aim a gun using the analog stick",
+        "needs": {
+          "sticks": 1,
+          "triggers": 2,
+          "shoulders": 2
+        },
+        "limit": "Calibrate guns in the game’s test menu. Reload and special actions differ by title.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "sega.model1"
+    ],
+    "core_id": "tgpulse_next_m1",
+    "core": "TGPulse-Next-M1",
+    "source": "https://github.com/Zer0one/tgpulse-next-libretro/blob/ef21af3921f3f3914ed698ff8962c88b5b1322cd/README.md",
+    "revision": "ef21af3921f3f3914ed698ff8962c88b5b1322cd",
+    "note": "The core selects cabinet profiles and provides steering and accelerator adjustments for driving games.",
+    "routes": [],
+    "gaps": "Racing, fighting and NetMerc controls differ. Select the cabinet profile for the game."
+  },
+  {
+    "systems": [
+      "sega.model2"
+    ],
+    "core_id": "sm2",
+    "core": "SM2-Emu",
+    "source": "https://github.com/Zer0one/sm2-emu-libretro/blob/6b282b94e781e20b2b6d522d0dcef5974b7a5d84/README.md",
+    "revision": "6b282b94e781e20b2b6d522d0dcef5974b7a5d84",
+    "note": "The core selects per-game RetroPad, mouse, analog and light-gun profiles.",
+    "routes": [],
+    "gaps": "Gun and racing profiles bind different axes and actions. Select the game before comparing controls."
+  },
+  {
+    "systems": [
+      "sega.vmu"
+    ],
+    "core_id": "vemulator",
+    "core": "VeMUlator",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vemulator.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the VMU D-pad, A, B and Start",
+    "routes": [
+      {
+        "name": "Use the VMU D-pad, A, B and Start",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 2
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "snk.neo-geo-aes",
+      "snk.neo-geo-mvs"
+    ],
+    "core_id": "geolith",
+    "core": "Geolith",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geolith.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Use the standard joystick, A–D, Start and Select/Coin",
+    "routes": [
+      {
+        "name": "Use the standard joystick, A–D, Start and Select/Coin",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "spectravideo.svi-318-328",
+      "sega.sc-3000"
+    ],
+    "core_id": "bluemsx",
+    "core": "blueMSX",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bluemsx.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The machine list includes both SVI models and the SC-3000. Keyboard input stays active.",
+    "routes": [
+      {
+        "name": "Enter machine commands on the keyboard",
+        "needs": {
+          "text_entry": 1
+        },
+        "limit": "The SVI guide gives CLOAD and RUN for cassettes. Cartridge controls depend on the title.",
+        "scope": "per_title"
+      }
+    ]
+  },
+  {
+    "systems": [
+      "taito.type-x"
+    ],
+    "core_id": "typex2",
+    "core": "typex2-recomp",
+    "source": "https://github.com/PabloVSouza/typex2-recomp/blob/fb424e43b817ec520a722de5fd903ac9a2727d51/README.md#controls",
+    "revision": "fb424e43b817ec520a722de5fd903ac9a2727d51",
+    "sources": [
+      "https://github.com/PabloVSouza/typex2-recomp/blob/fb424e43b817ec520a722de5fd903ac9a2727d51/tools/libretro/typex2_libretro.info"
+    ],
+    "note": "The project exports a RetroArch core for selected recompiled Type X and X2 games. Each port has a cabinet layout.",
+    "routes": [
+      {
+        "name": "Use a four-button fighting-game panel",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4
+        },
+        "scope": "per_title",
+        "limit": "KOF and BlazBlue use four buttons. Street Fighter uses six. Only the project’s ported games qualify."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "thomson.mo",
+      "thomson.to7",
+      "thomson.to9"
+    ],
+    "core_id": "theodore",
+    "core": "theodore",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/theodore.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Theodore lists the MO5, MO6, TO7, TO7/70, TO9 and TO9+ machine models.",
+    "routes": [
+      {
+        "name": "Operate the joystick or the Select-toggled virtual keyboard",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "B fires or presses the selected key. Light-pen titles use the mouse interface."
+      }
+    ]
+  },
+  {
+    "systems": [
+      "ti.ti83"
+    ],
+    "core_id": "numero",
+    "core": "Numero",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/numero.md",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "Numero exposes the calculator face for key selection.",
+    "routes": [
+      {
+        "name": "Move the virtual cursor with the D-pad and press A",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1
+        },
+        "limit": "Use the Joypad scheme and display the calculator face."
+      },
+      {
+        "name": "Tap the displayed calculator keys",
+        "needs": {
+          "touch": 1
+        }
+      }
+    ]
+  },
+  {
+    "systems": [
+      "yamaha.copera"
+    ],
+    "core_id": "blastem",
+    "core": "BlastEm",
+    "source": "https://github.com/libretro/blastem/blob/1935a96634f89ff43ee43bcdbeb1d7257c70afdb\n/libblastem.c",
+    "revision": "1935a96634f89ff43ee43bcdbeb1d7257c70afdb\n",
+    "note": "BlastEm selects the Copera machine. Its Libretro input loop polls digital joypad buttons.",
+    "routes": [],
+    "sources": [
+      "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/segapico.cpp"
+    ],
+    "gaps": "The input loop exposes no pen coordinates or page-change descriptors. The Copera’s native pen and book still need a complete binding."
+  }
+]

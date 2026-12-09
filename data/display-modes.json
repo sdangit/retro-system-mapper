@@ -7347,5 +7347,2192 @@
     "evidence": [
       "nuance-libretro-output"
     ]
+  },
+  {
+    "entity": "ti.ti83",
+    "mode": "Monochrome calculator LCD",
+    "region": null,
+    "raster_px": [
+      96,
+      64
+    ],
+    "active_px": [
+      96,
+      64
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      2
+    ],
+    "display_dar": [
+      3,
+      2
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "ti83-lcd"
+    ],
+    "raster_kind": "Panel raster",
+    "note": "Full TI-83 and TI-83 Plus LCD on a square-pixel grid. Numero’s calculator skin and Big Mode are separate presentations."
+  },
+  {
+    "entity": "coleco.sgm",
+    "mode": "Gearcoleco · standard VDP",
+    "region": null,
+    "raster_px": [
+      256,
+      192
+    ],
+    "active_px": [
+      256,
+      192
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-gearcoleco"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Default TMS9918A frame with overscan disabled. The SGM adds memory and sound.",
+    "basis": "output"
+  },
+  {
+    "entity": "fantasy.eternal",
+    "mode": "Eternal Computer framebuffer",
+    "region": null,
+    "raster_px": [
+      800,
+      512
+    ],
+    "active_px": [
+      800,
+      512
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      25,
+      16
+    ],
+    "display_dar": [
+      25,
+      16
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "eternal-framebuffer"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The core submits this entire virtual framebuffer on each frame.",
+    "basis": "output"
+  },
+  {
+    "entity": "engine.rgss",
+    "mode": "RPG Maker XP · default",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mkxp-z-geometry"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Standard mkxp-z game viewport. Projects can customize the window.",
+    "basis": "output"
+  },
+  {
+    "entity": "engine.rgss",
+    "mode": "RPG Maker VX and VX Ace · default",
+    "region": null,
+    "raster_px": [
+      544,
+      416
+    ],
+    "active_px": [
+      544,
+      416
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      17,
+      13
+    ],
+    "display_dar": [
+      17,
+      13
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mkxp-z-geometry"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Standard mkxp-z game viewport. Projects can customize the window.",
+    "basis": "output"
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "mode": "VGA canvas · 320 × 240",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "rp6502-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical canvas selected by the program. The VGA hardware scales the canvas into its output timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "mode": "VGA canvas · 640 × 480",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "rp6502-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical canvas selected by the program. The VGA hardware scales the canvas into its output timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "mode": "VGA canvas · 320 × 180",
+    "region": null,
+    "raster_px": [
+      320,
+      180
+    ],
+    "active_px": [
+      320,
+      180
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "rp6502-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical canvas selected by the program. The VGA hardware scales the canvas into its output timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "mode": "VGA canvas · 640 × 360",
+    "region": null,
+    "raster_px": [
+      640,
+      360
+    ],
+    "active_px": [
+      640,
+      360
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      16,
+      9
+    ],
+    "display_dar": [
+      16,
+      9
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "rp6502-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical canvas selected by the program. The VGA hardware scales the canvas into its output timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "mode": "VGA canvas · 320 × 200",
+    "region": null,
+    "raster_px": [
+      320,
+      200
+    ],
+    "active_px": [
+      320,
+      200
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      8,
+      5
+    ],
+    "display_dar": [
+      8,
+      5
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "rp6502-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical canvas selected by the program. The VGA hardware scales the canvas into its output timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "mode": "VGA canvas · 640 × 400",
+    "region": null,
+    "raster_px": [
+      640,
+      400
+    ],
+    "active_px": [
+      640,
+      400
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      8,
+      5
+    ],
+    "display_dar": [
+      8,
+      5
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "rp6502-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical canvas selected by the program. The VGA hardware scales the canvas into its output timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.chip8",
+    "mode": "CHIP-8 · logical grid",
+    "region": null,
+    "raster_px": [
+      64,
+      32
+    ],
+    "active_px": [
+      64,
+      32
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      2,
+      1
+    ],
+    "display_dar": [
+      2,
+      1
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "jaxe-geometry"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical game pixels in JAXE’s 2:1 presentation. Programs for other CHIP-8 variants can have different grids.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.chip8",
+    "mode": "Super-CHIP high resolution · logical grid",
+    "region": null,
+    "raster_px": [
+      128,
+      64
+    ],
+    "active_px": [
+      128,
+      64
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      2,
+      1
+    ],
+    "display_dar": [
+      2,
+      1
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "jaxe-geometry"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Logical game pixels in JAXE’s 2:1 presentation. Programs for other CHIP-8 variants can have different grids.",
+    "basis": "output"
+  },
+  {
+    "entity": "terak.8510a",
+    "mode": "8510/a graphics plane",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "terak-graphics"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Graphics plane in the monitor reference. The text plane has its own dot timing.",
+    "basis": "output"
+  },
+  {
+    "entity": "spectravideo.svi-318-328",
+    "mode": "Graphics mode",
+    "region": null,
+    "raster_px": [
+      256,
+      192
+    ],
+    "active_px": [
+      256,
+      192
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "svi-graphics"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Active 256 × 192 graphics area, excluding the TV border.",
+    "basis": "output"
+  },
+  {
+    "entity": "commander.x16",
+    "mode": "VERA · 320 × 240",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "x16-vera-geometry"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Reference VERA canvas. Programs select horizontal and vertical scale independently.",
+    "basis": "output"
+  },
+  {
+    "entity": "commander.x16",
+    "mode": "VERA · 640 × 480",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "x16-vera-geometry"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Reference VERA canvas. Programs select horizontal and vertical scale independently.",
+    "basis": "output"
+  },
+  {
+    "entity": "enterprise.64-128",
+    "mode": "ep128emu · interlaced reference",
+    "region": null,
+    "raster_px": [
+      768,
+      576
+    ],
+    "active_px": [
+      768,
+      576
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "ep128emu-video"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Full interlaced core frame. The ordinary base frame is 288 lines and intelligent zoom can change its shape.",
+    "basis": "output"
+  },
+  {
+    "entity": "videoton.tvc",
+    "mode": "ep128emu · interlaced reference",
+    "region": null,
+    "raster_px": [
+      768,
+      576
+    ],
+    "active_px": [
+      768,
+      576
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "ep128emu-video"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Full interlaced core frame. The ordinary base frame is 288 lines and intelligent zoom can change its shape.",
+    "basis": "output"
+  },
+  {
+    "entity": "interton.vc4000",
+    "mode": "AmiArcadia · NTSC",
+    "region": "NTSC",
+    "raster_px": [
+      164,
+      226
+    ],
+    "active_px": [
+      164,
+      226
+    ],
+    "par": [
+      226,
+      123
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-amiarcadia"
+    ],
+    "note": "AmiArcadia home-console output in the 4:3 TV reference. The core distinguishes NTSC and PAL.",
+    "reference_height_lines": 226
+  },
+  {
+    "entity": "interton.vc4000",
+    "mode": "AmiArcadia · PAL",
+    "region": "PAL",
+    "raster_px": [
+      164,
+      269
+    ],
+    "active_px": [
+      164,
+      269
+    ],
+    "par": [
+      269,
+      123
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-amiarcadia"
+    ],
+    "note": "AmiArcadia home-console output in the 4:3 TV reference. The core distinguishes NTSC and PAL.",
+    "reference_height_lines": 269
+  },
+  {
+    "entity": "thomson.mo",
+    "mode": "Theodore · core pixel aspect",
+    "region": null,
+    "raster_px": [
+      672,
+      432
+    ],
+    "active_px": [
+      672,
+      432
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      14,
+      9
+    ],
+    "display_dar": [
+      14,
+      9
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-theodore",
+      "theodore-frame"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The core uses the framebuffer aspect and includes borders.",
+    "basis": "output"
+  },
+  {
+    "entity": "thomson.to7",
+    "mode": "Theodore · core pixel aspect",
+    "region": null,
+    "raster_px": [
+      672,
+      432
+    ],
+    "active_px": [
+      672,
+      432
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      14,
+      9
+    ],
+    "display_dar": [
+      14,
+      9
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-theodore",
+      "theodore-frame"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The core uses the framebuffer aspect and includes borders.",
+    "basis": "output"
+  },
+  {
+    "entity": "thomson.to9",
+    "mode": "Theodore · core pixel aspect",
+    "region": null,
+    "raster_px": [
+      672,
+      432
+    ],
+    "active_px": [
+      672,
+      432
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      14,
+      9
+    ],
+    "display_dar": [
+      14,
+      9
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-theodore",
+      "theodore-frame"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The core uses the framebuffer aspect and includes borders.",
+    "basis": "output"
+  },
+  {
+    "entity": "snk.neo-geo-aes",
+    "mode": "MAME · standard monitor reference",
+    "region": null,
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      14,
+      15
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME machine output at a 4:3 monitor setting. Games can leave part of this frame blank.",
+    "basis": "output",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "snk.neo-geo-mvs",
+    "mode": "MAME · standard monitor reference",
+    "region": null,
+    "raster_px": [
+      320,
+      224
+    ],
+    "active_px": [
+      320,
+      224
+    ],
+    "par": [
+      14,
+      15
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME machine output at a 4:3 monitor setting. Games can leave part of this frame blank.",
+    "basis": "output",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "pioneer.ld-rom2",
+    "mode": "Geargrafx · default LD-ROM² crop",
+    "region": null,
+    "raster_px": [
+      1044,
+      240
+    ],
+    "active_px": [
+      1044,
+      240
+    ],
+    "par": [
+      80,
+      261
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-geargrafx"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Core output for the 348-pixel crop sampled horizontally three times. LaserActive defaults to a 4:3 presentation.",
+    "basis": "output",
+    "reference_height_lines": 240
+  },
+  {
+    "entity": "galaksija.galaksija",
+    "mode": "Galaksija core · character display",
+    "region": null,
+    "raster_px": [
+      256,
+      208
+    ],
+    "active_px": [
+      256,
+      208
+    ],
+    "par": [
+      26,
+      27
+    ],
+    "active_dar": [
+      32,
+      27
+    ],
+    "display_dar": [
+      32,
+      27
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "galaksija-frame",
+      "galaksija-grid"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "32 columns by 16 rows of 8 × 13 characters at the core’s reported display aspect.",
+    "basis": "output",
+    "reference_height_lines": 208
+  },
+  {
+    "entity": "computer.oberon-risc",
+    "mode": "Oberon core · default framebuffer",
+    "region": null,
+    "raster_px": [
+      1024,
+      768
+    ],
+    "active_px": [
+      1024,
+      768
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "oberon-grid",
+      "oberon-geometry"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The frontend may supply a different framebuffer.",
+    "basis": "output"
+  },
+  {
+    "entity": "bandai.tamagotchi-p1",
+    "mode": "TamaLIBretro · LCD and status icons",
+    "region": null,
+    "raster_px": [
+      256,
+      256
+    ],
+    "active_px": [
+      256,
+      256
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "tamalib-lcd",
+      "tamalib-core-frame"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The central 32 × 16 grid and status icons form a square presentation. The standard core build submits a 256 × 256 frame.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.spmp8000",
+    "mode": "SPMP8000Emu · display",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "spmp8000-frame"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Emulator display reference for supported software.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 240 × 320",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "118 application variants with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 240 × 400",
+    "region": null,
+    "raster_px": [
+      240,
+      400
+    ],
+    "active_px": [
+      240,
+      400
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      5
+    ],
+    "display_dar": [
+      3,
+      5
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "52 application variants with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 176 × 220",
+    "region": null,
+    "raster_px": [
+      176,
+      220
+    ],
+    "active_px": [
+      176,
+      220
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      5
+    ],
+    "display_dar": [
+      4,
+      5
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "48 application variants with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 400 × 240",
+    "region": null,
+    "raster_px": [
+      400,
+      240
+    ],
+    "active_px": [
+      400,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      5,
+      3
+    ],
+    "display_dar": [
+      5,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "17 application variants with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 320 × 240",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "6 application variants with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 240 × 352",
+    "region": null,
+    "raster_px": [
+      240,
+      352
+    ],
+    "active_px": [
+      240,
+      352
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      15,
+      22
+    ],
+    "display_dar": [
+      15,
+      22
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "3 application variants with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.coolbar",
+    "mode": "CBE application · 220 × 176",
+    "region": null,
+    "raster_px": [
+      220,
+      176
+    ],
+    "active_px": [
+      220,
+      176
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      5,
+      4
+    ],
+    "display_dar": [
+      5,
+      4
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "coolbar-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "1 application variant with this geometry in the upstream compatibility tables. The core can rotate its output.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.nicai",
+    "mode": "CBE application · 240 × 320",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "nicai-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The pre-rename NicaiEmu table records this oriented frame for at least one running application. Unidentified modes can fall back to 240 × 400.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.nicai",
+    "mode": "CBE application · 240 × 400",
+    "region": null,
+    "raster_px": [
+      240,
+      400
+    ],
+    "active_px": [
+      240,
+      400
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      5
+    ],
+    "display_dar": [
+      3,
+      5
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "nicai-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The pre-rename NicaiEmu table records this oriented frame for at least one running application. Unidentified modes can fall back to 240 × 400.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.nicai",
+    "mode": "CBE application · 176 × 220",
+    "region": null,
+    "raster_px": [
+      176,
+      220
+    ],
+    "active_px": [
+      176,
+      220
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      5
+    ],
+    "display_dar": [
+      4,
+      5
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "nicai-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The pre-rename NicaiEmu table records this oriented frame for at least one running application. Unidentified modes can fall back to 240 × 400.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.nicai",
+    "mode": "CBE application · 400 × 240",
+    "region": null,
+    "raster_px": [
+      400,
+      240
+    ],
+    "active_px": [
+      400,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      5,
+      3
+    ],
+    "display_dar": [
+      5,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "nicai-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The pre-rename NicaiEmu table records this oriented frame for at least one running application. Unidentified modes can fall back to 240 × 400.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.nicai",
+    "mode": "CBE application · 240 × 352",
+    "region": null,
+    "raster_px": [
+      240,
+      352
+    ],
+    "active_px": [
+      240,
+      352
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      15,
+      22
+    ],
+    "display_dar": [
+      15,
+      22
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "nicai-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The pre-rename NicaiEmu table records this oriented frame for at least one running application. Unidentified modes can fall back to 240 × 400.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.nicai",
+    "mode": "CBE application · 220 × 176",
+    "region": null,
+    "raster_px": [
+      220,
+      176
+    ],
+    "active_px": [
+      220,
+      176
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      5,
+      4
+    ],
+    "display_dar": [
+      5,
+      4
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "nicai-game-displays"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The pre-rename NicaiEmu table records this oriented frame for at least one running application. Unidentified modes can fall back to 240 × 400.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.lavax",
+    "mode": "Common program viewport",
+    "region": null,
+    "raster_px": [
+      160,
+      240
+    ],
+    "active_px": [
+      160,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      2,
+      3
+    ],
+    "display_dar": [
+      2,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "lr-guide-lavaxemu"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "The selected program determines the viewport. This is a documented common size.",
+    "basis": "output"
+  },
+  {
+    "entity": "runtime.snowfish",
+    "mode": "SnowFish portrait viewport",
+    "region": null,
+    "raster_px": [
+      240,
+      320
+    ],
+    "active_px": [
+      240,
+      320
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      4
+    ],
+    "display_dar": [
+      3,
+      4
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "lr-guide-snowfishemu"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Standard frame documented by the core.",
+    "basis": "output"
+  },
+  {
+    "entity": "gaelco.powervr",
+    "mode": "Odin · board output at 1×",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "lr-guide-odin"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Standard frame documented by the core.",
+    "basis": "output"
+  },
+  {
+    "entity": "atari.tt",
+    "mode": "TT · low",
+    "region": null,
+    "raster_px": [
+      320,
+      480
+    ],
+    "active_px": [
+      320,
+      480
+    ],
+    "par": [
+      2,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "tt030-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "TT monitor reference. High monochrome uses a compatible high-resolution monitor.",
+    "basis": "output",
+    "reference_height_lines": 480
+  },
+  {
+    "entity": "atari.tt",
+    "mode": "TT · medium",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "tt030-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "TT monitor reference. High monochrome uses a compatible high-resolution monitor.",
+    "basis": "output"
+  },
+  {
+    "entity": "atari.tt",
+    "mode": "TT · high monochrome",
+    "region": null,
+    "raster_px": [
+      1280,
+      960
+    ],
+    "active_px": [
+      1280,
+      960
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "tt030-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "TT monitor reference. High monochrome uses a compatible high-resolution monitor.",
+    "basis": "output"
+  },
+  {
+    "entity": "atari.falcon",
+    "mode": "Falcon · VGA",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "falcon030-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Standard VGA mode. Games may program other timings.",
+    "basis": "output"
+  },
+  {
+    "entity": "commodore.cbm-ii",
+    "mode": "MAME · cbm610 monitor frame",
+    "region": null,
+    "raster_px": [
+      768,
+      312
+    ],
+    "active_px": [
+      768,
+      312
+    ],
+    "par": [
+      13,
+      24
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME cbm610 output with borders in the 4:3 reference monitor. Software may use a smaller active area.",
+    "basis": "output",
+    "reference_height_lines": 312
+  },
+  {
+    "entity": "commodore.cbm-ii-500",
+    "mode": "MAME · p500 monitor frame",
+    "region": null,
+    "raster_px": [
+      418,
+      235
+    ],
+    "active_px": [
+      418,
+      235
+    ],
+    "par": [
+      470,
+      627
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME p500 output with borders in the 4:3 reference monitor. Software may use a smaller active area.",
+    "basis": "output",
+    "reference_height_lines": 235
+  },
+  {
+    "entity": "nichibutsu.my-vision",
+    "mode": "MAME · myvision monitor frame",
+    "region": null,
+    "raster_px": [
+      280,
+      216
+    ],
+    "active_px": [
+      280,
+      216
+    ],
+    "par": [
+      36,
+      35
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME myvision output with borders in the 4:3 reference monitor. Software may use a smaller active area.",
+    "basis": "output",
+    "reference_height_lines": 216
+  },
+  {
+    "entity": "sega.sc-3000",
+    "mode": "MAME · sc3000 monitor frame",
+    "region": null,
+    "raster_px": [
+      280,
+      216
+    ],
+    "active_px": [
+      280,
+      216
+    ],
+    "par": [
+      36,
+      35
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME sc3000 output with borders in the 4:3 reference monitor. Software may use a smaller active area.",
+    "basis": "output",
+    "reference_height_lines": 216
+  },
+  {
+    "entity": "amstrad.pcw",
+    "mode": "ZEsarPCW · monochrome, uncropped",
+    "region": null,
+    "raster_px": [
+      720,
+      256
+    ],
+    "active_px": [
+      720,
+      256
+    ],
+    "par": [
+      64,
+      135
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "pcw-core-video"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Full monochrome frame. Smart crop changes the area presented.",
+    "basis": "output",
+    "reference_height_lines": 256
+  },
+  {
+    "entity": "fujitsu.fm-towns-marty",
+    "mode": "Marty · 352 × 232",
+    "region": null,
+    "raster_px": [
+      352,
+      232
+    ],
+    "active_px": [
+      352,
+      232
+    ],
+    "par": [
+      29,
+      33
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-geartowns",
+      "marty-display"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Marty video mode in the default GearTowns 4:3 presentation. The active video mode changes with the game.",
+    "basis": "output",
+    "reference_height_lines": 232
+  },
+  {
+    "entity": "fujitsu.fm-towns-marty",
+    "mode": "Marty · 640 × 480",
+    "region": null,
+    "raster_px": [
+      640,
+      480
+    ],
+    "active_px": [
+      640,
+      480
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "geometry-geartowns",
+      "marty-display"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Marty video mode in the default GearTowns 4:3 presentation. The active video mode changes with the game.",
+    "basis": "output"
+  },
+  {
+    "entity": "computer.ibm-pc",
+    "mode": "CGA · 320 × 200",
+    "region": null,
+    "raster_px": [
+      320,
+      200
+    ],
+    "active_px": [
+      320,
+      200
+    ],
+    "par": [
+      5,
+      6
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "ibm-video-modes",
+      "virtualxt-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Guest graphics mode in the core’s 4:3 monitor presentation. Software and configured adapter select the mode.",
+    "basis": "output",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "computer.ibm-pc",
+    "mode": "CGA · 640 × 200",
+    "region": null,
+    "raster_px": [
+      640,
+      200
+    ],
+    "active_px": [
+      640,
+      200
+    ],
+    "par": [
+      5,
+      12
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "ibm-video-modes",
+      "virtualxt-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Guest graphics mode in the core’s 4:3 monitor presentation. Software and configured adapter select the mode.",
+    "basis": "output",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "computer.ibm-pc",
+    "mode": "EGA · 640 × 350",
+    "region": null,
+    "raster_px": [
+      640,
+      350
+    ],
+    "active_px": [
+      640,
+      350
+    ],
+    "par": [
+      35,
+      48
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "ibm-video-modes",
+      "virtualxt-video"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Guest graphics mode in the core’s 4:3 monitor presentation. Software and configured adapter select the mode.",
+    "basis": "output",
+    "reference_height_lines": 350
+  },
+  {
+    "entity": "elektor.tvgc",
+    "mode": "MAME · Elektor monitor frame",
+    "region": null,
+    "raster_px": [
+      177,
+      270
+    ],
+    "active_px": [
+      177,
+      270
+    ],
+    "par": [
+      120,
+      59
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "elektor-video",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME defines a 177 × 270 visible raster for the shared video hardware. This preset uses the MAME 4:3 monitor reference.",
+    "basis": "output",
+    "reference_height_lines": 270
+  },
+  {
+    "entity": "yamaha.copera",
+    "mode": "MAME · Copera monitor frame",
+    "region": null,
+    "raster_px": [
+      256,
+      224
+    ],
+    "active_px": [
+      256,
+      224
+    ],
+    "par": [
+      7,
+      6
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "mame-display-0289",
+      "mame-screen-aspect"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "MAME reports this initial frame for the Copera. The driver is preliminary. The game can change the video mode.",
+    "basis": "output",
+    "reference_height_lines": 224
+  },
+  {
+    "entity": "commodore.supercpu",
+    "mode": "VICE · PAL",
+    "region": "PAL",
+    "raster_px": [
+      384,
+      272
+    ],
+    "active_px": [
+      384,
+      272
+    ],
+    "par": [
+      17,
+      18
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-vice",
+      "scpu64-vicii"
+    ],
+    "note": "Standard host C64 VIC-II output with borders in the 4:3 monitor reference. VICE cropping and region change the visible image.",
+    "reference_height_lines": 272
+  },
+  {
+    "entity": "commodore.supercpu",
+    "mode": "VICE · NTSC",
+    "region": "NTSC",
+    "raster_px": [
+      384,
+      247
+    ],
+    "active_px": [
+      384,
+      247
+    ],
+    "par": [
+      247,
+      288
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "basis": "output",
+    "raster_kind": "Emulator output grid",
+    "overscan": "Full reference frame. Visible game area can vary.",
+    "evidence": [
+      "geometry-vice",
+      "scpu64-vicii"
+    ],
+    "note": "Standard host C64 VIC-II output with borders in the 4:3 monitor reference. VICE cropping and region change the visible image.",
+    "reference_height_lines": 247
+  },
+  {
+    "entity": "commodore.c64dtv",
+    "mode": "DTV · 320 × 200 picture",
+    "region": null,
+    "raster_px": [
+      320,
+      200
+    ],
+    "active_px": [
+      320,
+      200
+    ],
+    "par": [
+      5,
+      6
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "c64dtv-display",
+      "geometry-vice"
+    ],
+    "raster_kind": "Reference framebuffer",
+    "note": "Active DTV picture shown in a cropped 4:3 TV presentation. Full borders change its footprint.",
+    "basis": "output",
+    "reference_height_lines": 200
+  },
+  {
+    "entity": "runtime.native32",
+    "mode": "Native32 · 320 × 240 game viewport",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full reference picture.",
+    "evidence": [
+      "native32-game-screen",
+      "native32-viewport"
+    ],
+    "raster_kind": "Core output grid",
+    "note": "Bloody Blade and Metal Storm illustrate this viewport. Game data specifies its own resolution.",
+    "basis": "output"
   }
 ]

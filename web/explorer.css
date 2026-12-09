@@ -112,3 +112,8 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
   .inspector .stage { flex: 1; min-height: 0; height: auto; }
 }
 .explorer-footer{padding:0 clamp(18px,4.8vw,76px) 1rem}
+
+.composed-pictures{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.composed-pictures.stacked{flex-direction:column}
+.composed-pictures span{position:relative;min-width:0;min-height:0}
+.composed-pictures b{position:absolute;bottom:2px;left:2px;background:#13241d;color:white;padding:1px 4px;font:11px var(--mono)}

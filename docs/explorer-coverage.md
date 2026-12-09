@@ -8,7 +8,7 @@ The picker covers every entry in the system matrix, grouped by kind. The Explore
 
 Each device card compares aspect-fit coverage with exact integer coverage where the raster is known. LCD modes with non-square pixels can require a whole block on both axes. CRT references can preserve whole scanlines and correct the horizontal size to the monitor aspect. A 6:5 source pixel first fits as a 6 × 5 block. A small panel can still display a faithful proportional fit when no whole block fits.
 
-Collections and emulator sets lead to their member systems in Mapping Review. The RG DS is reserved for systems that require two physical screens. Assignment candidates, launcher listings and on-device test results have their own records.
+Collections and emulator sets lead to their member systems in Mapping Review. By default the RG DS is reserved for systems that require two physical screens. The optional single-panel fallback also considers its upper and lower panels for single-screen originals. Assignment candidates, launcher listings and on-device test results have their own records.
 
 | Original system | Selected presentation examples |
 | --- | --- |
@@ -24,6 +24,8 @@ Wii U measures integer fit separately for the selected TV framebuffer on the upp
 
 The Sega Model 3 reference uses a 496 × 384 grid with 32:31 pixels to display a 4:3 picture. The MAME and FBNeo rows compare Deathsmiles (320 × 240) and Mushihimesama (240 × 320 after rotation) as named cabinet examples. Other games can produce different integer fits. The [arcade inventory](arcade-displays.md) records the per-set evidence.
 
+The [preservation DAT research](preservation-display-research.md) inventories software for unresolved computers and checks which display properties can be established from individual programs, emulator drivers and hardware documentation.
+
 ## Screen counts
 
 The November 27 screen-count audit covers all 174 Explorer entries. The catalog records the minimum simultaneous gameplay displays for the reference setup. Of the 174 entries, 160 have a one-screen reference and four use two. Eight software platforms leave the layout to the host and application. Game & Watch requires a specific model and Taito Type X requires a specific cabinet.
@@ -38,7 +40,7 @@ Nintendo’s Game Boy Color history page lists 160 × 140. The hardware support 
 
 ## Nintendo Game & Watch layout coverage
 
-The six presets describe the classic 1980–1991 segmented LCD series. No-Intro identifies main programs by checksum. MAME supplies machine definitions and individual LCD artwork viewports. Hardware catalogs distinguish products that reuse the same program with different artwork or cases. Nintendo's retrospective counts 59 titles. Collector checklists also include the 1987 Super Mario Bros. prize model YM-901-S. [No-Intro DAT 226, May 12, 2026 snapshot](https://data.spludlow.co.uk/no-intro/no-intro/Nintendo%20-%20Game%20%26%20Watch) · [Nintendo retrospective](https://iwataasks.nintendo.com/interviews/wii/mario25th/1/0/) · [Collector model checklist](https://www.videogamesage.com/forums/topic/2194-nintendo-game-watch-full-set-collecting-guide/)
+The six presets describe the classic 1980–1991 segmented LCD series. No-Intro identifies main programs by checksum. All 54 component SHA-1s and sizes across the 53 Game & Watch records in the official December 9 Daily Pack matched the previously examined mirror. MAME supplies machine definitions and individual LCD artwork viewports. Hardware catalogs distinguish products that reuse the same program with different artwork or cases. Nintendo's retrospective counts 59 titles. Collector checklists also include the 1987 Super Mario Bros. prize model YM-901-S. [No-Intro DAT 226, May 12, 2026 snapshot](https://data.spludlow.co.uk/no-intro/no-intro/Nintendo%20-%20Game%20%26%20Watch) · [Nintendo retrospective](https://iwataasks.nintendo.com/interviews/wii/mario25th/1/0/) · [Collector model checklist](https://www.videogamesage.com/forums/topic/2194-nintendo-game-watch-full-set-collecting-guide/)
 
 | Playfield preset | No-Intro main programs | MAME 0.289 machine records | Original retail models |
 |---|---:|---:|---:|

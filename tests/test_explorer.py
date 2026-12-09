@@ -66,8 +66,20 @@ class ExplorerTests(unittest.TestCase):
                 if device == "rg-ds":
                     self.assertEqual(r["gate"], "pass")
                 else:
-                    self.assertEqual(r, {"gate": "excluded", "views": {}})
+                    self.assertEqual(r["gate"], "excluded")
+                    self.assertEqual(r["views"], {})
+                    self.assertEqual(set(r.get("fallbacks", {})), set() if key == "nintendo.wii-u" else {"stacked", "side_by_side"})
         self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
+
+    def test_one_panel_composition_counts_visible_pixels_and_uses_one_scale(self):
+        layout = self.systems["nintendo.3ds"]["results"]["odin-3"]["fallbacks"]["stacked"]
+        aspect = layout["views"]["Aspect fit"]
+        self.assertEqual(aspect["parts"], [[900, 540], [720, 540]])
+        self.assertAlmostEqual(layout["aspect_coverage"], 42.1875)
+        integer = layout["views"]["Integer scale"]
+        self.assertEqual(integer["scale"], 2)
+        self.assertEqual(integer["parts"], [[800,480], [640,480]])
+        self.assertEqual(integer["pixels"], (800 + 640) * 480)
 
     def test_all_originals_have_a_count_or_a_contextual_screen_rule(self):
         from tools._shared.policy import screen_requirement

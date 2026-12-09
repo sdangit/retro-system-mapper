@@ -3,7 +3,7 @@ from collections import defaultdict
 from html import escape
 
 from .catalog import read_json
-from .controllers import LABELS, reviewed_core_inputs
+from .controllers import LABELS, layout_profiles
 from .handheld_evidence import LEVEL_LABELS, RESULT_LABELS
 from tools.explorer import WEB
 from tools.mapping import REFERENCE_KINDS
@@ -91,7 +91,12 @@ def input_section(system, records, candidates, library):
             parts.append(f' · <a href="{escape(url)}">Binding reference {i}</a>')
         items.append("<li>" + "".join(parts) + "</li>")
     content = '<h3>Core input bindings</h3>'
-    content += '<ul>' + "".join(items) + '</ul>' if items else '<p>Core bindings await review.</p>'
+    if items:
+        content += '<ul>' + "".join(items) + '</ul>'
+    elif candidates:
+        content += '<p>The core index lists a candidate. Its system-specific bindings are unverified.</p>'
+    else:
+        content += '<p>The catalog has no Libretro core indexed for this system.</p>'
     if candidates:
         links = []
         for key, entry in sorted(candidates):
@@ -121,7 +126,7 @@ def input_section(system, records, candidates, library):
 def review_page(report):
     devices = {d["id"]: d["name"] for d in read_json("devices.json")}
     history = read_json("system-history.json")
-    reviewed = reviewed_core_inputs()
+    layouts = layout_profiles()
     library = read_json("imports/libretro-cores.json")
     candidates = defaultdict(list)
     for core_id, entry in library["cores"].items():
@@ -169,7 +174,11 @@ def review_page(report):
         section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
                    f'<p>{OUTCOMES[r["outcome"]]}</p>']
         if r["kind"] not in REFERENCE_KINDS:
-            section.append(input_section(key, reviewed[key], candidates[key], library))
+            layout = layouts[key]
+            description = layout.get("per_title") or layout.get("note", "")
+            section.append(f'<h3>Controller layout</h3><p>{escape(layout["name"])}. {escape(description)} '
+                           f'<a href="{escape(layout["source"])}">Layout source</a></p>')
+            section.append(input_section(key, layout["core_inputs"], candidates[key], library))
         dates = history["systems"].get(key, {})
         details = []
         for field, label in (("year", "Source-listed release"), ("generation", "Generation")):

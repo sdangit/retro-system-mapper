@@ -55,6 +55,14 @@ Integer fit requires a known source grid or documented CRT scanline reference an
 
 ## Independent LCDs
 
+### Optional screen layouts
+
+My Handhelds offers two independent collection preferences. With **Allow one-screen fallback for dual-screen games**, it compares a vertical stack and a side-by-side layout on one continuous panel. Both pictures share a scale and touch edges. Aspect coverage counts their combined visible area, including the narrower lower picture on a 3DS. Integer fit requires both pictures to fit at the same whole multiplier. For example, two DS pictures use 90% of a MagicX Zero 40 when stacked and 66.7% of an Odin 3 side by side. DS and DSi cores offer both arrangements. Game & Watch uses MAME’s independently addressable playfields. A different arrangement can require a custom artwork layout. The Wii U retains its collection rule requiring a separate TV and GamePad. [DeSmuME layouts](https://docs.libretro.com/library/desmume/) · [MAME artwork layouts](https://docs.mamedev.org/techspecs/layout_files.html)
+
+With **Allow dual-screen handhelds as fallback for single-screen games**, the mapper compares each documented panel separately. The chosen panel alone supplies the area for the coverage calculation. An exact tie uses the upper panel on stacked handhelds.
+
+Both options start off. The automatic primary comes from devices matching the original physical layout whenever any pass the selected display and control criteria. Otherwise it comes from qualifying fallback devices. A manual primary can come from either group. Automatic overlap stays within the primary’s group and target aspect ratio. Display Explorer opens the selected playback layout from the table.
+
 ### Game & Watch
 
 My Handhelds treats Nintendo Game & Watch as one system with six layout presets. The ratios describe the visible LCD playfield. A simulator may also show the illustrated case around that playfield. Models in the same layout can have slightly different proportions. [MAME Game & Watch driver](https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/hh_sm510.cpp) · [Libretro GW display geometry](https://docs.libretro.com/library/gw/#geometry-and-timing)
@@ -68,12 +76,12 @@ My Handhelds treats Nintendo Game & Watch as one system with six layout presets.
 | Dual, stacked | Two 3:2 pictures | Upper and lower |
 | Dual, side by side | Two 3:2 pictures | Left and right |
 
-Each dual layout requires two panels in the original arrangement. In aspect-fit mode both panels must meet the selected coverage threshold. For example, two 3:2 playfields on an RG DS each use about 89% of a 4:3 panel. A side-by-side game needs left and right panels even though the RG DS has the right panel count. The original LCDs use individually shaped segments, so the presets provide an aspect fit and leave integer scaling undefined. [MAME display definitions](https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/hh_sm510.cpp)
+By default each dual layout requires two panels in the original arrangement. In aspect-fit mode both panels must meet the selected coverage threshold. For example, two 3:2 playfields on an RG DS each use about 89% of a 4:3 panel. A side-by-side game needs left and right panels even though the RG DS has the right panel count. The original LCDs use individually shaped segments, so the presets provide an aspect fit and leave integer scaling undefined. [MAME display definitions](https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/hh_sm510.cpp)
 
 ### Nintendo DS and 3DS
 
 DS and DSi have two 256 × 192 source pictures. In the standard 2D layout the 3DS uses a 400 × 240 upper picture and a 320 × 240 lower touch picture. Its stereoscopic upper panel allocates 400 columns to each eye. [Nintendo 3DS specifications](https://www.nintendo.co.jp/hardware/3dsseries/specs/index.html)
 
-The model maps upper to upper and lower to lower. It reports proportional fit and the largest exact integer scale independently for each picture. Display Explorer can preview single-screen software on the default upper panel. My Handhelds reserves dedicated dual-screen devices for two-screen placements. The RG DS has a 640 × 480 panel in each position. DS gets a 2× integer fit or a 2.5× proportional fit on both. For 3DS, the upper picture fits at 640 × 384 with 48-pixel bars above and below, or at 1× integer. The lower picture fills its panel at 2× integer. [RG DS specifications](https://win.anbernic.com/product/637.html)
+The model maps upper to upper and lower to lower. It reports proportional fit and the largest exact integer scale independently for each picture. Display Explorer can preview single-screen software on the default upper panel. By default My Handhelds reserves dedicated dual-screen devices for two-screen placements. The RG DS has a 640 × 480 panel in each position. DS gets a 2× integer fit or a 2.5× proportional fit on both. For 3DS, the upper picture fits at 640 × 384 with 48-pixel bars above and below, or at 1× integer. The lower picture fills its panel at 2× integer. [RG DS specifications](https://win.anbernic.com/product/637.html)
 
 Each required panel must qualify independently. Compare the lower of the two coverage percentages first, then the higher. Equal coverage is resolved by comparing integer multipliers or rendered pixel counts in the same order, smallest first. Missing panel dimensions leave the pairing unassigned. Each panel diagram illustrates pixel coverage within that panel. Physical diagonals and hinge gaps are outside this calculation. These calculations assume a borderless viewport. A working emulator, independent output routing and lower-screen touch remain separate requirements.

@@ -124,7 +124,7 @@ class CriteriaTests(unittest.TestCase):
         self.assertIn("exceeds panel", result["reasons"]["rg-ds"])
         self.assertIn("Command entry", self.rank("runtime.z-machine")["outside"])
         for key, row in self.rows.items():
-            if "rg-ds" in row["devices"]:
+            if "rg-ds" in row["devices"] and not row["devices"]["rg-ds"].get("fallback_only"):
                 self.assertIn("Dual screen", row["shapes"], key)
         key = "sega.saturn"
         for i in range(len(self.rows[key]["display_modes"])):
@@ -155,6 +155,45 @@ class CriteriaTests(unittest.TestCase):
         self.assertEqual(self.rank(key)["first"], "rg-sp")
         self.assertEqual(self.rank(key, 1)["first"], "odin-3")
         self.assertFalse(self.rank(key, 4, allowDifferent=True, minimum=90)["available"])
+
+    def test_screen_fallbacks_respect_tiers_layouts_and_cutoffs(self):
+        ids = {"rc-anbernic-rg-dds", "rc-zero-40", "odin-3", "g350", "rg-ds"}
+        devices = [dict(m, dual_screen_only=m["physical_screens"] == 2)
+                   for m in read_json("handheld-models.json")["models"] if m["id"] in ids]
+        rows = criteria_data(mapping_review(), devices)
+        dds = "rc-anbernic-rg-dds"
+        magic = "rc-zero-40"
+
+        def check(key, ids, mode=0, **options):
+            return self.rank(key, mode, devices={k: rows[key]["devices"][k] for k in ids},
+                             allowDifferent=True, **options)
+
+        wide = "fantasy.vircon32"
+        collection = [dds, "g350"]
+        for minimum, expected in ((60,"g350"), (75,"g350"), (80,dds), (95,"")):
+            r = check(wide, collection, minimum=minimum, useOnePanel=True)
+            self.assertEqual(r["first"], expected, r)
+            self.assertEqual(set(r["states"]), {expected} if expected else set())
+        picked = check(wide, collection, pick=dds, useOnePanel=True)
+        self.assertEqual(picked["states"], {dds:"primary"})
+        self.assertEqual(picked["layouts"][dds], "upper")
+        self.assertEqual(check("sony.ps2", [dds], useOnePanel=True)["layouts"][dds], "lower")
+        self.assertFalse(check("sony.ps2", [dds], combineScreens=True)["first"])
+        ds = "nintendo.ds"
+        self.assertFalse(check(ds, [magic], useOnePanel=True)["first"])
+        self.assertEqual(check(ds, [magic], combineScreens=True)["layouts"], {magic:"stacked"})
+        self.assertEqual(check(ds, ["odin-3"], combineScreens=True)["layouts"], {"odin-3":"side_by_side"})
+        self.assertEqual(check(ds, [magic,"rg-ds"], combineScreens=True)["states"], {"rg-ds":"primary"})
+        self.assertIn("1× integer", check(ds, [magic], combineScreens=True, scaling="integer")["reasons"][magic])
+        self.assertIn("3× integer", check(ds, ["odin-3"], combineScreens=True, scaling="integer")["reasons"]["odin-3"])
+        self.assertEqual(check(ds, ["rg-ds",magic], pick=magic, combineScreens=True)["states"], {magic:"primary"})
+        gw = "nintendo.game-and-watch"
+        for mode in (4,5):
+            self.assertEqual(check(gw, [magic], mode, combineScreens=True)["layouts"][magic], "stacked")
+            self.assertFalse(check(gw, ["odin-3"], mode, combineScreens=True)["first"])
+            self.assertEqual(check(gw, ["odin-3"], mode, combineScreens=True, minimum=59)["layouts"]["odin-3"], "side_by_side")
+            self.assertFalse(check(gw, [magic], mode, combineScreens=True, scaling="integer")["first"])
+        self.assertFalse(check("nintendo.wii-u", [magic], combineScreens=True)["first"])
 
     def test_performance_breaks_only_comparable_ties(self):
         pair = [d for d in read_json("devices.json") if d["id"] in ("rg477v", "pocket-nova")]

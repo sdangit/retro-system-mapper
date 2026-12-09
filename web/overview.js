@@ -59,6 +59,8 @@
     }
   }
   $("priority").value = saved.priority === "controls" ? "controls" : "display";
+  $("combine-screens").checked = saved.combineScreens === true;
+  $("use-one-panel").checked = saved.useOnePanel === true;
   $("allow-different").checked = saved.allowDifferent === true;
   $("minimum").value = Number.isFinite(saved.minimum) ? Math.min(100, Math.max(0, saved.minimum)) : DEFAULT_MINIMUM_COVERAGE;
   $("scaling").value = saved.scaling === "integer" ? "integer" : "aspect";
@@ -138,12 +140,12 @@
     item.append(text);
     return item;
   }
-  function inspect(key, id, reason, sourceMode, name) {
+  function inspect(key, id, reason, sourceMode, name, layout) {
     const dialog = $("fit-info");
     dialog.querySelector("h2").textContent = name + " · " + deviceName(id);
     dialog.querySelector("p").textContent = reason;
     const links = dialog.querySelector("div");
-    links.replaceChildren(link("Compare displays",displayLink(key,id,sourceMode)), " · ",link("Core bindings and system evidence","review.html#" + key));
+    links.replaceChildren(link("Compare displays",displayLink(key,id,sourceMode,layout)), " · ",link("Core bindings and system evidence","review.html#" + key));
     if (db.rows[key].controller_source) {
       links.append(" · ",link("Original controller and bindings", db.rows[key].controller_source));
       if (db.rows[key].binding_source)
@@ -162,11 +164,12 @@
     if (profile?.score_source) sourceLinks(links,[profile.score_source]);
     dialog.showModal();
   }
-  function displayLink(key, id, sourceMode) {
+  function displayLink(key, id, sourceMode, layout) {
     const params = new URLSearchParams({collection:JSON.stringify(selected), scaling:$("scaling").value});
     if (!key) return "display.html?" + params;
     params.set("system", key);
     params.set("device", id);
+    if (layout) params.set("layout",layout);
     if (sourceMode != null) params.set("mode", sourceMode);
     return "display.html?" + params + "#system-" + key;
   }
@@ -183,6 +186,7 @@
   };
   function settings() {
     return {priority:$("priority").value, scaling:$("scaling").value, allowDifferent:$("allow-different").checked,
+      combineScreens:$("combine-screens").checked, useOnePanel:$("use-one-panel").checked,
       minimum:$("minimum").valueAsNumber, placement:$("placement").value, picks:Object.fromEntries(picks)};
   }
 
@@ -208,7 +212,8 @@
         const result = rankPlacements(facts,i,options,picks.get(preference));
         const targets = Object.fromEntries(Object.entries(result.states).filter(
           ([,role]) => options.placement === "overlap" || role === "primary"));
-        system.modes.push({index:i, name:mode.name, primary:result.first, targets, outside:result.outside});
+        const layouts = Object.fromEntries(Object.entries(result.layouts || {}).filter(([id]) => targets[id]));
+        system.modes.push({index:i, name:mode.name, primary:result.first, targets, layouts, outside:result.outside});
         for (const [id,role] of Object.entries(targets)) {
           if (!system.targets[id] || role === "primary") system.targets[id] = role;
         }
@@ -232,7 +237,7 @@
           select.dataset.preference = preference;
           select.setAttribute("aria-label","Preferred handheld for " + name);
           select.add(new Option("Automatic · " + deviceName(result.automatic),""));
-          for (const id of available) select.add(new Option(deviceName(id),id));
+          for (const id of available) select.add(new Option(deviceName(id) + (result.layouts?.[id] ? " · " + layoutLabels[result.layouts[id]] : ""),id));
           select.value = available.includes(picks.get(preference)) ? picks.get(preference) : "";
           select.onchange = () => {
             if (select.value) picks.set(preference,select.value);
@@ -244,6 +249,12 @@
         }
         devices.forEach((id,index) => {
           const cell = element("td"), role = targets[id];
+          const layout = result.layouts?.[id];
+          const pairedLCD = mode.layout === "stacked" || mode.layout === "side_by_side";
+          const label = pairedLCD && layout
+            ? mode.label + " → " + layoutLabels[layout] + " on one display"
+            : [mode.label, layoutLabels[layout]].filter(Boolean).join(" · ");
+          const placementName = label ? base + " (" + label + ")" : base;
           const reason = result.reasons[id] || "Outside this device’s placement scope.";
           if (role || !result.states[id]) {
             const button = element("button",role ? labels[role] : "—");
@@ -251,14 +262,14 @@
             button.className = "fit-button";
             button.title = reason;
             button.setAttribute("aria-label",name + " on " + deviceName(id) + " · " + (labels[role] || reason));
-            button.onclick = () => inspect(key,id,reason,i,name);
+            button.onclick = () => inspect(key,id,reason,i,placementName,layout);
             cell.append(button);
           }
           if (role) {
             cell.dataset.state = role;
             visibleRoles.add(role);
             if (!assignments[index].has(role)) assignments[index].set(role,[]);
-            assignments[index].get(role).push({name,label:mode.label,target:displayLink(key,id,i),reason});
+            assignments[index].get(role).push({name:placementName,label,target:displayLink(key,id,i,layout),reason});
           }
           row.append(cell);
         });
@@ -405,7 +416,7 @@
       }
       const headers = ids.map(id => {
         const th = element("th",deviceName(id)); th.scope="col"; th.dataset.device=id;
-        if (extra.get(id)?.device.dual_screen_only || reserved.has(id)) th.append(element("br"),element("small","Dual-screen only"));
+        if (extra.get(id)?.device.dual_screen_only || reserved.has(id)) th.append(element("br"),element("small","Dual-screen handheld"));
         return th;
       });
       for (const section of ["by-handheld", "matrix"]) {

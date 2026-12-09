@@ -1258,5 +1258,203 @@
     "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/snowfishemu.md",
     "description": "SnowFish / SFA platform and content guide.",
     "accessed": "2026-12-08"
+  },
+  {
+    "id": "ti83-lcd",
+    "url": "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/general-information/12668",
+    "description": "Texas Instruments lists full LCD pixel dimensions separately from the graphing area.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "eternal-framebuffer",
+    "url": "https://codeberg.org/iyzsong/eternal-libretro/src/commit/13adf143aea822ebc1ee23722a80e93a7979e4c9/libretro.c",
+    "description": "The core passes the 800 × 512 framebuffer to the frontend at its pixel-grid aspect.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "mkxp-z-geometry",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mkxp-z.md",
+    "description": "mkxp-z documents the default game dimensions separately for XP and VX/VX Ace.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "rp6502-video",
+    "url": "https://picocomputer.github.io/vga.html",
+    "description": "The RP6502 VGA specification defines six canvas dimensions and their aspect ratios.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "jaxe-geometry",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jaxe.md",
+    "description": "JAXE documents the standard and high-resolution logical grids and 2:1 presentation.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "terak-graphics",
+    "url": "https://bitsavers.trailing-edge.com/pdf/terak/terak.video.display.pdf#page=3",
+    "description": "Terak’s 8510/a video display specification describes the graphics dot matrix.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "svi-graphics",
+    "url": "https://www.rigpix.com/vcomp/spectravideo_318-328_basic_reference.pdf#page=64",
+    "description": "Spectravideo BASIC reference specifies the graphics dot grid.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "x16-vera-geometry",
+    "url": "https://github.com/X16Community/x16-docs/blob/master/X16%20Reference%20-%2009%20-%20VERA%20Programmer%27s%20Reference.md",
+    "description": "The VERA programmer’s reference documents the output coordinates and programmable scaling.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "ep128emu-video",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ep128emu.md",
+    "description": "The guide gives a 768-pixel width and a 576-line, 4:3 interlaced output.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "theodore-frame",
+    "url": "https://github.com/Zlika/theodore/blob/4d469ce0f71ee046ceb78cdbf8e9f18364aaa918/src/libretro.c",
+    "description": "Theodore sets the frontend aspect to the framebuffer width divided by its height.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "galaksija-frame",
+    "url": "https://github.com/libretro/galaxy-libretro/blob/185758296c17f59cba832511139381a197986474/src/libretro.c",
+    "description": "The Galaksija core presents its character display with a 1.185185 frontend aspect.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "galaksija-grid",
+    "url": "https://github.com/libretro/galaxy-libretro/blob/185758296c17f59cba832511139381a197986474/src/external/galaksija-emulator/src/system.h",
+    "description": "Galaksija character columns, rows and font dimensions.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "oberon-grid",
+    "url": "https://github.com/libretro/oberon-risc-emu/blob/5be71d885b87b7cd7c635bf330764fcc4f3905fe/src/risc.h",
+    "description": "Default RISC framebuffer width and height.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "oberon-geometry",
+    "url": "https://github.com/libretro/oberon-risc-emu/blob/5be71d885b87b7cd7c635bf330764fcc4f3905fe/Libretro/libretro.c",
+    "description": "The core uses its default buffer when the frontend does not supply one.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "tamalib-lcd",
+    "url": "https://github.com/jcrona/tamalib/blob/daff0223dfb05cbdc50c062bb5819b63d8d3cb37/hw.h",
+    "description": "TamaLIB defines a 32 × 16 dot grid and a separate icon register.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "tamalib-core-frame",
+    "url": "https://github.com/celerizer/tamalibretro/blob/ea8dd612eaab375a04f976149dc693cb5d208b27/main.c",
+    "description": "TamaLIBretro places icon rows around the dot matrix and renders the result at 8× by default.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "spmp8000-frame",
+    "url": "https://github.com/jiangxincode/Spmp8000Emu/blob/7e915006b7f2923b3ed33de1f4ba320f77bbd30f/README.md",
+    "description": "SPMP8000Emu documents its 320 × 240 emulated display.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "coolbar-game-displays",
+    "url": "https://github.com/AloysHF/CoolbarEmu/blob/9292e8984abdbfc7e06715c4eb99ad95808840f8/docs/Game-Compatibility.md",
+    "description": "CoolbarEmu compatibility tables record dimensions per application variant.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "tt030-video",
+    "url": "https://ia902903.us.archive.org/21/items/AtariTT030Brochure1990/Atari_TT030_Brochure_1990.pdf#page=3",
+    "description": "Atari’s TT030 brochure specifies the three TT video modes.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "falcon030-video",
+    "url": "https://markfixesstuff.com/wp-content/uploads/2026/11/Atari-Falcon030-Service-Guide-C303062-001-1992.pdf#page=34",
+    "description": "Atari’s Falcon030 service guide documents standard and programmable video timings.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "uxn-viewport",
+    "url": "https://codeberg.org/iyzsong/uxn-libretro/src/commit/2037b34ee0bf5f3914c38e0aafd145ece170b0f6/src/libretro.zig",
+    "description": "Varvara programs can resize the screen during playback. The core submits new geometry when the program changes the screen dimensions.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "omicron-viewport",
+    "url": "https://github.com/libretro/Omicron/blob/0181fbad079addb1fca895325c711f8f91397be4/libretro/LibretroOmicronCore/omicron_libretro.c",
+    "description": "Cartridges declare the viewport at load time. The core reports the requested width and height to the frontend.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "puzzlescript-viewport",
+    "url": "https://www.puzzlescript.net/Documentation/prelude.html",
+    "description": "A game can set its viewport in tiles with flickscreen or zoomscreen. Level layouts and tile counts differ.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "pcw-core-video",
+    "url": "https://github.com/retrodiv/ZEsarPCW-libretro/blob/23af8913c0ff22b9d89646ca9f98660db17f0057/src/libretro/libretro.c",
+    "description": "The core defines the native monochrome grid and presents the uncropped frame at 4:3.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "marty-display",
+    "url": "https://www.vgmuseum.com/systems/marty/",
+    "description": "Marty display specifications list 352 × 232 through 640 × 480.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "ibm-video-modes",
+    "url": "https://bitsavers.org/pdf/ibm/pc/ps2/15F0306_PS2_and_PC_BIOS_Interface_Technical_Reference_May88.pdf",
+    "description": "IBM BIOS reference lists adapter-specific graphics modes.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "virtualxt-video",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/virtualxt.md",
+    "description": "VirtualXT supports CGA and EGA and presents the selected video mode at 4:3.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "elektor-video",
+    "url": "https://github.com/mamedev/mame/blob/mame0289/src/mame/interton/vc4000.cpp",
+    "description": "The Elektor machine inherits the VC 4000 screen and its visible rectangle.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "scpu64-vicii",
+    "url": "https://github.com/libretro/vice-libretro/blob/9dba3735d988a857a596cabcc0281ad20bcc90e4/vice/src/scpu64/scpu64.c",
+    "description": "The VICE SuperCPU machine uses the host VIC-II display device.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "c64dtv-display",
+    "url": "https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide",
+    "description": "DTV programmer’s guide describes the 320 × 200 display window and chunky bitmap mode.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "native32-game-screen",
+    "url": "https://github.com/jiangxincode/Native32Emu/blob/7cb94f903c5e0c9a6721a1cef66c6d00c756dffa/docs/Game-Compatibility.md",
+    "description": "The Bloody Blade and Metal Storm reference captures are both 320 × 240.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "native32-viewport",
+    "url": "https://github.com/jiangxincode/Native32Emu/blob/7cb94f903c5e0c9a6721a1cef66c6d00c756dffa/crates/native32emu-libretro/src/libretro/api.rs",
+    "description": "Native32Emu reports the loaded game’s dimensions at the pixel-grid aspect.",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "nicai-game-displays",
+    "url": "https://github.com/AloysHF/CoolbarEmu/blob/a8ff7d0f2f93c3c6f3e5296b84d8c42212e58ade/docs/Game-Compatibility.md",
+    "description": "Pre-rename NicaiEmu validation corpus with oriented display sizes and fallback behavior.",
+    "accessed": "2026-12-09"
   }
 ]

@@ -184,6 +184,63 @@ def lcd_layout_result(mode, device):
     return dict(gate="unknown", reason="Target panel dimensions unverified.", views={})
 
 
+def composed_layout(pictures, panel, layout, segmented):
+    """Scale both pictures together, counting only the area they actually occupy."""
+    axis = 1 if layout == "stacked" else 0
+    bounds = [max(dim) for dim in zip(*pictures)]
+    bounds[axis] = sum(p[axis] for p in pictures)
+    scale = min(Fraction(n, b) for n, b in zip(panel, bounds))
+    area = sum(w * h for w, h in pictures)
+
+    def view(multiplier):
+        active = [round(n * multiplier) for n in bounds]
+        parts = [[round(n * multiplier) for n in p] for p in pictures]
+        parts[-1][axis] = active[axis] - parts[0][axis]
+        return dict(active=active, parts=parts, pixels=sum(w * h for w, h in parts))
+
+    views = {"Aspect fit": view(scale)}
+    if not segmented and int(scale):
+        views["Integer scale"] = dict(view(int(scale)), scale=int(scale))
+    return dict(panel=panel, shape=bounds, views=views, lcd=segmented,
+                aspect_coverage=float(100 * area * scale ** 2 / (panel[0] * panel[1])))
+
+
+def fallback_layouts(screens, screen_pixels, frame_dar, mode, device):
+    """Additional presentations for a known source mode and a known physical display."""
+    layout = (mode or {}).get("layout")
+    if layout:
+        screens = len(LCD_PANELS[layout])
+    count = device.get("physical_screens")
+    if screens == 2 and count == 1 and device.get("panel_px") and not device.get("panels"):
+        if layout:
+            pictures = [mode["display_dar"]] * 2
+        elif screen_pixels and set(screen_pixels) == {"upper", "lower"}:
+            pictures = [screen_pixels[side] for side in ("upper", "lower")]
+        else:
+            return {}  # A separately required TV and GamePad have no shared source layout.
+        order = ("side_by_side", "stacked") if layout == "side_by_side" else ("stacked", "side_by_side")
+        return {name: composed_layout(pictures, device["panel_px"], name, bool(layout)) for name in order}
+    if screens != 1 or count != 2:
+        return {}
+    shape = mode["display_dar"] if mode else frame_dar
+    if not shape:
+        return {}
+    options = {}
+    for side in LCD_PANELS.get(device.get("panel_arrangement"), ()):
+        panel = device.get("panels", {}).get(side, {}).get("px")
+        if not panel:
+            continue
+        if mode and not layout:
+            views = geometry(mode, panel)
+        else:
+            views = {"Aspect fit": dict(active=aspect_fit(shape, panel))}
+            if not layout:
+                views["Aspect fit"]["frame_only"] = True
+        options[side] = dict(panel=panel, shape=shape, views=views, lcd=bool(layout),
+                             aspect_coverage=aspect_coverage(shape, panel, mode))
+    return options
+
+
 def device_results(system, mode, devices):
     results = {}
     for d in devices:
@@ -208,6 +265,9 @@ def device_results(system, mode, devices):
             results[d["id"]]["screen_fits"] = paired_fit(system["screen_pixels"], d, system.get("tv_output_panel"), mode)
     for d in devices:
         result = results[d["id"]]
+        alternatives = fallback_layouts(system["screens"], system.get("screen_pixels"), system.get("frame_dar"), mode, d)
+        if alternatives:
+            result["fallbacks"] = alternatives
         if result["views"]:
             result["same_geometry_as"] = [other["id"] for other in devices if other["id"] != d["id"]
                                           and other["panel_px"] == d["panel_px"]

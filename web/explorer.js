@@ -74,6 +74,9 @@ function preferPairedDevice() {
 if(db.devices.some(d=>d.id===query.get("device")))pick.device=query.get("device");
 else preferPairedDevice();
 pick.scaling = query.get("scaling") === "integer" ? "integer" : "aspect";
+pick.layout = query.get("layout") || "";
+const layoutNames = {stacked:"Stacked", side_by_side:"Side by side", upper:"Upper panel",
+  lower:"Lower panel", left:"Left panel", right:"Right panel"};
 const initialMode = Number(query.get("mode"));
 const original = db.systems.find(s => s.id === pick.system);
 if (Number.isInteger(initialMode) && initialMode >= 0 && initialMode <= original.alternate_modes.length) pick.sourceMode = initialMode;
@@ -160,7 +163,7 @@ function actionButton(label,pressed,onClick){
 }
 function fillPct(view,d,result){
   if (view.scale == null && result?.aspect_coverage != null) return result.aspect_coverage;
-  return 100*view.active[0]*view.active[1]/(d.panel_px[0]*d.panel_px[1]);
+  return 100*(view.pixels ?? view.active[0]*view.active[1])/(d.panel_px[0]*d.panel_px[1]);
 }
 function pc(n){return Number(n.toFixed(1))+"%";}
 // Preserve any in-signal bars before positioning the output on the target panel.
@@ -180,10 +183,10 @@ function screenStatus(system, device, gate) {
 function renderFleet(s){
   const oldFocus=document.activeElement?.dataset.device;
   $("devices").replaceChildren();
-  for(const d of db.devices){
-    const r=s.results[d.id], v=r.views[viewForScaling(r.views)], selected=pick.device===d.id;
+  for(const device of db.devices){
+    const r=s.results[device.id], d=r.panel ? {...device,panel_px:r.panel} : device, v=r.views[viewForScaling(r.views)], selected=pick.device===d.id;
     const b=actionButton("",selected,()=>{
-      pick.device=d.id;pick.profile=null;render();
+      pick.device=d.id;pick.profile=null;pick.layout="";render();
     });b.className="card";b.dataset.device=d.id;
     const wrap=el("span"),mini=el("span"),picture=el("i");
     wrap.className="mini-wrap";mini.className="mini";
@@ -331,13 +334,26 @@ function renderPaired(fits, d, system) {
   $("result-note").textContent = system.mode?.layout ? system.display_note : system.tv_output_panel ? system.mode?.note || system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
 }
 function render(){
-  const base=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
+  const base=db.systems.find(x=>x.id===pick.system),device=db.devices.find(x=>x.id===pick.device);
   const variants=[base,...base.alternate_modes];
   const selected=variants[pick.sourceMode] || base;
   const s={...base,mode:selected.mode,results:selected.results};
   if (s.mode?.layout) {
     s.screens = s.mode.layout === "single" ? 1 : 2;
     s.screen_requirement = {single:"One physical screen",stacked:"Two stacked physical screens",side_by_side:"Two side-by-side physical screens"}[s.mode.layout];
+  }
+  const alternatives = selected.results[device.id].fallbacks || {};
+  if (!Object.hasOwn(alternatives,pick.layout)) pick.layout = "";
+  const alt = alternatives[pick.layout];
+  const d = alt ? {...device, panel_px:alt.panel} : device;
+  const picker = $("playback-layout");
+  $("layout-field").hidden = !Object.keys(alternatives).length;
+  picker.replaceChildren(new Option("Default physical layout",""),
+    ...Object.keys(alternatives).map(key=>new Option(layoutNames[key],key)));
+  picker.value = pick.layout;
+  picker.onchange = () => {pick.layout=picker.value;render();};
+  if (alt) {
+    s.results = {...s.results,[d.id]:{...alt,gate:"pass",reason:layoutNames[pick.layout]+" fallback"}};
   }
   const sourceSelect=$("source-mode");
   if (sourceSelect.dataset.system !== s.id) {
@@ -357,7 +373,7 @@ function render(){
   }
   $("source-mode-field").hidden=variants.length < 2;
   sourceSelect.value=String(pick.sourceMode);
-  sourceSelect.onchange=()=>{pick.sourceMode=Number(sourceSelect.value);render();};
+  sourceSelect.onchange=()=>{pick.sourceMode=Number(sourceSelect.value);pick.layout="";render();};
   const r=s.results[d.id],vkeys=Object.keys(r.views);
   const viewKey=viewForScaling(r.views);
   const view=r.views[viewKey],frameOnly=!!view?.frame_only,excluded=r.gate==="excluded",panel=d.panel_px;
@@ -393,7 +409,7 @@ function render(){
   $("stage").setAttribute("aria-label",d.name+", "+px(panel)+" panel. "+(view?px(view.active)+(boundary?" display frame.":" active image."):$("diagram-caption").textContent));
   $("metric-a").textContent=view?pc(fillPct(view,d,r)):(d.physical_screens ?? "Unknown");
   $("metric-a-label").textContent=view?(boundary?"Panel used by frame":"Panel area used"):"Physical screens available";
-  $("metric-b").textContent=view?(view.scale!=null?(view.pixel_block?view.pixel_block.join(" × "):view.scale+"×"):(view.frame?ratio(s.mode.display_dar):ratio(s.mode?.active_dar || s.mode?.display_dar || s.frame_dar))):(s.screens ?? s.screen_requirement);
+  $("metric-b").textContent=view?(view.scale!=null?(view.pixel_block?view.pixel_block.join(" × "):view.scale+"×"):(view.frame?ratio(s.mode.display_dar):ratio(r.shape || s.mode?.active_dar || s.mode?.display_dar || s.frame_dar))):(s.screens ?? s.screen_requirement);
   $("metric-b-label").textContent=view?(view.scale!=null?(view.frame?"Whole scanline scale":view.pixel_block?"Target pixels per source pixel":output?"Output integer scale":"Integer scale"):(view.frame||boundary?"Frame aspect":"Active aspect")):"Physical screens required";
   $("detail-list").replaceChildren();fact("Device panel",px(panel)+" px");
   if(view){
@@ -406,7 +422,7 @@ function render(){
     const proportional=r.views["Aspect fit"];
     const integral=r.views["Integer scale"];
     if (proportional && !integral) fact("Exact integer fit",r.lcd ? "Undefined for segmented LCDs" : "Does not fit this panel");
-    if (proportional && s.mode.active_px) {
+    if (proportional && s.mode?.active_px && !proportional.parts) {
       const factors=proportional.active.map((n,i)=>Number((n/s.mode.active_px[i]).toFixed(3))+"×");
       fact(output?"Aspect-fit output scale":"Aspect-fit scale",factors[0]===factors[1]?factors[0]:factors.join(" horizontally · ")+" vertically");
     }
@@ -432,7 +448,7 @@ function render(){
   $("result-note").textContent=r.reason || (excluded?"This handheld has too few physical displays for the selected system.":
     s.mode?.note?s.mode.note:
     frameOnly?"Fit of the selected monitor shape. Active picture, pixel aspect and overscan depend on the source mode.":
-    !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
+    !view?(!panel?"Target panel dimensions are unknown.":s.display_note || "The catalog has no reference viewport for this selection."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
     (viewKey==="Integer scale"?"Whole source pixels, centered with no crop.":"Aspect fit fills the largest available rectangle."));
   if (pick.scaling === "integer" && !view && !excluded && vkeys.length) {
@@ -444,7 +460,30 @@ function render(){
   $("panel").hidden = !!r.screen_fits;
   $("paired-preview").hidden = !r.screen_fits;
   if (r.screen_fits) renderPaired(r.screen_fits, d, s);
-  if (r.reason) $("diagram-caption").textContent=r.reason;
+  $("panel").querySelector(".composed-pictures")?.remove();
+  if (view?.parts) {
+    const stack = pick.layout === "stacked";
+    const pictures = el("div");
+    pictures.className = "composed-pictures " + (stack ? "stacked" : "tiled");
+    position(pictures, view.active, panel);
+    $("active").hidden = true;
+    $("pattern").hidden = true;
+    const labels = s.mode?.layout === "side_by_side" ? ["Left","Right"] : ["Upper","Lower"];
+    view.parts.forEach((size,i) => {
+      const rect = el("span");
+      position(rect,size,view.active);
+      const image = $("landscape").cloneNode(false);
+      image.removeAttribute("id");
+      image.getContext("2d").drawImage($("landscape"),0,0);
+      rect.append(image,el("b",labels[i]));
+      pictures.append(rect);
+      fact(labels[i] + " picture",px(size) + " px");
+    });
+    $("panel").append(pictures);
+    $("diagram-caption").textContent = layoutNames[pick.layout] + " on one panel";
+    $("stage").setAttribute("aria-label",d.name + ". " + $("diagram-caption").textContent + ". " + view.parts.map(px).join(" and "));
+  } else if (r.reason && !(alt && !view)) $("diagram-caption").textContent=r.reason;
+  if (alt && s.mode?.layout && view) $("result-note").textContent = "Game & Watch LCD playfields. Repositioning requires separate screen views, such as MAME artwork layouts.";
   renderFleet(s);renderEvidence(s,d);
 }
 render();
@@ -562,6 +601,7 @@ function setupSystemPicker() {
       pick.system = id;
       preferPairedDevice();
       pick.sourceMode = 0;
+      pick.layout = "";
       pick.contentAspect = "frame";
       pick.profile = null;
       render();
