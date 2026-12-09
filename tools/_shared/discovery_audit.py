@@ -109,7 +109,8 @@ def build_audit():
         add_source("esde/" + key, label, category, [dict(source=p, key=key, label=label) for p in profiles])
     for profile, ambiguous in baseline["ambiguous"].items():
         for key, ids in ambiguous.items():
-            add_source("esde/" + key, key, "handheld", [dict(source=profile, key=key, candidates=ids)])
+            label, category = review["esde_labels"].get(key, (key, "handheld"))
+            add_source("esde/" + key, label, category, [dict(source=profile, key=key, candidates=ids)])
 
     # Match whole normalized canonical names or IDs in the relevant hardware domain.
     # Prefixes, substrings, launch commands and cross-project folder names are insufficient.

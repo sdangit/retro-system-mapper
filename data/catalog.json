@@ -2097,5 +2097,520 @@
     "name_aliases": [
       "FBNeo · Vertical (3:4 · TATE)"
     ]
+  },
+  {
+    "id": "philips.p2000t",
+    "name": "Philips P2000T",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-m2000"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "elektronika.bk",
+    "name": "Elektronika BK-0010 / BK-0011 family",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-bk"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "terak.8510a",
+    "name": "Terak 8510/a",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-bk"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "vm-labs.nuon",
+    "name": "VM Labs NUON",
+    "kind": "console",
+    "evidence": [
+      "lr-info-nuance"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "enterprise.64-128",
+    "name": "Enterprise 64 / 128",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-ep128emu-core"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "videoton.tvc",
+    "name": "Videoton TV Computer",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-ep128emu-core"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "spectravideo.svi-318-328",
+    "name": "Spectravideo SVI-318 / SVI-328",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-bluemsx"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "interton.vc4000",
+    "name": "Interton VC 4000",
+    "kind": "console",
+    "evidence": [
+      "lr-info-amiarcadia"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "elektor.tvgc",
+    "name": "Elektor TV Games Computer",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-amiarcadia"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "nichibutsu.my-vision",
+    "name": "Nichibutsu My Vision",
+    "kind": "console",
+    "evidence": [
+      "lr-info-jollycv"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "coleco.sgm",
+    "name": "ColecoVision Super Game Module",
+    "kind": "expansion",
+    "evidence": [
+      "lr-info-gearcoleco"
+    ],
+    "required_physical_screens": 1,
+    "requires_base": "coleco.colecovision"
+  },
+  {
+    "id": "commodore.cbm-ii",
+    "name": "Commodore CBM-II 600 / 700 series",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-vice-xcbm2"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "commodore.cbm-ii-500",
+    "name": "Commodore CBM-II 500 series / P500",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-vice-xcbm5x0"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "commodore.c64dtv",
+    "name": "Commodore 64 Direct-to-TV",
+    "kind": "dedicated_family",
+    "evidence": [
+      "lr-info-vice-x64dtv"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "commodore.supercpu",
+    "name": "Commodore 64 SuperCPU",
+    "kind": "expansion",
+    "evidence": [
+      "lr-info-vice-xscpu64"
+    ],
+    "required_physical_screens": 1,
+    "requires_base": "commodore.c64"
+  },
+  {
+    "id": "dingoo.a320",
+    "name": "Dingoo A320",
+    "kind": "handheld",
+    "evidence": [
+      "lr-info-dingooemu"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "gemei.a330",
+    "name": "Gemei A330",
+    "kind": "handheld",
+    "evidence": [
+      "lr-info-dingooemu"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "galaksija.galaksija",
+    "name": "Galaksija",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-galaksija"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "clydeware.gametank",
+    "name": "GameTank",
+    "kind": "console",
+    "evidence": [
+      "lr-info-gametank"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "ti.ti83",
+    "name": "Texas Instruments TI-83 family",
+    "kind": "dedicated_family",
+    "evidence": [
+      "lr-info-numero"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "sega.vmu",
+    "name": "Sega Visual Memory Unit",
+    "kind": "handheld",
+    "evidence": [
+      "lr-info-vemulator"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "bandai.tamagotchi-p1",
+    "name": "Bandai Tamagotchi P1",
+    "kind": "dedicated_family",
+    "evidence": [
+      "lr-info-tamalibretro"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "commander.x16",
+    "name": "Commander X16",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-x16emu"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "amstrad.pcw",
+    "name": "Amstrad PCW 8256 / 8512",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-zesarpcw"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "rumbledethumps.rp6502",
+    "name": "Rumbledethumps Picocomputer 6502",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-rp6502"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "snk.neo-geo-aes",
+    "name": "SNK Neo Geo AES",
+    "kind": "console",
+    "evidence": [
+      "lr-info-geolith"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "snk.neo-geo-mvs",
+    "name": "SNK Neo Geo MVS",
+    "kind": "arcade_board",
+    "evidence": [
+      "lr-info-geolith"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "pioneer.ld-rom2",
+    "name": "Pioneer LaserActive LD-ROM² (NEC PAC)",
+    "kind": "expansion",
+    "evidence": [
+      "lr-info-geargrafx"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "fujitsu.fm-towns-marty",
+    "name": "Fujitsu FM Towns Marty",
+    "kind": "console",
+    "evidence": [
+      "lr-info-geartowns"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "sega.sc-3000",
+    "name": "Sega SC-3000",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-blastem"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "yamaha.copera",
+    "name": "Yamaha Copera",
+    "kind": "console",
+    "evidence": [
+      "lr-info-blastem"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "atari.tt",
+    "name": "Atari TT",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-hatari"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "atari.falcon",
+    "name": "Atari Falcon",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-hatari"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "thomson.mo",
+    "name": "Thomson MO family",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-theodore"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "thomson.to7",
+    "name": "Thomson TO7 / TO7-70",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-theodore"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "thomson.to9",
+    "name": "Thomson TO9 / TO9+",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-theodore"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "computer.oberon-risc",
+    "name": "Project Oberon RISC machine",
+    "kind": "computer",
+    "evidence": [
+      "lr-info-oberon"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "computer.ibm-pc",
+    "name": "IBM PC compatibles",
+    "kind": "computer_family",
+    "evidence": [
+      "lr-info-pcem"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "runtime.chip8",
+    "name": "CHIP-8 family",
+    "kind": "interpreter",
+    "evidence": [
+      "lr-info-jaxe"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "runtime.native32",
+    "name": "Sunplus Native32",
+    "kind": "runtime",
+    "evidence": [
+      "lr-info-native32emu"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "runtime.spmp8000",
+    "name": "Sunplus SPMP8000 game platform",
+    "kind": "runtime",
+    "evidence": [
+      "lr-info-spmp8000emu"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "runtime.coolbar",
+    "name": "Coolbar CBE",
+    "kind": "runtime",
+    "evidence": [
+      "lr-info-coolbaremu"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "runtime.nicai",
+    "name": "Nicai / MStar CBE",
+    "kind": "runtime",
+    "evidence": [
+      "lr-info-nicaiemu"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "runtime.uxn",
+    "name": "Uxn / Varvara",
+    "kind": "runtime",
+    "evidence": [
+      "lr-info-uxn"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "fantasy.microw8",
+    "name": "MicroW8",
+    "kind": "fantasy_console",
+    "evidence": [
+      "lr-info-uw8"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "fantasy.eternal",
+    "name": "Eternal Computer",
+    "kind": "fantasy_console",
+    "evidence": [
+      "lr-info-eternal"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "fantasy.vaporspec",
+    "name": "VaporSpec",
+    "kind": "fantasy_console",
+    "evidence": [
+      "lr-info-vaporspec"
+    ],
+    "required_physical_screens": 1
+  },
+  {
+    "id": "engine.omicron",
+    "name": "Omicron",
+    "kind": "engine",
+    "evidence": [
+      "lr-info-omicron"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "engine.gamemaker",
+    "name": "GameMaker",
+    "kind": "engine",
+    "evidence": [
+      "lr-info-anygm"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "engine.bennugd",
+    "name": "BennuGD",
+    "kind": "engine",
+    "evidence": [
+      "lr-info-bennugd"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "engine.onscripter",
+    "name": "ONScripter",
+    "kind": "engine",
+    "evidence": [
+      "lr-info-onscripter"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "engine.puzzlescript",
+    "name": "PuzzleScript",
+    "kind": "engine",
+    "evidence": [
+      "lr-info-puzzlescript"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "engine.rgss",
+    "name": "RPG Maker XP / VX / VX Ace (RGSS)",
+    "kind": "engine",
+    "evidence": [
+      "lr-info-mkxp-z"
+    ],
+    "screen_rule": "host-defined"
+  },
+  {
+    "id": "gaelco.powervr",
+    "name": "Gaelco PowerVR boards",
+    "kind": "arcade_board",
+    "screen_rule": "cabinet-dependent",
+    "evidence": [
+      "lr-guide-odin"
+    ]
+  },
+  {
+    "id": "sega.lindbergh",
+    "name": "Sega Lindbergh",
+    "kind": "arcade_board",
+    "screen_rule": "cabinet-dependent",
+    "evidence": [
+      "lr-guide-linuxloader"
+    ]
+  },
+  {
+    "id": "runtime.lavax",
+    "name": "LavaX",
+    "kind": "runtime",
+    "screen_rule": "host-defined",
+    "evidence": [
+      "lr-guide-lavaxemu"
+    ]
+  },
+  {
+    "id": "runtime.snowfish",
+    "name": "SnowFish / SFA",
+    "kind": "runtime",
+    "screen_rule": "host-defined",
+    "evidence": [
+      "lr-guide-snowfishemu"
+    ]
   }
 ]

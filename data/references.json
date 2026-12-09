@@ -916,5 +916,347 @@
     "url": "https://github.com/devkitPro/wut/blob/e278713e089927d330f52955db1fa53507bbed72/libraries/libwhb/src/gfx.c",
     "description": "Wii U WHB TV framebuffers by scan mode and television aspect, and separate GamePad framebuffer.",
     "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-m2000",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/m2000_libretro.info",
+    "description": "Libretro core-info platform declaration for M2000.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-bk",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/bk_libretro.info",
+    "description": "Libretro core-info platform declaration for bk.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-nuance",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/nuance_libretro.info",
+    "description": "Libretro core-info platform declaration for Nuance.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-ep128emu-core",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/ep128emu_core_libretro.info",
+    "description": "Libretro core-info platform declaration for ep128emu-core.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-bluemsx",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/bluemsx_libretro.info",
+    "description": "Libretro core-info platform declaration for blueMSX.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-amiarcadia",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/amiarcadia_libretro.info",
+    "description": "Libretro core-info platform declaration for AmiArcadia.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-jollycv",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/jollycv_libretro.info",
+    "description": "Libretro core-info platform declaration for JollyCV.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-gearcoleco",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/gearcoleco_libretro.info",
+    "description": "Libretro core-info platform declaration for Gearcoleco.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-vice-xcbm2",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/vice_xcbm2_libretro.info",
+    "description": "Libretro core-info platform declaration for VICE xcbm2.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-vice-xcbm5x0",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/vice_xcbm5x0_libretro.info",
+    "description": "Libretro core-info platform declaration for VICE xcbm5x0.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-vice-x64dtv",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/vice_x64dtv_libretro.info",
+    "description": "Libretro core-info platform declaration for VICE x64dtv.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-vice-xscpu64",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/vice_xscpu64_libretro.info",
+    "description": "Libretro core-info platform declaration for VICE xscpu64.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-dingooemu",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/dingooemu_libretro.info",
+    "description": "Libretro core-info platform declaration for dingooemu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-galaksija",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/galaksija_libretro.info",
+    "description": "Libretro core-info platform declaration for galaksija.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-gametank",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/gametank_libretro.info",
+    "description": "Libretro core-info platform declaration for GameTank.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-numero",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/numero_libretro.info",
+    "description": "Libretro core-info platform declaration for Numero.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-vemulator",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/vemulator_libretro.info",
+    "description": "Libretro core-info platform declaration for VeMUlator.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-tamalibretro",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/tamalibretro_libretro.info",
+    "description": "Libretro core-info platform declaration for TamaLIBretro.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-x16emu",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/x16emu_libretro.info",
+    "description": "Libretro core-info platform declaration for x16emu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-zesarpcw",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/zesarpcw_libretro.info",
+    "description": "Libretro core-info platform declaration for ZEsarPCW.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-rp6502",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/rp6502_libretro.info",
+    "description": "Libretro core-info platform declaration for Picocomputer 6502.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-geolith",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/geolith_libretro.info",
+    "description": "Libretro core-info platform declaration for Geolith.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-geargrafx",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/geargrafx_libretro.info",
+    "description": "Libretro core-info platform declaration for Geargrafx.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-geartowns",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/geartowns_libretro.info",
+    "description": "Libretro core-info platform declaration for Geartowns.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-blastem",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/blastem_libretro.info",
+    "description": "Libretro core-info platform declaration for BlastEm.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-hatari",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/hatari_libretro.info",
+    "description": "Libretro core-info platform declaration for hatari.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-theodore",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/theodore_libretro.info",
+    "description": "Libretro core-info platform declaration for theodore.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-oberon",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/oberon_libretro.info",
+    "description": "Libretro core-info platform declaration for Oberon.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-pcem",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/pcem_libretro.info",
+    "description": "Libretro core-info platform declaration for PCem.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-jaxe",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/jaxe_libretro.info",
+    "description": "Libretro core-info platform declaration for JAXE.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-native32emu",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/native32emu_libretro.info",
+    "description": "Libretro core-info platform declaration for native32emu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-spmp8000emu",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/spmp8000emu_libretro.info",
+    "description": "Libretro core-info platform declaration for spmp8000emu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-coolbaremu",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/coolbaremu_libretro.info",
+    "description": "Libretro core-info platform declaration for coolbaremu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-nicaiemu",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/nicaiemu_libretro.info",
+    "description": "Libretro core-info platform declaration for nicaiemu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-uxn",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/uxn_libretro.info",
+    "description": "Libretro core-info platform declaration for Uxn / Varvara (zuxn).",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-uw8",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/uw8_libretro.info",
+    "description": "Libretro core-info platform declaration for MicroW8.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-eternal",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/eternal_libretro.info",
+    "description": "Libretro core-info platform declaration for Eternal Computer.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-vaporspec",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/vaporspec_libretro.info",
+    "description": "Libretro core-info platform declaration for VaporSpec.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-omicron",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/omicron_libretro.info",
+    "description": "Libretro core-info platform declaration for Omicron.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-anygm",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/anygm_libretro.info",
+    "description": "Libretro core-info platform declaration for AnyGM.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-bennugd",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/bennugd_libretro.info",
+    "description": "Libretro core-info platform declaration for BennuGD.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-onscripter",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/onscripter_libretro.info",
+    "description": "Libretro core-info platform declaration for ONScripter.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-puzzlescript",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/puzzlescript_libretro.info",
+    "description": "Libretro core-info platform declaration for puzzlescript.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-info-mkxp-z",
+    "url": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/mkxp-z_libretro.info",
+    "description": "Libretro core-info platform declaration for mkxp-z.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-m2000",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/m2000.md",
+    "description": "Libretro core guide for M2000.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-bk",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bk.md",
+    "description": "Libretro core guide for bk.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-gametank",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gametank.md",
+    "description": "Libretro core guide for GameTank.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-dingooemu",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dingooemu.md",
+    "description": "Libretro core guide for dingooemu.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-microw8",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/microw8.md",
+    "description": "Libretro core guide for MicroW8.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-vaporspec",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vaporspec.md",
+    "description": "Libretro core guide for VaporSpec.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "gemei-a330-display",
+    "url": "https://pyra-handheld.com/boards/threads/taking-pre-orders-for-gemei-a330.53699/",
+    "description": "Gemei A330 distributor panel specifications.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "sega-vmu-lcd",
+    "url": "https://en.wikipedia.org/wiki/VMU",
+    "description": "Standalone VMU LCD dimensions.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "nuance-libretro-output",
+    "url": "https://github.com/andkrau/NuanceResurrection/blob/b76d0524e1c32f627b717f96580e2af7855a019b/src/libretro.cpp#L776-L786",
+    "description": "Nuance frontend framebuffer and TV aspect ratio.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-odin",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/odin.md",
+    "description": "Gaelco PowerVR boards platform and content guide.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-linuxloader",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/linuxloader.md",
+    "description": "Sega Lindbergh platform and content guide.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-lavaxemu",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/lavaxemu.md",
+    "description": "LavaX platform and content guide.",
+    "accessed": "2026-12-08"
+  },
+  {
+    "id": "lr-guide-snowfishemu",
+    "url": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/snowfishemu.md",
+    "description": "SnowFish / SFA platform and content guide.",
+    "accessed": "2026-12-08"
   }
 ]

@@ -1319,6 +1319,501 @@
       "name": "DOS program controls",
       "source": "https://www.dosbox-staging.org/0.83/manual/input/overview/",
       "per_title": "Check the game’s keyboard, mouse and joystick support and any text commands."
+    },
+    {
+      "systems": [
+        "philips.p2000t"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/m2000.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "elektronika.bk"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bk.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "terak.8510a"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bk.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "vm-labs.nuon"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/nuance.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "enterprise.64-128"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ep128emu.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "videoton.tvc"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/ep128emu.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "spectravideo.svi-318-328"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/bluemsx.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "interton.vc4000"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "elektor.tvgc"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/amiarcadia.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "nichibutsu.my-vision"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jollycv.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "coleco.sgm"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gearcoleco.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "commodore.cbm-ii"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "commodore.cbm-ii-500"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "commodore.c64dtv"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "commodore.supercpu"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vice.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "dingoo.a320"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dingooemu.md",
+      "name": "Dingoo A320 controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4,
+        "shoulders": 2
+      }
+    },
+    {
+      "systems": [
+        "gemei.a330"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/dingooemu.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "galaksija.galaksija"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/galaksija.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "clydeware.gametank"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/gametank.md",
+      "name": "GameTank controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 3
+      }
+    },
+    {
+      "systems": [
+        "ti.ti83"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/numero.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "sega.vmu"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vemulator.md",
+      "name": "Sega Visual Memory Unit controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 2
+      }
+    },
+    {
+      "systems": [
+        "bandai.tamagotchi-p1"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/tamalibretro.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "commander.x16"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/x16emu_libretro.info",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "amstrad.pcw"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/zesarpcw.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "rumbledethumps.rp6502"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/rp6502.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "snk.neo-geo-aes"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geolith.md",
+      "name": "SNK Neo Geo AES controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      }
+    },
+    {
+      "systems": [
+        "snk.neo-geo-mvs"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geolith.md",
+      "name": "SNK Neo Geo MVS controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      }
+    },
+    {
+      "systems": [
+        "pioneer.ld-rom2"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geargrafx.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "fujitsu.fm-towns-marty"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/geartowns.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "sega.sc-3000"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/blastem.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "yamaha.copera"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/blastem.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "atari.tt"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatari.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "atari.falcon"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/hatari.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "thomson.mo"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/theodore.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "thomson.to7"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/theodore.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "thomson.to9"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/theodore.md",
+      "name": "Computer keyboard",
+      "needs": {
+        "text_entry": 1
+      }
+    },
+    {
+      "systems": [
+        "computer.oberon-risc"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/oberon.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "computer.ibm-pc"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/pcem.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "runtime.chip8"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/jaxe.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "runtime.native32"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/native32emu.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "runtime.spmp8000"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/spmp8000emu.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "runtime.coolbar"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/coolbaremu.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "runtime.nicai"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/nicaiemu_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "runtime.uxn"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/uxn_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "fantasy.microw8"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/microw8.md",
+      "name": "MicroW8 controls",
+      "needs": {
+        "dpads": 1,
+        "face_buttons": 4
+      }
+    },
+    {
+      "systems": [
+        "fantasy.eternal"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/eternal_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "fantasy.vaporspec"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/vaporspec.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "engine.omicron"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/omicron.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "engine.gamemaker"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/anygm_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "engine.bennugd"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/bennugd_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "engine.onscripter"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/onscripter_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "engine.puzzlescript"
+      ],
+      "source": "https://github.com/libretro/libretro-core-info/blob/eac3a2784d428444aa2bd472039b5c5540141af1/puzzlescript_libretro.info",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "engine.rgss"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/mkxp-z.md",
+      "name": "Controls await review",
+      "unreviewed": true
+    },
+    {
+      "systems": [
+        "gaelco.powervr"
+      ],
+      "name": "Title-specific controls",
+      "per_title": "Select the game to identify its input requirements.",
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/odin.md"
+    },
+    {
+      "systems": [
+        "sega.lindbergh"
+      ],
+      "name": "Title-specific controls",
+      "per_title": "Select the game to identify its input requirements.",
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/linuxloader.md"
+    },
+    {
+      "systems": [
+        "runtime.lavax"
+      ],
+      "name": "Title-specific controls",
+      "per_title": "Select the game to identify its input requirements.",
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/lavaxemu.md"
+    },
+    {
+      "systems": [
+        "runtime.snowfish"
+      ],
+      "name": "Title-specific controls",
+      "per_title": "Select the game to identify its input requirements.",
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/snowfishemu.md"
     }
   ]
 }

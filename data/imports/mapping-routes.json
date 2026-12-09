@@ -13669,6 +13669,64 @@
       }
     }
   },
+  "spectravideo.svi-318-328": {
+    "esde-android": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-haiku": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-linux": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-linuxarm": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-macos": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-unix": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    },
+    "esde-windows": {
+      "spectravideo": {
+        "listed": [
+          "blueMSX"
+        ],
+        "placeholders": []
+      }
+    }
+  },
   "taito.type-x": {
     "esde-android": {
       "type-x": {

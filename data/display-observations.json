@@ -1450,7 +1450,15 @@
       }
     },
     "nintendo.game-and-watch": {
-      "note": "Ball uses one LCD. Donkey Kong (DK-52) uses two stacked LCDs. MAME models each unit separately. The GW core runs .mgw simulations whose aspect and controls depend on the title.",
+      "note": "Each Game & Watch model has a fixed LCD layout. The presets approximate the shapes of the gameplay panels. A dual layout uses one physical panel per LCD. Segmented LCDs have no native pixel grid for integer scaling. GW core simulations can include additional artwork.",
+      "lcd_layouts": [
+        {"mode":"Landscape · 3:2","layout":"single","display_dar":[3,2]},
+        {"mode":"Widescreen · 16:9","layout":"single","display_dar":[16,9]},
+        {"mode":"Ultra-wide · 32:9","layout":"single","display_dar":[32,9]},
+        {"mode":"Portrait · 9:16","layout":"single","display_dar":[9,16]},
+        {"mode":"Dual stacked · two 3:2 panels","layout":"stacked","display_dar":[3,2]},
+        {"mode":"Dual side by side · two 3:2 panels","layout":"side_by_side","display_dar":[3,2]}
+      ],
       "evidence": [
         "esde-linux#gameandwatch",
         "mame-gw-layouts",
@@ -2436,6 +2444,387 @@
     },
     "engine.future-pinball": {
       "note": "Desktop play fits one screen. Cabinet setups can put the backglass on a separate monitor."
+    },
+    "snk.neo-geo-aes": {
+      "sample": {
+        "machine": "aes",
+        "name": "Neo-Geo AES (NTSC)",
+        "driver": "snk/neogeo.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "elektronika.bk": {
+      "sample": {
+        "machine": "bk0010",
+        "name": "BK 0010",
+        "driver": "ussr/bk.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "512",
+            "height": "256",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "commodore.cbm-ii": {
+      "sample": {
+        "machine": "cbm610",
+        "name": "CBM 610",
+        "driver": "commodore/cbm2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "768",
+            "height": "312",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "yamaha.copera": {
+      "sample": {
+        "machine": "copera",
+        "name": "Yamaha Mixt Book Player Copera",
+        "driver": "sega/segapico.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "megadriv",
+            "type": "raster",
+            "width": "256",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "enterprise.64-128": {
+      "sample": {
+        "machine": "ep128",
+        "name": "Enterprise One Two Eight",
+        "driver": "enterprise/ep64.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "800",
+            "height": "280",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "atari.falcon": {
+      "sample": {
+        "machine": "falcon30",
+        "name": "Falcon030",
+        "driver": "atari/atarist.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "512",
+            "height": "312",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "fujitsu.fm-towns-marty": {
+      "sample": {
+        "machine": "fmtmarty",
+        "name": "FM-Towns Marty",
+        "driver": "fujitsu/fmtowns.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "768",
+            "height": "512",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "galaksija.galaksija": {
+      "sample": {
+        "machine": "galaxy",
+        "name": "Galaksija",
+        "driver": "sfrj/galaxy.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "384",
+            "height": "208",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "thomson.mo": {
+      "sample": {
+        "machine": "mo5",
+        "name": "MO5",
+        "driver": "thomson/thomson.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "864",
+            "height": "294",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "nichibutsu.my-vision": {
+      "sample": {
+        "machine": "myvision",
+        "name": "My Vision (KH-1000)",
+        "driver": "nichibutsu/myvision.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "snk.neo-geo-mvs": {
+      "sample": {
+        "machine": "neogeo",
+        "name": "Neo-Geo MV-6F",
+        "driver": "snk/neogeo.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "320",
+            "height": "224",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "philips.p2000t": {
+      "sample": {
+        "machine": "p2000t",
+        "name": "P2000T",
+        "driver": "philips/p2000t.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "480",
+            "height": "480",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "commodore.cbm-ii-500": {
+      "sample": {
+        "machine": "p500",
+        "name": "P500 (NTSC)",
+        "driver": "commodore/cbm2.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "418",
+            "height": "235",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "amstrad.pcw": {
+      "sample": {
+        "machine": "pcw8256",
+        "name": "PCW8256",
+        "driver": "amstrad/pcw.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "720",
+            "height": "256",
+            "rotate": "0"
+          },
+          {
+            "tag": "printer",
+            "type": "raster",
+            "width": "1280",
+            "height": "320",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.sc-3000": {
+      "sample": {
+        "machine": "sc3000",
+        "name": "SC-3000 (NTSC)",
+        "driver": "sega/sg1000.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "280",
+            "height": "216",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "sega.vmu": {
+      "sample": {
+        "machine": "svmu",
+        "name": "Visual Memory Unit",
+        "driver": "sega/svmu.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "lcd",
+            "width": "384",
+            "height": "256",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "terak.8510a": {
+      "sample": {
+        "machine": "terak",
+        "name": "Terak 8510A",
+        "driver": "skeleton/terak.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "qbus:2:terak_v:screen",
+            "type": "raster",
+            "width": "640",
+            "height": "240",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "thomson.to7": {
+      "sample": {
+        "machine": "to7",
+        "name": "TO7",
+        "driver": "thomson/thomson.cpp",
+        "status": "good",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "864",
+            "height": "294",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "thomson.to9": {
+      "sample": {
+        "machine": "to9",
+        "name": "TO9",
+        "driver": "thomson/thomson.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "864",
+            "height": "294",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "atari.tt": {
+      "sample": {
+        "machine": "tt030",
+        "name": "TT030 (USA)",
+        "driver": "atari/atarist.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "512",
+            "height": "312",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "videoton.tvc": {
+      "sample": {
+        "machine": "tvc64",
+        "name": "TVC 64",
+        "driver": "videoton/tvc.cpp",
+        "status": "preliminary",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "512",
+            "height": "240",
+            "rotate": "0"
+          }
+        ]
+      }
+    },
+    "interton.vc4000": {
+      "sample": {
+        "machine": "vc4000",
+        "name": "Interton Electronic VC 4000",
+        "driver": "interton/vc4000.cpp",
+        "status": "imperfect",
+        "displays": [
+          {
+            "tag": "screen",
+            "type": "raster",
+            "width": "177",
+            "height": "270",
+            "rotate": "0"
+          }
+        ]
+      }
     }
   }
 }

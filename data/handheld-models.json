@@ -515,7 +515,9 @@
             240
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-3ds-xl",
@@ -577,7 +579,9 @@
             240
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-abxylute-cloud",
@@ -1056,6 +1060,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://anbernic.com/a/shop/content/articles/news/anbernic-rg-dds-first-look",
       "sheet": {
         "row": 6,
         "name": "RG DDS",
@@ -1129,6 +1135,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://anbernic.com/blogs/news/anbernic-rg-ds-plus-first-look",
       "sheet": {
         "row": 15,
         "name": "RG DS Plus",
@@ -2110,6 +2118,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://store.ayaneo.com/article/810",
       "sheet": {
         "row": 153,
         "name": "AYANEO Flip DS",
@@ -3537,7 +3547,9 @@
             192
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-ds-lite",
@@ -3599,7 +3611,9 @@
             192
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-dsi",
@@ -3661,7 +3675,9 @@
             192
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-dsi-xl",
@@ -3723,7 +3739,9 @@
             192
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-funkey-s",
@@ -7651,7 +7669,9 @@
             240
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-new-3ds",
@@ -7713,7 +7733,9 @@
             240
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-new-3ds-xl",
@@ -7775,7 +7797,9 @@
             240
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-odin",
@@ -9056,6 +9080,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://onexplayerstore.com/pages/onexsugar-sugar-console-fusion-function-guide",
       "sheet": {
         "row": 62,
         "name": "ONEXSUGAR SUGAR 1",
@@ -9360,6 +9386,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://store.ayaneo.com/article/892",
       "sheet": {
         "row": 56,
         "name": "Pocket DS",
@@ -11453,6 +11481,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.goretroid.com/products/retroid-pocket-duo-handheld",
       "sheet": {
         "row": 11,
         "name": "Retroid Pocket Duo",
@@ -11527,6 +11557,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.goretroid.com/products/retroid-pocket-duo-lite-handheld",
       "sheet": {
         "row": 14,
         "name": "Retroid Pocket Duo Lite",
@@ -11602,6 +11634,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.goretroid.com/products/retroid-pocket-duo-lite-handheld",
       "sheet": {
         "row": 8,
         "name": "Retroid Pocket Duo Lite Plus",
@@ -15133,6 +15167,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.ayntec.com/products/ayn-thor",
       "sheet": {
         "row": 61,
         "name": "Thor",
@@ -15202,7 +15238,9 @@
             1080
           ]
         }
-      }
+      },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://www.ayntec.com/products/ayn-thor"
     },
     {
       "id": "rc-thumby",
@@ -16825,6 +16863,8 @@
           ]
         }
       },
+      "panel_arrangement": "stacked",
+      "hardware_source": "https://win.anbernic.com/product/637.html",
       "sheet": {
         "row": 48,
         "name": "RG DS",

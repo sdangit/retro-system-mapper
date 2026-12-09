@@ -68,7 +68,12 @@ def input_tables(tables):
     return '<details><summary>Documented input tables</summary>' + "".join(parts) + '</details>'
 
 
-def input_section(records, candidates, library):
+def core_reference(core_id, entry, library):
+    return entry.get("source") or (
+        f'https://github.com/libretro/libretro-core-info/blob/{library["info_revision"]}/{core_id}_libretro.info')
+
+
+def input_section(system, records, candidates, library):
     items = []
     for record in records:
         parts = [f'<strong>{escape(record["core"])}</strong> · {escape(record["note"])}']
@@ -90,16 +95,25 @@ def input_section(records, candidates, library):
     if candidates:
         links = []
         for key, entry in sorted(candidates):
-            url = f'https://github.com/libretro/libretro-core-info/blob/{library["info_revision"]}/{key}_libretro.info'
+            url = core_reference(key, entry, library)
             item = f'<a href="{escape(url)}">{escape(entry["name"])} ({escape(key)})</a>'
-            if "doc" in entry:
+            link = entry["systems"][system]
+            if link.get("core_source"):
+                item += f' · <a href="{escape(link["core_source"])}">Platform evidence</a>'
+            if link.get("platform_name"):
+                item += " · Declared platform: " + escape(link["platform_name"])
+            if link.get("databases"):
+                item += " · Database: " + escape(", ".join(link["databases"]))
+            if link.get("esde_folders"):
+                item += " · ES-DE: " + escape(", ".join(link["esde_folders"]))
+            if "doc" in entry and not entry.get("source"):
                 doc = f'https://github.com/libretro/docs/blob/{library["docs_revision"]}/docs/library/{entry["doc"]}.md'
                 item += f' · <a href="{escape(doc)}">Core guide</a>'
             if entry.get("tables"):
                 item += input_tables(entry["tables"])
             links.append('<li>' + item + '</li>')
         content += (f'<details><summary>Indexed core candidates ({len(links)})</summary>'
-                    '<p>Libretro database associations and ES-DE core listings identify candidates for input research.</p>'
+                    '<p>Each link identifies the source of the association.</p>'
                     '<ul>' + "".join(links) + '</ul></details>')
     return content
 
@@ -155,7 +169,7 @@ def review_page(report):
         section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
                    f'<p>{OUTCOMES[r["outcome"]]}</p>']
         if r["kind"] not in REFERENCE_KINDS:
-            section.append(input_section(reviewed[key], candidates[key], library))
+            section.append(input_section(key, reviewed[key], candidates[key], library))
         dates = history["systems"].get(key, {})
         details = []
         for field, label in (("year", "Source-listed release"), ("generation", "Generation")):
@@ -202,6 +216,27 @@ def review_page(report):
         section.append('<p>Evidence · ' + " · ".join(evidence) + '</p></section>')
         sections.append("".join(section))
     index = []
+    names = {r["entity"]: r["name"] for r in report["records"]}
+    core_rows = []
+    for core_id, core in library["cores"].items():
+        url = core_reference(core_id, core, library)
+        systems = []
+        for key, evidence in core["systems"].items():
+            if key not in names:
+                continue
+            label = f'<a href="#{escape(key)}">{escape(names[key])}</a>'
+            if not ("core_source" in evidence or "platform_name" in evidence):
+                label += " (database)" if "databases" in evidence else " (launcher)"
+            systems.append(label)
+        note = " ".join(filter(None, [core.get("scope", {}).get("note"), core.get("platform_note")]))
+        core_rows.append(f'<li><a href="{escape(url)}">{escape(core_id)}</a> · {escape(core["platform"])}'
+                         + (" · " + ", ".join(systems) if systems else "")
+                         + (" · " + escape(note) if note else "") + '</li>')
+    index.append(f'<details id="libretro"><summary>Browse by Libretro core ({len(core_rows)})</summary>'
+                 '<p>System links include declared targets, database associations and ES-DE launcher candidates. '
+                 'Each system assessment shows its evidence.</p>'
+                 '<p><a href="discovery.html#mame-machines">Browse MAME machine families</a></p>'
+                 '<ul>' + "".join(core_rows) + '</ul></details>')
     if model_index:
         models = []
         for model, evidence in sorted(model_index.items(), key=lambda pair: pair[0].casefold()):
@@ -259,6 +294,22 @@ def discovery_page(audit):
     for category, items in sorted(groups.items()):
         sections.append(f'<details><summary>{escape(category.capitalize())} ({len(items)})</summary>'
                         f'<ul>{"".join(items)}</ul></details>')
+    inventory = read_json("imports/libretro-mame-machines.json")
+    drivers = defaultdict(list)
+    for key, machine in inventory["machines"].items():
+        matches = [f'<a href="review.html#{escape(k)}">{escape(entities[k])}</a>'
+                   for k in machine.get("catalog_samples", [])]
+        details = ", ".join(matches) if matches else "Machine discovery lead"
+        if machine.get("parent"):
+            details += " · variant of " + escape(machine["parent"])
+        drivers[machine["driver"]].append(f'<li>{escape(machine["name"])} (<code>{escape(key)}</code>)'
+                                        f' · {details} · {escape(", ".join(machine["software_lists"]))}</li>')
+    machine_groups = [f'<details><summary>{escape(driver)} ({len(items)})</summary><ul>{"".join(items)}</ul></details>'
+                      for driver, items in sorted(drivers.items())]
+    sections.append(f'<details id="mame-machines"><summary>MAME machines with software lists '
+                    f'({len(inventory["machines"])})</summary><p>{escape(inventory["scope"])} '
+                    '<a href="libretro-mame-machines.json">Download machine evidence</a></p>'
+                    + "".join(machine_groups) + '</details>')
     return (page_template("discovery.html")
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("<!-- RECORDS -->", "".join(sections))

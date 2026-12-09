@@ -1344,5 +1344,461 @@
       "mame-screen-aspect"
     ],
     "proposals": []
+  },
+  {
+    "entity": "philips.p2000t",
+    "assessment": "M2000 identifies Philips P2000T as a source platform.",
+    "evidence": [
+      "lr-info-m2000"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "elektronika.bk",
+    "assessment": "bk identifies Elektronika BK-0010 / BK-0011 family as a source platform.",
+    "evidence": [
+      "lr-info-bk"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "terak.8510a",
+    "assessment": "bk identifies Terak 8510/a as a source platform.",
+    "evidence": [
+      "lr-info-bk"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "vm-labs.nuon",
+    "assessment": "Nuance identifies VM Labs NUON as a source platform.",
+    "evidence": [
+      "lr-info-nuance"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "enterprise.64-128",
+    "assessment": "ep128emu-core identifies Enterprise 64 / 128 as a source platform.",
+    "evidence": [
+      "lr-info-ep128emu-core"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "videoton.tvc",
+    "assessment": "ep128emu-core identifies Videoton TV Computer as a source platform.",
+    "evidence": [
+      "lr-info-ep128emu-core"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "spectravideo.svi-318-328",
+    "assessment": "blueMSX identifies Spectravideo SVI-318 / SVI-328 as a source platform.",
+    "evidence": [
+      "lr-info-bluemsx"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "interton.vc4000",
+    "assessment": "AmiArcadia identifies Interton VC 4000 as a source platform.",
+    "evidence": [
+      "lr-info-amiarcadia"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "elektor.tvgc",
+    "assessment": "AmiArcadia identifies Elektor TV Games Computer as a source platform.",
+    "evidence": [
+      "lr-info-amiarcadia"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "nichibutsu.my-vision",
+    "assessment": "JollyCV identifies Nichibutsu My Vision as a source platform.",
+    "evidence": [
+      "lr-info-jollycv"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "coleco.sgm",
+    "assessment": "Gearcoleco identifies ColecoVision Super Game Module as a source platform.",
+    "evidence": [
+      "lr-info-gearcoleco"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commodore.cbm-ii",
+    "assessment": "VICE xcbm2 identifies Commodore CBM-II 600 / 700 series as a source platform.",
+    "evidence": [
+      "lr-info-vice-xcbm2"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commodore.cbm-ii-500",
+    "assessment": "VICE xcbm5x0 identifies Commodore CBM-II 500 series / P500 as a source platform.",
+    "evidence": [
+      "lr-info-vice-xcbm5x0"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commodore.c64dtv",
+    "assessment": "VICE x64dtv identifies Commodore 64 Direct-to-TV as a source platform.",
+    "evidence": [
+      "lr-info-vice-x64dtv"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commodore.supercpu",
+    "assessment": "VICE xscpu64 identifies Commodore 64 SuperCPU as a source platform.",
+    "evidence": [
+      "lr-info-vice-xscpu64"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "dingoo.a320",
+    "assessment": "dingooemu identifies Dingoo A320 as a source platform.",
+    "evidence": [
+      "lr-info-dingooemu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "gemei.a330",
+    "assessment": "dingooemu identifies Gemei A330 as a source platform.",
+    "evidence": [
+      "lr-info-dingooemu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "galaksija.galaksija",
+    "assessment": "galaksija identifies Galaksija as a source platform.",
+    "evidence": [
+      "lr-info-galaksija"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "clydeware.gametank",
+    "assessment": "GameTank identifies GameTank as a source platform.",
+    "evidence": [
+      "lr-info-gametank"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "ti.ti83",
+    "assessment": "Numero identifies Texas Instruments TI-83 family as a source platform.",
+    "evidence": [
+      "lr-info-numero"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sega.vmu",
+    "assessment": "VeMUlator identifies Sega Visual Memory Unit as a source platform.",
+    "evidence": [
+      "lr-info-vemulator"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "bandai.tamagotchi-p1",
+    "assessment": "TamaLIBretro identifies Bandai Tamagotchi P1 as a source platform.",
+    "evidence": [
+      "lr-info-tamalibretro"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "commander.x16",
+    "assessment": "x16emu identifies Commander X16 as a source platform.",
+    "evidence": [
+      "lr-info-x16emu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "amstrad.pcw",
+    "assessment": "ZEsarPCW identifies Amstrad PCW 8256 / 8512 as a source platform.",
+    "evidence": [
+      "lr-info-zesarpcw"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "rumbledethumps.rp6502",
+    "assessment": "Picocomputer 6502 identifies Rumbledethumps Picocomputer 6502 as a source platform.",
+    "evidence": [
+      "lr-info-rp6502"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "snk.neo-geo-aes",
+    "assessment": "Geolith identifies SNK Neo Geo AES as a source platform.",
+    "evidence": [
+      "lr-info-geolith"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "snk.neo-geo-mvs",
+    "assessment": "Geolith identifies SNK Neo Geo MVS as a source platform.",
+    "evidence": [
+      "lr-info-geolith"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "pioneer.ld-rom2",
+    "assessment": "Geargrafx identifies Pioneer LaserActive LD-ROM² (NEC PAC) as a source platform.",
+    "evidence": [
+      "lr-info-geargrafx"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "fujitsu.fm-towns-marty",
+    "assessment": "Geartowns identifies Fujitsu FM Towns Marty as a source platform.",
+    "evidence": [
+      "lr-info-geartowns"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sega.sc-3000",
+    "assessment": "BlastEm identifies Sega SC-3000 as a source platform.",
+    "evidence": [
+      "lr-info-blastem"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "yamaha.copera",
+    "assessment": "BlastEm identifies Yamaha Copera as a source platform.",
+    "evidence": [
+      "lr-info-blastem"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "atari.tt",
+    "assessment": "hatari identifies Atari TT as a source platform.",
+    "evidence": [
+      "lr-info-hatari"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "atari.falcon",
+    "assessment": "hatari identifies Atari Falcon as a source platform.",
+    "evidence": [
+      "lr-info-hatari"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "thomson.mo",
+    "assessment": "theodore identifies Thomson MO family as a source platform.",
+    "evidence": [
+      "lr-info-theodore"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "thomson.to7",
+    "assessment": "theodore identifies Thomson TO7 / TO7-70 as a source platform.",
+    "evidence": [
+      "lr-info-theodore"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "thomson.to9",
+    "assessment": "theodore identifies Thomson TO9 / TO9+ as a source platform.",
+    "evidence": [
+      "lr-info-theodore"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "computer.oberon-risc",
+    "assessment": "Oberon identifies Project Oberon RISC machine as a source platform.",
+    "evidence": [
+      "lr-info-oberon"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "computer.ibm-pc",
+    "assessment": "PCem identifies IBM PC compatibles as a source platform.",
+    "evidence": [
+      "lr-info-pcem"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.chip8",
+    "assessment": "JAXE identifies CHIP-8 family as a source platform.",
+    "evidence": [
+      "lr-info-jaxe"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.native32",
+    "assessment": "native32emu identifies Sunplus Native32 as a source platform.",
+    "evidence": [
+      "lr-info-native32emu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.spmp8000",
+    "assessment": "spmp8000emu identifies Sunplus SPMP8000 game platform as a source platform.",
+    "evidence": [
+      "lr-info-spmp8000emu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.coolbar",
+    "assessment": "coolbaremu identifies Coolbar CBE as a source platform.",
+    "evidence": [
+      "lr-info-coolbaremu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.nicai",
+    "assessment": "nicaiemu identifies Nicai / MStar CBE as a source platform.",
+    "evidence": [
+      "lr-info-nicaiemu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.uxn",
+    "assessment": "Uxn / Varvara (zuxn) identifies Uxn / Varvara as a source platform.",
+    "evidence": [
+      "lr-info-uxn"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "fantasy.microw8",
+    "assessment": "MicroW8 identifies MicroW8 as a source platform.",
+    "evidence": [
+      "lr-info-uw8"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "fantasy.eternal",
+    "assessment": "Eternal Computer identifies Eternal Computer as a source platform.",
+    "evidence": [
+      "lr-info-eternal"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "fantasy.vaporspec",
+    "assessment": "VaporSpec identifies VaporSpec as a source platform.",
+    "evidence": [
+      "lr-info-vaporspec"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "engine.omicron",
+    "assessment": "Omicron identifies Omicron as a source platform.",
+    "evidence": [
+      "lr-info-omicron"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "engine.gamemaker",
+    "assessment": "AnyGM identifies GameMaker as a source platform.",
+    "evidence": [
+      "lr-info-anygm"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "engine.bennugd",
+    "assessment": "BennuGD identifies BennuGD as a source platform.",
+    "evidence": [
+      "lr-info-bennugd"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "engine.onscripter",
+    "assessment": "ONScripter identifies ONScripter as a source platform.",
+    "evidence": [
+      "lr-info-onscripter"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "engine.puzzlescript",
+    "assessment": "puzzlescript identifies PuzzleScript as a source platform.",
+    "evidence": [
+      "lr-info-puzzlescript"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "engine.rgss",
+    "assessment": "mkxp-z identifies RPG Maker XP / VX / VX Ace (RGSS) as a source platform.",
+    "evidence": [
+      "lr-info-mkxp-z"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "gaelco.powervr",
+    "assessment": "Odin documents this platform in its core guide.",
+    "evidence": [
+      "lr-guide-odin"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "sega.lindbergh",
+    "assessment": "Linux Loader documents this platform in its core guide.",
+    "evidence": [
+      "lr-guide-linuxloader"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.lavax",
+    "assessment": "LavaXEmu documents this platform in its core guide.",
+    "evidence": [
+      "lr-guide-lavaxemu"
+    ],
+    "proposals": []
+  },
+  {
+    "entity": "runtime.snowfish",
+    "assessment": "SnowFishEmu documents this platform in its core guide.",
+    "evidence": [
+      "lr-guide-snowfishemu"
+    ],
+    "proposals": []
   }
 ]

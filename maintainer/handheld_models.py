@@ -17,6 +17,25 @@ LOCAL = {"anbernic-rg-sp": "rg-sp", "rg-477v": "rg477v", "retroid-pocket-classic
          "retroid-pocket-nova": "pocket-nova", "rg-cube-xx": "cube-xx", "batlexp-g350": "g350",
          "ayn-odin-3": "odin-3", "anbernic-rg-ds": "rg-ds"}
 SCORES = "gb nes genesis gba snes ps ds n64 dreamcast psp saturn gamecube 3ds wii ps2 switch wiiu ps3 currentGen".split()
+
+# Physical panel positions verified from the manufacturer's hardware illustrations.
+# A newly listed dual-screen model still needs its arrangement reviewed.
+NINTENDO_MANUALS = "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+STACKED_PANEL_SOURCES = {
+    **dict.fromkeys(("ds", "ds-lite", "dsi", "dsi-xl", "3ds", "3ds-xl", "new-3ds",
+                     "new-3ds-xl", "new-2ds-xl"), NINTENDO_MANUALS),
+    "anbernic-rg-ds": "https://win.anbernic.com/product/637.html",
+    "anbernic-rg-ds-plus": "https://anbernic.com/blogs/news/anbernic-rg-ds-plus-first-look",
+    "anbernic-rg-dds": "https://anbernic.com/a/shop/content/articles/news/anbernic-rg-dds-first-look",
+    "ayaneo-flip-ds": "https://store.ayaneo.com/article/810",
+    "pocket-ds": "https://store.ayaneo.com/article/892",
+    "onexsugar-sugar-1": "https://onexplayerstore.com/pages/onexsugar-sugar-console-fusion-function-guide",
+    "retroid-pocket-duo": "https://www.goretroid.com/products/retroid-pocket-duo-handheld",
+    **dict.fromkeys(("retroid-pocket-duo-lite", "retroid-pocket-duo-lite-plus"),
+                    "https://www.goretroid.com/products/retroid-pocket-duo-lite-handheld"),
+    **dict.fromkeys(("thor", "thor-lite"), "https://www.ayntec.com/products/ayn-thor"),
+}
+
 def key(text):
     return re.sub(r"[^a-z0-9]", "", text.lower().replace("+", "plus"))
 
@@ -63,6 +82,8 @@ def normalize(raw, sheet, checked):
             if slug in {"new-2ds-xl","new-3ds","new-3ds-xl","3ds","3ds-xl"} and model["panel_px"] == [800,240]:
                 model["panel_px"] = [400,240]  # one eye of the stereoscopic panel
             model["panels"] = dict(upper=dict(px=model["panel_px"]), lower=dict(px=lower))
+            if slug in STACKED_PANEL_SOURCES:
+                model.update(panel_arrangement="stacked", hardware_source=STACKED_PANEL_SOURCES[slug])
         layout = x.get("thumbstickLayout") or ""
         if layout.startswith(("Double","Single","No Thumbsticks")):
             model["controls"]["sticks"] = 2 if layout.startswith("Double") else int(layout.startswith("Single"))

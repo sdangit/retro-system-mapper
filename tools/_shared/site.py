@@ -175,7 +175,7 @@ def build(dist):
     (dist / "discovery.html").write_text(discovery_page(discovery), encoding="utf-8")
     (dist / "arcade.html").write_text(arcade_page(), encoding="utf-8")
     (dist / "directories.html").write_text(directories_page(), encoding="utf-8")
-    for filename in ("arcade-displays.json", "esde-directories.json"):
+    for filename in ("arcade-displays.json", "esde-directories.json", "libretro-mame-machines.json"):
         copyfile(ROOT / "data" / "imports" / filename, dist / filename)
     for name, data in [("mapping-review", report), ("discovery-review", discovery),
                        ("core-inputs", dict(**read_json("imports/libretro-cores.json"), reviewed=reviewed_core_inputs())),

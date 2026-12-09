@@ -264,6 +264,12 @@
     "model3": [
       "sega.model3"
     ],
+    "moto": [
+      "thomson.mo",
+      "thomson.to7",
+      "thomson.to8",
+      "thomson.to9"
+    ],
     "msx1": [
       "msx.msx1"
     ],
@@ -300,6 +306,10 @@
     "nds": [
       "nintendo.ds",
       "nintendo.dsi"
+    ],
+    "neogeo": [
+      "snk.neo-geo-aes",
+      "snk.neo-geo-mvs"
     ],
     "neogeocd": [
       "snk.neo-geo-cd"
@@ -426,6 +436,9 @@
     ],
     "solarus": [
       "engine.solarus"
+    ],
+    "spectravideo": [
+      "spectravideo.svi-318-328"
     ],
     "steam": [
       "service.steam"

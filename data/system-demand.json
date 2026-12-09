@@ -869,6 +869,291 @@
       "tier": null,
       "basis": "varies",
       "note": "Display fit assumes one conventional CRT and an upright handheld. Use the actual cabinet for controls, artwork, multiple screens and alternate ratios. Performance depends on the board and game."
+    },
+    "philips.p2000t": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "elektronika.bk": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "terak.8510a": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "vm-labs.nuon": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "enterprise.64-128": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "videoton.tvc": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "spectravideo.svi-318-328": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "interton.vc4000": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "elektor.tvgc": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "nichibutsu.my-vision": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "coleco.sgm": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "commodore.cbm-ii": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "commodore.cbm-ii-500": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "commodore.c64dtv": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "commodore.supercpu": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "dingoo.a320": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "gemei.a330": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "galaksija.galaksija": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "clydeware.gametank": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "ti.ti83": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "sega.vmu": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "bandai.tamagotchi-p1": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "commander.x16": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "amstrad.pcw": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "rumbledethumps.rp6502": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "snk.neo-geo-aes": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "snk.neo-geo-mvs": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "pioneer.ld-rom2": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "fujitsu.fm-towns-marty": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "sega.sc-3000": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "yamaha.copera": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "atari.tt": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "atari.falcon": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "thomson.mo": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "thomson.to7": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "thomson.to9": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "computer.oberon-risc": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "computer.ibm-pc": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.chip8": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.native32": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.spmp8000": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.coolbar": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.nicai": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.uxn": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "fantasy.microw8": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "fantasy.eternal": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "fantasy.vaporspec": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "engine.omicron": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "engine.gamemaker": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "engine.bennugd": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "engine.onscripter": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "engine.puzzlescript": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "engine.rgss": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "gaelco.powervr": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "sega.lindbergh": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.lavax": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
+    },
+    "runtime.snowfish": {
+      "tier": null,
+      "basis": "unassessed",
+      "note": "Workload has not been assessed."
     }
   }
 }

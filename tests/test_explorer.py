@@ -47,10 +47,9 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(set(self.systems), catalog_ids)
         self.assertEqual(len(self.systems), len(self.snapshot["systems"]))
         self.assertTrue(self.systems["nintendo.game-and-watch"]["per_title"])
-        for entry in ("runtime.windows", "nintendo.game-and-watch"):
-            self.assertIsNone(self.systems[entry]["screens"])
-            for result in self.systems[entry]["results"].values():
-                self.assertEqual(result, {"gate": "unknown", "views": {}})
+        self.assertIsNone(self.systems["runtime.windows"]["screens"])
+        for result in self.systems["runtime.windows"]["results"].values():
+            self.assertEqual(result, {"gate": "unknown", "views": {}})
         gba = self.systems["nintendo.game-boy-advance"]["results"]
         self.assertEqual(gba["rg-sp"]["views"]["Integer scale"]["active"], [720, 480])
         self.assertEqual(gba["rg-ds"]["views"]["Integer scale"]["active"], [480, 320])
@@ -171,6 +170,26 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(c64["results"]["pocket-nova"]["views"]["Whole scanlines"]["scale"], 3)
         self.assertEqual(c64["alternate_modes"][0]["mode"]["raster_px"], [384, 247])
         self.assertIn("403 × 284", c64["raster_example"])
+
+    def test_segmented_lcd_presets_respect_panel_arrangement(self):
+        from tools._shared.display_geometry import device_results
+        system = self.systems["nintendo.game-and-watch"]
+        variants = [system, *system["alternate_modes"]]
+        self.assertEqual(len(variants), 6)
+        self.assertEqual(variants[0]["results"]["cube-xx"]["views"], {"Aspect fit": {"active": [720, 480]}})
+        self.assertEqual(variants[0]["results"]["rg-ds"]["gate"], "excluded")
+        for variant in variants[-2:]:
+            self.assertEqual(variant["results"]["cube-xx"]["gate"], "excluded")
+        left_right = dict(id="pair", panel_arrangement="side_by_side", physical_screens=2, panel_px=[720, 480],
+                          panels={"left": {"px": [720, 480]}, "right": {"px": [640, 480]}})
+        mode = variants[-1]["mode"]
+        fit = device_results(system, mode, [left_right])["pair"]["screen_fits"]
+        self.assertEqual(fit["left"]["aspect"], [720, 480])
+        self.assertEqual(fit["right"]["aspect"], [640, 427])
+        self.assertIsNone(fit["right"]["integer"])
+        for change in (dict(panel_arrangement=None), dict(panels={"left": left_right["panels"]["left"]})):
+            device = dict(left_right, **change)
+            self.assertEqual(device_results(system, mode, [device])["pair"]["gate"], "unknown")
 
     def test_saturn_screen_requirement_and_crt_modes(self):
         saturn = self.systems["sega.saturn"]

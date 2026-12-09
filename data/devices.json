@@ -176,6 +176,7 @@
     "frontend": null,
     "frontend_version": null,
     "physical_screens": 2,
+    "panel_arrangement": "stacked",
     "panel_px": [
       640,
       480

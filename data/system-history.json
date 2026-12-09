@@ -29,7 +29,27 @@
     "wiki-commodore.cdtv": "https://en.wikipedia.org/wiki/Commodore_CDTV",
     "wiki-vtech.creativision": "https://en.wikipedia.org/wiki/VTech_CreatiVision",
     "wiki-casio.pv1000": "https://en.wikipedia.org/wiki/Casio_PV-1000",
-    "wiki-casio.loopy": "https://en.wikipedia.org/wiki/Casio_Loopy"
+    "wiki-casio.loopy": "https://en.wikipedia.org/wiki/Casio_Loopy",
+    "mame-driver-snk-neogeo": "https://github.com/mamedev/mame/blob/mame0289/src/mame/snk/neogeo.cpp",
+    "mame-driver-ussr-bk": "https://github.com/mamedev/mame/blob/mame0289/src/mame/ussr/bk.cpp",
+    "mame-driver-commodore-cbm2": "https://github.com/mamedev/mame/blob/mame0289/src/mame/commodore/cbm2.cpp",
+    "mame-driver-sega-segapico": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/segapico.cpp",
+    "mame-driver-enterprise-ep64": "https://github.com/mamedev/mame/blob/mame0289/src/mame/enterprise/ep64.cpp",
+    "mame-driver-atari-atarist": "https://github.com/mamedev/mame/blob/mame0289/src/mame/atari/atarist.cpp",
+    "mame-driver-fujitsu-fmtowns": "https://github.com/mamedev/mame/blob/mame0289/src/mame/fujitsu/fmtowns.cpp",
+    "mame-driver-sfrj-galaxy": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sfrj/galaxy.cpp",
+    "mame-driver-thomson-thomson": "https://github.com/mamedev/mame/blob/mame0289/src/mame/thomson/thomson.cpp",
+    "mame-driver-nichibutsu-myvision": "https://github.com/mamedev/mame/blob/mame0289/src/mame/nichibutsu/myvision.cpp",
+    "mame-driver-philips-p2000t": "https://github.com/mamedev/mame/blob/mame0289/src/mame/philips/p2000t.cpp",
+    "mame-driver-amstrad-pcw": "https://github.com/mamedev/mame/blob/mame0289/src/mame/amstrad/pcw.cpp",
+    "mame-driver-sega-sg1000": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/sg1000.cpp",
+    "mame-driver-sega-svmu": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/svmu.cpp",
+    "mame-driver-skeleton-terak": "https://github.com/mamedev/mame/blob/mame0289/src/mame/skeleton/terak.cpp",
+    "mame-driver-videoton-tvc": "https://github.com/mamedev/mame/blob/mame0289/src/mame/videoton/tvc.cpp",
+    "mame-driver-interton-vc4000": "https://github.com/mamedev/mame/blob/mame0289/src/mame/interton/vc4000.cpp",
+    "nuon-release": "https://www.nuon-dome.com/narchive.html",
+    "dingoo-release": "https://en.wikipedia.org/wiki/Dingoo",
+    "gemei-release": "https://handheldsarena.com/brands/gemei/"
   },
   "systems": {
     "acorn.archimedes": {
@@ -841,6 +861,110 @@
       "generation": 4,
       "generation_source": "igdb-gen-4",
       "generation_family": "handheld"
+    },
+    "snk.neo-geo-aes": {
+      "year": 1990,
+      "year_source": "mame-driver-snk-neogeo"
+    },
+    "elektronika.bk": {
+      "year": 1985,
+      "year_source": "mame-driver-ussr-bk"
+    },
+    "commodore.cbm-ii": {
+      "year": 1983,
+      "year_source": "mame-driver-commodore-cbm2"
+    },
+    "yamaha.copera": {
+      "year": 1993,
+      "year_source": "mame-driver-sega-segapico"
+    },
+    "enterprise.64-128": {
+      "year": 1986,
+      "year_source": "mame-driver-enterprise-ep64"
+    },
+    "atari.falcon": {
+      "year": 1992,
+      "year_source": "mame-driver-atari-atarist"
+    },
+    "fujitsu.fm-towns-marty": {
+      "year": 1993,
+      "year_source": "mame-driver-fujitsu-fmtowns"
+    },
+    "galaksija.galaksija": {
+      "year": 1983,
+      "year_source": "mame-driver-sfrj-galaxy"
+    },
+    "thomson.mo": {
+      "year": 1984,
+      "year_source": "mame-driver-thomson-thomson"
+    },
+    "nichibutsu.my-vision": {
+      "year": 1983,
+      "year_source": "mame-driver-nichibutsu-myvision"
+    },
+    "snk.neo-geo-mvs": {
+      "year": 1990,
+      "year_source": "mame-driver-snk-neogeo"
+    },
+    "philips.p2000t": {
+      "year": 1980,
+      "year_source": "mame-driver-philips-p2000t"
+    },
+    "commodore.cbm-ii-500": {
+      "year": 1983,
+      "year_source": "mame-driver-commodore-cbm2"
+    },
+    "amstrad.pcw": {
+      "year": 1985,
+      "year_source": "mame-driver-amstrad-pcw"
+    },
+    "sega.sc-3000": {
+      "year": 1983,
+      "year_source": "mame-driver-sega-sg1000"
+    },
+    "sega.vmu": {
+      "year": 1998,
+      "year_source": "mame-driver-sega-svmu"
+    },
+    "terak.8510a": {
+      "year": 1977,
+      "year_source": "mame-driver-skeleton-terak"
+    },
+    "thomson.to7": {
+      "year": 1982,
+      "year_source": "mame-driver-thomson-thomson"
+    },
+    "thomson.to9": {
+      "year": 1985,
+      "year_source": "mame-driver-thomson-thomson"
+    },
+    "atari.tt": {
+      "year": 1990,
+      "year_source": "mame-driver-atari-atarist"
+    },
+    "videoton.tvc": {
+      "year": 1985,
+      "year_source": "mame-driver-videoton-tvc"
+    },
+    "interton.vc4000": {
+      "year": 1978,
+      "year_source": "mame-driver-interton-vc4000"
+    },
+    "vm-labs.nuon": {
+      "year": 2000,
+      "year_source": "nuon-release"
+    },
+    "dingoo.a320": {
+      "year": 2009,
+      "year_source": "dingoo-release"
+    },
+    "gemei.a330": {
+      "year": 2010,
+      "year_source": "gemei-release"
+    },
+    "clydeware.gametank": {
+      "year": 2022,
+      "year_source": "batocera#gametank"
     }
   },
   "checked": "2026-11-26"

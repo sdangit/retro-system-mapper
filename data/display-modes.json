@@ -7010,5 +7010,342 @@
     "raster_kind": "Output raster",
     "note": "Selectable 1280 × 720 HDMI output. The game’s internal rendering resolution can differ.",
     "basis": "output"
+  },
+  {
+    "entity": "philips.p2000t",
+    "mode": "M2000 base output",
+    "region": null,
+    "raster_px": [
+      480,
+      480
+    ],
+    "active_px": [
+      480,
+      480
+    ],
+    "par": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-m2000"
+    ],
+    "basis": "output",
+    "raster_kind": "Core output grid",
+    "reference_height_lines": 480
+  },
+  {
+    "entity": "elektronika.bk",
+    "mode": "bk default output",
+    "region": null,
+    "raster_px": [
+      1080,
+      1080
+    ],
+    "active_px": [
+      1080,
+      1080
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-bk"
+    ],
+    "basis": "output",
+    "raster_kind": "Core output grid",
+    "reference_height_lines": 1080
+  },
+  {
+    "entity": "elektronika.bk",
+    "mode": "bk 4:3 output option",
+    "region": null,
+    "raster_px": [
+      1080,
+      1080
+    ],
+    "active_px": [
+      1080,
+      1080
+    ],
+    "par": [
+      4,
+      3
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-bk"
+    ],
+    "basis": "output",
+    "raster_kind": "Core output grid",
+    "reference_height_lines": 1080
+  },
+  {
+    "entity": "clydeware.gametank",
+    "mode": "GameTank default side borders",
+    "region": null,
+    "raster_px": [
+      170,
+      128
+    ],
+    "active_px": [
+      170,
+      128
+    ],
+    "par": [
+      256,
+      255
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-gametank"
+    ],
+    "basis": "output",
+    "raster_kind": "Core output grid",
+    "reference_height_lines": 128
+  },
+  {
+    "entity": "clydeware.gametank",
+    "mode": "GameTank borders disabled",
+    "region": null,
+    "raster_px": [
+      128,
+      128
+    ],
+    "active_px": [
+      128,
+      128
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      1,
+      1
+    ],
+    "display_dar": [
+      1,
+      1
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-gametank"
+    ]
+  },
+  {
+    "entity": "dingoo.a320",
+    "mode": "Native LCD",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-dingooemu"
+    ]
+  },
+  {
+    "entity": "fantasy.microw8",
+    "mode": "MicroW8 framebuffer",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-microw8"
+    ]
+  },
+  {
+    "entity": "fantasy.vaporspec",
+    "mode": "VaporSpec core output",
+    "region": null,
+    "raster_px": [
+      768,
+      576
+    ],
+    "active_px": [
+      768,
+      576
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "lr-guide-vaporspec"
+    ],
+    "basis": "output",
+    "raster_kind": "Core output grid",
+    "reference_height_lines": 576
+  },
+  {
+    "entity": "gemei.a330",
+    "mode": "Native LCD",
+    "region": null,
+    "raster_px": [
+      320,
+      240
+    ],
+    "active_px": [
+      320,
+      240
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "gemei-a330-display"
+    ]
+  },
+  {
+    "entity": "sega.vmu",
+    "mode": "VMU standalone LCD",
+    "region": null,
+    "raster_px": [
+      48,
+      32
+    ],
+    "active_px": [
+      48,
+      32
+    ],
+    "par": [
+      1,
+      1
+    ],
+    "active_dar": [
+      3,
+      2
+    ],
+    "display_dar": [
+      3,
+      2
+    ],
+    "overscan": "Uncropped reference.",
+    "evidence": [
+      "sega-vmu-lcd"
+    ]
+  },
+  {
+    "entity": "vm-labs.nuon",
+    "mode": "Nuance core output",
+    "region": null,
+    "raster_px": [
+      720,
+      480
+    ],
+    "active_px": [
+      720,
+      480
+    ],
+    "par": [
+      8,
+      9
+    ],
+    "active_dar": [
+      4,
+      3
+    ],
+    "display_dar": [
+      4,
+      3
+    ],
+    "overscan": "Full core output.",
+    "basis": "output",
+    "reference_height_lines": 480,
+    "raster_kind": "Core output grid",
+    "evidence": [
+      "nuance-libretro-output"
+    ]
   }
 ]

@@ -159,6 +159,10 @@
           "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]*$"
         }
       },
+      "panel_arrangement": {
+        "enum": ["stacked", "side_by_side"],
+        "description": "Verified positions of two physical panels in their normal playing orientation."
+      },
       "panels": {
         "type": "object",
         "properties": {
@@ -167,12 +171,19 @@
           },
           "lower": {
             "$ref": "#/$defs/panel"
+          },
+          "left": {
+            "$ref": "#/$defs/panel"
+          },
+          "right": {
+            "$ref": "#/$defs/panel"
           }
         },
         "additionalProperties": false,
-        "required": [
-          "upper",
-          "lower"
+        "maxProperties": 2,
+        "oneOf": [
+          {"required": ["upper", "lower"]},
+          {"required": ["left", "right"]}
         ]
       }
     },

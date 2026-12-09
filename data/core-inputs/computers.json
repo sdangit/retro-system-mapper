@@ -870,5 +870,26 @@
         "limit": "Keyboard-driven games can need other keys. Mouse and paddle games use a separate mouse input path."
       }
     ]
+  },
+  {
+    "systems": [
+      "philips.p2000t"
+    ],
+    "core": "M2000",
+    "core_id": "m2000",
+    "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/m2000.md#on-screen-key-selector",
+    "revision": "54c0f6dd30f01b01af6323b8ea089230bcea6895",
+    "note": "The D-pad and fire button send key presses. The left shoulder opens a key selector for other input.",
+    "routes": [
+      {
+        "name": "Keyboard through RetroPad and on-screen key selector",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1,
+          "shoulders": 1
+        },
+        "limit": "Text is entered one key at a time."
+      }
+    ]
   }
 ]

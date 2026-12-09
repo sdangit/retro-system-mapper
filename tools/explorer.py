@@ -89,10 +89,10 @@ def build_data():
         if entity["kind"] in REFERENCE_KINDS:
             continue
         row = observations.get(key, {})
-        available = modes[key]
+        available = row.get("lcd_layouts") or modes[key]
         evidence = entity["evidence"] + row.get("evidence", [])
         for mode in available:
-            evidence += mode["evidence"]
+            evidence += mode.get("evidence", [])
         if "sample" in row:
             evidence.append("mame-display-0289")
         note = row.get("note", "")
@@ -152,10 +152,14 @@ def comparison_row(device, result, names, requirement):
         measurements.append(f'<strong>{escape(label)}{scale}</strong> · {active} {extent}{frame}')
     if "screen_fits" in result:
         lines = []
-        for side in ("upper", "lower"):
+        for side in (result["screen_fits"] if result.get("lcd") else ("upper", "lower")):
             fit = result["screen_fits"].get(side)
             if not fit:
                 lines.append(side.title() + " panel dimensions unknown")
+                continue
+            if fit.get("source_dar"):
+                shape = ":".join(map(str, fit["source_dar"]))
+                lines.append(f'{side.title()} · {shape} LCD · {pixels(fit["aspect"])} aspect fit')
                 continue
             integral = f'{fit["scale"]}× · {pixels(fit["integer"])}' if fit["scale"] else "no integer fit"
             if fit.get("output_dar"):
@@ -165,6 +169,8 @@ def comparison_row(device, result, names, requirement):
             label = "GamePad (lower)" if result["screen_fits"].get("upper", {}).get("output_dar") else side.title()
             lines.append(f'{label} · {pixels(fit["source"])} source · {pixels(fit["aspect"])} aspect fit · {integral}')
         miniature, outcome = "", "<br>".join(lines)
+        if result.get("lcd"):
+            outcome += "<br>Integer scaling undefined for segmented LCDs"
     elif measurements:
         view = next(iter(result["views"].values()))
         w, h = view["active"]
@@ -173,10 +179,13 @@ def comparison_row(device, result, names, requirement):
                      f'<i style="width:{100*w/panel[0]:.3f}%;height:{100*h/panel[1]:.3f}%"></i></span>')
         outcome = "<br>".join(measurements)
         if "Aspect fit" in result["views"] and "Integer scale" not in result["views"]:
-            outcome += "<br>No exact integer fit"
+            outcome += "<br>Integer scaling undefined for segmented LCDs" if result.get("lcd") else "<br>No exact integer fit"
         peers = result.get("same_geometry_as")
         if peers:
             outcome += "<br>Same pixel geometry as " + ", ".join(escape(names[key]) for key in peers)
+    elif result.get("reason"):
+        miniature = ""
+        outcome = ("Excluded · " if result["gate"] == "excluded" else "") + escape(result["reason"])
     else:
         miniature = ""
         outcome = {"excluded": "Excluded · too few physical screens",

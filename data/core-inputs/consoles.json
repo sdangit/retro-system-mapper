@@ -1337,5 +1337,30 @@
     "routes": [],
     "gaps": "This driver does not establish a usable game control route.",
     "core_id": "mame"
+  },
+  {
+    "systems": [
+      "vm-labs.nuon"
+    ],
+    "core": "Nuance",
+    "core_id": "nuance",
+    "source": "https://github.com/andkrau/NuanceResurrection/blob/b76d0524e1c32f627b717f96580e2af7855a019b/src/libretro.cpp#L253-L266",
+    "sources": [
+      "https://github.com/andkrau/NuanceResurrection/blob/b76d0524e1c32f627b717f96580e2af7855a019b/src/libretro.cpp#L365-L432"
+    ],
+    "revision": "b76d0524e1c32f627b717f96580e2af7855a019b",
+    "note": "A and B map directly. X, Y and the two triggers supply the C buttons. The core also reads the left analog stick.",
+    "routes": [
+      {
+        "name": "Nuance pad and left analog input",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 2,
+          "triggers": 2,
+          "sticks": 1
+        }
+      }
+    ]
   }
 ]

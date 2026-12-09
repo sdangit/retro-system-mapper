@@ -24,7 +24,9 @@ def layout_profiles():
     reviewed = reviewed_core_inputs()
     layouts = {}
     for profile in catalog["profiles"]:
-        if "per_title" in profile:
+        if profile.get("unreviewed"):
+            family = "Unreviewed controls"
+        elif "per_title" in profile:
             family = "Title-specific controls"
         else:
             within_pad = all(count <= catalog["baseline"].get(key, 0) for key, count in profile["needs"].items())
@@ -51,6 +53,8 @@ def differences(needs, controls):
 
 
 def original_fit(profile, controls):
+    if profile.get("unreviewed"):
+        return [None, "Original controls await review."]
     if "per_title" in profile:
         return [None, profile["name"] + ". " + profile["per_title"]]
     missing, unknown = differences(profile["needs"], controls)

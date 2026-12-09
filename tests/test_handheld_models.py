@@ -48,6 +48,10 @@ class ModelCollectionTests(unittest.TestCase):
         self.assertTrue(models["rc-ayaneo-flip-ds"]["sheet"]["row"] > 1)
         self.assertNotEqual(models["rg-sp"]["source_id"], models["rc-rg-35xx-sp"]["source_id"])
         self.assertEqual(models["rc-2ds"]["physical_screens"],1)
+        self.assertNotIn("panel_arrangement", models["rc-2ds"])
+        for key in ("rg-ds", "rc-thor", "rc-anbernic-rg-ds-plus", "rc-anbernic-rg-dds"):
+            self.assertEqual(models[key]["panel_arrangement"], "stacked")
+            self.assertTrue(models[key]["hardware_source"].startswith("https://"))
 
     def test_built_assets_cover_picker_and_systems(self):
         report = mapping_review()
@@ -70,5 +74,6 @@ class ModelCollectionTests(unittest.TestCase):
                     self.assertEqual(payload["device"]["controls"]["face_buttons"], 4)
                     self.assertNotIn("classic-te", payload["performance"]["systems"]["sega.saturn"]["sources"])
                 if key=="rc-thor":
+                    self.assertEqual(payload["device"]["panel_arrangement"], "stacked")
                     self.assertNotIn("nintendo.snes", payload["facts"])
                     self.assertEqual(len(payload["facts"]["nintendo.ds"]["display"]),2)

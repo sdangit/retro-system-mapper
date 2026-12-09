@@ -123,10 +123,9 @@ class CriteriaTests(unittest.TestCase):
         self.assertIn("upper framebuffer 1280 × 720", result["outside"])
         self.assertIn("exceeds panel", result["reasons"]["rg-ds"])
         self.assertIn("Command entry", self.rank("runtime.z-machine")["outside"])
-        self.assertIn("varies", self.rank("nintendo.game-and-watch")["outside"])
         for key, row in self.rows.items():
             if "rg-ds" in row["devices"]:
-                self.assertEqual(row["shapes"], ["Dual screen"], key)
+                self.assertIn("Dual screen", row["shapes"], key)
         key = "sega.saturn"
         for i in range(len(self.rows[key]["display_modes"])):
             for scaling in ("integer", "aspect"):
@@ -136,6 +135,26 @@ class CriteriaTests(unittest.TestCase):
         base = self.rows[key]["devices"]["pocket-nova"]
         for level in (1, None):
             self.assertFalse(self.rank(key, devices={"bad":dict(base,controller=[level,"Missing input"])})["first"])
+
+    def test_lcd_layouts_require_matching_physical_panels_and_have_no_integer_scale(self):
+        key = "nintendo.game-and-watch"
+        modes = self.rows[key]["display_modes"]
+        self.assertEqual([m["layout"] for m in modes], ["single"] * 4 + ["stacked", "side_by_side"])
+        for i, mode in enumerate(modes):
+            result = self.rank(key, i, allowDifferent=True)
+            if mode["layout"] == "single":
+                self.assertNotIn("rg-ds", result["available"])
+            elif mode["layout"] == "stacked":
+                self.assertEqual(result["available"], ["rg-ds"])
+            else:
+                self.assertFalse(result["available"])
+                self.assertIn("side-by-side", result["reasons"]["rg-ds"])
+            integer = self.rank(key, i, allowDifferent=True, scaling="integer")
+            self.assertFalse(integer["available"])
+            self.assertIn("no native pixel grid", integer["outside"])
+        self.assertEqual(self.rank(key)["first"], "rg-sp")
+        self.assertEqual(self.rank(key, 1)["first"], "odin-3")
+        self.assertFalse(self.rank(key, 4, allowDifferent=True, minimum=90)["available"])
 
     def test_performance_breaks_only_comparable_ties(self):
         pair = [d for d in read_json("devices.json") if d["id"] in ("rg477v", "pocket-nova")]

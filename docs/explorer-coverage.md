@@ -35,3 +35,19 @@ The Nintendo DS, DSi and 3DS each present an upper and lower screen. The owner a
 Commodore documents a single TV or monitor hookup for the C64. The integer comparison uses VICE’s 384 × 272 PAL and 384 × 247 NTSC core frames in the 4:3 monitor reference. The core’s border and crop settings affect the visible picture. [VICE geometry](https://docs.libretro.com/library/vice/#geometry-and-timing) The Game Gear native-mode reference corrects its 160 × 144 active picture using 6:5 pixels. Vita’s full-panel reference maps the 960 × 544 pixel grid, nominally a 16:9 panel. [Commodore 64 User's Guide, chapter 1](https://www.homecomputermuseum.nl/wp-content/uploads/2020/04/Commodore-64_Users-Guide-1982.pdf) · [Sega HGG-3200 hardware](https://www.sega.jp/history/hard/gamegear/index.html) · [Sony PS Vita specifications](https://sonyinteractive.com/en/press-releases/2011/playstationvita-expands-its-entertainment-experience-by-introducing-various-applications-for-social-networking-services-and-communications/)
 
 Nintendo’s Game Boy Color history page lists 160 × 140. The hardware support table and programming manual agree on 160 × 144, as does the Gearboy core. The explorer follows those three sources. [Nintendo history page](https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy-Color/Game-Boy-Color-627137.html) · [Nintendo programming manual, chapter 1](https://files.nekoblog.org/uploads/pdf/39999184-GameBoy-Programming-Manual.pdf)
+
+## Nintendo Game & Watch layout coverage
+
+The six presets describe the classic 1980–1991 segmented LCD series. No-Intro identifies main programs by checksum. MAME supplies machine definitions and individual LCD artwork viewports. Hardware catalogs distinguish products that reuse the same program with different artwork or cases. Nintendo's retrospective counts 59 titles. Collector checklists also include the 1987 Super Mario Bros. prize model YM-901-S. [No-Intro DAT 226, May 12, 2026 snapshot](https://data.spludlow.co.uk/no-intro/no-intro/Nintendo%20-%20Game%20%26%20Watch) · [Nintendo retrospective](https://iwataasks.nintendo.com/interviews/wii/mario25th/1/0/) · [Collector model checklist](https://www.videogamesage.com/forums/topic/2194-nintendo-game-watch-full-set-collecting-guide/)
+
+| Playfield preset | No-Intro main programs | MAME 0.289 machine records | Original retail models |
+|---|---:|---:|---:|
+| Landscape, 3:2 | 27 | 31 | 29 |
+| Widescreen, 16:9 | 6 | 8 | 10 |
+| Ultra-wide, 32:9 | 3 | 3 | 3 |
+| Portrait, 9:16 | 2 | 2 | 2 |
+| Two 3:2 panels, stacked | 12 | 12 | 12 |
+| Two 3:2 panels, side by side | 3 | 3 | 3 |
+| **Total** | **53** | **59** | **59** |
+
+The No-Intro column groups main-program SHA-1 matches against MAME’s `gnw_*` drivers. The retail column counts distinct hardware models. For example, a single Balloon Fight program appears in both Crystal Screen and New Wide Screen hardware. MAME has separate revision records for Helmet, Judge and the Table Top Mario's Cement Factory. The driver assumes that the Table Top editions of Donkey Kong Jr., Popeye and Snoopy share their Panorama counterparts’ ROM and LCD. Their placement in the retail widescreen bucket is inferred. The yellow Super Mario Bros. prize unit adds a 60th physical model with an inferred landscape layout. The 2010 Ball reissue and the modern color-screen systems belong to later releases. [MAME 0.289 driver and model notes](https://github.com/mamedev/mame/blob/mame0289/src/mame/handheld/hh_sm510.cpp#L48-L122) · [Collector model checklist](https://www.videogamesage.com/forums/topic/2194-nintendo-game-watch-full-set-collecting-guide/)

@@ -5,7 +5,7 @@ from math import prod
 
 from .catalog import read_json
 from .controllers import controller_fit, layout_profiles, target_controls
-from .display_geometry import aspect_coverage, aspect_fit, geometry, paired_displays
+from .display_geometry import LCD_PANELS, aspect_coverage, aspect_fit, geometry, lcd_layout_result, paired_displays
 from .performance import generation_estimate, model_performance
 from .policy import display_gate, in_placement_scope
 from tools.mapping import REFERENCE_KINDS
@@ -24,6 +24,20 @@ def measure(label, shape, panel, aspect, integer=None, scale=None, mode=None):
 
 
 def display_facts(device, modes, observation):
+    if observation.get("lcd_layouts"):
+        measures = []
+        for mode in modes:
+            result = lcd_layout_result(mode, device)
+            sides = LCD_PANELS[mode["layout"]]
+            if result["gate"] != "pass":
+                measures.extend([dict(issue=result["reason"])] * len(sides))
+            elif len(sides) == 1:
+                measures.append(measure(mode["mode"], mode["display_dar"], device["panel_px"],
+                                        result["views"]["Aspect fit"]["active"]))
+            else:
+                measures.extend(measure(side.title(), mode["display_dar"], fit["panel"], fit["aspect"])
+                                for side, fit in result["screen_fits"].items())
+        return measures
     if observation.get("screen_pixels"):
         return [measure(label, shape, fit["panel"], fit["aspect"], fit["integer"], fit["scale"])
                 for label, shape, fit in paired_displays(observation, device, modes)]
@@ -62,6 +76,16 @@ def hardware_limit(entity, device):
 def placement_modes(modes, observation):
     screens = observation.get("screen_pixels", {})
     choices = []
+    if observation.get("lcd_layouts"):
+        offset = 0
+        for mode in modes:
+            layout = mode["layout"]
+            count = len(LCD_PANELS[layout])
+            choices.append(dict(name=mode["mode"], label=mode["mode"], layout=layout,
+                                shape=ratio(mode["display_dar"]) if count == 1 else "Dual screen",
+                                measures=list(range(offset, offset + count))))
+            offset += count
+        return choices
     for i, mode in enumerate(modes or [{}]):
         shape = mode.get("display_dar", observation.get("frame_dar"))
         indices = [i]
@@ -101,21 +125,22 @@ def criteria_data(report, devices=None, performance=None):
         key = row["entity"]
         entity, obs = entities[key], observations.get(key, {})
         layout, historical = layouts[key], history.get(key, {})
-        choices = placement_modes(modes[key], obs)
+        available = obs.get("lcd_layouts") or modes[key]
+        choices = placement_modes(available, obs)
         data = {}
         for d in devices:
-            if not in_placement_scope(d, entity.get("required_physical_screens")):
+            if not obs.get("lcd_layouts") and not in_placement_scope(d, entity.get("required_physical_screens")):
                 continue
             model = performance["devices"].get(d["id"], {})
             score = model.get("systems", {}).get(key, {}).get("catalog_score")
             proxy = generation_estimate(
                 entity["kind"], historical.get("generation"), demand[key]["tier"], model)
-            data[d["id"]] = dict(limit=hardware_limit(entity, d), display=display_facts(d, modes[key], obs),
+            data[d["id"]] = dict(limit=hardware_limit(entity, d), display=display_facts(d, available, obs),
                                  controller=controller_fit(layout, controls[d["id"]]), catalog_score=score,
                                  proxy=proxy, catalog_upcoming=model.get("catalog_upcoming", False))
         rows[key] = dict(name=row["name"], devices=data, display_modes=choices,
                          shapes=list(dict.fromkeys(m["shape"] or "Unknown / title-specific" for m in choices)),
                          history=historical, kind=row["kind"], controller_source=layout["source"],
                          binding_source=layout.get("binding_source"), controller_per_title="per_title" in layout,
-                         per_title_layout=entity.get("screen_rule") == "per-title")
+                         per_title_layout=entity.get("screen_rule") == "per-title" and not obs.get("lcd_layouts"))
     return rows

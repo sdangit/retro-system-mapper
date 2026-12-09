@@ -62,7 +62,33 @@
     "virtual/Lutro": "engine.lutro",
     "virtual/Uzebox": "uzebox.uzebox",
     "virtual/Vircon32": "fantasy.vircon32",
-    "virtual/WASM-4": "fantasy.wasm4"
+    "virtual/WASM-4": "fantasy.wasm4",
+    "arcade/SNK Neo Geo MVS": "snk.neo-geo-mvs",
+    "batocera/enterprise": "enterprise.64-128",
+    "batocera/gametank": "clydeware.gametank",
+    "computer/Amstrad PCW": "amstrad.pcw",
+    "computer/Atari Falcon": "atari.falcon",
+    "computer/Elektronika BK series": "elektronika.bk",
+    "computer/Enterprise Enterprise 128": "enterprise.64-128",
+    "computer/Enterprise Enterprise 64": "enterprise.64-128",
+    "computer/Philips P2000T": "philips.p2000t",
+    "computer/Spectravideo SVI-318": "spectravideo.svi-318-328",
+    "computer/Spectravideo SVI-328": "spectravideo.svi-318-328",
+    "computer/Thomson MO5": "thomson.mo",
+    "computer/Thomson MO6": "thomson.mo",
+    "computer/Thomson TO7": "thomson.to7",
+    "computer/Thomson TO9": "thomson.to9",
+    "computer/Yugoslav computers Galaksija": "galaksija.galaksija",
+    "console/Coleco Super Game Module": "coleco.sgm",
+    "console/Fujitsu FM Towns Marty": "fujitsu.fm-towns-marty",
+    "console/Interton VC 4000": "interton.vc4000",
+    "console/Other Nichibutsu My Vision": "nichibutsu.my-vision",
+    "console/SNK Neo Geo AES": "snk.neo-geo-aes",
+    "handheld/Dingoo A320": "dingoo.a320",
+    "handheld/Sega VMU": "sega.vmu",
+    "virtual/CHIP-8": "runtime.chip8",
+    "virtual/MicroW8": "fantasy.microw8",
+    "arcade/Sega Lindbergh": "sega.lindbergh"
   },
   "decisions": {
     "batocera/amiga500": [
@@ -293,13 +319,6 @@
       "Resolve the expansion/base configuration and software interface before using a console profile.",
       []
     ],
-    "console/Coleco Super Game Module": [
-      "module",
-      "An expansion of ColecoVision; the base-system assignment does not establish module support.",
-      [
-        "coleco.colecovision"
-      ]
-    ],
     "console/Magnavox Odyssey": [
       "dedicated",
       "Original Odyssey uses physical overlays and accessories. Identify the game setup before mapping it.",
@@ -392,9 +411,12 @@
     ],
     "esde/moto": [
       "computer",
-      "Thomson MO/TO umbrella. A TO8 record alone does not cover every machine.",
+      "Thomson MO and TO series share the folder. Use the model specified by the software.",
       [
-        "thomson.to8"
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
       ]
     ],
     "esde/msx": [
@@ -418,7 +440,10 @@
     "esde/neogeo": [
       "arcade",
       "MVS versus AES mode and ROM/BIOS set require resolution at release level.",
-      []
+      [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
+      ]
     ],
     "esde/oric": [
       "computer",
@@ -438,11 +463,6 @@
     "esde/quake": [
       "engine",
       "Launch choices span distinct Quake engines. Read game-data requirements before choosing a build.",
-      []
-    ],
-    "esde/spectravideo": [
-      "computer",
-      "The folder names a manufacturer/family; match the machine and media.",
       []
     ],
     "esde/tanodragon": [
@@ -495,17 +515,12 @@
         "sega.mega-drive"
       ]
     ],
-    "handheld/Sega VMU": [
-      "handheld",
-      "Separate standalone minigames from Dreamcast memory-card or second-screen use.",
-      [
-        "sega.dreamcast"
-      ]
-    ],
     "handheld/Tamagotchi": [
       "dedicated",
       "Identify model, region, shell generation, display and timing needs.",
-      []
+      [
+        "bandai.tamagotchi-p1"
+      ]
     ],
     "handheld/Tiger LCD handhelds": [
       "dedicated",
@@ -573,10 +588,6 @@
     "quake": [
       "Quake",
       "engine"
-    ],
-    "spectravideo": [
-      "Spectravideo",
-      "computer"
     ],
     "tanodragon": [
       "Tano Dragon",

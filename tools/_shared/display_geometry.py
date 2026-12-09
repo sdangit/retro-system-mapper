@@ -148,9 +148,48 @@ def paired_displays(observation, device, modes):
     return measures
 
 
+LCD_PANELS = {"single": ("single",), "stacked": ("upper", "lower"), "side_by_side": ("left", "right")}
+
+
+def lcd_layout_result(mode, device):
+    """Fit a representative segmented LCD to each corresponding physical panel."""
+    layout, shape = mode["layout"], mode["display_dar"]
+    sides = LCD_PANELS[layout]
+    required = len(sides)
+    requirement = {"single": "Requires one physical screen.", "stacked": "Requires two stacked physical screens.",
+                   "side_by_side": "Requires two side-by-side physical screens."}[layout]
+    count = device.get("physical_screens")
+    if count is None:
+        return dict(gate="unknown", reason="Target screen count unverified.", views={})
+    if count != required:
+        return dict(gate="excluded", reason=requirement, views={})
+    if required == 1:
+        panel = device.get("panel_px")
+        if panel:
+            return dict(gate="pass", lcd=True, aspect_coverage=aspect_coverage(shape, panel),
+                        views={"Aspect fit": dict(active=aspect_fit(shape, panel))})
+    else:
+        arrangement = device.get("panel_arrangement")
+        if arrangement != layout:
+            reason = requirement if arrangement else requirement + " Target panel arrangement unverified."
+            return dict(gate="excluded" if arrangement else "unknown", reason=reason, views={})
+        fits = {}
+        for side in sides:
+            panel = device.get("panels", {}).get(side, {}).get("px")
+            if panel:
+                fits[side] = dict(source_dar=shape, panel=panel, aspect=aspect_fit(shape, panel),
+                                  integer=None, scale=None)
+        if len(fits) == required:
+            return dict(gate="pass", lcd=True, views={}, screen_fits=fits)
+    return dict(gate="unknown", reason="Target panel dimensions unverified.", views={})
+
+
 def device_results(system, mode, devices):
     results = {}
     for d in devices:
+        if mode and "layout" in mode:
+            results[d["id"]] = lcd_layout_result(mode, d)
+            continue
         gate = display_gate(system["screens"], d["physical_screens"], per_title=system["per_title"])
         views = {}
         result = dict(gate=gate, views=views)

@@ -19,6 +19,18 @@ The following modules regenerate or verify inputs used by that build. Run them w
 | `handheld_models` | Builds the handheld catalog used to generate the browser picker and model profiles. |
 | `core_inputs` | Reads the Libretro core-info and docs GitHub tarballs at the revisions in the module, in that order, plus the locked ES-DE cache. Rebuilds the core index, system associations and documented RetroPad tables in `data/imports/libretro-cores.json`. |
 
+The pinned core inventory reconciles 349 core-info files and 264 library guides. Twelve guide-only cores bring the total to 361. The importer reads the declared platform independently of the database and ES-DE launcher. Reviewed secondary targets, grouped models, ports, utilities and the remaining database labels live in [the system review](../data/libretro-system-review.json). A launcher can still identify a candidate when the core documentation offers no corresponding hardware claim. The Mapping Review page exposes each source separately.
+
+Rebuild the core inventory with the two pinned GitHub archives and the locked ES-DE cache. The MAME machine index joins names in the full Libretro driver registry to machines with original software lists in MAME 0.289. The importer checks the registry digest and the MAME version. Each variant retains its shortname, source driver, software lists and reported driver status. Version-specific arcade cores keep their own scope.
+
+```sh
+python3 -m maintainer.core_inputs /path/to/core-info.tar.gz /path/to/libretro-docs.tar.gz
+mame -noreadconfig -listxml > .cache/mame-0.289.xml
+python3 -m maintainer.core_machines /path/to/mame.lst .cache/mame-0.289.xml
+```
+
+Download `mame.lst` from the [pinned full Libretro MAME registry](https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/mame.lst).
+
 The database-name crosswalk lives in `data/libretro-databases.json`. Files in `data/core-inputs/` record reviewed system/core pairs. Each route names the physical controls needed and cites the source through its record. A route scoped to `per_title` and an optional controller in `variants` are informational. An empty route list records an unresolved binding. The offline review page and its downloadable corpus include the evidence used for these decisions.
 
 The public commands live in [tools](../tools/). Their shared implementation and the site builder live in [tools/_shared](../tools/_shared/). The [test suite](../tests/) validates the build and commands. The [archive](archive/) holds the dated research ledger and a one-time staging audit.
@@ -90,7 +102,7 @@ make build
 
 | File | Contents |
 | --- | --- |
-| [Canonical catalog](../data/catalog.json) and [aliases](../data/aliases.json) | 192 reviewed entries spanning hardware, engines, runtimes, sets, services, collections and four arcade display layouts. A source key can resolve to several candidates. |
+| [Canonical catalog](../data/catalog.json) and [aliases](../data/aliases.json) | Reviewed entries spanning hardware, engines, runtimes, sets, services, collections and four arcade display layouts. A source key can resolve to several candidates. |
 | [Devices](../data/devices.json) and [candidate assignments](../data/assignment-candidates.json) | Six active devices, two reference models, three prospective hardware profiles, one computer fallback and provisional roles. |
 | [Display modes](../data/display-modes.json) | Handheld pixel grids, CRT active pictures and TV output timings with their intended display geometry. |
 | [Compatibility](../data/compatibility.json) | mGBA observations across five ES-DE configurations, plus all GBA launch options in the pinned Android profile. Every performance result is still untested. |

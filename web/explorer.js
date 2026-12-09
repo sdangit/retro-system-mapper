@@ -172,6 +172,7 @@ function pictureInFrame(frame, aspect) {
   return [Math.round(height*w/h),Math.round(height)];
 }
 function screenStatus(system, device, gate) {
+  if (system.results[device.id].reason) return system.results[device.id].reason;
   if (gate === "excluded") return "Too few physical screens";
   if (gate === "pass") return "Screen count passes · " + system.screen_requirement;
   return device.physical_screens == null && system.screens != null ? "Handheld screen count unverified" : system.screen_requirement;
@@ -201,7 +202,7 @@ function renderFleet(s){
       info+=" · "+(v.scale != null ? v.scale + (v.frame ? "× whole scanlines" : "× integer scale") : "aspect fit");
     } else if (fit) {
       info=pc(fillPct(fit,d,r))+" aspect fit · "+(integer ? pc(fillPct(integer,d))+
-        (integer.frame ? " whole scanlines" : " integer scale") : "no integer fit");
+        (integer.frame ? " whole scanlines" : " integer scale") : r.lcd ? "segmented LCD" : "no integer fit");
     }
     if (r.screen_fits) info = Object.keys(r.screen_fits).length + " of 2 panel fits modeled";
     b.append(wrap,el("b",d.name),el("small",info));$("devices").append(b);
@@ -268,14 +269,18 @@ function renderEvidence(s,d){
 }
 function renderPaired(fits, d, system) {
   const preview = $("paired-preview");
+  const lcdInteger = system.mode?.layout && pick.scaling === "integer";
   preview.replaceChildren();
   $("detail-list").replaceChildren();
   $("views").replaceChildren();
   const descriptions = [];
-  const labels = system.tv_output_panel ? {upper:"TV", lower:"GamePad"} : {upper:"Upper", lower:"Lower"};
+  const sideBySide = system.mode?.layout === "side_by_side";
+  preview.classList.toggle("side-by-side", sideBySide);
+  const labels = sideBySide ? {left:"Left", right:"Right"} :
+    system.tv_output_panel ? {upper:"TV", lower:"GamePad"} : {upper:"Upper", lower:"Lower"};
   for (const [side, label] of Object.entries(labels)) {
     const fit = fits[side];
-    const metric = side === "upper" ? "metric-a" : "metric-b";
+    const metric = side === "upper" || side === "left" ? "metric-a" : "metric-b";
     $(metric + "-label").textContent = label + (fit?.output_dar ? " frame · px" : " picture · px");
     if (!fit) {
       $(metric).textContent = "Unknown";
@@ -296,20 +301,22 @@ function renderPaired(fits, d, system) {
       active.append(art,el("b",label));
     }
     position(active, image, fit.panel);
-    $(metric).textContent = image ? px(image) : "No fit";
+    $(metric).textContent = image ? px(image) : lcdInteger ? "Undefined" : "No fit";
     frame.append(active);
     preview.append(frame);
-    const bounds = image ? px(image) + " px" : fit.scale == null ? "source resolution unknown" : "no integer fit";
+    const bounds = image ? px(image) + " px" : fit.source_dar ? "integer scaling undefined" : fit.scale == null ? "source resolution unknown" : "no integer fit";
     descriptions.push(label + " " + bounds);
     if (fit.output_dar) {
       fact(label + " output aspect", fit.output_dar.join(":"));
     }
-    fact(label + " source → panel", px(fit.source) + " → " + px(fit.panel) + " px");
+    const source = fit.source_dar ? fit.source_dar.join(":") + " LCD" : px(fit.source);
+    fact(label + " source → panel", source + " → " + px(fit.panel) + " px");
     fact(label + " aspect fit", px(fit.aspect) + " px");
     fact(label + " integer scale", fit.scale ? fit.scale + "× · " + px(fit.integer) + " px" :
-      "Does not fit");
+      fit.source_dar ? "Undefined for segmented LCDs" : "Does not fit");
   }
   for (const [key, label] of [["aspect", "Aspect fit"], ["integer", "Integer scale"]]) {
+    if (system.mode?.layout && key === "integer") continue;
     const button = actionButton(label, pick.scaling === key, () => {
       pick.scaling = key;
       render();
@@ -318,22 +325,27 @@ function renderPaired(fits, d, system) {
     $("views").append(button);
   }
   $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
-  $("diagram-caption").textContent = system.tv_output_panel ? "Illustration fills the TV frame above the GamePad preview" : "Illustration fitted to each original screen";
+  $("diagram-caption").textContent = lcdInteger ? "Integer scaling is undefined for segmented LCDs." :
+    system.tv_output_panel ? "Illustration fills the TV frame above the GamePad preview" : "Illustration fitted to each original screen";
   $("panel-aspect").textContent = "";
-  $("result-note").textContent = system.tv_output_panel ? system.mode?.note || system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
+  $("result-note").textContent = system.mode?.layout ? system.display_note : system.tv_output_panel ? system.mode?.note || system.display_note : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
 }
 function render(){
   const base=db.systems.find(x=>x.id===pick.system),d=db.devices.find(x=>x.id===pick.device);
   const variants=[base,...base.alternate_modes];
   const selected=variants[pick.sourceMode] || base;
   const s={...base,mode:selected.mode,results:selected.results};
+  if (s.mode?.layout) {
+    s.screens = s.mode.layout === "single" ? 1 : 2;
+    s.screen_requirement = {single:"One physical screen",stacked:"Two stacked physical screens",side_by_side:"Two side-by-side physical screens"}[s.mode.layout];
+  }
   const sourceSelect=$("source-mode");
   if (sourceSelect.dataset.system !== s.id) {
     sourceSelect.replaceChildren();
     if (variants.length > 1) {
       const groups=new Map();
       variants.forEach(({mode},i)=>{
-        const aspect=mode.display_dar.join(":");
+        const aspect=(mode.layout && mode.layout !== "single" ? "Paired " : "")+mode.display_dar.join(":");
         if (!groups.has(aspect)) {
           const group=el("optgroup"); group.label=aspect+" display";
           groups.set(aspect,group); sourceSelect.append(group);
@@ -393,8 +405,8 @@ function render(){
     if(s.mode?.par)fact(output?"Output pixel aspect · frame aspect":"Pixel aspect · active aspect",s.mode.par.join(":")+" PAR · "+s.mode.active_dar.join(":")+" DAR");
     const proportional=r.views["Aspect fit"];
     const integral=r.views["Integer scale"];
-    if (proportional && !integral) fact("Exact integer fit","Does not fit this panel");
-    if (proportional) {
+    if (proportional && !integral) fact("Exact integer fit",r.lcd ? "Undefined for segmented LCDs" : "Does not fit this panel");
+    if (proportional && s.mode.active_px) {
       const factors=proportional.active.map((n,i)=>Number((n/s.mode.active_px[i]).toFixed(3))+"×");
       fact(output?"Aspect-fit output scale":"Aspect-fit scale",factors[0]===factors[1]?factors[0]:factors.join(" horizontally · ")+" vertically");
     }
@@ -417,14 +429,14 @@ function render(){
     const b=actionButton(label,key===viewKey,()=>{pick.scaling=scaling;render();});
     b.dataset.view=key;$("views").append(b);if(oldView===key)b.focus({preventScroll:true});
   }
-  $("result-note").textContent=excluded?"This handheld has too few physical displays for the selected system.":
+  $("result-note").textContent=r.reason || (excluded?"This handheld has too few physical displays for the selected system.":
     s.mode?.note?s.mode.note:
     frameOnly?"Fit of the selected monitor shape. Active picture, pixel aspect and overscan depend on the source mode.":
     !view?(s.per_title?"Screen requirements vary by title. Display geometry is pending.":"Active image dimensions and scaling are pending."):
     view.frame?"Border is included in the "+ratio(s.mode.display_dar)+" reference frame. Actual CRT overscan varies.":
-    (viewKey==="Integer scale"?"Whole source pixels, centered with no crop.":"Aspect fit fills the largest available rectangle.");
+    (viewKey==="Integer scale"?"Whole source pixels, centered with no crop.":"Aspect fit fills the largest available rectangle."));
   if (pick.scaling === "integer" && !view && !excluded && vkeys.length) {
-    const issue = Object.values(r.views).some(v => v.frame_only) ? "Source resolution unknown." : "Minimum aspect-correct 1× fit exceeds panel dimensions.";
+    const issue = r.lcd ? "Segmented LCDs have no native pixel grid for integer scaling." : Object.values(r.views).some(v => v.frame_only) ? "Source resolution unknown." : "Minimum aspect-correct 1× fit exceeds panel dimensions.";
     $("result-note").textContent = issue;
     $("diagram-caption").textContent = issue;
     $("gate-icon").textContent = "No integer fit";
@@ -432,6 +444,7 @@ function render(){
   $("panel").hidden = !!r.screen_fits;
   $("paired-preview").hidden = !r.screen_fits;
   if (r.screen_fits) renderPaired(r.screen_fits, d, s);
+  if (r.reason) $("diagram-caption").textContent=r.reason;
   renderFleet(s);renderEvidence(s,d);
 }
 render();

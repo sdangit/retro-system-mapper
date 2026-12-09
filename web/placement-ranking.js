@@ -9,6 +9,9 @@ function assessFit(row, mode, facts, settings) {
   const screens = mode.measures.map(i => facts.display[i]);
   if (!screens.length || screens.some(s => !s)) return {issue:"Source or target display geometry unknown."};
   const integer = settings.scaling === "integer";
+  if (integer && mode.layout) return {issue:"Segmented LCDs have no native pixel grid for integer scaling."};
+  const incompatible = screens.find(s => s.issue);
+  if (incompatible) return {issue:incompatible.issue};
   const minimum = settings.minimum ?? DEFAULT_MINIMUM_COVERAGE;
   const coverage = [], detail = [], notes = [];
   for (const s of screens) {

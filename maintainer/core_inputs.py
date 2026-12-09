@@ -13,6 +13,7 @@ DOCS_REV = "54c0f6dd30f01b01af6323b8ea089230bcea6895"
 
 # Core-info IDs whose Libretro Docs page uses a different name.
 DOC_PAGES = {
+    "doukutsu_rs": "doukutsu-rs", "nestopia": "nestopia_ue", "nside_sfc_balanced": "nside_balanced",
     "81": "eightyone", "cap32": "caprice32", "desmume2015": "desmume_2015",
     "ep128emu_core": "ep128emu", "lowresnx": "lowres_nx", "mame2003": "mame_2003",
     "mame2010": "mame_2010", "mednafen_gba": "beetle_gba", "mednafen_lynx": "beetle_lynx",
@@ -86,6 +87,9 @@ def build(info_archive, docs_archive):
     documents = {Path(path).stem: text for path, text in archive_files(docs_archive, DOCS_REV, ".md")
                  if Path(path).parent.as_posix() == "docs/library"}
     databases = read_json("libretro-databases.json")
+    review = read_json("libretro-system-review.json")
+    catalog = {row["id"] for row in read_json("catalog.json")}
+    database_names = set()
     info_links = defaultdict(set)
     for page, markdown in documents.items():
         for stem in re.findall(r"/([\w-]+)_libretro\.info\)", markdown):
@@ -98,20 +102,58 @@ def build(info_archive, docs_archive):
             continue
         info = dict(re.findall(r'^([\w]+)\s*=\s*"([^"\n]*)"', text, re.M))
         dbs = [s for s in info.get("database", "").split("|") if s and s != "null"]
+        database_names.update(dbs)
         targets = defaultdict(dict)
         for db in dbs:
             for system in databases.get(db, []):
                 targets[system].setdefault("databases", []).append(db)
         for system, folders in launchers[key].items():
             targets[system]["esde_folders"] = sorted(folders)
+        decision = review["core_targets"].get(key, {})
+        scope = review["core_scopes"].get(key)
+        declared = [] if scope else review["platform_names"].get(info.get("systemname"), [])
+        for system in declared:
+            targets[system]["platform_name"] = info["systemname"]
+        for system in decision.get("systems", []):
+            targets[system]["core_source"] = decision.get("source") or (
+                f"https://github.com/libretro/libretro-core-info/blob/{INFO_REV}/{name}")
+        if targets.keys() - catalog:
+            raise ValueError(f"Unknown systems for {key}: {targets.keys() - catalog}")
         entry = dict(name=info.get("corename") or info.get("display_name") or key, databases=dbs, systems=dict(sorted(targets.items())))
+        entry["platform"] = info.get("systemname") or info.get("display_name")
+        if scope:
+            entry["scope"] = scope
+        elif not (declared or decision.get("systems")):
+            raise ValueError(f"Review the platform or collection for {key}")
+        if decision.get("note"):
+            entry["platform_note"] = decision["note"]
         page = "vice" if key.startswith("vice_") else DOC_PAGES.get(key, key)
         if page not in documents and len(info_links[key]) == 1:
             page = next(iter(info_links[key]))
         if page in documents:
             entry.update(doc=page, tables=binding_tables(documents[page]))
         cores[key] = entry
-    return dict(info_revision=INFO_REV, docs_revision=DOCS_REV, cores=dict(sorted(cores.items())))
+    for key, guide in review["guide_cores"].items():
+        if key in cores:
+            raise ValueError(f"{key} now has core-info metadata; reconcile its guide-only review")
+        url = f"https://github.com/libretro/docs/blob/{DOCS_REV}/docs/library/{key}.md"
+        targets = {system: {"core_source": url} for system in guide["systems"]}
+        if targets.keys() - catalog or not (targets or key in review["core_scopes"]):
+            raise ValueError(f"Invalid platform review for {key}")
+        cores[key] = dict(name=guide["name"], platform=guide["platform"], source=url, doc=key,
+                          databases=[], systems=targets, tables=binding_tables(documents[key]))
+        if key in review["core_scopes"]:
+            cores[key]["scope"] = review["core_scopes"][key]
+    reviewed_pages = {core["doc"] for core in cores.values() if "doc" in core} | review["other_guides"].keys()
+    if reviewed_pages != documents.keys():
+        raise ValueError(f"Reconcile the core guides: {sorted(reviewed_pages ^ documents.keys())}")
+    stale = (review["core_targets"].keys() | review["core_scopes"].keys()) - cores.keys()
+    unresolved = database_names - databases.keys() - review["database_scopes"].keys()
+    if stale or unresolved:
+        raise ValueError(f"Stale core reviews: {sorted(stale)}. Unreviewed database labels: {sorted(unresolved)}")
+    return dict(info_revision=INFO_REV, docs_revision=DOCS_REV, guide_count=len(documents),
+                other_guides=review["other_guides"], database_scopes=review["database_scopes"],
+                cores=dict(sorted(cores.items())))
 
 
 if __name__ == "__main__":

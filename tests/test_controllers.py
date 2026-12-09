@@ -15,7 +15,7 @@ class ControllerProfiles(unittest.TestCase):
         for key, profile in profiles.items():
             with self.subTest(system=key):
                 self.assertTrue(profile["source"].startswith("https://"))
-                self.assertNotEqual("per_title" in profile, "needs" in profile)
+                self.assertEqual(sum(field in profile for field in ("per_title", "needs", "unreviewed")), 1)
                 self.assertIsNone(controller_fit(profile, {})[0])
                 for shape in [profile, profile.get("alternative", {}), profile.get("variant", {})]:
                     if "needs" in shape:

@@ -1,45 +1,115 @@
 {
   "ambiguous": {
     "esde-android": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     },
     "esde-haiku": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     },
     "esde-linux": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     },
     "esde-linuxarm": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     },
     "esde-macos": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     },
     "esde-unix": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     },
     "esde-windows": {
+      "moto": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
       "nds": [
         "nintendo.ds",
         "nintendo.dsi"
+      ],
+      "neogeo": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
       ]
     }
   },
@@ -1534,45 +1604,45 @@
   },
   "profiles": {
     "esde-android": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 180,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 181,
       "total": 195
     },
     "esde-haiku": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 179,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 180,
       "total": 194
     },
     "esde-linux": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 180,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 181,
       "total": 195
     },
     "esde-linuxarm": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 180,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 181,
       "total": 195
     },
     "esde-macos": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 180,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 181,
       "total": 195
     },
     "esde-unix": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 180,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 181,
       "total": 195
     },
     "esde-windows": {
-      "ambiguous": 1,
-      "pending": 14,
-      "resolved": 180,
+      "ambiguous": 3,
+      "pending": 11,
+      "resolved": 181,
       "total": 195
     }
   },
@@ -1621,25 +1691,7 @@
       "esde-unix",
       "esde-windows"
     ],
-    "moto": [
-      "esde-android",
-      "esde-haiku",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-unix",
-      "esde-windows"
-    ],
     "msx": [
-      "esde-android",
-      "esde-haiku",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-unix",
-      "esde-windows"
-    ],
-    "neogeo": [
       "esde-android",
       "esde-haiku",
       "esde-linux",
@@ -1667,15 +1719,6 @@
       "esde-windows"
     ],
     "quake": [
-      "esde-android",
-      "esde-haiku",
-      "esde-linux",
-      "esde-linuxarm",
-      "esde-macos",
-      "esde-unix",
-      "esde-windows"
-    ],
-    "spectravideo": [
       "esde-android",
       "esde-haiku",
       "esde-linux",

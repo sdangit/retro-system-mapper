@@ -31,6 +31,8 @@ def build_profiles(dist, report, systems):
                       dual_screen_only=m["physical_screens"]==2, chip=m["chip"])
         if "panels" in m:
             device["panels"] = m["panels"]
+        if "panel_arrangement" in m:
+            device["panel_arrangement"] = m["panel_arrangement"]
         device.update(inventory.get(key, {}))
         url = sources_meta["retrocatalog"]["url"] + "/" + m["source_id"]
         sources = {m["source_id"]:dict(url=url,description="RetroCatalog · "+m.get("source_name", m["name"]))}

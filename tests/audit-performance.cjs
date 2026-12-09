@@ -24,7 +24,8 @@ for (const model of scores) {
   }
   const dualOnly = inventory.get(model.id)?.dual_screen_only ?? (model.physical_screens === 2);
   for (const [key,row] of Object.entries(db.rows)) {
-    const inScope = !dualOnly || originals.get(key).required_physical_screens === 2;
+    const inScope = !dualOnly || originals.get(key).required_physical_screens === 2 ||
+      row.display_modes.some(m => m.layout === "stacked" || m.layout === "side_by_side");
     assert.equal(Object.hasOwn(row.devices, model.id), inScope, model.id + " scope " + key);
   }
   assert.ok(profile, model.id + " missing performance profile");
@@ -57,7 +58,7 @@ for (const [key,row] of Object.entries(db.rows)) {
         const screens = mode.measures.map(j => f.display[j]);
         const eligible = !row.per_title_layout && !f.limit && f.controller[0] !== 1 &&
           (f.controller[0] !== null || row.controller_per_title) && screens.every(s =>
-            s && (scaling !== "integer" || s.scale >= 1) && (s.target === s.source ||
+            s && !s.issue && (scaling !== "integer" || s.scale >= 1) && (s.target === s.source ||
               (allowDifferent && s.aspect_coverage >= 60)));
         const single = rankPlacements({...row,devices:{[id]:f}},i,options);
         assert.equal(single.first, eligible ? id : "", [key,id,mode.name,scaling].join(" "));

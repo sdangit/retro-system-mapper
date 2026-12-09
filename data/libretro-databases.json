@@ -42,11 +42,20 @@
   "BBK": [
     "bbk.dictionary"
   ],
+  "BK-0010/BK-0011": [
+    "elektronika.bk"
+  ],
   "Bandai - WonderSwan": [
     "bandai.wonderswan"
   ],
   "Bandai - WonderSwan Color": [
     "bandai.wonderswan-color"
+  ],
+  "BennuGD": [
+    "engine.bennugd"
+  ],
+  "CHIP-8": [
+    "runtime.chip8"
   ],
   "ChaiLove": [
     "engine.chailove"
@@ -59,6 +68,12 @@
   ],
   "Commodore - Amiga": [
     "commodore.amiga-family"
+  ],
+  "Commodore - CBM-5x0": [
+    "commodore.cbm-ii-500"
+  ],
+  "Commodore - CBM-II": [
+    "commodore.cbm-ii"
   ],
   "Commodore - CD32": [
     "commodore.cd32"
@@ -78,8 +93,17 @@
   "DOS": [
     "runtime.dos"
   ],
+  "Dingoo A320": [
+    "dingoo.a320"
+  ],
+  "Elektor - TV Games Computer": [
+    "elektor.tvgc"
+  ],
   "Emerson - Arcadia 2001": [
     "emerson.arcadia-2001"
+  ],
+  "Enterprise - 128": [
+    "enterprise.64-128"
   ],
   "Epoch - Cassette Vision": [
     "epoch.cassette-vision"
@@ -104,6 +128,9 @@
   ],
   "Infocom - Z-Machine": [
     "runtime.z-machine"
+  ],
+  "Interton - VC 4000": [
+    "interton.vc4000"
   ],
   "J2ME": [
     "runtime.java-me"
@@ -147,6 +174,9 @@
   "Mattel - Intellivision": [
     "mattel.intellivision"
   ],
+  "MicroW8": [
+    "fantasy.microw8"
+  ],
   "Microsoft - MSX": [
     "msx.msx1"
   ],
@@ -179,6 +209,12 @@
   ],
   "NEC - PC-FX": [
     "nec.pc-fx"
+  ],
+  "Native32": [
+    "runtime.native32"
+  ],
+  "Nicai": [
+    "runtime.nicai"
   ],
   "Nintendo - Family Computer Disk System": [
     "nintendo.fds"
@@ -249,17 +285,26 @@
   "Nintendo - Wii U": [
     "nintendo.wii-u"
   ],
+  "ONScripter": [
+    "engine.onscripter"
+  ],
   "PICO-8": [
     "fantasy.pico-8"
   ],
   "Philips - CD-i": [
     "philips.cd-i"
   ],
+  "Philips - P2000T": [
+    "philips.p2000t"
+  ],
   "Philips - Videopac+": [
     "philips.videopac-plus"
   ],
   "Playdia": [
     "bandai.playdia"
+  ],
+  "PuzzleScript": [
+    "engine.puzzlescript"
   ],
   "SAM coupe": [
     "mgt.sam-coupe"
@@ -272,6 +317,9 @@
   ],
   "SNK - Neo Geo Pocket Color": [
     "snk.pocket-color"
+  ],
+  "SPMP8000": [
+    "runtime.spmp8000"
   ],
   "ScummVM": [
     "engine.scummvm"
@@ -348,6 +396,9 @@
   "Sony - PocketStation": [
     "sony.pocketstation"
   ],
+  "Spectravideo - SVI-318 - SVI-328": [
+    "spectravideo.svi-318-328"
+  ],
   "TIC-80": [
     "fantasy.tic-80"
   ],
@@ -360,6 +411,15 @@
   "Uzebox": [
     "uzebox.uzebox"
   ],
+  "VM Labs - NUON": [
+    "vm-labs.nuon"
+  ],
+  "VaporSpec": [
+    "fantasy.vaporspec"
+  ],
+  "Videoton - TV-Computer": [
+    "videoton.tvc"
+  ],
   "Vircon32": [
     "fantasy.vircon32"
   ],
@@ -371,5 +431,14 @@
   ],
   "Wenquxing": [
     "wqx.dictionary"
+  ],
+  "eternal": [
+    "fantasy.eternal"
+  ],
+  "gam4980": [
+    "bbk.dictionary"
+  ],
+  "uxn": [
+    "runtime.uxn"
   ]
 }

@@ -1,0 +1,1472 @@
+{
+  "core_targets": {
+    "2048": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "amiarcadia": {
+      "systems": [
+        "interton.vc4000",
+        "elektor.tvgc",
+        "emerson.arcadia-2001",
+        "collection.arcade"
+      ],
+      "note": "Zaccaria and Malzak coin-op games belong to the arcade collection. The home systems have separate records."
+    },
+    "anarch": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "anybor": {
+      "systems": [
+        "engine.openbor"
+      ]
+    },
+    "anygm": {
+      "systems": [
+        "engine.gamemaker"
+      ]
+    },
+    "atari800": {
+      "systems": [
+        "atari.5200"
+      ],
+      "note": "400 and 800 share the original Atari computer family. XL and XE variants are part of the Atari 8-bit software family. The 5200 has a separate console library."
+    },
+    "bennugd": {
+      "systems": [
+        "engine.bennugd"
+      ]
+    },
+    "bk": {
+      "systems": [
+        "elektronika.bk",
+        "terak.8510a"
+      ],
+      "note": "BK-0010, BK-0010.01 and BK-0011(M) share the BK family entry. Terak 8510/a has its own machine identity."
+    },
+    "blastem": {
+      "systems": [
+        "sega.32x",
+        "sega.game-gear",
+        "sega.master-system",
+        "sega.mega-cd",
+        "sega.mega-drive",
+        "sega.pico",
+        "sega.sc-3000",
+        "sega.sg-1000",
+        "yamaha.copera"
+      ]
+    },
+    "bluemsx": {
+      "systems": [
+        "coleco.colecovision",
+        "msx.msx1",
+        "msx.msx2",
+        "msx.msx2-plus",
+        "msx.turbo-r",
+        "sega.sg-1000",
+        "spectravideo.svi-318-328"
+      ]
+    },
+    "boom3": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "bsnes-jg": {
+      "systems": [
+        "bandai.sufami-turbo",
+        "nintendo.satellaview",
+        "nintendo.snes",
+        "nintendo.super-game-boy"
+      ]
+    },
+    "cannonball": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "clownmdemu": {
+      "systems": [
+        "sega.mega-cd"
+      ]
+    },
+    "coolbaremu": {
+      "systems": [
+        "runtime.coolbar"
+      ]
+    },
+    "craft": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "cruzes": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "daphne": {
+      "systems": [
+        "set.daphne"
+      ]
+    },
+    "dingooemu": {
+      "systems": [
+        "dingoo.a320",
+        "gemei.a330"
+      ]
+    },
+    "dinothawr": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "directxbox": {
+      "systems": [],
+      "note": "Upstream describes an Xbox development core that cannot play games."
+    },
+    "doukutsu_rs": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "ecwolf": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "eduke32": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "eka2l1": {
+      "systems": [
+        "runtime.symbian",
+        "nokia.n-gage"
+      ]
+    },
+    "emucv": {
+      "systems": [
+        "epoch.cassette-vision"
+      ]
+    },
+    "emux_chip8": {
+      "systems": [
+        "runtime.chip8"
+      ]
+    },
+    "ep128emu_core": {
+      "systems": [
+        "amstrad.cpc",
+        "enterprise.64-128",
+        "sinclair.zx-spectrum",
+        "videoton.tvc"
+      ]
+    },
+    "eternal": {
+      "systems": [
+        "fantasy.eternal"
+      ]
+    },
+    "fbalpha2012_neogeo": {
+      "systems": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs"
+      ],
+      "source": "https://github.com/libretro/docs/blob/54c0f6dd30f01b01af6323b8ea089230bcea6895/docs/library/fbalpha2012_neogeo.md#core-options"
+    },
+    "fbneo": {
+      "systems": [
+        "snk.neo-geo-mvs",
+        "atari.2600",
+        "bally.astrocade",
+        "coleco.colecovision",
+        "nintendo.fds",
+        "fairchild.channel-f",
+        "nintendo.game-boy-advance",
+        "sega.game-gear",
+        "msx.msx1",
+        "sega.master-system",
+        "sega.mega-drive",
+        "nintendo.nes",
+        "snk.pocket",
+        "nec.pc-engine",
+        "nintendo.snes",
+        "sega.32x",
+        "sega.sg-1000",
+        "nec.supergrafx",
+        "sinclair.zx-spectrum"
+      ],
+      "note": "The platform DATs identify the full core’s console and computer drivers. The arcade index groups individual game drivers by cabinet layout.",
+      "source": "https://github.com/libretro/FBNeo/tree/85c89235d5358aa3282d78d837e7682f77dee82f/dats"
+    },
+    "fbneo_cps12": {
+      "systems": [
+        "capcom.cps1",
+        "capcom.cps2"
+      ],
+      "note": "The restricted build targets CPS-1 and CPS-2."
+    },
+    "fbneo_neogeo": {
+      "systems": [
+        "snk.neo-geo-mvs"
+      ]
+    },
+    "flycast": {
+      "systems": [
+        "sammy.atomiswave",
+        "sega.naomi",
+        "sega.naomi2"
+      ]
+    },
+    "flycast_gles2": {
+      "systems": [
+        "sammy.atomiswave",
+        "sega.naomi"
+      ]
+    },
+    "fmsx": {
+      "systems": [
+        "msx.msx1",
+        "msx.msx2",
+        "msx.msx2-plus"
+      ]
+    },
+    "fuse": {
+      "systems": [
+        "sinclair.zx-spectrum"
+      ],
+      "note": "Timex, Pentagon and Scorpion configurations are grouped with the ZX Spectrum software family."
+    },
+    "galaksija": {
+      "systems": [
+        "galaksija.galaksija"
+      ]
+    },
+    "gam4980": {
+      "systems": [
+        "bbk.dictionary"
+      ],
+      "note": "The A4980 is a member of the BBK electronic dictionary family."
+    },
+    "gametank": {
+      "systems": [
+        "clydeware.gametank"
+      ],
+      "note": "The GameTank core supports flash cartridge images."
+    },
+    "gearboy": {
+      "systems": [
+        "nintendo.game-boy",
+        "nintendo.game-boy-color",
+        "nintendo.super-game-boy"
+      ],
+      "note": "The guide describes Super Game Boy enhancements. Support for adapter features varies by core."
+    },
+    "gearcoleco": {
+      "systems": [
+        "coleco.adam",
+        "coleco.colecovision",
+        "coleco.sgm"
+      ]
+    },
+    "geargrafx": {
+      "systems": [
+        "nec.pc-engine",
+        "nec.pc-engine-cd",
+        "nec.supergrafx",
+        "pioneer.ld-rom2"
+      ],
+      "note": "Super CD-ROM² and Arcade CD-ROM² are configurations of the PC Engine CD platform. The NEC PAC plays LaserActive LD-ROM² titles."
+    },
+    "geartowns": {
+      "systems": [
+        "fujitsu.fm-towns",
+        "fujitsu.fm-towns-marty"
+      ],
+      "note": "The FM Towns desktop models share a software family. The FM Towns Marty console has a separate catalog entry."
+    },
+    "genesis_plus_gx": {
+      "systems": [
+        "sega.game-gear",
+        "sega.master-system",
+        "sega.mega-cd",
+        "sega.mega-drive"
+      ]
+    },
+    "genesis_plus_gx_wide": {
+      "systems": [
+        "sega.game-gear",
+        "sega.master-system",
+        "sega.mega-cd",
+        "sega.mega-drive"
+      ]
+    },
+    "geolith": {
+      "systems": [
+        "snk.neo-geo-aes",
+        "snk.neo-geo-mvs",
+        "snk.neo-geo-cd"
+      ],
+      "note": "CDZ uses the Neo Geo CD software library. AES and MVS have separate home and arcade identities."
+    },
+    "gong": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "hatari": {
+      "systems": [
+        "atari.falcon",
+        "atari.st",
+        "atari.tt"
+      ],
+      "note": "ST and STE share the ST entry. TT and Falcon also have machine-specific software."
+    },
+    "hatari2014": {
+      "systems": [
+        "atari.falcon",
+        "atari.st",
+        "atari.tt"
+      ]
+    },
+    "hatarib": {
+      "systems": [
+        "atari.falcon",
+        "atari.st",
+        "atari.tt"
+      ]
+    },
+    "hypseushw": {
+      "systems": [
+        "set.daphne"
+      ]
+    },
+    "jaxe": {
+      "systems": [
+        "runtime.chip8"
+      ],
+      "note": "CHIP-8, S-CHIP and XO-CHIP share the interpreter family. Dialect compatibility varies."
+    },
+    "jgenesis": {
+      "systems": [
+        "nec.pc-engine",
+        "nec.pc-engine-cd",
+        "nintendo.game-boy",
+        "nintendo.game-boy-advance",
+        "nintendo.game-boy-color",
+        "nintendo.nes",
+        "nintendo.snes",
+        "sega.32x",
+        "sega.game-gear",
+        "sega.master-system",
+        "sega.mega-cd",
+        "sega.mega-drive",
+        "sega.sg-1000"
+      ]
+    },
+    "jollycv": {
+      "systems": [
+        "coleco.colecovision",
+        "coleco.sgm",
+        "nichibutsu.my-vision",
+        "vtech.creativision"
+      ]
+    },
+    "jumpnbump": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "kronos": {
+      "systems": [
+        "sega.st-v"
+      ]
+    },
+    "m2000": {
+      "systems": [
+        "philips.p2000t"
+      ]
+    },
+    "mesen2": {
+      "systems": [
+        "bandai.wonderswan",
+        "bandai.wonderswan-color",
+        "nec.pc-engine",
+        "nec.pc-engine-cd",
+        "nec.supergrafx",
+        "nintendo.fds",
+        "nintendo.game-boy",
+        "nintendo.game-boy-advance",
+        "nintendo.game-boy-color",
+        "nintendo.nes",
+        "nintendo.satellaview",
+        "nintendo.snes"
+      ]
+    },
+    "mkxp-z": {
+      "systems": [
+        "engine.rgss"
+      ]
+    },
+    "mrboom": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "native32emu": {
+      "systems": [
+        "runtime.native32"
+      ]
+    },
+    "nicaiemu": {
+      "systems": [
+        "runtime.nicai"
+      ]
+    },
+    "nuance": {
+      "systems": [
+        "vm-labs.nuon"
+      ]
+    },
+    "numero": {
+      "systems": [
+        "ti.ti83"
+      ]
+    },
+    "nxengine": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "oberon": {
+      "systems": [
+        "computer.oberon-risc"
+      ]
+    },
+    "omicron": {
+      "systems": [
+        "engine.omicron"
+      ]
+    },
+    "onscripter": {
+      "systems": [
+        "engine.onscripter"
+      ]
+    },
+    "onsyuri": {
+      "systems": [
+        "engine.onscripter"
+      ]
+    },
+    "openlara": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "opentyrian": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "parallel_dc": {
+      "systems": [
+        "sammy.atomiswave",
+        "sega.naomi",
+        "sega.naomi2"
+      ]
+    },
+    "parallel_xbox": {
+      "systems": [
+        "sega.chihiro"
+      ]
+    },
+    "pascal_pong": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "pcem": {
+      "systems": [
+        "computer.ibm-pc"
+      ]
+    },
+    "picodrive": {
+      "systems": [
+        "sega.32x",
+        "sega.game-gear",
+        "sega.master-system",
+        "sega.mega-cd",
+        "sega.mega-drive"
+      ]
+    },
+    "piece": {
+      "systems": [
+        "aquaplus.piece"
+      ]
+    },
+    "prboom": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "puzzlescript": {
+      "systems": [
+        "engine.puzzlescript"
+      ]
+    },
+    "reminiscence": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "rp6502": {
+      "systems": [
+        "rumbledethumps.rp6502"
+      ]
+    },
+    "sdlpal": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "skyemu": {
+      "systems": [
+        "nintendo.ds",
+        "nintendo.game-boy",
+        "nintendo.game-boy-advance",
+        "nintendo.game-boy-color"
+      ]
+    },
+    "sm2": {
+      "systems": [
+        "sega.model2"
+      ]
+    },
+    "spmp8000emu": {
+      "systems": [
+        "runtime.spmp8000"
+      ]
+    },
+    "stonesoup": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "superbroswar": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "syobonaction": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "tamalibretro": {
+      "systems": [
+        "bandai.tamagotchi-p1"
+      ]
+    },
+    "tgpulse_next_m1": {
+      "systems": [
+        "sega.model1"
+      ]
+    },
+    "theodore": {
+      "systems": [
+        "thomson.mo",
+        "thomson.to7",
+        "thomson.to8",
+        "thomson.to9"
+      ],
+      "note": "MO5 and MO6 share the MO family. Olivetti Prodest PC128 is a rebranded MO6. TO8D is grouped with TO8. TO7 and TO9 configurations have their own family entries."
+    },
+    "thepowdertoy": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "tyrquake": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "ume2015": {
+      "systems": [
+        "set.mess",
+        "set.mame"
+      ]
+    },
+    "uw8": {
+      "systems": [
+        "fantasy.microw8"
+      ]
+    },
+    "uxn": {
+      "systems": [
+        "runtime.uxn"
+      ]
+    },
+    "uzdoom": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "vaporspec": {
+      "systems": [
+        "fantasy.vaporspec"
+      ]
+    },
+    "vemulator": {
+      "systems": [
+        "sega.vmu"
+      ]
+    },
+    "vice_x128": {
+      "systems": [
+        "commodore.c128"
+      ]
+    },
+    "vice_x64dtv": {
+      "systems": [
+        "commodore.c64dtv"
+      ]
+    },
+    "vice_xcbm2": {
+      "systems": [
+        "commodore.cbm-ii"
+      ]
+    },
+    "vice_xcbm5x0": {
+      "systems": [
+        "commodore.cbm-ii-500"
+      ],
+      "note": "The experimental C510 / P500 target belongs to the VIC-II-based CBM-II 500 family."
+    },
+    "vice_xscpu64": {
+      "systems": [
+        "commodore.supercpu"
+      ]
+    },
+    "virtualjaguar": {
+      "systems": [
+        "atari.jaguar-cd"
+      ]
+    },
+    "virtualxt": {
+      "systems": [
+        "computer.ibm-pc"
+      ]
+    },
+    "vitaquake2": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "vitaquake2-rogue": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "vitaquake2-xatrix": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "vitaquake2-zaero": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "vitaquake3": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "vitavoyager": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "x16emu": {
+      "systems": [
+        "commander.x16"
+      ]
+    },
+    "xemu": {
+      "systems": [
+        "sega.chihiro"
+      ]
+    },
+    "xrick": {
+      "systems": [
+        "collection.ports"
+      ]
+    },
+    "zesarpcw": {
+      "systems": [
+        "amstrad.pcw"
+      ]
+    }
+  },
+  "core_scopes": {
+    "2048": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "3dengine": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "advanced_tests": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "anarch": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "boom3": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "cannonball": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "craft": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "cruzes": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "dice": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "dinothawr": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "doukutsu_rs": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "ecwolf": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "eduke32": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "fbalpha2012": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "fbneo": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "ffmpeg": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "gme": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "gong": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "hbmame": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "imageviewer": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "jumpnbump": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "mame": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2000": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2003": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2003_midway": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2003_plus": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2009": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2010": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2015": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mame2016": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mamearcade": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mamemess": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "mcsoftserve": {
+      "kind": "simulation",
+      "note": "Simulation of a Taylor C713 soft-serve machine."
+    },
+    "mess2015": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "moonlight": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "mpv": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "mrboom": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "nxengine": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "openlara": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "opentyrian": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "pascal_pong": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "pocketcdg": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "prboom": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "qemu": {
+      "kind": "virtual_machine",
+      "note": "General machine virtualization. The core record does not establish a game-system guest configuration."
+    },
+    "radio": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "redbook": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "reminiscence": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "remotejoy": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "romcleaner": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "rvvm": {
+      "kind": "virtual_machine",
+      "note": "General machine virtualization. The core record does not establish a game-system guest configuration."
+    },
+    "scummvm": {
+      "kind": "engine_collection",
+      "note": "Individual game engines are grouped under the ScummVM interpreter and retain per-game requirements."
+    },
+    "sdlpal": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "stonesoup": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "superbroswar": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "syobonaction": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "test": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "test_netplay": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testaudio_callback": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testaudio_no_callback": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testaudio_playback_wav": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testgl": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testgl_compute_shaders": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testgl_ff": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testinput_buttontest": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testretroluxury": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testsw": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testsw_vram": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testvulkan": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "testvulkan_async_compute": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "thepowdertoy": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "tyrquake": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "ume2015": {
+      "kind": "driver_collection",
+      "note": "Driver inventory is specific to this build. Individual ROM sets are grouped under the corresponding collection. Named platform links are recorded separately."
+    },
+    "uzdoom": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "video_processor": {
+      "kind": "utility",
+      "note": "Media, streaming or maintenance utility."
+    },
+    "vidtest": {
+      "kind": "test",
+      "note": "Frontend or API test program."
+    },
+    "vitaquake2": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "vitaquake2-rogue": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "vitaquake2-xatrix": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "vitaquake2-zaero": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "vitaquake3": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "vitavoyager": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "xrick": {
+      "kind": "game_port",
+      "note": "Game, title-family engine or source port. Content belongs under ports."
+    },
+    "dummy": {
+      "kind": "utility",
+      "note": "Built-in idle core used when content closes."
+    },
+    "remote_retropad": {
+      "kind": "utility",
+      "note": "Sends controller input to a remote RetroArch session."
+    }
+  },
+  "database_scopes": {
+    "2048": "Game or title-family software library.",
+    "Cannonball": "Game or title-family software library.",
+    "Cave Story": "Game or title-family software library.",
+    "DICE": "Discrete-logic arcade drivers.",
+    "DOOM": "Game or title-family software library.",
+    "Dinothawr": "Game or title-family software library.",
+    "Doom 3": "Game or title-family software library.",
+    "Duke Nukem 3D": "Game or title-family software library.",
+    "Flashback": "Game or title-family software library.",
+    "HBMAME": "Arcade ROM hacks and homebrew variants.",
+    "Handheld Electronic Game": "Title-specific LCD implementations. Individual toys are grouped in the LCD collection.",
+    "Jump 'n Bump": "Game or title-family software library.",
+    "Minecraft": "Game or title-family software library.",
+    "MrBoom": "Game or title-family software library.",
+    "Quake": "Game or title-family software library.",
+    "Quake II": "Game or title-family software library.",
+    "Quake III": "Game or title-family software library.",
+    "RPG Maker": "Multiple runtime generations. Resolve the engine from the core.",
+    "RVVM": "General-purpose virtual machine.",
+    "Rick Dangerous": "Game or title-family software library.",
+    "SNK - Neo Geo": "Cartridge database spans home AES and arcade MVS. Resolve the hardware from the core.",
+    "SyobonAction": "Game or title-family software library.",
+    "Tomb Raider": "Game or title-family software library.",
+    "Tyrian": "Game or title-family software library.",
+    "Wolfenstein 3D": "Game or title-family software library."
+  },
+  "platform_names": {
+    "ZX81": [
+      "sinclair.zx81"
+    ],
+    "Game Boy/Game Boy Color": [
+      "nintendo.game-boy",
+      "nintendo.game-boy-color"
+    ],
+    "Intellivision": [
+      "mattel.intellivision"
+    ],
+    "Atari 5200": [
+      "atari.5200"
+    ],
+    "Amiga": [
+      "commodore.amiga-family"
+    ],
+    "II": [
+      "apple.ii"
+    ],
+    "Arduboy": [
+      "arduboy.arduboy"
+    ],
+    "Sony PlayStation 2": [
+      "sony.ps2"
+    ],
+    "Atari 8-bit Family": [
+      "atari.800",
+      "atari.xe"
+    ],
+    "3DS": [
+      "nintendo.3ds"
+    ],
+    "BBC Micro": [
+      "acorn.bbc-micro"
+    ],
+    "BBK Electronic Dictionary": [
+      "bbk.dictionary"
+    ],
+    "Saturn": [
+      "sega.saturn"
+    ],
+    "Nintendo Entertainment System": [
+      "nintendo.nes"
+    ],
+    "Super Nintendo Entertainment System": [
+      "nintendo.snes"
+    ],
+    "CPC/GX4000": [
+      "amstrad.cpc",
+      "amstrad.gx4000"
+    ],
+    "CD-i": [
+      "philips.cd-i"
+    ],
+    "Wii U": [
+      "nintendo.wii-u"
+    ],
+    "ChaiLove": [
+      "engine.chailove"
+    ],
+    "Sega Genesis": [
+      "sega.mega-drive"
+    ],
+    "CPC": [
+      "amstrad.cpc"
+    ],
+    "Nintendo DS": [
+      "nintendo.ds"
+    ],
+    "Xbox": [
+      "microsoft.xbox"
+    ],
+    "Laserdisc arcade game": [
+      "collection.laserdisc-games"
+    ],
+    "GameCube / Wii": [
+      "nintendo.gamecube",
+      "nintendo.wii"
+    ],
+    "DOS": [
+      "runtime.dos"
+    ],
+    "PlayStation": [
+      "sony.playstation"
+    ],
+    "RPG Maker 2000/2003 Game Engine": [
+      "engine.easyrpg"
+    ],
+    "Super Cassette Vision": [
+      "epoch.super-cassette-vision"
+    ],
+    "Sega Master System": [
+      "sega.master-system"
+    ],
+    "PICO-8": [
+      "fantasy.pico-8"
+    ],
+    "CP System I": [
+      "capcom.cps1"
+    ],
+    "CP System II": [
+      "capcom.cps2"
+    ],
+    "CP System III": [
+      "capcom.cps3"
+    ],
+    "Sega Dreamcast": [
+      "sega.dreamcast"
+    ],
+    "Channel F": [
+      "fairchild.channel-f"
+    ],
+    "J2ME": [
+      "runtime.java-me"
+    ],
+    "C64": [
+      "commodore.c64"
+    ],
+    "ZX Spectrum (various)": [
+      "sinclair.zx-spectrum"
+    ],
+    "Lynx": [
+      "atari.lynx"
+    ],
+    "Sega 8-bit (MS/GG/SG-1000)": [
+      "sega.master-system",
+      "sega.game-gear",
+      "sega.sg-1000"
+    ],
+    "Game Boy Advance": [
+      "nintendo.game-boy-advance"
+    ],
+    "Handheld Electronic": [
+      "collection.lcd-games"
+    ],
+    "HyperScan": [
+      "mattel.hyperscan"
+    ],
+    "LowRes NX": [
+      "fantasy.lowres-nx"
+    ],
+    "Lutro": [
+      "engine.lutro"
+    ],
+    "Neo Geo Pocket (Color)": [
+      "snk.pocket",
+      "snk.pocket-color"
+    ],
+    "PC Engine/SuperGrafx/CD": [
+      "nec.pc-engine",
+      "nec.supergrafx",
+      "nec.pc-engine-cd"
+    ],
+    "PC Engine/PCE-CD": [
+      "nec.pc-engine",
+      "nec.pc-engine-cd"
+    ],
+    "PC-FX": [
+      "nec.pc-fx"
+    ],
+    "PC Engine SuperGrafx": [
+      "nec.supergrafx"
+    ],
+    "Virtual Boy": [
+      "nintendo.virtual-boy"
+    ],
+    "WonderSwan/Color": [
+      "bandai.wonderswan",
+      "bandai.wonderswan-color"
+    ],
+    "Super Nintendo Entertainment System / Game Boy / Game Boy Color": [
+      "nintendo.snes",
+      "nintendo.game-boy",
+      "nintendo.game-boy-color"
+    ],
+    "Game Boy/Game Boy Color/Game Boy Advance": [
+      "nintendo.game-boy",
+      "nintendo.game-boy-color",
+      "nintendo.game-boy-advance"
+    ],
+    "Game Boy Advance (2-4 linked players)": [
+      "nintendo.game-boy-advance"
+    ],
+    "Mac68k": [
+      "apple.macintosh-family"
+    ],
+    "Z-Machine": [
+      "runtime.z-machine"
+    ],
+    "Palm OS": [
+      "runtime.palm-os"
+    ],
+    "Nintendo 64": [
+      "nintendo.n64"
+    ],
+    "PC-98": [
+      "nec.pc-9800"
+    ],
+    "SNK Neo Geo CD": [
+      "snk.neo-geo-cd"
+    ],
+    "Magnavox Odyssey2 / Philips Videopac+": [
+      "magnavox.odyssey2",
+      "philips.videopac-plus"
+    ],
+    "3DO": [
+      "platform.3do"
+    ],
+    "PSP": [
+      "sony.psp"
+    ],
+    "Epoch Cassette Vision": [
+      "epoch.cassette-vision"
+    ],
+    "Playdia": [
+      "bandai.playdia"
+    ],
+    "Pokemon Mini": [
+      "nintendo.pokemon-mini"
+    ],
+    "PocketStation": [
+      "sony.pocketstation"
+    ],
+    "Supervision": [
+      "watara.supervision"
+    ],
+    "Atari 7800": [
+      "atari.7800"
+    ],
+    "Sharp X68000": [
+      "sharp.x68000"
+    ],
+    "PC-88 series": [
+      "nec.pc-8800"
+    ],
+    "PlayStation 3": [
+      "sony.ps3"
+    ],
+    "Mega Duck": [
+      "creatronic.mega-duck"
+    ],
+    "SAM coupe": [
+      "mgt.sam-coupe"
+    ],
+    "Sega 8-bit": [
+      "sega.master-system",
+      "sega.game-gear"
+    ],
+    "Java ME": [
+      "runtime.java-me"
+    ],
+    "Atari 2600": [
+      "atari.2600"
+    ],
+    "Model 3": [
+      "sega.model3"
+    ],
+    "TIC-80": [
+      "fantasy.tic-80"
+    ],
+    "Uzebox": [
+      "uzebox.uzebox"
+    ],
+    "Vectrex": [
+      "gce.vectrex"
+    ],
+    "PET": [
+      "commodore.pet"
+    ],
+    "PLUS/4": [
+      "commodore.plus4"
+    ],
+    "VIC-20": [
+      "commodore.vic20"
+    ],
+    "Vircon32": [
+      "fantasy.vircon32"
+    ],
+    "Jaguar": [
+      "atari.jaguar"
+    ],
+    "PlayStation Vita": [
+      "sony.vita"
+    ],
+    "WASM-4": [
+      "fantasy.wasm4"
+    ],
+    "Wenquxing": [
+      "wqx.dictionary"
+    ],
+    "Sharp X1": [
+      "sharp.x1"
+    ],
+    "Xbox 360": [
+      "microsoft.xbox-360"
+    ]
+  },
+  "guide_cores": {
+    "hakux-lr": {
+      "name": "hakuX-lr",
+      "platform": "Microsoft Xbox",
+      "systems": [
+        "microsoft.xbox"
+      ]
+    },
+    "lavaxemu": {
+      "name": "LavaXEmu",
+      "platform": "LavaX",
+      "systems": [
+        "runtime.lavax"
+      ]
+    },
+    "linuxloader": {
+      "name": "Linux Loader",
+      "platform": "Sega Lindbergh",
+      "systems": [
+        "sega.lindbergh"
+      ]
+    },
+    "my386": {
+      "name": "My386",
+      "platform": "PC/AT",
+      "systems": [
+        "computer.ibm-pc"
+      ]
+    },
+    "n64emu": {
+      "name": "n64emu",
+      "platform": "Nintendo 64",
+      "systems": [
+        "nintendo.n64"
+      ]
+    },
+    "odin": {
+      "name": "Odin",
+      "platform": "Sega Hikaru / Gaelco PowerVR",
+      "systems": [
+        "sega.hikaru",
+        "gaelco.powervr"
+      ]
+    },
+    "openmsx": {
+      "name": "openMSX",
+      "platform": "MSX family",
+      "systems": [
+        "msx.msx1",
+        "msx.msx2",
+        "msx.msx2-plus",
+        "msx.turbo-r"
+      ]
+    },
+    "redream": {
+      "name": "Redream",
+      "platform": "Dreamcast",
+      "systems": [
+        "sega.dreamcast"
+      ]
+    },
+    "riverhorse": {
+      "name": "Riverhorse",
+      "platform": "PlayStation",
+      "systems": [
+        "sony.playstation"
+      ]
+    },
+    "snowfishemu": {
+      "name": "SnowFishEmu",
+      "platform": "SnowFish / SFA",
+      "systems": [
+        "runtime.snowfish"
+      ]
+    },
+    "dummy": {
+      "name": "Dummy",
+      "platform": "RetroArch dummy core",
+      "systems": []
+    },
+    "remote_retropad": {
+      "name": "Remote RetroPad",
+      "platform": "Network input utility",
+      "systems": []
+    }
+  },
+  "other_guides": {
+    "bios": "Shared firmware reference",
+    "pcsx2": "Additional LRPS2 guide (pcsx2)",
+    "nestopia": "Additional Nestopia guide"
+  }
+}

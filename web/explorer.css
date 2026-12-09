@@ -78,6 +78,8 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
 
 #paired-preview{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}
 .paired-frame{display:grid;place-items:center;max-width:90%;height:42%;background:#14201f;outline:1px solid #96a69b}
+#paired-preview.side-by-side{flex-direction:row}
+#paired-preview.side-by-side .paired-frame{width:45%;height:auto}
 .paired-active{position:relative;overflow:hidden;display:grid;place-items:center;background:#8cbd9e;color:#14201f;font-size:.75rem;font-weight:600}
 
 #criteria{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;border:1px solid var(--hair);border-radius:.4rem;margin:0 0 .8rem;padding:.45rem .8rem .65rem}

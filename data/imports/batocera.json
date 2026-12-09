@@ -435,7 +435,9 @@
     "upstream_kind": "computer",
     "release_year": 2019,
     "targets": [],
-    "suggestions": []
+    "suggestions": [
+      "commander.x16"
+    ]
   },
   {
     "key": "corsixth",
@@ -749,7 +751,9 @@
     "upstream_kind": "console",
     "release_year": 2022,
     "targets": [],
-    "suggestions": []
+    "suggestions": [
+      "clydeware.gametank"
+    ]
   },
   {
     "key": "gb",
@@ -981,7 +985,9 @@
     "upstream_kind": "arcade",
     "release_year": 2005,
     "targets": [],
-    "suggestions": []
+    "suggestions": [
+      "sega.lindbergh"
+    ]
   },
   {
     "key": "loopy",
@@ -1334,7 +1340,10 @@
     "upstream_kind": "console",
     "release_year": 1990,
     "targets": [],
-    "suggestions": []
+    "suggestions": [
+      "snk.neo-geo-aes",
+      "snk.neo-geo-mvs"
+    ]
   },
   {
     "key": "neogeocd",
@@ -1932,7 +1941,9 @@
     "upstream_kind": "computer",
     "release_year": 1983,
     "targets": [],
-    "suggestions": []
+    "suggestions": [
+      "spectravideo.svi-318-328"
+    ]
   },
   {
     "key": "steam",
