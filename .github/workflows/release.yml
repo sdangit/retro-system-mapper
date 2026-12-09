@@ -1,0 +1,39 @@
+name: Release ZIP
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tag and main history
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          git merge-base --is-ancestor HEAD origin/main
+      - uses: ./.github/actions/setup
+      - run: make release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-release
+          path: releases/*.zip
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-release
+          path: releases
+      - name: Publish tagged ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" releases/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

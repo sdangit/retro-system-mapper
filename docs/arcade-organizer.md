@@ -1,10 +1,6 @@
 # Organize MAME and FBNeo ROMs for the RG CubeXX
 
-Run the commands below in the same terminal on the Mac with `roms2` mounted. The organizer ships with its display and dependency catalogs. Start in the repository:
-
-```sh
-cd /path/to/retro-system-mapper
-```
+Run these examples from the repository root. Set each example path to your own collection and use the DAT for your emulator revision.
 
 `--list-vertical` prints one portrait machine shortname per line, such as `galaga`. The default action previews moves and dependency copies. Adding `--apply` sorts archives **inside the directory you pass** and verifies the resulting inventory. On the CubeXX, `--cubexx` uses these stock folder names:
 
@@ -30,9 +26,9 @@ nonmerged="$mame_root/MAME 0.289 ROMs (non-merged)"
 | --- | --- | --- |
 | Merged | `merged` | The parent ZIP stays intact and follows the parent's orientation. The organizer includes available external BIOS and device ZIPs needed by the parent **or its embedded clones**. |
 | Split | `split` | Each clone follows its own orientation. The organizer places its available parent, BIOS, and device ZIPs in the same destination, copying shared dependencies when needed in both folders. |
-| This non-merged collection | `fully-non-merged` | Each game ZIP is expected to contain its parent ROMs, BIOS, and device ROMs. Your `galaga.zip` and `mslug3h.zip` each passed MAME 0.289 verification on their own. This mode skips extra dependency ZIP copies. |
+| This non-merged collection | `fully-non-merged` | Each game ZIP is expected to contain its parent ROMs, BIOS, and device ROMs. Use this mode only for a collection verified to include those dependencies in each ZIP. This mode skips extra dependency ZIP copies. |
 
-The folder name `(non-merged)` alone selects the more conservative `non-merged` mode, which retains external BIOS and device ZIPs. Select `fully-non-merged` explicitly for this collection. CHDs and audio samples are separate in all three collections. The organizer reports external-media notes and leaves those files in their existing locations.
+The folder name `(non-merged)` alone selects the more conservative `non-merged` mode, which retains external BIOS and device ZIPs. The examples below assume a verified fully non-merged collection. For a set that needs external BIOS or device ZIPs, use `non-merged`. CHDs and audio samples are separate in all three collections. The organizer reports external-media notes and leaves those files in their existing locations.
 
 **List vertical games in one collection.** This example uses the fully non-merged set, which is convenient for picking individual game ZIPs:
 
@@ -61,12 +57,11 @@ Each source gets its own `MAME/` and `VARCADE/` subfolders. To sort just one col
 
 ### Copy one MAME release per family
 
-Use these examples after sorting the non-merged machine set into `MAME/` and `VARCADE/`. Each block can run in a fresh terminal with `roms2` mounted and MAME 0.289 on the Mac’s `PATH`.
+Use these examples after sorting the non-merged machine set into `MAME/` and `VARCADE/`. Each block can run in a fresh terminal from the repository root with MAME 0.289 on your `PATH`.
 
 **Preview the selection.** This reads the source folders and explains which release wins in the *19XX* and *Repulse* families.
 
 ```sh
-cd /path/to/retro-system-mapper
 root='/path/to/MAME'
 src="$root/MAME 0.289 ROMs (non-merged)"
 out="$root/MAME 0.289 ROMs (CubeXX 1G1R)"
@@ -75,12 +70,11 @@ python3 -m tools.mame_1g1r "$src" --output "$out" \
   --explain 19xx --explain repulse
 ```
 
-The preview for this collection selected 6,303 families, with 5,308 in `MAME/` and 995 in `VARCADE/`. It picked `19xxu.zip` from ten *19XX* releases and `repulse.zip` from six titles in the *Repulse* family.
+In the MAME 0.289 reference collection, the preview selected 6,303 families, with 5,308 in `MAME/` and 995 in `VARCADE/`. It picked `19xxu.zip` from ten *19XX* releases and `repulse.zip` from six titles in the *Repulse* family.
 
 **Copy and verify the curated set.** Each selected ZIP goes into the corresponding folder under `MAME 0.289 ROMs (CubeXX 1G1R)`.
 
 ```sh
-cd /path/to/retro-system-mapper
 root='/path/to/MAME'
 src="$root/MAME 0.289 ROMs (non-merged)"
 out="$root/MAME 0.289 ROMs (CubeXX 1G1R)"
@@ -104,7 +98,7 @@ fbneo_rebuilt="$fbneo_root/$fbneo_release (fully non-merged)/arcade"
 fbneo_dat="$PWD/.cache/fbneo-dats/pleasuredome-2026-10-15-b9888da/arcade.dat"
 ```
 
-**Rebuild once with Igir.** The local DAT above was exported from the matching emulator revision and includes parent, clone, BIOS, and display information. Pleasuredome’s adjacent `(split).zip` DAT bundle describes the distributed split archives. Igir writes each rebuilt game ZIP to a separate output directory and copies loose CHDs into per-game subdirectories such as `kinst13/kinst.chd`.
+**Rebuild once with Igir.** Supply an arcade DAT exported from the matching emulator revision that includes parent, clone, BIOS, and display information. Pleasuredome’s adjacent `(split).zip` DAT bundle describes the distributed split archives. Igir writes each rebuilt game ZIP to a separate output directory and copies loose CHDs into per-game subdirectories such as `kinst13/kinst.chd`.
 
 ```sh
 npx --yes igir@5.8.1 copy zip test \
@@ -138,7 +132,6 @@ If you already have the fully non-merged October set, start here. Igir scans the
 **Preview the selection.** The selector reads the local emulator DAT and explains both example families. The October DAT selects 2,469 games, with 1,682 in `FBNEO/` and 787 in `VARCADE/`.
 
 ```sh
-cd /path/to/retro-system-mapper
 dat="$PWD/.cache/fbneo-dats/pleasuredome-2026-10-15-b9888da/arcade.dat"
 
 python3 -m tools.arcade_1g1r --dat "$dat" --explain 19xx --explain 99lstwar
@@ -153,7 +146,6 @@ The October DAT selects `19xxu` (USA) for *19XX*, and `repulse` for the family c
 **Build and test the curated set.** The first command after the path definitions writes the selection DATs. Igir then uses them to create the two card folders directly under the sibling `(CubeXX 1G1R)` collection. Use a fresh destination for a changed selection because a copy run retains earlier output files.
 
 ```sh
-cd /path/to/retro-system-mapper
 root='/path/to/FBNeo'
 release='FBNeo 1.0.0.3 261015 GITb9888da debug ROMs'
 src="$root/$release (fully non-merged)/arcade"

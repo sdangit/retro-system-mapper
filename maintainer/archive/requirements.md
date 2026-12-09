@@ -1,5 +1,7 @@
 # Requirements and assignment policy
 
+Historical design notes from the original collection study. For current placement behavior see [My handhelds](../../docs/my-handhelds.md).
+
 Hardware labels in system lists use the catalog name, including the brand. Established names such as Super Nintendo Entertainment System retain their usual word order. Shared standards such as MSX and software platforms use their platform names. Short names, regional ES-DE names and folder aliases are searchable. The folder directory also shows ES-DE’s own labels for each source entry.
 
 The master inventory is independent of this owner's collection. Evaluate a canonical system or a particular title on each destination, then choose a preferred home and useful overlaps. Preserve options to reserve a system or leave it unassigned.

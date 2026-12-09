@@ -62,6 +62,14 @@ to cross-check MAME packaging.
   https://github.com/libretro/FBNeo/tree/85c89235d5358aa3282d78d837e7682f77dee82f/dats
   https://pleasuredome.github.io/pleasuredome/mame/
 
+No-Intro (DAT-o-MATIC), Redump and TOSEC supply software and media
+metadata for the preservation inventories. The repository stores counts,
+source fingerprints and selected cross-checks. See docs/research/ for
+the dates, coverage and limitations of each census.
+  https://datomatic.no-intro.org/
+  https://redump.info/downloads
+  https://www.tosecdev.org/downloads
+
 Source records
 
 In the repository, data/sources.lock.json records pinned inputs and hashes.
