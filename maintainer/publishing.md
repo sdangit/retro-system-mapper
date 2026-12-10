@@ -5,7 +5,7 @@
 ## Before the first publication
 
 1. Choose the Git history and commit author identity to publish. Check the branch histories for personal paths and email addresses. The `maintainer/` and `docs/research/` directories are visible to repository readers. Pages serves the contents of the generated `dist/` directory.
-2. Review the [source notices](../DATA-SOURCES.txt) and decide on a license for the project's own code. Upstream data and documentation carry their own terms.
+2. Include the [MIT license](../LICENSE) for the mapper’s original code and documentation and the [source credits](../DATA-SOURCES.txt) with each release. Credit RetroCatalog for its performance grades and the community Handhelds spreadsheet for its display and control data. If RetroCatalog requests removal of its grades, remove them from the source catalogs and importer, rebuild the profiles and site, and update the published downloads.
 3. On GitHub, set the default branch to `main`. Require pull requests and the **Test and build** check on `main`, with branches up to date before merging. Create a PR label named `beta`.
 4. When ready to publish, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Set the Actions repository variable `PAGES_ENABLED` to `true`. Run **Publish Pages** from `main` for the first deployment. Check the resulting project URL and the Display Explorer with a device added from the picker. [GitHub Pages workflow settings](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 

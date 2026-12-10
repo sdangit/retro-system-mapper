@@ -21,3 +21,7 @@ The browser remembers your collection and preferences locally. You can export th
 - [Maintaining the project](maintainer/README.md) covers tests, feature branches, Pages deployments, releases and source imports.
 
 RetroCatalog by Jipsony supplies handheld listings and performance grades. The community Handhelds spreadsheet maintained by u/timeisart supplies additional display and control details. [Data source credits](DATA-SOURCES.txt)
+
+## License
+
+Retro System Mapper’s original code and documentation are licensed under MIT. Third-party data and adapted material retain their applicable upstream terms. [MIT license](LICENSE) · [Third-party notices](DATA-SOURCES.txt)

@@ -6,7 +6,7 @@ For feature branches, local checks, stable and beta deployments, and versioned r
 
 ## What feeds the build
 
-`make build` reads the catalogs in `data/`, the templates and scripts in `web/`, the website version in `VERSION`, and `DATA-SOURCES.txt`. The site builder runs the same JavaScript ranking code used in the browser. It writes the pages, model profiles, JSON reports, version and credits into `dist/`.
+`make build` reads the catalogs in `data/` and the templates and scripts in `web/`. The site builder runs the same JavaScript ranking code used in the browser. It writes the pages, model profiles and JSON reports into `dist/` and includes `VERSION`, `LICENSE` and `DATA-SOURCES.txt` in the site and release ZIP.
 
 The following modules regenerate or verify inputs used by that build. Run them with `python3 -m maintainer.MODULE`, using the environment with the development dependencies for `crosswalk`.
 

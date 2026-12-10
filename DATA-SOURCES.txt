@@ -1,5 +1,9 @@
 Retro System Mapper — data source credits
 
+The accompanying LICENSE covers Retro System Mapper’s original code and
+documentation. Third-party data and adapted material retain their applicable
+upstream terms.
+
 Handhelds and performance
 
 RetroCatalog, created by Jipsony, supplies the handheld listings, model

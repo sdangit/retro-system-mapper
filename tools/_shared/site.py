@@ -163,8 +163,8 @@ def build(dist):
     from .discovery_audit import build_audit
 
     dist.mkdir(exist_ok=True)
-    copyfile(ROOT / "VERSION", dist / "VERSION")
-    copyfile(ROOT / "DATA-SOURCES.txt", dist / "DATA-SOURCES.txt")
+    for filename in ("VERSION", "LICENSE", "DATA-SOURCES.txt"):
+        copyfile(ROOT / filename, dist / filename)
     from tools.explorer import build_data
     report = mapping_review()
     build_profiles(dist, report, build_data()["systems"])
