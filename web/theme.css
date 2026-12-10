@@ -13,23 +13,94 @@
 }
 
 .theme-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--text-small);
+  position: relative;
+  width: fit-content;
+  margin-inline-start: auto;
 }
-.theme-control[hidden] {
+.theme-control[hidden],
+#appearance-menu[hidden] {
   display: none;
 }
-.theme-control select {
-  border: 1px solid var(--control-border, #a4b4a8);
-  border-radius: 0.3rem;
+.theme-control button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#appearance-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+}
+#appearance-button[aria-expanded="true"],
+#appearance-button:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.theme-control button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+#appearance-menu {
+  position: absolute;
+  z-index: 10;
+  inset-inline-end: 0;
+  top: calc(100% + 0.25rem);
+  width: 11rem;
+  padding: 0.3rem;
+  border: 1px solid var(--hair, #c9cec4);
+  border-radius: 0.65rem;
   background: var(--surface, #fffef7);
   color: var(--ink, #1d302c);
-  padding: 0.3rem 0.4rem;
+  box-shadow: 0 0.4rem 1.25rem #0002;
+  font-size: 0.9375rem;
+}
+#appearance-title {
+  display: block;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted, #53635d);
+}
+#appearance-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.65rem;
+  border-radius: 0.35rem;
+}
+#appearance-menu button::before {
+  content: "";
+  width: 1em;
+}
+#appearance-menu button[aria-checked="true"]::before {
+  content: "✓" / "";
+}
+#appearance-menu button:focus-visible {
+  background: var(--pale, #e8eee3);
+}
+@media (hover: hover) {
+  #appearance-button:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  #appearance-menu button:hover {
+    background: var(--pale, #e8eee3);
+  }
 }
 .mast-in {
   gap: 0.5rem 1rem;
+}
+.mast-in > nav {
+  margin-inline-start: auto;
+}
+.mast-in > nav + .theme-control {
+  margin-inline-start: 0;
 }
 .mast nav {
   display: flex;
@@ -68,7 +139,13 @@
   padding: 0.45rem 0.55rem;
 }
 
-@media (max-width: 38rem) {
+@media (max-width: 48rem) {
+  .mast-in > nav {
+    order: 1;
+  }
+  .mast-in > nav + .theme-control {
+    margin-inline-start: auto;
+  }
   .mast nav {
     width: 100%;
     position: relative;

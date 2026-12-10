@@ -11,20 +11,14 @@ class ThemeControls(HTMLParser):
     def __init__(self):
         super().__init__()
         self.controls = 0
-        self.inside = False
         self.options = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        if tag == "select":
-            self.inside = attributes.get("id") == "color-theme"
-            self.controls += self.inside
-        if tag == "option" and self.inside:
+        if tag == "button" and attributes.get("id") == "appearance-button":
+            self.controls += 1
+        if tag == "button" and attributes.get("role") == "menuitemradio":
             self.options.append(attributes.get("value"))
-
-    def handle_endtag(self, tag):
-        if tag == "select":
-            self.inside = False
 
 
 class ThemeTests(unittest.TestCase):
