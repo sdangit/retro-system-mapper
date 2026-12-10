@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from ._shared.catalog import ROOT, crt_route_observations, read_json
+from ._shared.collection import default_devices
 from ._shared.display_geometry import device_results
 from ._shared.policy import screen_requirement
 from ._shared.theme import page_template
@@ -70,7 +71,7 @@ def arcade_launchers(profiles, source):
     }
 
 
-def build_data():
+def build_data(devices=None):
     entities = {e["id"]: e for e in read_json("catalog.json")}
     modes = defaultdict(list)
     for mode in read_json("display-modes.json"):
@@ -79,7 +80,8 @@ def build_data():
     unknown = (observations.keys() | modes.keys()) - entities.keys()
     if unknown:
         raise ValueError(f"Unrecognized display system IDs: {sorted(unknown)}")
-    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    if devices is None:
+        devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     baseline = read_json("imports/baseline.json")
     aliases = system_folder_aliases(devices, baseline)
     launcher_profiles = read_json("imports/mapping-routes.json")
@@ -255,7 +257,7 @@ def render(*, include_overview=False):
     template = page_template("explorer.html")
     template = template.replace("<!-- SYSTEM_RESEARCH -->", '<a id="system-research" href="review.html">View system research</a>' if include_overview else "")
     template = template.replace("<!-- OVERVIEW_LINK -->", '<a href="index.html">My handhelds</a>' if include_overview else "")
-    snapshot = build_data()
+    snapshot = build_data(default_devices() if include_overview else None)
     snapshot["editable_collection"] = include_overview
     data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return template.replace("<!-- COMPARISON_REPORT -->", comparison_report(snapshot)).replace(

@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from tools._shared.catalog import read_json
-from tools._shared.collection import build_profiles, index
+from tools._shared.collection import DEFAULT_COLLECTION, build_profiles, index
 from tools._shared.performance import SCORE_SYSTEMS
 from tools._shared.site import overview
 from tools.explorer import build_data
@@ -56,15 +56,14 @@ class ModelCollectionTests(unittest.TestCase):
     def test_built_assets_cover_picker_and_systems(self):
         report = mapping_review()
         systems = build_data()["systems"]
-        owned = {d["id"] for d in read_json("devices.json") if d["role"] == "owned"}
         with TemporaryDirectory() as folder:
             build_profiles(Path(folder),report,systems)
             (Path(folder) / "index.html").write_text(overview(report))
             audit = Path(__file__).with_name("audit-performance.cjs")
             subprocess.run(["node", str(audit), folder], input=json.dumps(SCORE_SYSTEMS), text=True, check=True)
             assets = {p.stem:p for p in (Path(folder)/"models").glob("*.js")}
-            self.assertEqual(assets.keys(),{m["id"] for m in index()} - owned)
-            for key in ("rc-thor","rg477v","rc-digi-dock-2","pocket-classic-4"):
+            self.assertEqual(assets.keys(),{m["id"] for m in index()} - set(DEFAULT_COLLECTION))
+            for key in ("rc-thor","rg-ds","odin-3","rc-digi-dock-2","pocket-classic-4"):
                 payload = json.loads(assets[key].read_text().split("]=",1)[1].rstrip(";\n"))
                 self.assertEqual(payload["device"]["id"],key)
                 self.assertEqual(payload["views"].keys(),{s["id"] for s in systems})

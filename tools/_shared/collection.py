@@ -6,6 +6,14 @@ from .display_geometry import device_results
 from .performance import model_performance
 
 
+DEFAULT_COLLECTION = ("cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nova", "rg-sp")
+
+
+def default_devices():
+    inventory = {d["id"]: d for d in read_json("devices.json")}
+    return [inventory[key] for key in DEFAULT_COLLECTION]
+
+
 def index():
     catalog = read_json("handheld-models.json")
     sources = catalog["sources"]
@@ -24,7 +32,7 @@ def build_profiles(dist, report, systems):
     devices, extras = [], {}
     for m in source["models"]:
         key = m["id"]
-        if key in inventory and inventory[key]["role"] == "owned":
+        if key in DEFAULT_COLLECTION:
             continue
         device = dict(id=key,name=m["name"],os=" / ".join(m["os_options"]), frontend=None,
                       physical_screens=m["physical_screens"],panel_px=m["panel_px"], controls=m["controls"],

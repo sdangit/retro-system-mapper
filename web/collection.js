@@ -13,7 +13,7 @@ const HandheldCollection = (() => {
         order:["grouped","individual"].includes(saved?.order) ? saved.order : "aspect"
       };
     } catch { /* The current session can still use the picker. */ }
-    return {ids:[...defaults], order:"aspect"};
+    return {ids:[...defaults], order:"grouped"};
   }
   function save(ids, order) {
     try { localStorage.setItem(orderKey,JSON.stringify({ids,order})); return true; }

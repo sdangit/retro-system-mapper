@@ -61,7 +61,7 @@
   $("priority").value = saved.priority === "controls" ? "controls" : "display";
   $("combine-screens").checked = saved.combineScreens === true;
   $("use-one-panel").checked = saved.useOnePanel === true;
-  $("allow-different").checked = saved.allowDifferent === true;
+  $("allow-different").checked = saved.allowDifferent ?? true;
   $("minimum").value = Number.isFinite(saved.minimum) ? Math.min(100, Math.max(0, saved.minimum)) : DEFAULT_MINIMUM_COVERAGE;
   $("scaling").value = saved.scaling === "integer" ? "integer" : "aspect";
   $("placement").value = saved.placement === "single" ? "single" : "overlap";

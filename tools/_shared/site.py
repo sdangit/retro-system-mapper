@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 from .catalog import DATA, ROOT, digest, read_json
 from .performance import model_performance
 from .criteria import criteria_data
-from .collection import index, build_profiles
+from .collection import index, build_profiles, default_devices
 from .theme import page_template
 from tools.explorer import WEB, render, system_folder_aliases, system_search_names
 from tools.mapping import REFERENCE_KINDS, mapping_review
@@ -47,11 +47,12 @@ def handheld_groups(models, inventory):
 
 
 def overview(report=None):
-    devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    devices = default_devices()
     inventory = {d["id"]: d for d in devices}
     all_groups = handheld_groups(read_json("handheld-models.json")["models"],
                                  [d for d in read_json("devices.json") if d["role"] in ("owned", "reference")])
-    visible_groups = [(g["label"], [key for key in g["devices"] if key in inventory]) for g in all_groups]
+    shape = {key: group["label"] for group in all_groups for key in group["devices"]}
+    visible_groups = [(label, list(ids)) for label, ids in groupby(inventory, key=shape.__getitem__)]
     columns = {key: [] for _, members in visible_groups for key in members}
     aspect_headers = "".join(f'<th scope="colgroup" colspan="{len(members)}">{escape(label)}</th>'
                              for label, members in visible_groups if members)
@@ -60,7 +61,7 @@ def overview(report=None):
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
     performance = model_performance(inventory.keys())
     facts = criteria_data(report, [inventory[key] for key in columns], performance=performance)
-    ranked = json.loads(subprocess.run(["node", str(WEB / "placement-ranking.js")], input=json.dumps(facts),
+    ranked = json.loads(subprocess.run(["node", str(WEB / "placement-ranking.js"), "--allow-different"], input=json.dumps(facts),
                                       capture_output=True, check=True, text=True).stdout)
 
     def device_header(device):

@@ -3,6 +3,9 @@ from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from tools.mapping import REFERENCE_KINDS, mapping_review
+from tools._shared.catalog import read_json
+from tools._shared.collection import default_devices
+from tools._shared.policy import display_gate
 from tools._shared.recommendations import display_shortlist
 from tools._shared.site import overview
 
@@ -18,15 +21,17 @@ class RecommendationTests(unittest.TestCase):
         root = ElementTree.fromstring("<main>" + html.split("<main>")[1].split("</main>")[0] + "</main>")
         handhelds = root.find(".//section[@id='by-handheld']")
         self.assertEqual({i.get("data-system") for i in handhelds.findall(".//li[@data-system]")}, set(self.rows))
-        xbox = handhelds.find(".//td[@data-device='odin-3']//li[@data-system='microsoft.xbox']//a")
+        xbox = handhelds.find(".//td[@data-device='pocket-nova']//li[@data-system='microsoft.xbox']//a")
         self.assertEqual(parse_qs(urlsplit(xbox.attrib["href"]).query),
-                         {"system": ["microsoft.xbox"], "device": ["odin-3"], "scaling": ["aspect"], "mode": ["1"]})
+                         {"system": ["microsoft.xbox"], "device": ["pocket-nova"], "scaling": ["aspect"], "mode": ["0"]})
+        screens = {d["id"]: d["physical_screens"] for d in default_devices()}
+        systems = {s["id"]: s for s in read_json("catalog.json")}
         for tr in root.findall(".//section[@id='matrix']//tbody/tr"):
-            row = self.rows[tr.get("data-system")]
+            system = systems[tr.get("data-system")]
             picked = tr.get("data-default")
             if picked:
-                self.assertIn(picked, row["owned_checks"])
-                self.assertNotEqual(row["owned_checks"][picked]["screen_gate"], "excluded")
+                self.assertIn(picked, screens)
+                self.assertNotEqual(display_gate(system.get("required_physical_screens"), screens[picked]), "excluded")
             else:
                 self.assertIsNotNone(tr.find("th/small"))
 
