@@ -53,7 +53,9 @@ test("system exclusions survive navigation as a draft and affect placements only
   await page.getByLabel("Search systems").fill("Atari Lynx");
   const include = page.getByRole("checkbox", { name: "Include Atari Lynx", exact: true });
   const apply = page.getByRole("button", { name: "Apply changes" });
-  await include.uncheck();
+  // Tapping the edge of the inclusion cell toggles the checkbox without opening the system link.
+  await page.locator('tr[data-system="atari.lynx"] .include-cell').click({ position: { x: 2, y: 2 } });
+  await expect(include).not.toBeChecked();
   await expect(apply).toBeEnabled();
   const nav = page.getByRole("navigation", { name: "Site navigation" });
   const placements = page.locator('#by-handheld td [data-system="atari.lynx"] a[href*="collection="]');

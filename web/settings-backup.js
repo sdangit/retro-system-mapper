@@ -301,7 +301,13 @@ function setupBackup(db, currentCollection, currentMapping, bundledDevices) {
       const now = new Date();
       downloadJson(
         backupFilename(now),
-        createSettingsBackup(db, currentCollection(), currentMapping(), $("color-theme").value, now),
+        createSettingsBackup(
+          db,
+          currentCollection(),
+          currentMapping(),
+          document.documentElement.dataset.theme || "system",
+          now,
+        ),
       );
     } catch {
       (dialog.open ? $("restore-error") : status).textContent =

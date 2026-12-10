@@ -9,8 +9,14 @@
     mode = valid(value) ? value : "system";
     if (mode === "system") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = mode;
-    const select = document.getElementById("color-theme");
-    if (select) select.value = mode;
+    const trigger = document.getElementById("appearance-button");
+    if (trigger) {
+      for (const choice of document.querySelectorAll("#appearance-menu button")) {
+        choice.setAttribute("aria-checked", String(choice.value === mode));
+        if (choice.value === mode)
+          trigger.setAttribute("aria-label", "Appearance, currently " + choice.textContent);
+      }
+    }
   }
 
   function save() {
@@ -75,13 +81,72 @@
         }
       });
     }
-    const select = document.getElementById("color-theme");
-    if (!select) return;
-    select.value = mode;
-    select.parentElement.hidden = false;
-    select.addEventListener("change", () => {
-      apply(select.value);
+    const trigger = document.getElementById("appearance-button");
+    const menu = document.getElementById("appearance-menu");
+    if (!trigger || !menu) return;
+    const control = trigger.parentElement;
+    const choices = Array.from(menu.querySelectorAll("button"));
+    apply(mode);
+    control.hidden = false;
+
+    function openMenu(choice) {
+      if (research) research.open = false;
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      choice.focus();
+    }
+    function closeMenu(returnFocus = false) {
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (returnFocus) trigger.focus();
+    }
+    trigger.addEventListener("click", () => {
+      if (menu.hidden) openMenu(choices.find((choice) => choice.value === mode));
+      else closeMenu(true);
+    });
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      openMenu(event.key === "ArrowDown" ? choices[0] : choices.at(-1));
+    });
+    menu.addEventListener("click", (event) => {
+      const choice = event.target.closest("button");
+      if (!choice) return;
+      apply(choice.value);
       save();
+      closeMenu(true);
+    });
+    menu.addEventListener("keydown", (event) => {
+      const index = choices.indexOf(document.activeElement);
+      switch (event.key) {
+        case "Escape":
+          closeMenu(true);
+          break;
+        case "Home":
+          choices[0].focus();
+          break;
+        case "End":
+          choices.at(-1).focus();
+          break;
+        case "ArrowDown":
+          choices[(index + 1) % choices.length].focus();
+          break;
+        case "ArrowUp":
+          choices[(index + choices.length - 1) % choices.length].focus();
+          break;
+        case "Tab":
+          closeMenu(true);
+          return;
+        default:
+          return;
+      }
+      event.preventDefault();
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.hidden && !control.contains(event.target)) closeMenu();
+    });
+    control.addEventListener("focusout", (event) => {
+      if (!menu.hidden && event.relatedTarget && !control.contains(event.relatedTarget)) closeMenu();
     });
   });
   window.addEventListener("storage", (event) => {

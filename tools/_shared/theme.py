@@ -15,11 +15,20 @@ def with_theme(markup):
     head = (
         f'<meta name="color-scheme" content="light dark">\n<style>{styles}</style>\n<script>{script}</script>'
     )
+    choices = "".join(
+        f'<button type="button" role="menuitemradio" aria-checked="{str(mode == "system").lower()}" '
+        f'tabindex="-1" value="{mode}">{mode.title()}</button>'
+        for mode in ("system", "light", "dark")
+    )
     control = (
-        '<label class="theme-control" hidden>Theme '
-        '<select id="color-theme" aria-label="Color theme">'
-        '<option value="system">System</option><option value="light">Light</option>'
-        '<option value="dark">Dark</option></select></label>'
+        '<div class="theme-control" hidden><button type="button" id="appearance-button" '
+        'aria-label="Appearance, currently System" title="Appearance" aria-haspopup="menu" '
+        'aria-expanded="false" aria-controls="appearance-menu">'
+        '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
+        '<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+        '<path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>'
+        '<div id="appearance-menu" role="menu" aria-labelledby="appearance-title" hidden>'
+        '<span id="appearance-title" role="presentation">Appearance</span>' + choices + "</div></div>"
     )
     return markup.replace("<!-- THEME_HEAD -->", head).replace("<!-- THEME_CONTROL -->", control)
 
@@ -45,7 +54,7 @@ def site_navigation(name):
         + link("explorer.html", "display.html", "Display explorer")
         + '<details class="research-nav"><summary>Research</summary><div>'
         + research
-        + "</div></details><!-- THEME_CONTROL --></nav>"
+        + "</div></details></nav><!-- THEME_CONTROL -->"
     )
 
 
