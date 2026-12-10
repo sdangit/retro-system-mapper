@@ -27,6 +27,7 @@ def site_navigation(name):
         ("arcade.html", "Arcade displays"), ("directories.html", "ES-DE folders"),
         ("review.html", "Mapping review"), ("discovery.html", "Discovery review")))
     return ('<nav aria-label="Site navigation">' + link("overview.html", "index.html", "My handhelds")
+            + link("systems.html", "systems.html", "System explorer")
             + link("explorer.html", "display.html", "Display explorer")
             + '<details class="research-nav"><summary>Research</summary><div>' + research
             + '</div></details><!-- THEME_CONTROL --></nav>')

@@ -5,6 +5,43 @@ const DEFAULT_MINIMUM_COVERAGE = 60;
 const layoutLabels = {stacked:"stacked", side_by_side:"side by side", upper:"upper panel",
   lower:"lower panel", left:"left panel", right:"right panel"};
 
+const pickKey = (key, mode) => JSON.stringify([key, mode.name]);
+
+function mappingStorageKey() {
+  return "retro-system-mapper:criteria:v2:" + location.pathname.replace(/[^/]*$/, "index.html");
+}
+
+function readMappingSettings(rows) {
+  const directory = location.pathname.replace(/[^/]*$/, "");
+  const defaults = {priority:"display", scaling:"aspect", allowDifferent:true, minimum:DEFAULT_MINIMUM_COVERAGE,
+    placement:"overlap", picks:{}, combineScreens:false, useOnePanel:false};
+  try {
+    const previous = prefix => [directory + "index.html", directory]
+      .map(path => localStorage.getItem("retro-system-mapper:" + prefix + ":" + path)).find(Boolean);
+    const saved = JSON.parse(previous("criteria:v2") || "{}");
+    if (!saved.picks) {
+      const old = JSON.parse(previous("criteria:v1") || previous("placement:v1") || "{}");
+      saved.priority = old.priority?.find(p => ["controller","display"].includes(p)) === "controller" ? "controls" : "display";
+      saved.scaling = old.scaling || defaults.scaling;
+      saved.placement = old.placement || defaults.placement;
+      saved.picks = {};
+      for (const [key,id] of Object.entries(old.picks || {})) {
+        const modes = rows[key]?.display_modes;
+        if (modes?.length) saved.picks[pickKey(key, modes.find(m => m.name === old.modeOverrides?.[key]) || modes[0])] = id;
+      }
+    }
+    for (const [key,row] of Object.entries(rows)) {
+      const oldKey = pickKey(key,{name:""});
+      const current = pickKey(key,row.display_modes[0]);
+      if (oldKey !== current && saved.picks[oldKey]) {
+        saved.picks[current] ??= saved.picks[oldKey];
+        delete saved.picks[oldKey];
+      }
+    }
+    return {...defaults,...saved};
+  } catch { return defaults; }
+}
+
 function compareFit(a, b) {
   for (let i = 0; i < a.length; i++) {
     if (a[i] !== b[i]) return a[i] - b[i];

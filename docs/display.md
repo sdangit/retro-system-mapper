@@ -53,13 +53,21 @@ My Handhelds ranks each documented source mode independently. The handheld table
 
 Integer fit requires a known source grid or documented CRT scanline reference and a whole multiplier of at least 1×. Aspect fit can use a frame known only by shape. For equal coverage, prefer the larger integer multiplier or the greater rendered pixel count under aspect fit. For Vectrex the comparison uses the VecX core’s 33:41 viewport. Integer scaling of the vector image is undefined. [VecX geometry implementation](https://github.com/libretro/libretro-vecx/blob/dccff5402a16d1ea7c112095a8e42632bf149506/libretro.c)
 
+## Comparing handhelds in Display Explorer
+
+Cards follow collection order. **★ Primary** and **◎ Also fits** show the placements in My handhelds for the selected source mode. The checkmark identifies the handheld in the viewport. When an Explorer setting changes the winner, **☆ Preview primary** appears on its card. A manual primary keeps its place while it qualifies.
+
+Under integer scaling, **Compare next integer step** shows the crop each single-screen raster needs to gain one whole step on each handheld. The limit applies separately to each edge of the centered active image. A 0% limit allows trimming a CRT border while keeping the whole active image. The calculation requires an existing 1× or larger fit and preserves the mapping’s aspect-ratio and controller criteria. When the limit covers the next step, the viewport zooms to that scale and clips the picture at the panel edges. The coverage percentage counts the visible picture area. Actual games may place important content in the cropped area.
+
+Scaling and the crop experiment travel with you across handhelds, systems, and views in the same tab. Returning through the navigation restores the last comparison. Opening a specific table entry takes you to its handheld, source mode, and mapping scale. Selecting a different system starts with its default source mode and layout.
+
 ## Independent LCDs
 
 ### Optional screen layouts
 
-My Handhelds offers two independent collection preferences. With **Allow one-screen fallback for dual-screen games**, it compares a vertical stack and a side-by-side layout on one continuous panel. Both pictures share a scale and touch edges. Aspect coverage counts their combined visible area, including the narrower lower picture on a 3DS. Integer fit requires both pictures to fit at the same whole multiplier. For example, two DS pictures use 90% of a MagicX Zero 40 when stacked and 66.7% of an Odin 3 side by side. DS and DSi cores offer both arrangements. Game & Watch uses MAME’s independently addressable playfields. A different arrangement can require a custom artwork layout. The Wii U retains its collection rule requiring a separate TV and GamePad. [DeSmuME layouts](https://docs.libretro.com/library/desmume/) · [MAME artwork layouts](https://docs.mamedev.org/techspecs/layout_files.html)
+My Handhelds offers two independent collection preferences. With **Allow dual-screen games on single-screen handhelds**, it compares a vertical stack and a side-by-side layout on one continuous panel. Both pictures share a scale and touch edges. Aspect coverage counts their combined visible area, including the narrower lower picture on a 3DS. Integer fit requires both pictures to fit at the same whole multiplier. For example, two DS pictures use 90% of a MagicX Zero 40 when stacked and 66.7% of an Odin 3 side by side. DS and DSi cores offer both arrangements. Game & Watch uses MAME’s independently addressable playfields. A different arrangement can require a custom artwork layout. The Wii U retains its collection rule requiring a separate TV and GamePad. [DeSmuME layouts](https://docs.libretro.com/library/desmume/) · [MAME artwork layouts](https://docs.mamedev.org/techspecs/layout_files.html)
 
-With **Allow dual-screen handhelds as fallback for single-screen games**, the mapper compares each documented panel separately. The chosen panel alone supplies the area for the coverage calculation. An exact tie uses the upper panel on stacked handhelds.
+With **Allow single-screen games on dual-screen handhelds**, the mapper compares each documented panel separately. The chosen panel alone supplies the area for the coverage calculation. An exact tie uses the upper panel on stacked handhelds.
 
 Both options start off. The automatic primary comes from devices matching the original physical layout whenever any pass the selected display and control criteria. Otherwise it comes from qualifying fallback devices. A manual primary can come from either group. Automatic overlap stays within the primary’s group and target aspect ratio. Display Explorer opens the selected playback layout from the table.
 

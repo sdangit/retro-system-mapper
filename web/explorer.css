@@ -111,3 +111,10 @@ body:has(#group option:checked:not([value=""])) .outside .total{display:none}
 .composed-pictures.stacked{flex-direction:column}
 .composed-pictures span{position:relative;min-width:0;min-height:0}
 .composed-pictures b{position:absolute;bottom:2px;left:2px;background:#13241d;color:white;padding:1px 4px;font:11px var(--mono)}
+
+#crop-options:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:.8rem}
+#crop-options label{font-size:.85rem}#crop-limit{width:5em}#crop-options small{color:var(--muted)}
+#comparison-status{font-size:.9rem;margin-bottom:.6rem}#comparison-status:empty{display:none}
+.card .placement-role{font-size:.8rem;font-weight:650}.card .preview-role{border-bottom:1px dashed currentColor}
+
+.panel.crop-preview{overflow:hidden}

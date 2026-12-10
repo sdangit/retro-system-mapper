@@ -12,22 +12,8 @@
     anchor.href = url;
     return anchor;
   }
-  const storage = "retro-system-mapper:criteria:v2:" + location.pathname;
-  let saved = {};
-  const pickKey = (key, mode) => JSON.stringify([key, mode.name]);
-  try {
-    saved = JSON.parse(localStorage.getItem(storage)) || {};
-    if (!saved.picks) {
-      const old = JSON.parse(localStorage.getItem("retro-system-mapper:criteria:v1:" + location.pathname))
-        || JSON.parse(localStorage.getItem("retro-system-mapper:placement:v1:" + location.pathname)) || {};
-      const priorities = (old.priority || []).filter(c => c === "controller" || c === "display");
-      saved = {placement:old.placement, scaling:old.scaling, priority:priorities[0] === "controller" ? "controls" : "display", picks:{}};
-      for (const [key,id] of Object.entries(old.picks || {})) {
-        const modes = db.rows[key]?.display_modes;
-        if (modes) saved.picks[pickKey(key, modes.find(m => m.name === old.modeOverrides?.[key]) || modes[0])] = id;
-      }
-    }
-  } catch { /* Session defaults apply if storage is unavailable. */ }
+  let excludedSystems = SystemSelection.read();
+  const saved = readMappingSettings(db.rows);
   function moveButtons(name, items, index, applyOrder) {
     return [-1, 1].map(step => {
       const position = index + step;
@@ -49,15 +35,6 @@
     });
   }
   const picks = new Map(Object.entries(saved.picks || {}));
-  // Carry a monitor-only manual choice forward to the first documented output.
-  for (const [key,row] of Object.entries(db.rows)) {
-    const oldKey = pickKey(key,{name:""});
-    const current = pickKey(key,row.display_modes[0]);
-    if (oldKey !== current && picks.has(oldKey)) {
-      if (!picks.has(current)) picks.set(current,picks.get(oldKey));
-      picks.delete(oldKey);
-    }
-  }
   $("priority").value = saved.priority === "controls" ? "controls" : "display";
   $("combine-screens").checked = saved.combineScreens === true;
   $("use-one-panel").checked = saved.useOnePanel === true;
@@ -235,14 +212,19 @@
 
   function draw() {
     const options = settings();
+    const count = [...names.keys()].filter(key => !excludedSystems.has(key)).length;
+    $("system-selection-link").textContent = "Systems included: "+count+" of "+names.size+" · Edit";
     $("minimum").disabled = !options.allowDifferent;
     document.querySelector('.mast nav a[href^="display.html"]').href = displayLink();
     snapshot = {format:"retro-system-mapper/folders-v1", catalog_sha256:db.catalog_sha256,
       devices:[...selected], collectionOrder, ...options, systems:{}};
+    snapshot.picks = {};
+    $("placement-filter-empty").textContent = count ? "No systems match these filters." : "No systems included. Choose systems in System explorer.";
     const buckets = new Map(), visibleRoles = new Set();
     const lists = columns.map(() => element("ul"));
     const matrix = document.createDocumentFragment();
     for (const [key,base] of names) {
+      if (excludedSystems.has(key)) continue;
       const facts = db.rows[key];
       const system = {targets:{}, modes:[], outside:""};
       snapshot.systems[key] = system;
@@ -250,6 +232,7 @@
       for (const [i,mode] of facts.display_modes.entries()) {
         const name = mode.label ? base + " (" + mode.label + ")" : base;
         const preference = pickKey(key,mode);
+        if (picks.has(preference)) snapshot.picks[preference] = picks.get(preference);
         const result = rankPlacements(facts,i,options,picks.get(preference));
         const targets = Object.fromEntries(Object.entries(result.states).filter(
           ([,role]) => options.placement === "overlap" || role === "primary"));
@@ -258,7 +241,6 @@
         for (const [id,role] of Object.entries(targets)) {
           if (!system.targets[id] || role === "primary") system.targets[id] = role;
         }
-        if ($("shape").value && $("shape").value !== (mode.shape || "Unknown / title-specific")) continue;
         const row = element("tr");
         Object.assign(row.dataset,{system:key,kind:facts.kind,mode:i,default:result.first});
         const header = element("th");
@@ -329,12 +311,11 @@
     if (!minimum.value || !minimum.checkValidity()) minimum.value = snapshot?.minimum ?? DEFAULT_MINIMUM_COVERAGE;
     draw();
     try {
-      localStorage.setItem(storage,JSON.stringify(settings()));
+      localStorage.setItem(mappingStorageKey(),JSON.stringify(settings()));
     } catch { /* Session-only changes still apply. */ }
   }
   $("criteria").onchange = save;
   $("edit-primaries").onchange = draw;
-  $("shape").onchange = draw;
   const search = $("model-query"), results = $("model-results"), status = $("collection-status");
   const normalize = text => text.toLowerCase().replace(/plus/g,"+").replace(/[^a-z0-9+]/g,"");
   const ordered = [...db.models].sort((a,b)=>a.name.localeCompare(b.name));
@@ -504,5 +485,5 @@
   await updateCollection(selected,false);
   $("mapping-settings").hidden = false;
   $("edit-mode-field").hidden = false;
-  $("shape-field").hidden = false;
+  SystemSelection.onChange(next => { excludedSystems = next; draw(); });
 })();

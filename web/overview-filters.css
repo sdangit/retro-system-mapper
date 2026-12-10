@@ -35,7 +35,10 @@
 }
 .compact-headers .system-column { z-index:1 }
 .placement-table thead th[data-device] { position:relative; padding-inline-end:1.65rem }
-.placement-table [data-offscreen] { color:var(--ink); background:var(--selected,#e6eedf) }
+.placement-table [data-offscreen] {
+  color:var(--offscreen-header-ink,var(--ink));
+  background:var(--offscreen-header-bg,var(--selected,#e6eedf));
+}
 .compact-headers > [data-offscreen] { padding-inline-end:1.65rem }
 .placement-table [data-offscreen]::after {
   content:attr(data-offscreen); content:attr(data-offscreen) / "";

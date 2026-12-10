@@ -11,6 +11,8 @@ color-scheme: dark;
 --accent-ink: #b7e3bc;
 --selected: #324c39;
 --selected-border: #a1cfa0;
+--offscreen-header-bg: var(--selected-border);
+--offscreen-header-ink: var(--paper);
 --status-bg: #354e39;
 --status-ink: #d9efce;
 --excluded-bg: #5a3b2a;

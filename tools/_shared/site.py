@@ -12,6 +12,7 @@ from .catalog import DATA, ROOT, digest, read_json
 from .performance import model_performance
 from .criteria import criteria_data
 from .collection import index, build_profiles, default_devices
+from .system_explorer import CATEGORIES, category_options, systems_page
 from .theme import page_template
 from tools.explorer import WEB, render, system_folder_aliases, system_search_names
 from tools.mapping import REFERENCE_KINDS, mapping_review
@@ -20,9 +21,6 @@ from .review_page import discovery_page, review_page
 
 STATE_LABELS = {"primary": "Primary", "secondary": "Also fits"}
 MARKS = {"primary": "★", "secondary": "◎"}
-GROUP_LABELS = {"console": "Consoles", "handheld": "Handhelds", "computer": "Computers",
-                "computer_family": "Computer families", "fantasy_console": "Fantasy consoles",
-                "arcade_layout": "Arcade layouts", "arcade_board": "Arcade boards"}
 
 
 def handheld_groups(models, inventory):
@@ -46,7 +44,13 @@ def handheld_groups(models, inventory):
             for shape, members in groupby(entries, key=lambda item: item[0])]
 
 
-def overview(report=None):
+def system_search_terms(facts):
+    aliases = system_folder_aliases(default_devices(), read_json("imports/baseline.json"))
+    search_names = system_search_names()
+    return {key: sorted({key, row["name"], *search_names[key], *aliases[key]}) for key, row in facts.items()}
+
+
+def overview(report=None, facts=None, search_terms=None):
     devices = default_devices()
     inventory = {d["id"]: d for d in devices}
     all_groups = handheld_groups(read_json("handheld-models.json")["models"],
@@ -60,7 +64,8 @@ def overview(report=None):
     report = report if report is not None else mapping_review()
     reviews = {r["entity"]: r for r in report["records"] if r["kind"] not in REFERENCE_KINDS}
     performance = model_performance(inventory.keys())
-    facts = criteria_data(report, [inventory[key] for key in columns], performance=performance)
+    if facts is None:
+        facts = criteria_data(report, [inventory[key] for key in columns], performance=performance)
     ranked = json.loads(subprocess.run(["node", str(WEB / "placement-ranking.js"), "--allow-different"], input=json.dumps(facts),
                                       capture_output=True, check=True, text=True).stdout)
 
@@ -71,12 +76,10 @@ def overview(report=None):
     headers = "".join(device_header(inventory[key]) for key in columns)
     rows = []
     other_destinations = {}
-    groups = set()
     shown_states = set()
     for key in sorted(facts, key=lambda k: reviews[k]["name"].casefold()):
         base = escape(facts[key]["name"])
         kind = facts[key]["kind"]
-        groups.add(kind)
         cell_data = f'data-system="{escape(key)}" data-kind="{escape(kind)}"'
         assignments = {device: {} for device in columns}
         for i, (mode, default) in enumerate(zip(facts[key]["display_modes"], ranked[key])):
@@ -118,20 +121,18 @@ def overview(report=None):
         hidden = ' hidden="hidden"' if state not in shown_states else ""
         legend.append(f'<li data-key="{state}"{hidden}><span class="assignment-mark" aria-hidden="true">{mark}</span>'
                       f'<span id="key-{state}">{STATE_LABELS[state]}</span></li>')
-    options = "".join(f'<option value="{escape(group)}">{escape(GROUP_LABELS.get(group, group.replace("_", " ").title()))}</option>'
-                      for group in sorted(groups))
-    group_styles = "\n".join(
-        f'body:has(#group option[value="{kind}"]:checked) .table-views [data-kind]:not([data-kind="{kind}"]){{display:none}}'
-        f'body:has(#group option[value="{kind}"]:checked) .outside:not(:has(li[data-kind="{kind}"])){{display:none}}'
-        for kind in sorted(groups)
-    )
+    group_styles = []
+    for category, kinds in CATEGORIES.items():
+        other_kinds = "".join(f':not([data-kind="{kind}"])' for kind in kinds)
+        selected = f'body:has(#group option[value="{category}"]:checked)'
+        group_styles.append(f'{selected} .table-views [data-kind]{other_kinds}{{display:none}}')
+        has_kinds = "".join(f':not(:has(li[data-kind="{kind}"]))' for kind in kinds)
+        group_styles.append(f'{selected} .outside{has_kinds}{{display:none}}')
     other = "".join(f'<details class="outside"><summary>{escape(outcome)} '
                     f'<span class="total">({len(items)})</span></summary><ul>{"".join(items)}</ul></details>'
                     for outcome, items in sorted(other_destinations.items()))
-    aliases = system_folder_aliases(devices, read_json("imports/baseline.json"))
-    search_names = system_search_names()
-    search_terms = {key: sorted({key, reviews[key]["name"], *search_names[key], *aliases[key]}) for key in facts}
-    shapes = sorted({shape for row in facts.values() for shape in row["shapes"]})
+    if search_terms is None:
+        search_terms = system_search_terms(facts)
     payload = dict(catalog_sha256=digest((DATA / "catalog.json").read_bytes()),
                    handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
@@ -140,13 +141,13 @@ def overview(report=None):
             .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
             .replace("SYSTEM_SEARCH_DATA", json.dumps(search_terms, ensure_ascii=False).replace("<", "\\u003c"))
             .replace("CRITERIA_DATA", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
-            .replace("<!-- SHAPES -->", "".join(f'<option>{escape(shape)}</option>' for shape in shapes))
+            .replace("/* SELECTION_JS */", (WEB / "system-selection.js").read_text())
             .replace("/* COLLECTION_JS */", (WEB / "collection.js").read_text())
             .replace("/* RANKING_JS */", (WEB / "placement-ranking.js").read_text())
             .replace("/* OVERVIEW_FILTER_JS */", (WEB / "overview-filters.js").read_text())
             .replace("/* OVERVIEW_FILTER_CSS */", (WEB / "overview-filters.css").read_text())
             .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
-            .replace("/* GROUP_FILTERS */", group_styles)
+            .replace("/* GROUP_FILTERS */", "\n".join(group_styles))
             .replace("<!-- COLGROUPS -->", colgroups)
             .replace("<!-- RATIO_HEADERS -->", aspect_headers)
             .replace("<!-- DEVICES -->", headers)
@@ -154,7 +155,7 @@ def overview(report=None):
             .replace("<!-- OUTSIDE -->", other)
             .replace("<!-- ASSIGNMENT_KEY -->", "".join(legend))
             .replace("<!-- MATRIX -->", "".join(rows))
-            .replace("<!-- GROUPS -->", options))
+            .replace("<!-- GROUPS -->", category_options()))
 
 
 def build(dist):
@@ -170,8 +171,11 @@ def build(dist):
     report = mapping_review()
     build_profiles(dist, report, build_data()["systems"])
     discovery = build_audit()
-    (dist / "index.html").write_text(overview(report), encoding="utf-8")
-    (dist / "display.html").write_text(render(include_overview=True), encoding="utf-8")
+    facts = criteria_data(report, default_devices())
+    search_terms = system_search_terms(facts)
+    (dist / "systems.html").write_text(systems_page(facts, search_terms), encoding="utf-8")
+    (dist / "index.html").write_text(overview(report, facts, search_terms), encoding="utf-8")
+    (dist / "display.html").write_text(render(include_overview=True, mapping_rows=facts), encoding="utf-8")
     (dist / "review.html").write_text(review_page(report), encoding="utf-8")
     (dist / "discovery.html").write_text(discovery_page(discovery), encoding="utf-8")
     (dist / "arcade.html").write_text(arcade_page(), encoding="utf-8")

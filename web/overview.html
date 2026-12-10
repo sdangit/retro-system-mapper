@@ -36,14 +36,15 @@
             <label for="allow-different">Allow other aspect ratios</label>
             <label class="coverage-option">Min. coverage <input type="number" id="minimum" aria-label="Minimum aspect-fit coverage (percent)" min="0" max="100" step="1" value="60"/> %</label>
           </div>
-          <label><input type="checkbox" id="combine-screens"/> Allow one-screen fallback for dual-screen games</label>
-          <label><input type="checkbox" id="use-one-panel"/> Allow dual-screen handhelds as fallback for single-screen games</label>
+          <label><input type="checkbox" id="combine-screens"/> Allow dual-screen games on single-screen handhelds</label>
+          <label><input type="checkbox" id="use-one-panel"/> Allow single-screen games on dual-screen handhelds</label>
           <label>Placement <select id="placement"><option value="overlap">Allow overlap within the primary’s aspect-ratio group</option><option value="single">Primary only</option></select></label>
         </fieldset>
         <button type="button" id="export-mapping" disabled="disabled">Export folder mapping</button>
       </details>
     </div>
     <div class="table-tools">
+      <a id="system-selection-link" href="systems.html">Choose systems</a>
       <nav class="view-links" aria-label="Table view">
         <a href="#by-handheld">By handheld</a><a href="#matrix">System matrix</a>
       </nav>
@@ -53,11 +54,8 @@
         <details id="placement-filter">
           <summary>Filters<span id="placement-filter-summary"></span></summary>
           <div class="filter-panel">
-            <label class="group-filter" id="shape-field" hidden="hidden">Picture shape
-              <select id="shape"><option value="">All shapes</option><!-- SHAPES --></select>
-            </label>
-            <label class="group-filter">System group
-              <select id="group"><option value="">All systems</option><!-- GROUPS --></select>
+            <label class="group-filter">Category
+              <select id="group"><option value="">All categories</option><!-- GROUPS --></select>
             </label>
             <fieldset id="role-filters" hidden="hidden"><legend>Placements</legend>
               <div class="placement-filter-options"></div>
@@ -96,6 +94,7 @@
   <dialog id="fit-info" aria-labelledby="fit-info-title"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="fit-info-title"></h2><p></p><div></div></dialog>
   <script id="system-search-data" type="application/json">SYSTEM_SEARCH_DATA</script>
   <script id="criteria-data" type="application/json">CRITERIA_DATA</script>
+  <script>/* SELECTION_JS */</script>
   <script>/* COLLECTION_JS */</script>
   <script>/* RANKING_JS */</script>
   <script>/* OVERVIEW_JS */</script>

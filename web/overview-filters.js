@@ -9,7 +9,6 @@
   const terms = new Map(Object.entries(JSON.parse(document.getElementById("system-search-data").textContent))
     .map(([id, names]) => [id, names.map(normalize)]));
   const group = document.getElementById("group");
-  const shape = document.getElementById("shape");
   const summary = document.getElementById("placement-filter-summary");
   const empty = document.getElementById("placement-filter-empty");
   let allowed = null;
@@ -25,7 +24,7 @@
   let headerFrame;
 
   const matrixView = () => location.hash === "#matrix";
-  const matchesGroup = node => !group.value || node.dataset.kind === group.value;
+  const matchesGroup = node => !group.value || group.selectedOptions[0].dataset.kinds.split(" ").includes(node.dataset.kind);
   const allows = role => allowed === null || allowed.has(role);
 
   function scheduleHeaders() {
@@ -141,7 +140,7 @@
       if (matrixView() && shown && matchesGroup(row)) visible++;
     }
     for (const input of options.querySelectorAll("input")) input.checked = allows(input.value);
-    const count = [query, group.value, shape.value, allowed !== null].filter(Boolean).length;
+    const count = [query, group.value, allowed !== null].filter(Boolean).length;
     summary.textContent = count ? " (" + count + ")" : "";
     document.getElementById("placement-filter-all").disabled = !count;
     empty.hidden = visible > 0;
@@ -260,10 +259,7 @@
   document.getElementById("placement-filter-all").onclick = () => {
     allowed = null;
     search.value = group.value = "";
-    if (shape.value) {
-      shape.value = "";
-      shape.dispatchEvent(new Event("change"));
-    } else readTables();
+    readTables();
     controls.querySelector("summary").focus();
   };
   document.addEventListener("placements-updated", readTables);

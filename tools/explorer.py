@@ -253,15 +253,18 @@ def comparison_report(data):
     return "\n".join(parts)
 
 
-def render(*, include_overview=False):
+def render(*, include_overview=False, mapping_rows=None):
     template = page_template("explorer.html", standalone=not include_overview)
     template = template.replace("<!-- SYSTEM_RESEARCH -->", '<a id="system-research" href="review.html">View system research</a>' if include_overview else "")
     snapshot = build_data(default_devices() if include_overview else None)
     snapshot["editable_collection"] = include_overview
+    if include_overview:
+        from ._shared.criteria import criteria_data
+        snapshot["mapping_rows"] = mapping_rows if mapping_rows is not None else criteria_data(mapping_review(), snapshot["devices"])
     data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return template.replace("<!-- COMPARISON_REPORT -->", comparison_report(snapshot)).replace(
         "/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8")).replace(
-        "/* EXPLORER_JS */", (WEB / "collection.js").read_text() + "\n" + (WEB / "explorer.js").read_text(encoding="utf-8")).replace("EXPLORER_DATA", data)
+        "/* EXPLORER_JS */", "\n".join((WEB / file).read_text(encoding="utf-8") for file in ("system-selection.js", "collection.js", "placement-ranking.js", "explorer.js"))).replace("EXPLORER_DATA", data)
 
 
 if __name__ == "__main__":

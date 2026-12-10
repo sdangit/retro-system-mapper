@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System explorer · Retro System Mapper</title>
+<style>/* BASE_CSS */
+/* SYSTEMS_CSS */</style><!-- THEME_HEAD --></head>
+<body><header class="mast"><div class="mast-in"><div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div><!-- SITE_NAV --></div></header>
+<main id="system-library">
+  <div class="page-head"><div><h1>System explorer</h1><p>Choose which retro systems to map to your handhelds.</p></div></div>
+  <div class="library-controls" hidden>
+    <label>Search systems<input id="library-search" type="search" placeholder="Name or folder alias" autocomplete="off"></label>
+    <label>Show<select id="library-show"><option value="all">All systems</option><option value="included">Included</option><option value="excluded">Excluded</option></select></label>
+    <label>Category<select id="library-category"><option value="">All categories</option><!-- CATEGORY_OPTIONS --></select></label>
+    <label>Group by<select id="library-group"><option value="category">Category</option><option value="generation">Generation</option><option value="decade">Release decade</option><option value="none">None</option></select></label>
+    <label>Sort by<select id="library-sort"><option value="name">Name A–Z</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
+  </div>
+  <div class="library-actions" hidden><strong id="library-count"></strong><span id="group-disclosures" role="group" aria-label="Group visibility"><button id="collapse-groups" type="button">Collapse all groups</button> <button id="expand-groups" type="button">Expand all groups</button></span><button id="include-matches" type="button"></button><button id="exclude-matches" type="button"></button></div>
+  <noscript>Enable JavaScript to change which systems are included.</noscript>
+  <table id="library-table" aria-label="System inclusion"><thead><tr><th scope="col">Include</th><th scope="col">System</th><th scope="col" class="category-cell">Category</th><th scope="col" class="generation-cell">Generation</th><th scope="col" class="year-cell">Year</th></tr></thead><tbody><!-- SYSTEM_ROWS --></tbody></table>
+  <p id="library-empty" hidden>No systems match these filters.</p>
+  <div class="library-save" hidden><span role="status" id="library-status"></span><button id="discard-systems" type="button">Discard changes</button><button id="apply-systems" type="button">Apply changes</button></div>
+  <footer><small>Retro System Mapper v<!-- SITE_VERSION --></small></footer>
+</main><script>/* SELECTION_JS */</script><script>/* SYSTEMS_JS */</script></body></html>
