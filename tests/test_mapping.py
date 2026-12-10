@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import patch
 
+from maintainer.mapping_routes import build_index
 from tools._shared.catalog import CACHE, ES_PLATFORMS, read_json
 from tools.mapping import REFERENCE_KINDS, mapping_review
-from maintainer.mapping_routes import build_index
 
 
 class MappingTests(unittest.TestCase):
@@ -67,6 +67,7 @@ class MappingTests(unittest.TestCase):
                     if p["entity"] == "nintendo.ds" and p["device"] == "rg-ds":
                         p["proposed_state"] = "secondary"
             return data
+
         with patch("tools.mapping.read_json", side_effect=orphaned):
             with self.assertRaisesRegex(ValueError, "Handheld overlap.*nintendo[.]ds"):
                 mapping_review()

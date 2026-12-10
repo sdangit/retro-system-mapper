@@ -1,4 +1,5 @@
 """Compare original systems and selected arcade games across the owner's handhelds using committed evidence."""
+
 from argparse import ArgumentParser
 
 from ._shared.catalog import read_json
@@ -28,9 +29,12 @@ def compare(entity_id):
     if mode and "reference_height_lines" in mode:
         return compare_crt(entity, mode, devices)
     observations = [r for r in read_json("compatibility.json") if r["entity"] == entity_id]
-    lines = [f"## {entity['name']} on owned handhelds", "",
-             "| Handheld | Physical screens | Integer fit · image · panel area | Upstream routes |",
-             "| --- | --- | --- | --- |"]
+    lines = [
+        f"## {entity['name']} on owned handhelds",
+        "",
+        "| Handheld | Physical screens | Integer fit · image · panel area | Upstream routes |",
+        "| --- | --- | --- | --- |",
+    ]
     listed = {}
     for d in devices:
         required = entity.get("required_physical_screens")
@@ -46,7 +50,11 @@ def compare(entity_id):
             screens = f"Pass ({count} of {required})"
             if entity.get("screen_rule") == "reference-cabinet":
                 screens += " · reference cabinet"
-            fit = integer_fit(mode["active_px"], mode["par"], d["panel_px"]) if mode and mode.get("active_px") and d["panel_px"] else "Unknown"
+            fit = (
+                integer_fit(mode["active_px"], mode["par"], d["panel_px"])
+                if mode and mode.get("active_px") and d["panel_px"]
+                else "Unknown"
+            )
             if source_screens:
                 fits = paired_fit(source_screens, d, observation.get("tv_output_panel"), mode)
                 rows = []
@@ -58,17 +66,22 @@ def compare(entity_id):
                     w, h = measure["aspect"]
                     if measure.get("output_dar"):
                         dar = ":".join(map(str, measure["output_dar"]))
-                        scale = f'{measure["scale"]}× integer' if measure["scale"] else "no integer fit"
-                        rows.append(f'TV · {dar} output · {w} × {h} aspect fit · {scale}')
+                        scale = f"{measure['scale']}× integer" if measure["scale"] else "no integer fit"
+                        rows.append(f"TV · {dar} output · {w} × {h} aspect fit · {scale}")
                     else:
                         label = "GamePad" if observation.get("tv_output_panel") else side.title()
-                        scale = f'{measure["scale"]}× integer' if measure["scale"] else "no integer fit"
-                        rows.append(f'{label} · {scale} · {w} × {h} aspect fit')
+                        scale = f"{measure['scale']}× integer" if measure["scale"] else "no integer fit"
+                        rows.append(f"{label} · {scale} · {w} × {h} aspect fit")
                 fit = "<br>".join(rows)
             # Only this specific upstream profile has been audited for the owned devices.
             if d["frontend"] == "ES-DE" and d["os"] == "Android":
-                candidates = [r for r in observations if r["frontend_profile"] == "esde-android"
-                              and r["device"] is None and r["frontend_route"] == "listed"]
+                candidates = [
+                    r
+                    for r in observations
+                    if r["frontend_profile"] == "esde-android"
+                    and r["device"] is None
+                    and r["frontend_route"] == "listed"
+                ]
                 listed = {r["launcher_label"]: r["form"] for r in candidates}
                 routes = f"Android ES-DE ({len(listed)} listed)" if listed else "Unaudited"
             else:
@@ -79,14 +92,28 @@ def compare(entity_id):
             labels = [label.removesuffix(" (Standalone)") for label, kind in listed.items() if kind == form]
             lines.extend(["", f"{name} in the pinned Android ES-DE profile: {', '.join(labels)}."])
     if entity_id == "nintendo.game-boy-advance":
-        lines.extend(["", "Integer fit assumes the full panel is available with no overlay or crop.",
-                      "Installed emulator, button bindings and on-device gameplay are unverified on all six."])
+        lines.extend(
+            [
+                "",
+                "Integer fit assumes the full panel is available with no overlay or crop.",
+                "Installed emulator, button bindings and on-device gameplay are unverified on all six.",
+            ]
+        )
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    systems = {"gba": "nintendo.game-boy-advance", "ds": "nintendo.ds", "dsi": "nintendo.dsi", "3ds": "nintendo.3ds", "wiiu": "nintendo.wii-u", "model3": "sega.model3", "nes": "nintendo.nes", "snes": "nintendo.snes"}
+    systems = {
+        "gba": "nintendo.game-boy-advance",
+        "ds": "nintendo.ds",
+        "dsi": "nintendo.dsi",
+        "3ds": "nintendo.3ds",
+        "wiiu": "nintendo.wii-u",
+        "model3": "sega.model3",
+        "nes": "nintendo.nes",
+        "snes": "nintendo.snes",
+    }
     for machine in read_json("imports/baseline.json")["mame-machines"]["machines"]:
         systems[machine["key"]] = "mame:" + machine["key"]
     parser.add_argument("system", choices=systems)

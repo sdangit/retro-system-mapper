@@ -1,11 +1,12 @@
 """Create mapped staging folders or explicitly relocate selected whole directories."""
+
 import argparse
 import json
 import sys
 from pathlib import Path
 
-from .arcade_plan import directory_name
 from ._shared.catalog import DATA, digest, read_json
+from .arcade_plan import directory_name
 
 
 def folder_layout(profile):
@@ -14,8 +15,11 @@ def folder_layout(profile):
     devices = profile.get("devices")
     known_models = {model["id"] for model in read_json("handheld-models.json")["models"]}
     inventory = {d["id"]: d for d in read_json("devices.json")}
-    if (not isinstance(devices, list) or not all(isinstance(d, str) and d in known_models for d in devices)
-            or len(devices) != len(set(devices))):
+    if (
+        not isinstance(devices, list)
+        or not all(isinstance(d, str) and d in known_models for d in devices)
+        or len(devices) != len(set(devices))
+    ):
         raise ValueError("The profile has unknown or duplicate device IDs.")
     catalog = {e["id"] for e in read_json("catalog.json")}
     aliases = {}
@@ -29,8 +33,18 @@ def folder_layout(profile):
         raise ValueError("The mapping contains missing or unrecognized system data.")
     layout = {}
     used = set()
-    roles = {"primary", "secondary", "selected", "equivalent", "mode", "remap", "limited",
-             "inferred", "lead", "control_gap"}
+    roles = {
+        "primary",
+        "secondary",
+        "selected",
+        "equivalent",
+        "mode",
+        "remap",
+        "limited",
+        "inferred",
+        "lead",
+        "control_gap",
+    }
     for system, row in systems.items():
         targets = row.get("targets") if isinstance(row, dict) else None
         if not isinstance(targets, dict) or targets.keys() - set(devices):
@@ -93,8 +107,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--create-folders", action="store_true", help="Build an empty device/system tree")
-    modes.add_argument("--move-folders", "--reorganize-folders", action="store_true",
-                       help="Move explicitly named complete source directories")
+    modes.add_argument(
+        "--move-folders",
+        "--reorganize-folders",
+        action="store_true",
+        help="Move explicitly named complete source directories",
+    )
     parser.add_argument("--profile", type=Path, required=True, help="Web UI mapping export")
     parser.add_argument("--output", type=Path, required=True, help="Device-specific staging root")
     parser.add_argument("--from-folder", nargs=2, action="append", default=[], metavar=("SYSTEM_ID", "PATH"))
@@ -109,7 +127,10 @@ def main(argv=None):
         profile = json.loads(args.profile.read_text(encoding="utf-8"))
         layout = folder_layout(profile)
         if profile.get("catalog_sha256") != digest((DATA / "catalog.json").read_bytes()):
-            print("Catalog revision differs from the export. Using its saved assignments and current folder names.", file=sys.stderr)
+            print(
+                "Catalog revision differs from the export. Using its saved assignments and current folder names.",
+                file=sys.stderr,
+            )
         root = args.output.expanduser()
         check_directory(root)
         root = root.resolve()

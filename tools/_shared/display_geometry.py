@@ -1,4 +1,5 @@
 """Shared pixel geometry for the display explorer and placement defaults."""
+
 from fractions import Fraction
 
 from .policy import display_gate
@@ -84,8 +85,9 @@ def geometry(mode, panel):
     for option in mode.get("lower_outputs", []):
         w, h = option["px"]
         par = Fraction(*mode["display_dar"]) / Fraction(w, h)
-        output = dict(mode, active_px=[w, h], active_dar=mode["display_dar"],
-                      par=[par.numerator, par.denominator])
+        output = dict(
+            mode, active_px=[w, h], active_dar=mode["display_dar"], par=[par.numerator, par.denominator]
+        )
         if "reference_height_lines" in mode:
             output["reference_height_lines"] = h
         alternate = _base_geometry(output, panel)
@@ -103,8 +105,13 @@ def paired_fit(source, device, output_panel=None, output_mode=None):
         panel = device.get("panels", {}).get(side, {}).get("px")
         if panel:
             k, w, h = integer_geometry(native, [1, 1], panel)
-            fits[side] = dict(source=native, panel=panel, aspect=aspect_fit(native, panel),
-                              integer=[w, h] if k else None, scale=k)
+            fits[side] = dict(
+                source=native,
+                panel=panel,
+                aspect=aspect_fit(native, panel),
+                integer=[w, h] if k else None,
+                scale=k,
+            )
     if output_panel and output_mode:
         panel = device.get("panels", {}).get(output_panel, {}).get("px")
         if panel:
@@ -112,9 +119,14 @@ def paired_fit(source, device, output_panel=None, output_mode=None):
             views = geometry(output_mode, panel)
             whole = views.get("Integer scale") or views.get("Whole scanlines") or {}
             source_px = output_mode.get("active_px")
-            fits[output_panel] = dict(panel=panel, source=source_px, output_dar=dar,
-                                      aspect=aspect_fit(dar, panel), integer=whole.get("active"),
-                                      scale=whole.get("scale", 0 if source_px else None))
+            fits[output_panel] = dict(
+                panel=panel,
+                source=source_px,
+                output_dar=dar,
+                aspect=aspect_fit(dar, panel),
+                integer=whole.get("active"),
+                scale=whole.get("scale", 0 if source_px else None),
+            )
     return fits
 
 
@@ -156,8 +168,11 @@ def lcd_layout_result(mode, device):
     layout, shape = mode["layout"], mode["display_dar"]
     sides = LCD_PANELS[layout]
     required = len(sides)
-    requirement = {"single": "Requires one physical screen.", "stacked": "Requires two stacked physical screens.",
-                   "side_by_side": "Requires two side-by-side physical screens."}[layout]
+    requirement = {
+        "single": "Requires one physical screen.",
+        "stacked": "Requires two stacked physical screens.",
+        "side_by_side": "Requires two side-by-side physical screens.",
+    }[layout]
     count = device.get("physical_screens")
     if count is None:
         return dict(gate="unknown", reason="Target screen count unverified.", views={})
@@ -166,8 +181,12 @@ def lcd_layout_result(mode, device):
     if required == 1:
         panel = device.get("panel_px")
         if panel:
-            return dict(gate="pass", lcd=True, aspect_coverage=aspect_coverage(shape, panel),
-                        views={"Aspect fit": dict(active=aspect_fit(shape, panel))})
+            return dict(
+                gate="pass",
+                lcd=True,
+                aspect_coverage=aspect_coverage(shape, panel),
+                views={"Aspect fit": dict(active=aspect_fit(shape, panel))},
+            )
     else:
         arrangement = device.get("panel_arrangement")
         if arrangement != layout:
@@ -177,8 +196,9 @@ def lcd_layout_result(mode, device):
         for side in sides:
             panel = device.get("panels", {}).get(side, {}).get("px")
             if panel:
-                fits[side] = dict(source_dar=shape, panel=panel, aspect=aspect_fit(shape, panel),
-                                  integer=None, scale=None)
+                fits[side] = dict(
+                    source_dar=shape, panel=panel, aspect=aspect_fit(shape, panel), integer=None, scale=None
+                )
         if len(fits) == required:
             return dict(gate="pass", lcd=True, views={}, screen_fits=fits)
     return dict(gate="unknown", reason="Target panel dimensions unverified.", views={})
@@ -201,8 +221,13 @@ def composed_layout(pictures, panel, layout, segmented):
     views = {"Aspect fit": view(scale)}
     if not segmented and int(scale):
         views["Integer scale"] = dict(view(int(scale)), scale=int(scale))
-    return dict(panel=panel, shape=bounds, views=views, lcd=segmented,
-                aspect_coverage=float(100 * area * scale ** 2 / (panel[0] * panel[1])))
+    return dict(
+        panel=panel,
+        shape=bounds,
+        views=views,
+        lcd=segmented,
+        aspect_coverage=float(100 * area * scale**2 / (panel[0] * panel[1])),
+    )
 
 
 def fallback_layouts(screens, screen_pixels, frame_dar, mode, device):
@@ -236,8 +261,13 @@ def fallback_layouts(screens, screen_pixels, frame_dar, mode, device):
             views = {"Aspect fit": dict(active=aspect_fit(shape, panel))}
             if not layout:
                 views["Aspect fit"]["frame_only"] = True
-        options[side] = dict(panel=panel, shape=shape, views=views, lcd=bool(layout),
-                             aspect_coverage=aspect_coverage(shape, panel, mode))
+        options[side] = dict(
+            panel=panel,
+            shape=shape,
+            views=views,
+            lcd=bool(layout),
+            aspect_coverage=aspect_coverage(shape, panel, mode),
+        )
     return options
 
 
@@ -253,23 +283,35 @@ def device_results(system, mode, devices):
         if gate != "excluded" and d["panel_px"] and not system.get("screen_pixels"):
             if mode and (gate == "pass" or mode.get("mode_type") == "output_frame"):
                 views.update(geometry(mode, d["panel_px"]))
-                result["aspect_coverage"] = aspect_coverage(mode.get("display_dar") or mode["active_dar"], d["panel_px"], mode)
+                result["aspect_coverage"] = aspect_coverage(
+                    mode.get("display_dar") or mode["active_dar"], d["panel_px"], mode
+                )
             elif system["frame_dar"]:
-                views["Monitor fit"] = dict(active=aspect_fit(system["frame_dar"], d["panel_px"]), frame_only=True)
+                views["Monitor fit"] = dict(
+                    active=aspect_fit(system["frame_dar"], d["panel_px"]), frame_only=True
+                )
                 result["aspect_coverage"] = aspect_coverage(system["frame_dar"], d["panel_px"])
         if mode and mode.get("basis") == "output":
             for view in views.values():
                 view["basis"] = "output"
         results[d["id"]] = result
         if system.get("screen_pixels") and gate == "pass":
-            results[d["id"]]["screen_fits"] = paired_fit(system["screen_pixels"], d, system.get("tv_output_panel"), mode)
+            results[d["id"]]["screen_fits"] = paired_fit(
+                system["screen_pixels"], d, system.get("tv_output_panel"), mode
+            )
     for d in devices:
         result = results[d["id"]]
-        alternatives = fallback_layouts(system["screens"], system.get("screen_pixels"), system.get("frame_dar"), mode, d)
+        alternatives = fallback_layouts(
+            system["screens"], system.get("screen_pixels"), system.get("frame_dar"), mode, d
+        )
         if alternatives:
             result["fallbacks"] = alternatives
         if result["views"]:
-            result["same_geometry_as"] = [other["id"] for other in devices if other["id"] != d["id"]
-                                          and other["panel_px"] == d["panel_px"]
-                                          and results[other["id"]]["views"] == result["views"]]
+            result["same_geometry_as"] = [
+                other["id"]
+                for other in devices
+                if other["id"] != d["id"]
+                and other["panel_px"] == d["panel_px"]
+                and results[other["id"]]["views"] == result["views"]
+            ]
     return results

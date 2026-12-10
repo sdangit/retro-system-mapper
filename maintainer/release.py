@@ -1,6 +1,7 @@
 """Package a fresh offline site under its release version."""
-from filecmp import cmp
+
 import os
+from filecmp import cmp
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -29,7 +30,9 @@ def package(releases):
             os.link(archive, destination)
         except FileExistsError:
             if not cmp(archive, destination, shallow=False):
-                raise SystemExit(f"{destination.name} already contains a different build. Bump VERSION for this release.")
+                raise SystemExit(
+                    f"{destination.name} already contains a different build. Bump VERSION for this release."
+                )
         return destination
 
 

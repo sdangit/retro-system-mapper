@@ -1,11 +1,12 @@
 """Join system reviews, destination proposals and pinned platform evidence."""
-from collections import Counter, defaultdict
+
 import json
+from collections import Counter, defaultdict
 
 from ._shared.catalog import read_json
+from ._shared.handheld_evidence import attach_evidence, recommendation_review
 from ._shared.policy import display_gate, in_placement_scope
 from ._shared.recommendations import choose_default
-from ._shared.handheld_evidence import attach_evidence, recommendation_review
 
 REFERENCE_KINDS = {"collection", "emulator_set", "distribution"}
 STATES = {"primary", "secondary", "conditional", "unranked", "reserved", "excluded"}
@@ -22,7 +23,9 @@ def mapping_review(*, apply_research=True):
     catalog_ids = {e["id"] for e in catalog}
     emulator_sets = {e["id"] for e in catalog if e["kind"] == "emulator_set"}
     if len(reviews) != len(records) or set(reviews) != catalog_ids:
-        raise ValueError(f"Mapping reviews must cover each canonical ID exactly once: {set(reviews) ^ catalog_ids}")
+        raise ValueError(
+            f"Mapping reviews must cover each canonical ID exactly once: {set(reviews) ^ catalog_ids}"
+        )
     seeds = defaultdict(list)
     for record in read_json("assignment-candidates.json"):
         if record["entity"] not in catalog_ids:
@@ -38,14 +41,22 @@ def mapping_review(*, apply_research=True):
             raise ValueError(f"Arcade layout {key} requires an emulator set")
         review = reviews[key]
         evidence = list(dict.fromkeys(entity["evidence"] + review["evidence"]))
-        if not review["assessment"].strip() or not review["evidence"] or any(
-                ref.split("#")[0] not in sources for ref in evidence):
+        if (
+            not review["assessment"].strip()
+            or not review["evidence"]
+            or any(ref.split("#")[0] not in sources for ref in evidence)
+        ):
             raise ValueError(f"Missing assessment or unrecognized evidence for {key}: {evidence}")
         proposals = seeds[key] + [dict(p, entity=key, status="unvalidated") for p in review["proposals"]]
         by_device = {}
         for p in proposals:
             target, state = p["device"], p["proposed_state"]
-            if target in by_device or target not in devices or state not in STATES or not p["rationale"].strip():
+            if (
+                target in by_device
+                or target not in devices
+                or state not in STATES
+                or not p["rationale"].strip()
+            ):
                 raise ValueError(f"Invalid or duplicate proposal: {key}, {target}, {state}")
             by_device[target] = state
 
@@ -54,19 +65,33 @@ def mapping_review(*, apply_research=True):
         proposals = [p for p in proposals if p["device"] not in reference]
         checks = {}
         for d in owned:
-            gate = display_gate(entity.get("required_physical_screens"), d["physical_screens"],
-                                per_title=entity.get("screen_rule") == "per-title")
+            gate = display_gate(
+                entity.get("required_physical_screens"),
+                d["physical_screens"],
+                per_title=entity.get("screen_rule") == "per-title",
+            )
             if gate == "excluded" and by_device.get(d["id"], "excluded") != "excluded":
                 raise ValueError(f"Screen rule conflicts with proposal: {key}, {d['id']}")
-            checks[d["id"]] = dict(screen_gate=gate, decision=by_device.get(
-                d["id"], "excluded" if gate == "excluded" else "no_proposal"))
+            checks[d["id"]] = dict(
+                screen_gate=gate,
+                decision=by_device.get(d["id"], "excluded" if gate == "excluded" else "no_proposal"),
+            )
             if not in_placement_scope(d, entity.get("required_physical_screens")):
                 checks[d["id"]]["placement_scope"] = "outside"
         if entity["kind"] in REFERENCE_KINDS and proposals:
             raise ValueError(f"Aggregate assigned directly: {key}")
-        results.append(dict(entity=key, name=entity["name"], kind=entity["kind"],
-                            assessment=review["assessment"], evidence=evidence, proposals=proposals,
-                            owned_checks=checks, esde_profiles=routes.get(entity.get("presentation_of", key), {})))
+        results.append(
+            dict(
+                entity=key,
+                name=entity["name"],
+                kind=entity["kind"],
+                assessment=review["assessment"],
+                evidence=evidence,
+                proposals=proposals,
+                owned_checks=checks,
+                esde_profiles=routes.get(entity.get("presentation_of", key), {}),
+            )
+        )
 
     report = dict(records=results, sources=sources)
     if apply_research:
@@ -83,7 +108,9 @@ def mapping_review(*, apply_research=True):
     owned_by_id = {d["id"]: d for d in owned}
     for row in results:
         recommendation_review(row, owned_by_id, decisions)
-        outside = {key for key, check in row["owned_checks"].items() if check.get("placement_scope") == "outside"}
+        outside = {
+            key for key, check in row["owned_checks"].items() if check.get("placement_scope") == "outside"
+        }
         proposals = []
         for p in row["proposals"]:
             if p["device"] in outside:
@@ -98,24 +125,39 @@ def mapping_review(*, apply_research=True):
             raise ValueError(f"Multiple primary placements for {row['entity']}")
         current = [p for p in proposals if p["device"] in owned_by_id]
         peers = [p for p in current if p["proposed_state"] == "equivalent"]
-        if not peers and row["entity"] in removed_leaders and not any(p["proposed_state"] == "primary" for p in current):
+        if (
+            not peers
+            and row["entity"] in removed_leaders
+            and not any(p["proposed_state"] == "primary" for p in current)
+        ):
             peers = [p for p in current if p["proposed_state"] == "secondary"]
         for p in peers:
             state = "primary" if len(peers) == 1 else "equivalent"
             if p["proposed_state"] != state:
-                p.update(proposed_state=state, review_reason="This is a remaining reviewed placement in the current inventory. " + p.get("review_reason", p["rationale"]))
+                p.update(
+                    proposed_state=state,
+                    review_reason="This is a remaining reviewed placement in the current inventory. "
+                    + p.get("review_reason", p["rationale"]),
+                )
                 row["owned_checks"][p["device"]]["decision"] = state
         handheld_roles = Counter(c["decision"] for c in row["owned_checks"].values())
-        if handheld_roles["secondary"] and not (handheld_roles["primary"] or handheld_roles["equivalent"] >= 2):
+        if handheld_roles["secondary"] and not (
+            handheld_roles["primary"] or handheld_roles["equivalent"] >= 2
+        ):
             raise ValueError(f"Handheld overlap needs a primary or a pair of equal fits for {row['entity']}")
         if row["kind"] in REFERENCE_KINDS:
             outcome = "resolve_member_system"
-        elif any(c["decision"] in {"primary", "secondary", "equivalent", "conditional", "unranked"}
-                 for c in row["owned_checks"].values()):
+        elif any(
+            c["decision"] in {"primary", "secondary", "equivalent", "conditional", "unranked"}
+            for c in row["owned_checks"].values()
+        ):
             outcome = "owned_candidate"
         elif any(p["proposed_state"] == "reserved" for p in proposals):
             outcome = "reserved"
-        elif any(devices[p["device"]]["role"] == "fallback" and p["proposed_state"] != "excluded" for p in proposals):
+        elif any(
+            devices[p["device"]]["role"] == "fallback" and p["proposed_state"] != "excluded"
+            for p in proposals
+        ):
             outcome = "computer_candidate"
         else:
             outcome = "open"

@@ -1,9 +1,10 @@
 """Copy one release per MAME family from an already sorted fully non-merged CubeXX collection."""
+
 import argparse
-from collections import Counter
-from pathlib import Path
 import re
 import subprocess
+from collections import Counter
+from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from .arcade_1g1r import select
@@ -69,14 +70,19 @@ def main():
             raise ValueError(f"Expected a fully non-merged source matching installed MAME {version}")
         manifest, families, choices = plan(source, games, args.prefer_set)
         counts = Counter(Path(path).parent.name for path, _ in manifest["copies"])
-        print(f"MAME {version}: {len(choices)} families selected, "
-              f"{counts['MAME']} in MAME/ and {counts['VARCADE']} in VARCADE/.", flush=True)
+        print(
+            f"MAME {version}: {len(choices)} families selected, "
+            f"{counts['MAME']} in MAME/ and {counts['VARCADE']} in VARCADE/.",
+            flush=True,
+        )
         for name in args.explain:
             family = next((f for f, names in families.items() if name in names), None)
             if family is None:
                 raise ValueError(f"Unknown or unavailable shortname: {name}")
             chosen = choices.get(family)
-            title = f"{chosen}.zip — {games[chosen].findtext('description')}" if chosen else "no eligible release"
+            title = (
+                f"{chosen}.zip — {games[chosen].findtext('description')}" if chosen else "no eligible release"
+            )
             print(f"{family}: {len(families[family])} available variants → {title}")
         if args.apply:
             dest.mkdir(parents=True, exist_ok=True)

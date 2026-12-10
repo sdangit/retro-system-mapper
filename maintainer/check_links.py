@@ -1,7 +1,7 @@
 """Check local guide links and the files that Pages serves under a project path."""
-from html.parser import HTMLParser
-from pathlib import Path
+
 import re
+from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 from tools._shared.catalog import ROOT

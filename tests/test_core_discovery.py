@@ -19,8 +19,12 @@ class CoreDiscoveryTests(unittest.TestCase):
         for key, core in self.cores.items():
             with self.subTest(core=key):
                 self.assertLessEqual(set(core["databases"]), labels | self.index["database_scopes"].keys())
-                self.assertTrue(core.get("scope") or any(
-                    "core_source" in link or "platform_name" in link for link in core["systems"].values()))
+                self.assertTrue(
+                    core.get("scope")
+                    or any(
+                        "core_source" in link or "platform_name" in link for link in core["systems"].values()
+                    )
+                )
                 if key in review["guide_cores"]:
                     self.assertIn("/docs/library/", core_reference(key, core, self.index))
         self.assertFalse(self.cores["remotejoy"]["systems"])

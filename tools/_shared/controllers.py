@@ -1,13 +1,28 @@
 """Compare documented original controller inputs with the target's recorded controls."""
+
 from collections import defaultdict
+
 from .catalog import DATA, read_json
 
-LABELS = {"dpads": "D-pads", "face_buttons": "face buttons", "sticks": "sticks",
-          "shoulders": "shoulders", "triggers": "triggers", "analog_triggers": "analog trigger support",
-          "stick_clicks": "stick clicks", "touch": "touch input", "c_cluster": "dedicated C-button cluster",
-          "motion": "motion input", "keypad": "numeric keypad", "text_entry": "practical text entry",
-          "disc16": "16-direction disc", "twist_grip": "push/pull and twist grip", "paddle": "rotary paddle",
-          "storybook_pen": "storybook pen and page input", "mouse_buttons": "mouse buttons"}
+LABELS = {
+    "dpads": "D-pads",
+    "face_buttons": "face buttons",
+    "sticks": "sticks",
+    "shoulders": "shoulders",
+    "triggers": "triggers",
+    "analog_triggers": "analog trigger support",
+    "stick_clicks": "stick clicks",
+    "touch": "touch input",
+    "c_cluster": "dedicated C-button cluster",
+    "motion": "motion input",
+    "keypad": "numeric keypad",
+    "text_entry": "practical text entry",
+    "disc16": "16-direction disc",
+    "twist_grip": "push/pull and twist grip",
+    "paddle": "rotary paddle",
+    "storybook_pen": "storybook pen and page input",
+    "mouse_buttons": "mouse buttons",
+}
 
 
 def reviewed_core_inputs():
@@ -29,7 +44,9 @@ def layout_profiles():
         elif "per_title" in profile:
             family = "Title-specific controls"
         else:
-            within_pad = all(count <= catalog["baseline"].get(key, 0) for key, count in profile["needs"].items())
+            within_pad = all(
+                count <= catalog["baseline"].get(key, 0) for key, count in profile["needs"].items()
+            )
             family = "Gamepad" if within_pad else "Specialized controls"
         for key in profile["systems"]:
             layouts[key] = dict(profile, family=family, core_inputs=reviewed[key])
@@ -77,13 +94,19 @@ def original_fit(profile, controls):
             note += " Unverified: " + ", ".join(unknown) + "."
         if alternate_gaps and not alternate_gaps[0] and alternate_gaps[1]:
             level = None
-            note += f" Alternate binding ({alternative['name']}) still needs verification of " + ", ".join(alternate_gaps[1]) + "."
+            note += (
+                f" Alternate binding ({alternative['name']}) still needs verification of "
+                + ", ".join(alternate_gaps[1])
+                + "."
+            )
     geometry = profile.get("face_geometry")
     if level == 3 and geometry:
         actual = controls.get("face_geometry")
         if actual == geometry or (geometry == "row_of_three" and actual == "two_rows_of_three"):
             level = 4
-            note += " Preserves the original " + ("A-B-C row." if geometry == "row_of_three" else "two rows of three.")
+            note += " Preserves the original " + (
+                "A-B-C row." if geometry == "row_of_three" else "two rows of three."
+            )
         else:
             note += " An original-style face-button arrangement has not been established on this handheld."
     if variant := profile.get("variant"):
@@ -101,8 +124,9 @@ def controller_fit(profile, controls):
     if level is None or level <= 2:
         # Only a complete, documented route can qualify a target. Optional peripherals
         # and game-specific shortcuts remain evidence for the individual game.
-        routes = [(core, route) for core in records for route in core["routes"]
-                  if route.get("scope") != "per_title"]
+        routes = [
+            (core, route) for core in records for route in core["routes"] if route.get("scope") != "per_title"
+        ]
         unmet = []
         for core, route in routes:
             missing, unknown = differences(route["needs"], controls)
@@ -122,7 +146,8 @@ def controller_fit(profile, controls):
                     note += f" {core_name} binding still needs verification of " + ", ".join(unknown) + "."
     for core in records:
         for variant in core.get("variants", []):
-            if (controls.get("face_geometry") == variant.get("face_geometry")
-                    and differences(variant["needs"], controls) == ([], [])):
+            if controls.get("face_geometry") == variant.get("face_geometry") and differences(
+                variant["needs"], controls
+            ) == ([], []):
                 note += f" The physical layout suits the optional {variant['name']} after remapping. {variant['note']}"
     return [level, note]

@@ -1,11 +1,12 @@
 import hashlib
 import json
-from fractions import Fraction
-from pathlib import Path
 import tempfile
 import unittest
+from fractions import Fraction
+from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+
 from maintainer.catalog import core_record, machines
 from tools._shared.catalog import ROOT, es_records, read_json, verified
 from tools._shared.policy import display_gate
@@ -27,6 +28,7 @@ class CatalogTests(unittest.TestCase):
             keys = {r["id"] for r in rows}
             self.assertEqual(len(rows), len(keys), filename)
             return keys
+
         catalog = ids("catalog.json")
         devices = ids("devices.json")
         sources = ids("sources.lock.json") | ids("references.json")
@@ -59,8 +61,12 @@ class CatalogTests(unittest.TestCase):
             list(es_records(xml.replace(b"<name>new", b"<name>nds"), "esde-linux", aliases))
 
     def test_nonstandard_firmware_and_unknown(self):
-        core = core_record(b'display_name="Example"\nfirmware_count=2\nfirmware0="bios.bin"\nfirmware0_opt="false"')
-        self.assertEqual(core["firmware"], [dict(path="bios.bin", optional=False), dict(path=None, optional=None)])
+        core = core_record(
+            b'display_name="Example"\nfirmware_count=2\nfirmware0="bios.bin"\nfirmware0_opt="false"'
+        )
+        self.assertEqual(
+            core["firmware"], [dict(path="bios.bin", optional=False), dict(path=None, optional=None)]
+        )
 
     def test_integrity_failure(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -79,7 +85,9 @@ class CatalogTests(unittest.TestCase):
                 self.assertGreater(row["output_lines"], 0)
                 self.assertNotIn("active_px", row)
                 continue
-            self.assertEqual(Fraction(*row["active_px"]) * Fraction(*row["par"]), Fraction(*row["active_dar"]))
+            self.assertEqual(
+                Fraction(*row["active_px"]) * Fraction(*row["par"]), Fraction(*row["active_dar"])
+            )
             previous = row["active_px"]
             for output in row.get("lower_outputs", []):
                 self.assertTrue(all(0 < x <= limit for x, limit in zip(output["px"], previous)))
@@ -94,8 +102,10 @@ class CatalogTests(unittest.TestCase):
         required = {s["id"] for s in read_json("catalog.json") if s.get("required_physical_screens") == 2}
         self.assertEqual(required, {"nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"})
         for device in owned:
-            self.assertEqual(display_gate(2, device["physical_screens"], title_screens=1),
-                             "pass" if device["physical_screens"] >= 2 else "excluded")
+            self.assertEqual(
+                display_gate(2, device["physical_screens"], title_screens=1),
+                "pass" if device["physical_screens"] >= 2 else "excluded",
+            )
         self.assertEqual(display_gate(2, 2), "pass")
         self.assertEqual(display_gate(2, None), "unknown")
         self.assertEqual(display_gate(1, 1, per_title=True), "unknown")

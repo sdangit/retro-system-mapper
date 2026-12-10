@@ -39,13 +39,29 @@ The public commands live in [tools](../tools/). Their shared implementation and 
 
 ## Test the project
 
-The build and tests run offline using the committed JSON. Install the test and Batocera import dependencies once. Make uses the local virtual environment when present. Set `PYTHON` to use a different interpreter.
+Use Python and Node.js 26 for development. Install the Python development dependencies and the locked JavaScript development tools once. The checks then run offline using the committed catalogs. Make uses the local virtual environment when present. Set `PYTHON` to use a different interpreter.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r maintainer/requirements-dev.txt
-make test
+npm ci --ignore-scripts
+npx --no-install playwright install --only-shell chromium
+make check
+make browser-test
 ```
+
+| Command | What it does |
+| --- | --- |
+| `make test` | Runs Python unittest and the Node tests for keyboard input and saved settings. |
+| `make browser-test` | Builds the site, serves it on loopback and runs Playwright against desktop, 320-pixel portrait and short landscape layouts. |
+| `make lint` | Checks Python with Ruff and browser scripts and styles with Biome. |
+| `make format` / `make format-check` | Applies or checks formatting for Python, standalone JavaScript and complete CSS stylesheets. HTML templates, the dark palette declaration fragment and catalog data retain their source formatting. |
+| `make coverage` | Runs the tests and reports Python statement and branch coverage and JavaScript line coverage. Python HTML and JavaScript LCOV reports are under `.cache/coverage/`. |
+| `make check` | Runs lint, formatting checks, the tests with coverage, the site build and link checks. |
+
+JavaScript line coverage measures the Node tests and the Node processes started by the Python suite. The separate browser suite exercises the generated pages and reports pass/fail. It covers opening a placement, switching handhelds with the keyboard, applying a saved System Explorer draft, and page reflow. It also runs axe against representative states of the three interactive views in light and dark themes. Traces for local failures are under `.cache/browser-tests/`. The pull request check runs both suites before uploading a beta.
+
+For changes to a custom picker or sticky controls, also try keyboard navigation at browser zoom and check that focus stays visible. Automated scans cover only part of accessibility. [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing) · [W3C combobox keyboard patterns](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 
 ## What to keep when moving machines
 

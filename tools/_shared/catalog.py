@@ -1,4 +1,5 @@
 """Read mapper data and interpret pinned frontend records."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -34,11 +35,22 @@ def es_records(raw, source, aliases):
         if not key or key in seen or not item.findtext("path"):
             raise ValueError(f"Invalid or duplicate key {key!r} in {source}")
         seen.add(key)
-        yield dict(source=source, key=key, name=item.findtext("fullname"),
-                   path=item.findtext("path"), extensions=item.findtext("extension", "").split(),
-                   launchers=[dict(label=c.get("label"), command=c.text,
-                                        placeholder=(c.text or "").lstrip().startswith("PLACEHOLDER ")) for c in item.findall("command")],
-                   candidates=aliases.get(key, []))
+        yield dict(
+            source=source,
+            key=key,
+            name=item.findtext("fullname"),
+            path=item.findtext("path"),
+            extensions=item.findtext("extension", "").split(),
+            launchers=[
+                dict(
+                    label=c.get("label"),
+                    command=c.text,
+                    placeholder=(c.text or "").lstrip().startswith("PLACEHOLDER "),
+                )
+                for c in item.findall("command")
+            ],
+            candidates=aliases.get(key, []),
+        )
 
 
 # ES-DE's linuxarm configuration explicitly targets AArch64. Other profile
@@ -66,14 +78,29 @@ def crt_route_observations(report):
                 emulator = (label or "").removesuffix(" (Standalone)")
                 if option.get("host") in ("Wine", "Proton"):
                     emulator = emulator.removesuffix(f" ({option['host']})")
-                observations.append(dict(
-                    entity=entity, emulator=emulator,
-                    form=option["form"], host=option.get("host"), frontend="ES-DE",
-                    frontend_profile=profile, os=os_name, architecture=architecture,
-                    device=None, os_build=None, emulator_build=None, title=None, renderer=None,
-                    launcher_label=label, lookup_label=label, source_key=key,
-                    frontend_route="placeholder" if option.get("placeholder") else "listed",
-                    binary_availability="unknown", port_maturity="unknown", performance="untested",
-                    evidence=[f"{profile}#{key}"],
-                ))
+                observations.append(
+                    dict(
+                        entity=entity,
+                        emulator=emulator,
+                        form=option["form"],
+                        host=option.get("host"),
+                        frontend="ES-DE",
+                        frontend_profile=profile,
+                        os=os_name,
+                        architecture=architecture,
+                        device=None,
+                        os_build=None,
+                        emulator_build=None,
+                        title=None,
+                        renderer=None,
+                        launcher_label=label,
+                        lookup_label=label,
+                        source_key=key,
+                        frontend_route="placeholder" if option.get("placeholder") else "listed",
+                        binary_availability="unknown",
+                        port_maturity="unknown",
+                        performance="untested",
+                        evidence=[f"{profile}#{key}"],
+                    )
+                )
     return observations

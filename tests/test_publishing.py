@@ -1,6 +1,6 @@
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 
 from maintainer.pages import select_beta, stamp
@@ -20,11 +20,19 @@ class PublishingTests(unittest.TestCase):
         name = f"beta-12-{sha}"
         run = dict(id=7, head_sha=sha, head_repository_id=1, repository_id=1)
         artifact = dict(name=name, expired=False, workflow_run=run)
-        for change in ({}, {"expired": True}, {"name": "other"}, {"workflow_run": dict(run, id=8)},
-                       {"workflow_run": dict(run, head_sha="old")}, {"workflow_run": dict(run, head_repository_id=2)}):
+        for change in (
+            {},
+            {"expired": True},
+            {"name": "other"},
+            {"workflow_run": dict(run, id=8)},
+            {"workflow_run": dict(run, head_sha="old")},
+            {"workflow_run": dict(run, head_repository_id=2)},
+        ):
             results = [[pr], [{"databaseId": 7}], {"artifacts": [dict(artifact, **change)]}]
             with self.subTest(change=change), patch("maintainer.pages.gh_json", side_effect=results):
-                self.assertEqual(select_beta(), {} if change else dict(run_id=7, artifact=name, pr=12, sha=sha))
+                self.assertEqual(
+                    select_beta(), {} if change else dict(run_id=7, artifact=name, pr=12, sha=sha)
+                )
 
     def test_beta_identifies_the_tested_commit(self):
         with TemporaryDirectory() as folder:

@@ -10,3 +10,7 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Local development tools.
+/node_modules/
+/.ruff_cache/

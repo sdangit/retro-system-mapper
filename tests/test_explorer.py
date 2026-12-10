@@ -1,13 +1,13 @@
 import json
-from html.parser import HTMLParser
 import unittest
+from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
-from tools.explorer import build_data, render
 from tools._shared.catalog import read_json
 from tools._shared.site import overview
-from tools.mapping import REFERENCE_KINDS, mapping_review
+from tools.explorer import build_data, render
+from tools.mapping import REFERENCE_KINDS
 
 
 class EmbeddedData(HTMLParser):
@@ -59,8 +59,14 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(snes["Reference fit"]["active"], (1170, 896))
         results = self.systems["nintendo.snes"]["results"]
         self.assertEqual(results["pocket-nova"]["same_geometry_as"], [])
-        self.assertEqual({a["device"] for a in self.snapshot["assignments"]
-                          if a["entity"] == "nintendo.snes" and a["proposed_state"] == "primary"}, {"pocket-nova"})
+        self.assertEqual(
+            {
+                a["device"]
+                for a in self.snapshot["assignments"]
+                if a["entity"] == "nintendo.snes" and a["proposed_state"] == "primary"
+            },
+            {"pocket-nova"},
+        )
         for key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u"):
             for device, r in self.systems[key]["results"].items():
                 if device == "rg-ds":
@@ -68,7 +74,10 @@ class ExplorerTests(unittest.TestCase):
                 else:
                     self.assertEqual(r["gate"], "excluded")
                     self.assertEqual(r["views"], {})
-                    self.assertEqual(set(r.get("fallbacks", {})), set() if key == "nintendo.wii-u" else {"stacked", "side_by_side"})
+                    self.assertEqual(
+                        set(r.get("fallbacks", {})),
+                        set() if key == "nintendo.wii-u" else {"stacked", "side_by_side"},
+                    )
         self.assertTrue(self.systems["nintendo.wii-u"]["screen_count_is_policy"])
 
     def test_one_panel_composition_counts_visible_pixels_and_uses_one_scale(self):
@@ -78,11 +87,12 @@ class ExplorerTests(unittest.TestCase):
         self.assertAlmostEqual(layout["aspect_coverage"], 42.1875)
         integer = layout["views"]["Integer scale"]
         self.assertEqual(integer["scale"], 2)
-        self.assertEqual(integer["parts"], [[800,480], [640,480]])
+        self.assertEqual(integer["parts"], [[800, 480], [640, 480]])
         self.assertEqual(integer["pixels"], (800 + 640) * 480)
 
     def test_all_originals_have_a_count_or_a_contextual_screen_rule(self):
         from tools._shared.policy import screen_requirement
+
         for entity in read_json("catalog.json"):
             key = entity["id"]
             if key not in self.systems:
@@ -90,10 +100,19 @@ class ExplorerTests(unittest.TestCase):
             with self.subTest(system=key):
                 system = self.systems[key]
                 if system["screens"] is None:
-                    self.assertIn(entity.get("screen_rule"), ("per-title", "host-defined", "cabinet-dependent"))
+                    self.assertIn(
+                        entity.get("screen_rule"), ("per-title", "host-defined", "cabinet-dependent")
+                    )
                 self.assertEqual(system["screen_requirement"], screen_requirement(entity))
-        for key in ("commodore.c128", "philips.cd-i", "sega.master-system", "nintendo.64dd",
-                    "nec.pc-engine-cd", "sony.ps2", "runtime.z-machine"):
+        for key in (
+            "commodore.c128",
+            "philips.cd-i",
+            "sega.master-system",
+            "nintendo.64dd",
+            "nec.pc-engine-cd",
+            "sony.ps2",
+            "runtime.z-machine",
+        ):
             self.assertEqual(self.systems[key]["screens"], 1)
         self.assertEqual(self.systems["sega.model1"]["screen_requirement"], "1 screen in reference cabinet")
         self.assertEqual(self.systems["taito.type-x"]["screen_requirement"], "Depends on the cabinet")
@@ -113,7 +132,9 @@ class ExplorerTests(unittest.TestCase):
 
     def test_system_names_match_the_catalog_and_matrix(self):
         page = overview()
-        main = ElementTree.fromstring("<main>" + page.split("<main>", 1)[1].split("</main>", 1)[0] + "</main>")
+        main = ElementTree.fromstring(
+            "<main>" + page.split("<main>", 1)[1].split("</main>", 1)[0] + "</main>"
+        )
         rows = main.findall('.//section[@id="matrix"]//tbody/tr')
         catalog = {e["id"]: e["name"] for e in read_json("catalog.json") if e["kind"] not in REFERENCE_KINDS}
         self.assertEqual({row.get("data-system") for row in rows}, set(catalog))
@@ -128,14 +149,20 @@ class ExplorerTests(unittest.TestCase):
 
     def test_picker_indexes_names_and_reviewed_folder_aliases(self):
         systems = self.systems
-        self.assertEqual(systems["nintendo.nes"]["canonical_name"], "Nintendo Entertainment System / Family Computer")
+        self.assertEqual(
+            systems["nintendo.nes"]["canonical_name"], "Nintendo Entertainment System / Family Computer"
+        )
         for alias, expected in {
-            "gba": {"nintendo.game-boy-advance"}, "ags": {"engine.ags"},
-            "nds": {"nintendo.ds", "nintendo.dsi"}, "cave3rd": {"cave.cv1000"},
+            "gba": {"nintendo.game-boy-advance"},
+            "ags": {"engine.ags"},
+            "nds": {"nintendo.ds", "nintendo.dsi"},
+            "cave3rd": {"cave.cv1000"},
             "mgba": set(),  # An emulator core, not a frontend folder.
         }.items():
             with self.subTest(alias=alias):
-                self.assertEqual({key for key, row in systems.items() if alias in row["folder_aliases"]}, expected)
+                self.assertEqual(
+                    {key for key, row in systems.items() if alias in row["folder_aliases"]}, expected
+                )
 
     def test_arcade_routes_use_the_matching_set_and_frontend(self):
         for layout in ("horizontal", "vertical"):
@@ -152,8 +179,8 @@ class ExplorerTests(unittest.TestCase):
         for catalog in ("mame", "fbneo"):
             for side, game in [("vertical", "mushisam"), ("horizontal", "deathsml")]:
                 system = self.systems[f"arcade.{catalog}-{side}"]
-                group, = [g for g in inventory[catalog]["groups"] if game in g["sets"]]
-                screen, = group["displays"]
+                (group,) = [g for g in inventory[catalog]["groups"] if game in g["sets"]]
+                (screen,) = group["displays"]
                 grid = screen["grid"][::-1] if screen["rotate"] in (90, 270) else screen["grid"]
                 self.assertIn(game, system["mode"]["mode"])
                 self.assertEqual(system["mode"]["raster_px"], grid)
@@ -185,6 +212,7 @@ class ExplorerTests(unittest.TestCase):
 
     def test_segmented_lcd_presets_respect_panel_arrangement(self):
         from tools._shared.display_geometry import device_results
+
         system = self.systems["nintendo.game-and-watch"]
         variants = [system, *system["alternate_modes"]]
         self.assertEqual(len(variants), 6)
@@ -192,8 +220,13 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(variants[0]["results"]["rg-ds"]["gate"], "excluded")
         for variant in variants[-2:]:
             self.assertEqual(variant["results"]["cube-xx"]["gate"], "excluded")
-        left_right = dict(id="pair", panel_arrangement="side_by_side", physical_screens=2, panel_px=[720, 480],
-                          panels={"left": {"px": [720, 480]}, "right": {"px": [640, 480]}})
+        left_right = dict(
+            id="pair",
+            panel_arrangement="side_by_side",
+            physical_screens=2,
+            panel_px=[720, 480],
+            panels={"left": {"px": [720, 480]}, "right": {"px": [640, 480]}},
+        )
         mode = variants[-1]["mode"]
         fit = device_results(system, mode, [left_right])["pair"]["screen_fits"]
         self.assertEqual(fit["left"]["aspect"], [720, 480])
@@ -215,6 +248,7 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(nova["Reference fit"], {"frame": (1280, 960), "active": (1280, 896)})
         self.assertEqual(nova["Whole scanlines"]["scale"], 4)
         from tools._shared.display_geometry import geometry
+
         high = next(v["mode"] for v in saturn["alternate_modes"] if v["mode"]["active_px"] == [640, 480])
         self.assertEqual(list(geometry(high, [320, 240])), ["Reference fit"])
 
@@ -243,11 +277,15 @@ class ExplorerTests(unittest.TestCase):
             self.assertEqual("Integer scale" in views, label.startswith("NTSC · 720p"))
             self.assertEqual(views["Aspect fit"]["basis"], "output")
         self.assertNotIn("basis", self.systems["snk.pocket"]["results"]["pocket-nova"]["views"]["Aspect fit"])
-        self.assertEqual(self.systems["bandai.wonderswan"]["alternate_modes"][0]["mode"]["raster_px"], [144, 224])
+        self.assertEqual(
+            self.systems["bandai.wonderswan"]["alternate_modes"][0]["mode"]["raster_px"], [144, 224]
+        )
         self.assertIn("256 × 192", self.systems["nintendo.ds"]["display_note"])
 
     def test_overview_tables_agree_without_scripts(self):
-        main = ElementTree.fromstring("<main>" + overview().split("<main>", 1)[1].split("</main>", 1)[0] + "</main>")
+        main = ElementTree.fromstring(
+            "<main>" + overview().split("<main>", 1)[1].split("</main>", 1)[0] + "</main>"
+        )
         handheld = main.find('.//section[@id="by-handheld"]//table')
         matrix = main.find('.//section[@id="matrix"]//table')
         devices = ["cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nova", "rg-sp"]
@@ -255,13 +293,18 @@ class ExplorerTests(unittest.TestCase):
         for table in (handheld, matrix):
             groups = table.findall(".//thead/tr/th[@scope='colgroup']")
             self.assertEqual([(g.text, int(g.get("colspan"))) for g in groups], expected_groups)
-            self.assertEqual([th.get("data-device") for th in table.findall(".//thead/tr/th[@data-device]")], devices)
+            self.assertEqual(
+                [th.get("data-device") for th in table.findall(".//thead/tr/th[@data-device]")], devices
+            )
         rows = matrix.findall("tbody/tr")
         keys = list(dict.fromkeys(r.get("data-system") for r in rows))
         self.assertEqual(keys, sorted(self.systems, key=lambda k: self.systems[k]["name"].casefold()))
         for idx, column in enumerate(handheld.findall("tbody/tr/td")):
-            expected = {(r.get("data-system"), int(r.get("data-mode"))): r.findall("td")[idx].get("data-state")
-                        for r in rows if r.findall("td")[idx].get("data-state")}
+            expected = {
+                (r.get("data-system"), int(r.get("data-mode"))): r.findall("td")[idx].get("data-state")
+                for r in rows
+                if r.findall("td")[idx].get("data-state")
+            }
             actual = {}
             for item in column.findall("ul/li"):
                 key, state = item.get("data-system"), item.get("data-state")
@@ -285,14 +328,18 @@ class ExplorerTests(unittest.TestCase):
         for row in payload["systems"] + payload["devices"]:
             for source in row["evidence"]:
                 self.assertIn(source.split("#")[0], payload["sources"])
-        routes = [r for r in payload["routes"] if r["entity"] == "nintendo.snes" and r["frontend_profile"] == "esde-android"]
+        routes = [
+            r
+            for r in payload["routes"]
+            if r["entity"] == "nintendo.snes" and r["frontend_profile"] == "esde-android"
+        ]
         self.assertEqual(len(routes), 11)
         self.assertTrue(all(r["performance"] == "untested" for r in routes))
 
     def test_comparisons_are_readable_before_scripts_run(self):
         # Parse only the initial main element, excluding scripts and inert template content.
-        markup = render().split('<main id="explorer">', 1)[1].split('</main>', 1)[0]
-        report = ElementTree.fromstring(markup.replace('<br>', '<br/>'))
+        markup = render().split('<main id="explorer">', 1)[1].split("</main>", 1)[0]
+        report = ElementTree.fromstring(markup.replace("<br>", "<br/>"))
         for system in self.systems.values():
             section = report.find(f'section[@id="system-{system["id"]}"]')
             self.assertEqual(section.findtext("h2"), system["name"])
@@ -311,4 +358,12 @@ class ExplorerTests(unittest.TestCase):
                     self.assertIn("unaudited", content)
                 for label, view in result["views"].items():
                     self.assertIn(label, content)
-                    self.assertIn(" × ".join(map(str, view["active"])) + (" px frame" if view.get("frame_only") or view.get("basis")=="output" else " px active"), content)
+                    self.assertIn(
+                        " × ".join(map(str, view["active"]))
+                        + (
+                            " px frame"
+                            if view.get("frame_only") or view.get("basis") == "output"
+                            else " px active"
+                        ),
+                        content,
+                    )

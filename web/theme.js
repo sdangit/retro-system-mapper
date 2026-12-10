@@ -1,6 +1,6 @@
 (() => {
   const key = MapperState.keys.theme;
-  const valid = value => ["system", "light", "dark"].includes(value);
+  const valid = (value) => ["system", "light", "dark"].includes(value);
   const page = new URL(location.href);
   const offline = page.protocol === "file:";
   let mode = "system";
@@ -18,13 +18,19 @@
     try {
       localStorage.setItem(key, mode);
       stored = true;
-    } catch { /* Storage can be disabled for files. */ }
+    } catch {
+      /* Storage can be disabled for files. */
+    }
     if (!offline) return;
     const current = new URL(location.href);
     if (stored) current.searchParams.delete("rsm-theme");
     else current.searchParams.set("rsm-theme", mode);
     if (current.href !== location.href) {
-      try { history.replaceState(history.state, "", current); } catch { /* Restricted preview. */ }
+      try {
+        history.replaceState(history.state, "", current);
+      } catch {
+        /* Restricted preview. */
+      }
     }
   }
 
@@ -33,7 +39,11 @@
     apply(incoming);
     save();
   } else {
-    try { apply(localStorage.getItem(key)); } catch { apply("system"); }
+    try {
+      apply(localStorage.getItem(key));
+    } catch {
+      apply("system");
+    }
   }
 
   // Browsers can isolate storage per file. Carry this preference on local
@@ -55,10 +65,10 @@
   document.addEventListener("DOMContentLoaded", () => {
     const research = document.querySelector(".research-nav");
     if (research) {
-      document.addEventListener("click", event => {
+      document.addEventListener("click", (event) => {
         if (!research.contains(event.target)) research.open = false;
       });
-      research.addEventListener("keydown", event => {
+      research.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && research.open) {
           research.open = false;
           research.querySelector("summary").focus();
@@ -74,7 +84,7 @@
       save();
     });
   });
-  window.addEventListener("storage", event => {
+  window.addEventListener("storage", (event) => {
     if (event.key === key || event.key === null) apply(event.newValue);
   });
 })();

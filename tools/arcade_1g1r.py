@@ -1,15 +1,15 @@
 """Select one FBNeo arcade release per DAT family and write CubeXX DATs for Igir."""
+
 import argparse
+import re
 from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
-import re
 from xml.etree import ElementTree as ET
 
 from ._shared.arcade_sets import screen
 from .arcade_organize import orientation
-
 
 REGIONS = (
     ("USA", re.compile(r"(?<!\w)(?:USA|US|U\.S\.(?:A\.?)?|North America)(?!\w)", re.I)),
@@ -17,8 +17,11 @@ REGIONS = (
     ("Europe", re.compile(r"\b(?:Europe|Euro|European)\b", re.I)),
 )
 NONRETAIL = re.compile(r"\b(?:bootleg|hack|prototype|proto|demo)\b", re.I)
-REVISION = re.compile(r"\b(?:rev(?:ision)?\.?\s*|ver(?:sion)?\.?\s*|v\s*(?=\d))"
-                      r"([a-z]?\d+(?:\.\d+)*[a-z]?|[a-z])\b", re.I)
+REVISION = re.compile(
+    r"\b(?:rev(?:ision)?\.?\s*|ver(?:sion)?\.?\s*|v\s*(?=\d))"
+    r"([a-z]?\d+(?:\.\d+)*[a-z]?|[a-z])\b",
+    re.I,
+)
 DATE = re.compile(r"\b(?:(\d{4}|\d{2})(\d{2})(\d{2})|(\d{1,2})/(\d{1,2})/(\d{4}|\d{2}))\b")
 FOLDERS = {"horizontal": "FBNEO", "vertical": "VARCADE"}
 
@@ -54,7 +57,11 @@ def exclusion(game, *, check_display=True):
     driver = game.find("driver")
     if driver is not None and driver.get("status") == "preliminary":
         return "preliminary driver"
-    flag = NONRETAIL.search(" ".join((title_qualifiers(game), game.findtext("manufacturer") or "", game.findtext("comment") or "")))
+    flag = NONRETAIL.search(
+        " ".join(
+            (title_qualifiers(game), game.findtext("manufacturer") or "", game.findtext("comment") or "")
+        )
+    )
     if flag:
         return flag[0].lower()
     if check_display and not orientation([screen(v, True) for v in game.findall("video")]):
@@ -95,9 +102,11 @@ def select(games, preferred=(), *, available=None, check_display=True):
                 raise ValueError(f"Choose one eligible shortname in family {family}: {sorted(forced)}")
             choices[family] = forced.pop()
         elif candidates:
+
             def rank(name):
                 region, build_date, revision = release(games[name])
                 return -region, build_date, revision, name == family
+
             choices[family] = max(candidates, key=rank)
     unknown = overrides.difference(choices.values())
     if unknown:
@@ -135,8 +144,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dat", required=True, type=Path, help="FBNeo arcade emulator XML DAT")
     parser.add_argument("--output", type=Path, help="Write FBNEO.dat and VARCADE.dat here; omit for preview")
-    parser.add_argument("--explain", metavar="SHORTNAME", action="append", default=[], help="Show a family's choices")
-    parser.add_argument("--prefer-set", metavar="SHORTNAME", action="append", default=[], help="Override one family")
+    parser.add_argument(
+        "--explain", metavar="SHORTNAME", action="append", default=[], help="Show a family's choices"
+    )
+    parser.add_argument(
+        "--prefer-set", metavar="SHORTNAME", action="append", default=[], help="Override one family"
+    )
     args = parser.parse_args()
     try:
         root = ET.parse(args.dat).getroot()
@@ -148,9 +161,13 @@ def main():
         if len(games) != len(entries):
             raise ValueError("Duplicate DAT shortname")
         families, choices, excluded = select(games, args.prefer_set)
-        counts = Counter(orientation([screen(v, True) for v in games[n].findall("video")]) for n in choices.values())
-        print(f"{len(choices)} of {len(families)} families selected: "
-              f"{counts['horizontal']} FBNEO, {counts['vertical']} VARCADE")
+        counts = Counter(
+            orientation([screen(v, True) for v in games[n].findall("video")]) for n in choices.values()
+        )
+        print(
+            f"{len(choices)} of {len(families)} families selected: "
+            f"{counts['horizontal']} FBNEO, {counts['vertical']} VARCADE"
+        )
         for query in args.explain:
             family = next((f for f, names in families.items() if query in names), None)
             if family is None:

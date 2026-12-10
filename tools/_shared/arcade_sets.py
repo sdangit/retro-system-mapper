@@ -1,11 +1,11 @@
 """Extract display metadata from an FBNeo arcade DAT and a MAME -listxml export."""
+
+import json
+import re
 from collections import Counter, defaultdict
 from fractions import Fraction
 from hashlib import sha256
-import json
-import re
 from xml.etree import ElementTree as XML
-
 
 MAME_PACKAGING = ("split", "merged", "non-merged", "fully-non-merged")
 
@@ -139,8 +139,12 @@ def dependency_index(playable, links, bios, device_roms, extra_media):
             dependencies[name] = sorted(archives)
         if review:
             unresolved.append(name)
-    return dict(dependencies=dependencies, unresolved_dependencies=unresolved,
-                bios_sets=sorted(bios), device_sets=sorted(device_roms))
+    return dict(
+        dependencies=dependencies,
+        unresolved_dependencies=unresolved,
+        bios_sets=sorted(bios),
+        device_sets=sorted(device_roms),
+    )
 
 
 def inventory(path, fbneo, *, full_mame=False):
@@ -178,7 +182,8 @@ def inventory(path, fbneo, *, full_mame=False):
         if node.get("isbios") == "yes":
             bios.add(name)
         if node.get("isdevice") == "yes" and any(
-                rom.get("status") != "nodump" and rom.get("optional") != "yes" for rom in node.findall("rom")):
+            rom.get("status") != "nodump" and rom.get("optional") != "yes" for rom in node.findall("rom")
+        ):
             device_roms.add(name)
         if node.get("sampleof") or node.find("sample") is not None or node.find("disk") is not None:
             extra_media.add(name)
@@ -187,7 +192,9 @@ def inventory(path, fbneo, *, full_mame=False):
             support_only.add(name)
         if name in bios or support or (not full_mame and node.get("ismechanical") == "yes"):
             skipped["bios_device_mechanical_or_nonrunnable"] += 1
-        elif not fbneo and not full_mame and not any(int(i.get("coins", 0)) > 0 for i in node.findall("input")):
+        elif (
+            not fbneo and not full_mame and not any(int(i.get("coins", 0)) > 0 for i in node.findall("input"))
+        ):
             skipped["no_coin_inputs"] += 1
         else:
             displays = [screen(s, fbneo) for s in node.findall("video" if fbneo else "display")]
@@ -220,8 +227,18 @@ def inventory(path, fbneo, *, full_mame=False):
         index["clone_parents"] = clone_parents
         # Recognize even ROM-less device records without requiring ZIPs for them.
         index["device_sets"] = sorted(device_roms | support_only)
-    return dict(**index,
-                version=version, sha256=digest.hexdigest(), sets=count, clones=clones, parent_sets=sorted(parent_sets),
-                skipped=dict(skipped), orientations=dict(orientations), aspects=dict(shapes),
-                groups=[dict(driver=driver, displays=json.loads(displays), sets=sorted(sets))
-                        for (driver, displays), sets in sorted(groups.items())])
+    return dict(
+        **index,
+        version=version,
+        sha256=digest.hexdigest(),
+        sets=count,
+        clones=clones,
+        parent_sets=sorted(parent_sets),
+        skipped=dict(skipped),
+        orientations=dict(orientations),
+        aspects=dict(shapes),
+        groups=[
+            dict(driver=driver, displays=json.loads(displays), sets=sorted(sets))
+            for (driver, displays), sets in sorted(groups.items())
+        ],
+    )

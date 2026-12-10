@@ -1,18 +1,19 @@
 """Print a read-only handheld placement plan for an FBNeo or MAME set directory."""
+
 import argparse
-from collections import Counter, defaultdict
 import json
 import os
-from pathlib import Path
 import subprocess
 import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from tools.mapping import mapping_review
 
 from ._shared import arcade_sets
 from ._shared.catalog import ROOT, read_json
 from ._shared.criteria import criteria_data
 from .inventory import METADATA, SKIP_DIRS
-from tools.mapping import mapping_review
-
 
 LAYOUTS = ("horizontal", "vertical")
 EXTRAS = SKIP_DIRS | {"samples", "artwork", "cheat", "cheats", "snap", "snapshots", "hash"}
@@ -20,8 +21,12 @@ EXTRAS = SKIP_DIRS | {"samples", "artwork", "cheat", "cheats", "snap", "snapshot
 
 def directory_name(name):
     """Accept one literal portable directory name inside the target's ROM root."""
-    if (not name or name.endswith((" ", ".")) or name.startswith(".")
-            or any(c in '/\\:*?"<>|' or ord(c) < 32 for c in name)):
+    if (
+        not name
+        or name.endswith((" ", "."))
+        or name.startswith(".")
+        or any(c in '/\\:*?"<>|' or ord(c) < 32 for c in name)
+    ):
         raise ValueError(f"Expected one ROM folder name, got {name!r}")
     return name
 
@@ -37,8 +42,13 @@ def recommend(catalog, device_choices, folder_choices):
     keys = {layout: f"arcade.{catalog}-{layout}" for layout in LAYOUTS}
     rows = [r for r in mapping_review()["records"] if r["entity"] in keys.values()]
     facts = criteria_data({"records": rows}, list(devices.values()))
-    result = subprocess.run(["node", str(ROOT / "web" / "placement-ranking.js"), "--allow-different"],
-                            input=json.dumps(facts), capture_output=True, check=True, text=True)
+    result = subprocess.run(
+        ["node", str(ROOT / "web" / "placement-ranking.js"), "--allow-different"],
+        input=json.dumps(facts),
+        capture_output=True,
+        check=True,
+        text=True,
+    )
     ranked = json.loads(result.stdout)
     targets = {}
     for layout, key in keys.items():
@@ -54,19 +64,25 @@ def recommend(catalog, device_choices, folder_choices):
         device = devices.get(ident, {})
         if folder is not None:
             folder, status = directory_name(folder), "user_folder"
-        elif (known := device_arcade_folder(device, catalog, layout)):
+        elif known := device_arcade_folder(device, catalog, layout):
             folder, status = directory_name(known), "recorded_device_folder"
         elif device.get("frontend") == "ES-DE":
             folder, status = catalog, "suggested_esde_folder"
         else:
             status = "needs_device_folder"
-        targets[layout] = dict(device=ident, display_leaders=winners, folder=folder, folder_status=status,
-                               reason=row["reasons"].get(ident, row["outside"] or "Choose a display leader."))
+        targets[layout] = dict(
+            device=ident,
+            display_leaders=winners,
+            folder=folder,
+            folder_status=status,
+            reason=row["reasons"].get(ident, row["outside"] or "Choose a display leader."),
+        )
     return targets
 
 
 def archive_paths(root):
     """Index archive names without opening archives or following links."""
+
     def onerror(error):
         raise error
 
@@ -85,7 +101,11 @@ def archive_paths(root):
         dirs[:] = allowed
         for name in sorted(names):
             path = current / name
-            if name.startswith(".") or name.casefold() in METADATA or path.suffix.casefold() not in (".zip", ".7z"):
+            if (
+                name.startswith(".")
+                or name.casefold() in METADATA
+                or path.suffix.casefold() not in (".zip", ".7z")
+            ):
                 skipped["other_files"] += 1
                 continue
             if path.is_symlink() or not path.is_file():
@@ -148,8 +168,17 @@ def plan(root, catalog, snapshot, targets, packaging=None):
         ambiguous = sorted(dep for dep in deps if len(paths.get(dep, [])) > 1)
         other_media = sorted((deps | {key}) & external)
         if missing or ambiguous or other_media:
-            reviews.append(dict(set=key, layout=layout, issue="dependency_review", missing=missing,
-                                ambiguous=ambiguous, other_media=other_media, paths=matches))
+            reviews.append(
+                dict(
+                    set=key,
+                    layout=layout,
+                    issue="dependency_review",
+                    missing=missing,
+                    ambiguous=ambiguous,
+                    other_media=other_media,
+                    paths=matches,
+                )
+            )
             continue
         games[layout].append(dict(set=key, requires=sorted(deps)))
         required_sets[layout].update(deps | {key})
@@ -167,33 +196,56 @@ def plan(root, catalog, snapshot, targets, packaging=None):
         dest_key = device, unicodedata.normalize("NFC", folder.casefold())
         dest = destinations.setdefault(dest_key, dict(device=device, folder=folder, archives={}))
         if dest["folder"] != folder:
-            raise ValueError(f"Conflicting names for the same device folder: {dest['folder']!r} and {folder!r}")
+            raise ValueError(
+                f"Conflicting names for the same device folder: {dest['folder']!r} and {folder!r}"
+            )
         for key, source in archives.items():
             dest["archives"][key + Path(source).suffix.lower()] = source
-    return dict(source_root=str(root.absolute()), catalog=catalog, packaging=packaging, version=snapshot["version"], sha256=snapshot["sha256"],
-                criteria="Display fit, upright handheld, default owned collection",
-                geometry_basis=("FBNeo DAT screen type, orientation and declared display aspect."
-                                if catalog == "fbneo" else "MAME screen-type assumptions: CRT rotation or LCD/SVG dimensions after rotation."),
-                verification="Archive filenames only. Merged or renamed sets, internal files, checksums and emulator compatibility require separate verification.",
-                scanned_archives=sum(map(len, paths.values())), skipped=skipped, groups=groups,
-                support_archives={k: paths[k] for k in sorted(support & paths.keys())},
-                destinations=list(destinations.values()), review=reviews)
+    return dict(
+        source_root=str(root.absolute()),
+        catalog=catalog,
+        packaging=packaging,
+        version=snapshot["version"],
+        sha256=snapshot["sha256"],
+        criteria="Display fit, upright handheld, default owned collection",
+        geometry_basis=(
+            "FBNeo DAT screen type, orientation and declared display aspect."
+            if catalog == "fbneo"
+            else "MAME screen-type assumptions: CRT rotation or LCD/SVG dimensions after rotation."
+        ),
+        verification="Archive filenames only. Merged or renamed sets, internal files, checksums and emulator compatibility require separate verification.",
+        scanned_archives=sum(map(len, paths.values())),
+        skipped=skipped,
+        groups=groups,
+        support_archives={k: paths[k] for k in sorted(support & paths.keys())},
+        destinations=list(destinations.values()),
+        review=reviews,
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path, help="Local directory of arcade archives")
     parser.add_argument("--catalog", choices=["fbneo", "mame"], default="fbneo")
-    parser.add_argument("--packaging", choices=arcade_sets.MAME_PACKAGING, help="Override the MAME archive packaging")
+    parser.add_argument(
+        "--packaging", choices=arcade_sets.MAME_PACKAGING, help="Override the MAME archive packaging"
+    )
     for layout in LAYOUTS:
-        parser.add_argument(f"--{layout}-device", metavar="ID", help=f"Override the owned handheld for {layout} games")
-        parser.add_argument(f"--{layout}-folder", metavar="NAME", help="Folder name relative to that handheld's ROM root")
+        parser.add_argument(
+            f"--{layout}-device", metavar="ID", help=f"Override the owned handheld for {layout} games"
+        )
+        parser.add_argument(
+            f"--{layout}-folder", metavar="NAME", help="Folder name relative to that handheld's ROM root"
+        )
     args = parser.parse_args()
     devices = {k: getattr(args, k + "_device") for k in LAYOUTS}
     folders = {k: getattr(args, k + "_folder") for k in LAYOUTS}
     try:
-        snapshot = (read_json("imports/mame-machines.json") if args.catalog == "mame"
-                    else read_json("imports/arcade-displays.json")["fbneo"])
+        snapshot = (
+            read_json("imports/mame-machines.json")
+            if args.catalog == "mame"
+            else read_json("imports/arcade-displays.json")["fbneo"]
+        )
         targets = recommend(args.catalog, devices, folders)
         result = plan(args.path.expanduser(), args.catalog, snapshot, targets, args.packaging)
     except (ValueError, OSError, subprocess.CalledProcessError) as err:

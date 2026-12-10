@@ -2,9 +2,9 @@ import unittest
 from collections import Counter
 from xml.etree import ElementTree as XML
 
+from maintainer.mapping_routes import directory_index, mapped_routes
 from tools._shared.catalog import CACHE, ES_PLATFORMS, read_json
 from tools._shared.directories import directories_page
-from maintainer.mapping_routes import directory_index, mapped_routes
 
 
 class DirectoryTests(unittest.TestCase):
@@ -18,10 +18,15 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(set(self.index["profiles"]), set(baseline))
         for profile, expected in baseline.items():
             with self.subTest(profile=profile):
-                names = Counter(min(2, len(row["candidates"])) for row in self.folders.values()
-                                if profile in row["profiles"])
-                self.assertEqual([sum(names.values()), names[1], names[2], names[0]],
-                                 [expected[k] for k in ("total", "resolved", "ambiguous", "pending")])
+                names = Counter(
+                    min(2, len(row["candidates"]))
+                    for row in self.folders.values()
+                    if profile in row["profiles"]
+                )
+                self.assertEqual(
+                    [sum(names.values()), names[1], names[2], names[0]],
+                    [expected[k] for k in ("total", "resolved", "ambiguous", "pending")],
+                )
         self.assertEqual(mapped_routes(self.index), read_json("imports/mapping-routes.json"))
 
     @unittest.skipUnless(all((CACHE / key).is_file() for key in ES_PLATFORMS), "requires pinned source cache")
@@ -40,4 +45,6 @@ class DirectoryTests(unittest.TestCase):
         cells = rows["folder-mame-advmame"]
         self.assertEqual(cells.findtext("td[@data-profile='esde-android']/details/summary"), "Placeholder")
         self.assertEqual(cells.findtext("td[@data-profile='esde-unix']/details/summary"), "1 listed")
-        self.assertEqual(cells.findtext("td[@data-profile='esde-windows']/details/code"), r"%ROMPATH%\mame-advmame")
+        self.assertEqual(
+            cells.findtext("td[@data-profile='esde-windows']/details/code"), r"%ROMPATH%\mame-advmame"
+        )

@@ -1,14 +1,16 @@
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
-from tools.arcade_plan import directory_name, plan, recommend
 from tools._shared.catalog import read_json
+from tools.arcade_plan import directory_name, plan, recommend
 
 
 def targets(horizontal="mame", vertical=None, same=False):
-    return {"horizontal": {"device": "nova", "folder": horizontal},
-            "vertical": {"device": "nova" if same else "cube", "folder": vertical}}
+    return {
+        "horizontal": {"device": "nova", "folder": horizontal},
+        "vertical": {"device": "nova" if same else "cube", "folder": vertical},
+    }
 
 
 class ArcadePlanTests(unittest.TestCase):
@@ -27,27 +29,48 @@ class ArcadePlanTests(unittest.TestCase):
         return root
 
     def test_split_sets_and_support(self):
-        root = self.fixture("MSLUG3H.ZIP", "mslug3.7z", "neogeo.zip", "nested/PACMAN.7Z", "PuckMan.zip",
-                            "not-a-set.zip", "gamelist.zip", "artwork/mslug3.zip", "punchoUT.zip", "kinst2.zip")
+        root = self.fixture(
+            "MSLUG3H.ZIP",
+            "mslug3.7z",
+            "neogeo.zip",
+            "nested/PACMAN.7Z",
+            "PuckMan.zip",
+            "not-a-set.zip",
+            "gamelist.zip",
+            "artwork/mslug3.zip",
+            "punchoUT.zip",
+            "kinst2.zip",
+        )
         before = {p.relative_to(root): p.stat().st_mtime_ns for p in root.rglob("*")}
         result = plan(root, "fbneo", self.catalogs["fbneo"], targets("fbneo"))
         horizontal = result["groups"]["horizontal"]
-        self.assertEqual(horizontal["games"], [dict(set="mslug3", requires=["neogeo"]),
-                                               dict(set="mslug3h", requires=["mslug3", "neogeo"])])
-        self.assertEqual(result["groups"]["vertical"]["archives"],
-                         {"pacman": "nested/PACMAN.7Z", "puckman": "PuckMan.zip"})
+        self.assertEqual(
+            horizontal["games"],
+            [dict(set="mslug3", requires=["neogeo"]), dict(set="mslug3h", requires=["mslug3", "neogeo"])],
+        )
+        self.assertEqual(
+            result["groups"]["vertical"]["archives"], {"pacman": "nested/PACMAN.7Z", "puckman": "PuckMan.zip"}
+        )
         self.assertEqual(result["support_archives"], {"neogeo": ["neogeo.zip"]})
         self.assertEqual(len(result["destinations"]), 1)  # Stock folder awaiting user input.
         self.assertEqual(result["destinations"][0]["archives"]["mslug3h.zip"], "MSLUG3H.ZIP")
         reasons = {r["set"]: r["issue"] for r in result["review"]}
-        self.assertEqual(reasons, {"not-a-set": "unknown_shortname", "punchout": "special_or_unknown_display",
-                                   "kinst2": "dependency_review"})
+        self.assertEqual(
+            reasons,
+            {
+                "not-a-set": "unknown_shortname",
+                "punchout": "special_or_unknown_display",
+                "kinst2": "dependency_review",
+            },
+        )
         self.assertEqual(before, {p.relative_to(root): p.stat().st_mtime_ns for p in root.rglob("*")})
 
     def test_mame_and_missing_dependencies(self):
         root = self.fixture("galaga.zip", "namco51.zip", "namco54.7z", "scud.zip", "punCHout.zip")
         result = plan(root, "mame", self.catalogs["mame"], targets(vertical="MAME"))
-        self.assertEqual(result["groups"]["vertical"]["games"], [dict(set="galaga", requires=["namco51", "namco54"])])
+        self.assertEqual(
+            result["groups"]["vertical"]["games"], [dict(set="galaga", requires=["namco51", "namco54"])]
+        )
         issues = {r["set"]: r for r in result["review"]}
         self.assertEqual(issues["punchout"]["issue"], "special_or_unknown_display")
         self.assertIn("segabill", issues["scud"]["missing"])

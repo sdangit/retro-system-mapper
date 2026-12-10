@@ -1,10 +1,10 @@
 """Reconcile the named discovery backlog and unresolved frontend metadata offline."""
-from collections import Counter
+
 import unicodedata
+from collections import Counter
 
-from .policy import in_placement_scope
 from .catalog import ROOT, read_json
-
+from .policy import in_placement_scope
 
 SECTIONS = {
     "Home console families and expansions": "console",
@@ -17,28 +17,84 @@ SECTIONS = {
 }
 # Separate distinct models. Keep regional aliases and slash-separated synonyms together.
 SPLITS = {
-    "Atari 400/800": ["400", "800"], "Atari XL/XE": ["XL", "XE"],
+    "Atari 400/800": ["400", "800"],
+    "Atari XL/XE": ["XL", "XE"],
     "Enterprise Enterprise 64/128": ["Enterprise 64", "Enterprise 128"],
     "Spectravideo SVI-318/328": ["SVI-318", "SVI-328"],
     "Tandy TRS-80 Model I/III/4": ["TRS-80 Model I", "TRS-80 Model III", "TRS-80 Model 4"],
     "Commodore Amiga OCS/ECS": ["Amiga OCS", "Amiga ECS"],
-    "Toaplan Toaplan first- and second-generation boards": ["first-generation boards", "second-generation boards"],
+    "Toaplan Toaplan first- and second-generation boards": [
+        "first-generation boards",
+        "second-generation boards",
+    ],
 }
 # Owner-policy triage: these are places to test, never deployment assignments.
 PLANS = {
-    "console": ("try_device", [], "Compare current Android handhelds after establishing the controller layout, source presentation and a working emulator build."),
-    "handheld": ("try_device", ["pocket-classic", "cube-xx"], "Measure the original panel, orientation, screen count and controls before choosing between the Pocket Classic and CubeXX."),
-    "computer": ("try_computer", ["computer"], "Start with a keyboard-equipped computer. Test a handheld only after identifying a joystick-driven title and verifying its keyboard or pointer requirements."),
-    "arcade": ("release_required", [], "Identify a cabinet release and check its rotation, monitor count, controls and emulator set. Board membership alone cannot choose a handheld."),
-    "mobile": ("environment_required", [], "Check the software format, runtime version, touchscreen or keypad and supported host before choosing a device."),
-    "virtual": ("try_computer", ["computer"], "Identify the cartridge or program format and a compatible runtime on the computer, then check for an owned-device runtime and suitable inputs."),
-    "engine": ("build_required", [], "Identify the engine version and game-data format, then verify a local build and controls on the target OS."),
-    "module": ("base_required", [], "Resolve the base machine and its media or peripheral interface before testing an emulator and assigning a device."),
-    "dual": ("reserve_dual_screen", ["dual-screen"], "Resolve DS versus DSi mode and verify the emulator, touch routing and gameplay on an eligible two-screen device."),
-    "recent": ("build_required", [], "Check a maintained emulator for this generation, its supported OS and an actual performance result before proposing a home."),
-    "dedicated": ("release_required", [], "Identify the unit or title and record the number of physical displays, artwork and input layout before considering a handheld."),
-    "collection": ("contents_required", [], "Inspect member software and resolve its actual platform before assigning any games."),
-    "utility": ("outside_system_mapping", [], "This is a tool, launcher or content view. It supplies no standalone original-system assignment."),
+    "console": (
+        "try_device",
+        [],
+        "Compare current Android handhelds after establishing the controller layout, source presentation and a working emulator build.",
+    ),
+    "handheld": (
+        "try_device",
+        ["pocket-classic", "cube-xx"],
+        "Measure the original panel, orientation, screen count and controls before choosing between the Pocket Classic and CubeXX.",
+    ),
+    "computer": (
+        "try_computer",
+        ["computer"],
+        "Start with a keyboard-equipped computer. Test a handheld only after identifying a joystick-driven title and verifying its keyboard or pointer requirements.",
+    ),
+    "arcade": (
+        "release_required",
+        [],
+        "Identify a cabinet release and check its rotation, monitor count, controls and emulator set. Board membership alone cannot choose a handheld.",
+    ),
+    "mobile": (
+        "environment_required",
+        [],
+        "Check the software format, runtime version, touchscreen or keypad and supported host before choosing a device.",
+    ),
+    "virtual": (
+        "try_computer",
+        ["computer"],
+        "Identify the cartridge or program format and a compatible runtime on the computer, then check for an owned-device runtime and suitable inputs.",
+    ),
+    "engine": (
+        "build_required",
+        [],
+        "Identify the engine version and game-data format, then verify a local build and controls on the target OS.",
+    ),
+    "module": (
+        "base_required",
+        [],
+        "Resolve the base machine and its media or peripheral interface before testing an emulator and assigning a device.",
+    ),
+    "dual": (
+        "reserve_dual_screen",
+        ["dual-screen"],
+        "Resolve DS versus DSi mode and verify the emulator, touch routing and gameplay on an eligible two-screen device.",
+    ),
+    "recent": (
+        "build_required",
+        [],
+        "Check a maintained emulator for this generation, its supported OS and an actual performance result before proposing a home.",
+    ),
+    "dedicated": (
+        "release_required",
+        [],
+        "Identify the unit or title and record the number of physical displays, artwork and input layout before considering a handheld.",
+    ),
+    "collection": (
+        "contents_required",
+        [],
+        "Inspect member software and resolve its actual platform before assigning any games.",
+    ),
+    "utility": (
+        "outside_system_mapping",
+        [],
+        "This is a tool, launcher or content view. It supplies no standalone original-system assignment.",
+    ),
 }
 
 
@@ -68,8 +124,18 @@ def discussion_leads():
                             label = f"{series} {part}"
                     ordinal += 1
                     name = (maker + " " + label).strip()
-                    yield category, name, {"source": "discussion", "section": section, "line": line_no,
-                                           "item": ordinal, "group": maker, "label": token}
+                    yield (
+                        category,
+                        name,
+                        {
+                            "source": "discussion",
+                            "section": section,
+                            "line": line_no,
+                            "item": ordinal,
+                            "group": maker,
+                            "label": token,
+                        },
+                    )
 
 
 def normalized(label):
@@ -86,7 +152,9 @@ def build_audit():
     for category, name, origin in discussion_leads():
         key = f"{category}/{name}"
         discussion_keys.add(key)
-        origin_groups.setdefault(key, dict(name=name, category=category, origins=[]))["origins"].append(origin)
+        origin_groups.setdefault(key, dict(name=name, category=category, origins=[]))["origins"].append(
+            origin
+        )
 
     def add_source(source_key, label, category, origins):
         key = review["source_equivalents"].get(source_key, source_key)
@@ -97,12 +165,22 @@ def build_audit():
 
     bat = read_json("imports/batocera.json")
     unresolved = [r for r in bat if not r["targets"]]
-    kind_map = {"portable": "handheld", "port": "engine", "system": "utility", "pinball": "engine",
-                "library": "engine", None: "utility"}
+    kind_map = {
+        "portable": "handheld",
+        "port": "engine",
+        "system": "utility",
+        "pinball": "engine",
+        "library": "engine",
+        None: "utility",
+    }
     for row in unresolved:
         key = row["key"]
-        add_source("batocera/" + key, row["name"], kind_map.get(row["upstream_kind"], row["upstream_kind"]),
-                   [dict(source="batocera", key=key, label=row["name"], upstream_kind=row["upstream_kind"])])
+        add_source(
+            "batocera/" + key,
+            row["name"],
+            kind_map.get(row["upstream_kind"], row["upstream_kind"]),
+            [dict(source="batocera", key=key, label=row["name"], upstream_kind=row["upstream_kind"])],
+        )
     baseline = read_json("imports/baseline.json")
     for key, profiles in baseline["review_queue"].items():
         label, category = review["esde_labels"][key]
@@ -114,9 +192,15 @@ def build_audit():
 
     # Match whole normalized canonical names or IDs in the relevant hardware domain.
     # Prefixes, substrings, launch commands and cross-project folder names are insufficient.
-    allowed = {"console": {"console","expansion","fantasy_console","adapter"}, "handheld": {"console","handheld","dedicated_family","adapter"},
-               "computer": {"computer","computer_family","runtime"}, "arcade": {"arcade_board"}, "virtual": {"fantasy_console","engine","console"},
-               "mobile": {"runtime","handheld","dedicated_family"}, "engine": {"interpreter","engine","runtime","emulator_set"}}
+    allowed = {
+        "console": {"console", "expansion", "fantasy_console", "adapter"},
+        "handheld": {"console", "handheld", "dedicated_family", "adapter"},
+        "computer": {"computer", "computer_family", "runtime"},
+        "arcade": {"arcade_board"},
+        "virtual": {"fantasy_console", "engine", "console"},
+        "mobile": {"runtime", "handheld", "dedicated_family"},
+        "engine": {"interpreter", "engine", "runtime", "emulator_set"},
+    }
     machines = read_json("imports/discovery-machines.json")
     entries = []
     for key, lead in origin_groups.items():
@@ -124,8 +208,13 @@ def build_audit():
         known = review["canonical"].get(key)
         note = review["decisions"].get(key)
         if known is None and not note:
-            matches = [e["id"] for e in entities.values() if e["kind"] in allowed.get(category, ())
-                       and normalized(name) in {normalized(n) for n in (e["name"], e["id"], *e.get("name_aliases", []))}]
+            matches = [
+                e["id"]
+                for e in entities.values()
+                if e["kind"] in allowed.get(category, ())
+                and normalized(name)
+                in {normalized(n) for n in (e["name"], e["id"], *e.get("name_aliases", []))}
+            ]
             if len(matches) == 1:
                 known = matches[0]
         if known:
@@ -143,7 +232,9 @@ def build_audit():
                 if eligible:
                     outcome, devices = "try_device", eligible
             elif domain == "console":
-                devices = [d["id"] for d in owned if d["os"] == "Android" and d["controls"].get("sticks", 0) >= 2]
+                devices = [
+                    d["id"] for d in owned if d["os"] == "Android" and d["controls"].get("sticks", 0) >= 2
+                ]
             outside = {d["id"] for d in owned if not in_placement_scope(d, 2 if domain == "dual" else None)}
             devices = [key for key in devices if key not in outside]
             identity = {"status": "related_only" if related else "discovery_lead", "canonical_ids": related}
@@ -154,10 +245,25 @@ def build_audit():
         if sample:
             machine = machines["machines"][sample]
             attempt["mame_example"] = sample
-            if machine["driver_status"] == "preliminary" and attempt["outcome"] in ("try_device", "try_computer"):
-                attempt.update(outcome="alternative_runtime_required", test_destinations=[],
-                               next_check=f"MAME classifies its {sample} driver as preliminary. Find a working route or test specific functions before assigning this platform.")
-        entries.append(dict(id=key, name=name, category=category, origins=lead["origins"], identity=identity, assessment=attempt))
+            if machine["driver_status"] == "preliminary" and attempt["outcome"] in (
+                "try_device",
+                "try_computer",
+            ):
+                attempt.update(
+                    outcome="alternative_runtime_required",
+                    test_destinations=[],
+                    next_check=f"MAME classifies its {sample} driver as preliminary. Find a working route or test specific functions before assigning this platform.",
+                )
+        entries.append(
+            dict(
+                id=key,
+                name=name,
+                category=category,
+                origins=lead["origins"],
+                identity=identity,
+                assessment=attempt,
+            )
+        )
     for table in ("decisions", "canonical", "machines"):
         stale = review[table].keys() - origin_groups.keys()
         if stale:
@@ -167,10 +273,19 @@ def build_audit():
     for profile, metrics in baseline["profiles"].items():
         if counts[profile] != metrics["pending"] + metrics["ambiguous"]:
             raise ValueError(f"Missing or duplicated unresolved keys for {profile}")
-    return {"scope": "Named discovery-backlog items plus unreviewed Batocera definitions and unresolved ES-DE profile keys in the committed import baselines.",
-            "sources": {s["id"]: {k: s[k] for k in ("revision","sha256","path")} for s in read_json("sources.lock.json") if s["id"] in counts},
-            "mame_evidence": machines,
-            "counts": {"records": len(entries), "origins": dict(sorted(counts.items())),
-                       "identity": dict(Counter(r["identity"]["status"] for r in entries)),
-                       "outcomes": dict(Counter(r["assessment"]["outcome"] for r in entries))},
-            "records": entries}
+    return {
+        "scope": "Named discovery-backlog items plus unreviewed Batocera definitions and unresolved ES-DE profile keys in the committed import baselines.",
+        "sources": {
+            s["id"]: {k: s[k] for k in ("revision", "sha256", "path")}
+            for s in read_json("sources.lock.json")
+            if s["id"] in counts
+        },
+        "mame_evidence": machines,
+        "counts": {
+            "records": len(entries),
+            "origins": dict(sorted(counts.items())),
+            "identity": dict(Counter(r["identity"]["status"] for r in entries)),
+            "outcomes": dict(Counter(r["assessment"]["outcome"] for r in entries)),
+        },
+        "records": entries,
+    }

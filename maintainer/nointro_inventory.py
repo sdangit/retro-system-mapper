@@ -1,12 +1,12 @@
 """Inventory an extracted DAT-o-MATIC Daily pack without reading any game images."""
+
 import argparse
-from collections import Counter, defaultdict
 import hashlib
 import json
-from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
-
+from collections import Counter, defaultdict
+from pathlib import Path
 
 DIMENSION = re.compile(r"(?<![0-9a-f])([1-9]\d{1,3})\s*[x×]\s*([1-9]\d{1,3})(?![0-9a-f])", re.I)
 
@@ -40,8 +40,12 @@ def crosscheck_software(records, list_file):
             hashes.update(matches)
             for sha1 in matches:
                 matched_software.update(games_by_hash[sha1])
-    return dict(software_entries=len(software), matching_dat_records=matched_records,
-                matching_software_entries=len(matched_software), shared_sha1s=len(hashes))
+    return dict(
+        software_entries=len(software),
+        matching_dat_records=matched_records,
+        matching_software_entries=len(matched_software),
+        shared_sha1s=len(hashes),
+    )
 
 
 def inventory(root, mame_hash_dir=None):
@@ -82,19 +86,38 @@ def inventory(root, mame_hash_dir=None):
         rel = path.relative_to(root)
         if header.findtext("name") is None or header.findtext("version") is None:
             raise ValueError(f"Missing DAT name or version in {path}")
-        dats.append(dict(path=rel.as_posix(), id=header.findtext("id"), label=header.findtext("name"),
-                         version=header.findtext("version"), sha256=hashlib.sha256(data).hexdigest(),
-                         records=len(records), file_records=files_count, categories=dict(sorted(categories.items())),
-                         records_with_dimension_text=labelled, records_with_dimension_in_file_name=file_labelled, dimensions_in_names=dict(sorted(dimensions.items())),
-                         games_category_dimensions_in_names=dict(sorted(game_dimensions.items()))))
-        if mame_hash_dir and rel.parent.as_posix() == "No-Intro" and not header.findtext("version").startswith("#"):
+        dats.append(
+            dict(
+                path=rel.as_posix(),
+                id=header.findtext("id"),
+                label=header.findtext("name"),
+                version=header.findtext("version"),
+                sha256=hashlib.sha256(data).hexdigest(),
+                records=len(records),
+                file_records=files_count,
+                categories=dict(sorted(categories.items())),
+                records_with_dimension_text=labelled,
+                records_with_dimension_in_file_name=file_labelled,
+                dimensions_in_names=dict(sorted(dimensions.items())),
+                games_category_dimensions_in_names=dict(sorted(game_dimensions.items())),
+            )
+        )
+        if (
+            mame_hash_dir
+            and rel.parent.as_posix() == "No-Intro"
+            and not header.findtext("version").startswith("#")
+        ):
             lists = MAME_LISTS.get(header.findtext("name"), ())
             if lists:
                 dats[-1]["mame_software_checks"] = {
                     name: crosscheck_software(records, mame_hash_dir / (name + ".xml")) for name in lists
                 }
-    return dict(pack=root.name, source="https://datomatic.no-intro.org/index.php?page=download&op=daily&s=31",
-                record_elements_and_attributes={k:sorted(v) for k,v in sorted(attributes.items())}, dats=dats)
+    return dict(
+        pack=root.name,
+        source="https://datomatic.no-intro.org/index.php?page=download&op=daily&s=31",
+        record_elements_and_attributes={k: sorted(v) for k, v in sorted(attributes.items())},
+        dats=dats,
+    )
 
 
 if __name__ == "__main__":
@@ -103,4 +126,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--mame-hash-dir", type=Path, help="Optional MAME software-list XML directory")
     options = parser.parse_args()
-    options.output.write_text(json.dumps(inventory(options.pack, options.mame_hash_dir), indent=2, ensure_ascii=False) + "\n")
+    options.output.write_text(
+        json.dumps(inventory(options.pack, options.mame_hash_dir), indent=2, ensure_ascii=False) + "\n"
+    )

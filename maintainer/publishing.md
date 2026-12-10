@@ -1,6 +1,6 @@
 # Branches, Pages and releases
 
-`main` supplies the stable website. Develop each change on a feature branch and open a pull request against `main`. The **Test and build** check runs the tests, builds the site from the committed catalogs and checks local file links. Run the same check locally with `make check`. For a browser preview, `make serve` serves the generated site at `http://127.0.0.1:8000/`.
+`main` supplies the stable website. Develop each change on a feature branch and open a pull request against `main`. The **Test and build** job runs lint, checks formatting, measures test coverage, builds the site from the committed catalogs and validates local file links. Pull requests also exercise the three main views in Chromium. Run `make check` and `make browser-test` locally. For a browser preview, `make serve` serves the generated site at `http://127.0.0.1:8000/`.
 
 ## Before the first publication
 
@@ -25,4 +25,4 @@ After merging, tag the intended tested commit on `main` with the matching `v<ver
 
 ## Later toolchain work
 
-Consider linting, consistent formatting for Python and browser assets, and a coverage report after the initial Pages rollout. The first hosted smoke test should cover a stable deployment, a labeled beta PR and a tagged offline release.
+Local browser tests exercise the generated site before the beta upload. A hosted smoke test can also check the stable site, the labeled beta and a tagged offline release.

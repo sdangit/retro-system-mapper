@@ -1,11 +1,12 @@
 """Read-only directory and disc-reference inventory of a Mac ES-DE staging library."""
+
 import argparse
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
-from pathlib import Path, PureWindowsPath
 import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path, PureWindowsPath
 
 from ._shared.catalog import CACHE, es_records, read_json, verified
 
@@ -123,14 +124,26 @@ def inspect_folder(folder, lane, profiles, aliases):
                     linked.add(target)
         except (ValueError, OSError) as exc:
             errors.append(f"{rel}: {exc}")
-    return dict(folder=key, lane=lane, source_key=source_key, candidates=candidates,
-                _relative_names={p.as_posix().casefold() for p in matched},
-                extension_source="local systeminfo" if local else ("pinned macOS ES-DE" if profile else "unknown"),
-                matched_files=len(matched), by_extension=dict(sorted(suffixes.items())),
-                descriptors=descriptor_count, referenced_files=len(linked),
-                unreferenced_matching_files=len(matched - linked),
-                other_files=len(files - matched), other_extensions=dict(sorted(other_extensions.items())), skipped=dict(skipped), metadata_dirs=dict(metadata_dirs),
-                missing_references=missing, external_references=external, errors=errors)
+    return dict(
+        folder=key,
+        lane=lane,
+        source_key=source_key,
+        candidates=candidates,
+        _relative_names={p.as_posix().casefold() for p in matched},
+        extension_source="local systeminfo" if local else ("pinned macOS ES-DE" if profile else "unknown"),
+        matched_files=len(matched),
+        by_extension=dict(sorted(suffixes.items())),
+        descriptors=descriptor_count,
+        referenced_files=len(linked),
+        unreferenced_matching_files=len(matched - linked),
+        other_files=len(files - matched),
+        other_extensions=dict(sorted(other_extensions.items())),
+        skipped=dict(skipped),
+        metadata_dirs=dict(metadata_dirs),
+        missing_references=missing,
+        external_references=external,
+        errors=errors,
+    )
 
 
 def scan(root, profiles, aliases):
@@ -139,19 +152,24 @@ def scan(root, profiles, aliases):
         if child.name.startswith(".") or child.is_symlink() or not child.is_dir():
             continue
         if child.name.casefold() == "__unused":
-            folders.extend((d, "untested") for d in sorted(child.iterdir())
-                           if not d.name.startswith(".") and not d.is_symlink() and d.is_dir())
+            folders.extend(
+                (d, "untested")
+                for d in sorted(child.iterdir())
+                if not d.name.startswith(".") and not d.is_symlink() and d.is_dir()
+            )
         else:
             folders.append((child, "active"))
+
     def inspect(task):
         return inspect_folder(*task, profiles, aliases)
+
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = list(pool.map(inspect, folders))
     overlap = []
     for idx, row in enumerate(rows):
         if row["lane"] != "active" or not row["_relative_names"]:
             continue
-        for other in rows[idx + 1:]:
+        for other in rows[idx + 1 :]:
             if other["lane"] != "active" or other["source_key"] != row["source_key"]:
                 continue
             shared = row["_relative_names"] & other["_relative_names"]
@@ -161,12 +179,15 @@ def scan(root, profiles, aliases):
     totals = {}
     for lane in ("active", "untested"):
         selected = [r for r in rows if r["lane"] == lane]
-        totals[lane] = dict(folders=len(selected), populated=sum(bool(r["matched_files"]) for r in selected),
-                            matched_files=sum(r["matched_files"] for r in selected),
-                            descriptors=sum(r["descriptors"] for r in selected),
-                            missing_references=sum(len(r["missing_references"]) for r in selected),
-                            external_references=sum(len(r["external_references"]) for r in selected),
-                            errors=sum(len(r["errors"]) for r in selected))
+        totals[lane] = dict(
+            folders=len(selected),
+            populated=sum(bool(r["matched_files"]) for r in selected),
+            matched_files=sum(r["matched_files"] for r in selected),
+            descriptors=sum(r["descriptors"] for r in selected),
+            missing_references=sum(len(r["missing_references"]) for r in selected),
+            external_references=sum(len(r["external_references"]) for r in selected),
+            errors=sum(len(r["errors"]) for r in selected),
+        )
     return dict(profile="esde-macos", root=str(root), totals=totals, filename_overlap=overlap, folders=rows)
 
 
@@ -176,7 +197,9 @@ def main():
     args = parser.parse_args()
     source = next(r for r in read_json("sources.lock.json") if r["id"] == "esde-macos")
     profiles = {r["key"]: r for r in es_records(verified(source, CACHE), source["id"], {})}
-    print(json.dumps(scan(args.root, profiles, read_json("aliases.json")["esde"]), ensure_ascii=False, indent=2))
+    print(
+        json.dumps(scan(args.root, profiles, read_json("aliases.json")["esde"]), ensure_ascii=False, indent=2)
+    )
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m maintainer.pages select >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.beta.outputs.run_id
         with:
           run-id: ${{ steps.beta.outputs.run_id }}
@@ -45,7 +45,7 @@ jobs:
       - name: Identify the beta on every page
         if: steps.beta.outputs.run_id
         run: python -m maintainer.pages stamp dist/beta "${{ steps.beta.outputs.pr }}" "${{ steps.beta.outputs.sha }}"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
   deploy:
@@ -59,4 +59,4 @@ jobs:
       id-token: write
     steps:
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

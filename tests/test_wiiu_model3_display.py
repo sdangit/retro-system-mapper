@@ -2,10 +2,10 @@ import unittest
 from fractions import Fraction
 
 from tools._shared.catalog import read_json
-from tools.compare import compare
 from tools._shared.criteria import display_facts, hardware_limit
-from tools.explorer import build_data
 from tools._shared.recommendations import display_shortlist
+from tools.compare import compare
+from tools.explorer import build_data
 
 
 class DisplayReferenceTests(unittest.TestCase):
@@ -17,8 +17,11 @@ class DisplayReferenceTests(unittest.TestCase):
     def test_model_3_uses_board_raster_and_core_presentation(self):
         board = self.systems["sega.model3"]
         mode = board["mode"]
-        groups = [g for g in read_json("imports/arcade-displays.json")["mame"]["groups"]
-                  if g["driver"] == "sega/model3.cpp"]
+        groups = [
+            g
+            for g in read_json("imports/arcade-displays.json")["mame"]["groups"]
+            if g["driver"] == "sega/model3.cpp"
+        ]
         self.assertTrue(groups)
         for g in groups:
             self.assertEqual(len(g["displays"]), 1)
@@ -28,18 +31,23 @@ class DisplayReferenceTests(unittest.TestCase):
         self.assertEqual(Fraction(*mode["raster_px"]) * Fraction(*mode["par"]), Fraction(4, 3))
         result = board["results"]["pocket-nova"]
         self.assertEqual(result["gate"], "pass")
-        self.assertEqual(result["views"]["Whole scanlines"], {"active": (1024, 768), "frame": [1024, 768], "scale": 2})
+        self.assertEqual(
+            result["views"]["Whole scanlines"], {"active": (1024, 768), "frame": [1024, 768], "scale": 2}
+        )
 
     def test_model_3_prefers_native_and_identifies_half_when_needed(self):
-        from tools._shared.display_geometry import geometry
         from tools._shared.criteria import display_facts
+        from tools._shared.display_geometry import geometry
+
         mode = self.systems["sega.model3"]["mode"]
-        atlas = next(m for m in read_json("handheld-models.json")["models"] if m["id"] == "rc-acer-predator-atlas-8")
+        atlas = next(
+            m for m in read_json("handheld-models.json")["models"] if m["id"] == "rc-acer-predator-atlas-8"
+        )
         for panel, scale, active in [(atlas["panel_px"], 3, (1536, 1152)), ([640, 480], 1, (512, 384))]:
             fit = geometry(mode, panel)["Whole scanlines"]
             self.assertEqual((fit["scale"], fit["active"]), (scale, active))
             self.assertNotIn("output_setting", fit)
-        small = display_facts({"panel_px":[320, 240]}, [mode], {})[0]
+        small = display_facts({"panel_px": [320, 240]}, [mode], {})[0]
         self.assertEqual((small["scale"], small["integer_coverage"]), (1, 64))
         self.assertIn("Half", small["output_setting"])
         self.assertNotIn("Whole scanlines", geometry(mode, [255, 192]))
@@ -75,9 +83,14 @@ class DisplayReferenceTests(unittest.TestCase):
         models = read_json("handheld-models.json")["models"]
         for model in [m for m in models if m["id"] in {"rc-anbernic-rg-ds-plus", "rc-anbernic-rg-dds"}]:
             fits = display_facts(model, modes, obs)
-            self.assertEqual([f["scale"] for f in fits], [1 if m["output_lines"] == 480 else 0 for m in modes] + [1])
-        trial = dict(self.rg_ds, id="asymmetric", panels={"upper": {"px": [1920, 1080]},
-                                                           "lower": {"px": [854, 480], "touch": True}})
+            self.assertEqual(
+                [f["scale"] for f in fits], [1 if m["output_lines"] == 480 else 0 for m in modes] + [1]
+            )
+        trial = dict(
+            self.rg_ds,
+            id="asymmetric",
+            panels={"upper": {"px": [1920, 1080]}, "lower": {"px": [854, 480], "touch": True}},
+        )
         devices = [self.rg_ds, trial]
         leaders, comparisons = display_shortlist(obs, modes, devices)
         self.assertCountEqual(leaders, [d["id"] for d in devices])
