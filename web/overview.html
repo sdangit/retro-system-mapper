@@ -12,61 +12,58 @@
 <body>
   <header class="mast"><div class="mast-in">
     <div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div>
-    <nav aria-label="Page navigation"><a href="arcade.html">Arcade displays</a> <a href="directories.html">ES-DE folders</a> <a href="review.html">Review</a> <a href="display.html">Display explorer</a> <!-- THEME_CONTROL --></nav>
+    <!-- SITE_NAV -->
   </div></header>
   <main>
     <div class="page-head"><h1>My handhelds</h1></div>
-    <details id="collection" hidden="hidden"><summary>Edit my handhelds</summary>
-      <div class="collection-edit"><label>Find a handheld <input type="search" id="model-query" autocomplete="off" placeholder="Brand or model" /></label>
-      <label>Matching models <select id="model-results" size="5"></select></label>
-      <div id="model-details"></div><button type="button" id="add-model">Add handheld</button><p id="collection-status" role="status"></p>
-      <h2>Collection order</h2>
-      <p>Earlier handhelds win remaining ties for primary.</p>
-      <label class="order-toggle"><input type="checkbox" id="group-collection" checked="checked"/> Group by aspect ratio</label>
-      <button type="button" id="sort-aspect">Sort groups by aspect ratio</button>
-      <ol id="owned-models" aria-label="Collection order"></ol></div>
-    </details>
-    <fieldset id="criteria" hidden="hidden"><legend>Mapping preferences</legend>
-      <label>Priority <select id="priority"><option value="display">Display first</option><option value="controls">Controls first</option></select></label>
-      <label>Scaling <select id="scaling"><option value="aspect">Aspect fit</option><option value="integer">Integer fit</option></select></label>
-      <label><input type="checkbox" id="allow-different" checked="checked"/> Allow different aspect ratios</label>
-      <label>Minimum aspect-fit coverage for different ratios (%) <input type="number" id="minimum" min="0" max="100" step="1" value="60"/></label>
-      <label><input type="checkbox" id="combine-screens"/> Allow one-screen fallback for dual-screen games</label>
-      <label><input type="checkbox" id="use-one-panel"/> Allow dual-screen handhelds as fallback for single-screen games</label>
-    </fieldset>
-    <details class="preferences" hidden="hidden">
-      <summary>Recommendation settings</summary>
-      <label>System placement
-        <select id="placement"><option value="overlap">Allow overlap within the primary’s aspect-ratio group</option><option value="single">Primary only</option></select>
-      </label>
-      <details><summary>Preferred handheld by mode</summary>
-      <div id="choices"></div></details>
-      <button type="button" id="export-mapping" disabled="disabled">Export folder mapping</button>
-    </details>
+    <div class="overview-settings">
+      <details id="collection" hidden="hidden"><summary>Edit my handhelds</summary>
+        <div class="collection-edit"><label>Find a handheld <input type="search" id="model-query" autocomplete="off" placeholder="Brand or model" /></label>
+        <label>Matching models <select id="model-results" size="5"></select></label>
+        <div id="model-details"></div><button type="button" id="add-model">Add handheld</button><p id="collection-status" role="status"></p>
+        <h2>Collection order</h2>
+        <p>Earlier handhelds win remaining ties for primary.</p>
+        <label class="order-toggle"><input type="checkbox" id="group-collection" checked="checked"/> Group by aspect ratio</label>
+        <button type="button" id="sort-aspect">Sort groups by aspect ratio</button>
+        <ol id="owned-models" aria-label="Collection order"></ol></div>
+      </details>
+      <details id="mapping-settings" hidden="hidden"><summary>Mapping settings</summary>
+        <fieldset id="criteria"><legend>Rank handhelds</legend>
+          <label>Priority <select id="priority"><option value="display">Display first</option><option value="controls">Controls first</option></select></label>
+          <label>Scaling <select id="scaling"><option value="aspect">Aspect fit</option><option value="integer">Integer fit</option></select></label>
+          <label><input type="checkbox" id="allow-different" checked="checked"/> Allow different aspect ratios</label>
+          <label>Minimum aspect-fit coverage for different ratios (%) <input type="number" id="minimum" min="0" max="100" step="1" value="60"/></label>
+          <label><input type="checkbox" id="combine-screens"/> Allow one-screen fallback for dual-screen games</label>
+          <label><input type="checkbox" id="use-one-panel"/> Allow dual-screen handhelds as fallback for single-screen games</label>
+          <label>Placement <select id="placement"><option value="overlap">Allow overlap within the primary’s aspect-ratio group</option><option value="single">Primary only</option></select></label>
+        </fieldset>
+        <button type="button" id="export-mapping" disabled="disabled">Export folder mapping</button>
+      </details>
+    </div>
     <div class="table-tools">
       <nav class="view-links" aria-label="Table view">
-        <a href="#by-handheld">By handheld</a> <a href="#matrix">System matrix</a>
+        <a href="#by-handheld">By handheld</a><a href="#matrix">System matrix</a>
       </nav>
-      <label class="group-filter" id="system-search-field" hidden="hidden">Filter systems
-        <input type="search" id="system-search" placeholder="Name or folder alias" autocomplete="off" aria-controls="by-handheld matrix" />
-      </label>
-      <label class="group-filter" id="shape-field" hidden="hidden">Picture shape
-        <select id="shape"><option value="">All shapes</option><!-- SHAPES --></select>
-      </label>
-      <label class="group-filter">System group
-        <select id="group"><option value="">All systems</option><!-- GROUPS --></select>
-      </label>
+      <label id="edit-mode-field" hidden="hidden"><input id="edit-primaries" type="checkbox"/> Edit primaries</label>
+      <div class="table-filters" role="group" aria-label="Table filters">
+        <label id="system-search-field" hidden="hidden"><input type="search" id="system-search" aria-label="Filter systems by name or folder alias" placeholder="Filter systems…" autocomplete="off" aria-controls="by-handheld matrix"/></label>
+        <details id="placement-filter">
+          <summary>Filters<span id="placement-filter-summary"></span></summary>
+          <div class="filter-panel">
+            <label class="group-filter" id="shape-field" hidden="hidden">Picture shape
+              <select id="shape"><option value="">All shapes</option><!-- SHAPES --></select>
+            </label>
+            <label class="group-filter">System group
+              <select id="group"><option value="">All systems</option><!-- GROUPS --></select>
+            </label>
+            <fieldset id="role-filters" hidden="hidden"><legend>Placements</legend>
+              <div class="placement-filter-options"></div>
+            </fieldset>
+            <button type="button" id="placement-filter-all" hidden="hidden">Clear filters</button>
+          </div>
+        </details>
+      </div>
     </div>
-    <details id="performance-guide">
-      <summary>Handheld performance research</summary>
-      <label>Handheld <select id="performance-device"></select></label>
-      <div id="performance-profile"></div>
-    </details>
-    <details id="placement-filter" hidden="hidden">
-      <summary>Show placements <span id="placement-filter-summary"></span></summary>
-      <div class="placement-filter-options" role="group" aria-label="Visible placements"></div>
-      <button type="button" id="placement-filter-all">Show all</button>
-    </details>
     <p id="placement-filter-empty" role="status" hidden="hidden">No systems match these filters.</p>
     <div class="table-views">
       <section id="by-handheld" aria-label="Systems by handheld">
@@ -90,6 +87,9 @@
     </div>
     <footer><small>Retro System Mapper v<!-- SITE_VERSION --></small> · <a href="DATA-SOURCES.txt">Data source credits</a></footer>
   </main>
+  <dialog id="performance-info" aria-labelledby="performance-title"><form method="dialog"><button>Close</button></form><h2 id="performance-title"></h2><div id="performance-profile"></div></dialog>
+  <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
+  <p class="sr-only" role="status" id="primary-status"></p>
   <dialog id="fit-info" aria-labelledby="fit-info-title"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="fit-info-title"></h2><p></p><div></div></dialog>
   <script id="system-search-data" type="application/json">SYSTEM_SEARCH_DATA</script>
   <script id="criteria-data" type="application/json">CRITERIA_DATA</script>

@@ -207,7 +207,7 @@ def comparison_report(data):
     links = " · ".join(f'<a href="#system-{escape(s["id"])}">{escape(s["name"])}</a>' for s in systems)
     parts = ['<div id="comparison-report"><div class="page-head"><div><h1>Display explorer</h1>',
              f'<p>{len(systems)} original systems · {len(devices)} owned handhelds</p>',
-             '</div></div>', f'<p class="report-index">{links}</p>']
+             '<a href="#comparison-sources">Evidence</a></div></div>', f'<p class="report-index">{links}</p>']
     for s in systems:
         mode = s["mode"]
         if mode and "raster_px" not in mode:
@@ -254,9 +254,8 @@ def comparison_report(data):
 
 
 def render(*, include_overview=False):
-    template = page_template("explorer.html")
+    template = page_template("explorer.html", standalone=not include_overview)
     template = template.replace("<!-- SYSTEM_RESEARCH -->", '<a id="system-research" href="review.html">View system research</a>' if include_overview else "")
-    template = template.replace("<!-- OVERVIEW_LINK -->", '<a href="index.html">My handhelds</a>' if include_overview else "")
     snapshot = build_data(default_devices() if include_overview else None)
     snapshot["editable_collection"] = include_overview
     data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

@@ -489,7 +489,6 @@ function render(){
 render();
 document.getElementById("explorer").replaceChildren(explorer);
 if (collectionWarning) document.getElementById("explorer").prepend(collectionWarning);
-document.getElementById("evidence-link").href = "#evidence";
 
 function setupSystemPicker() {
   const picker = $("system-picker");

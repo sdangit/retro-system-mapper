@@ -121,7 +121,7 @@ def overview(report=None):
     options = "".join(f'<option value="{escape(group)}">{escape(GROUP_LABELS.get(group, group.replace("_", " ").title()))}</option>'
                       for group in sorted(groups))
     group_styles = "\n".join(
-        f'body:has(#group option[value="{kind}"]:checked) :is(.table-views,#choices) [data-kind]:not([data-kind="{kind}"]){{display:none}}'
+        f'body:has(#group option[value="{kind}"]:checked) .table-views [data-kind]:not([data-kind="{kind}"]){{display:none}}'
         f'body:has(#group option[value="{kind}"]:checked) .outside:not(:has(li[data-kind="{kind}"])){{display:none}}'
         for kind in sorted(groups)
     )

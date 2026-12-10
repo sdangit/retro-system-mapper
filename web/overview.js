@@ -80,17 +80,16 @@
   const deviceName = id => db.devices[id];
   const tierNames = ["", "Early 2D", "Late 2D and PlayStation", "N64, Dreamcast and PSP",
     "GameCube, Wii and PS2", "Wii U, PS3, Xbox 360 and Switch", "PS4 and Xbox One class"];
-  const profilePicker = $("performance-device");
-  for (const id of devices) profilePicker.add(new Option(deviceName(id),id));
   function sourceLinks(parent, refs) {
     for (const ref of refs) {
       const source = db.performance.sources[ref];
       if (source?.url) parent.append(" · ",link(source.title || source.description,source.url));
     }
   }
-  function showProfile() {
+  function showProfile(id) {
+    $("performance-title").textContent = deviceName(id) + " · Performance";
     const panel = $("performance-profile");
-    const profile = db.performance.devices[profilePicker.value];
+    const profile = db.performance.devices[id];
     panel.replaceChildren();
     if (!profile) {
       panel.append(element("p","Performance research pending for this model."));
@@ -116,7 +115,50 @@
     }
     panel.append(observations);
   }
-  profilePicker.onchange = showProfile;
+  document.querySelector(".table-views").addEventListener("click", event => {
+    const header = event.target.closest(".profile-button");
+    if (!header) return;
+    showProfile(header.closest("th").dataset.device);
+    $("performance-info").showModal();
+  });
+
+  function editButton(key, index, text) {
+    const button = element("button",text);
+    button.type = "button";
+    button.className = "edit-entry";
+    button.dataset.mode = index;
+    button.setAttribute("aria-label","Change primary for " + [names.get(key), db.rows[key].display_modes[index].label].filter(Boolean).join(" · "));
+    button.onclick = () => {
+      const mode = db.rows[key].display_modes[index];
+      const preference = pickKey(key,mode);
+      const result = rankPlacements(db.rows[key],index,settings(),picks.get(preference));
+      const target = $("primary-target");
+      $("primary-title").textContent = [names.get(key),mode.label].filter(Boolean).join(" · ");
+      target.replaceChildren(new Option(result.automatic ? "Automatic · " + deviceName(result.automatic) : "Automatic · no qualifying handheld", ""));
+      for (const id of result.available) {
+        const layout = layoutLabels[result.layouts?.[id]];
+        target.add(new Option([deviceName(id),layout].filter(Boolean).join(" · "), id));
+      }
+      target.value = result.available.includes(picks.get(preference)) ? picks.get(preference) : "";
+      const dialog = $("primary-editor");
+      $("apply-primary").onclick = () => {
+        if (target.value) picks.set(preference,target.value);
+        else picks.delete(preference);
+        const previousCell = button.closest("td");
+        const view = button.closest("section[id]");
+        const choice = target.selectedOptions[0].text;
+        dialog.close();
+        save();
+        const selector = '[data-system="' + CSS.escape(key) + '"] button.edit-entry[data-mode="' + index + '"]';
+        const preferredCell = previousCell && view.querySelector('td[data-device="' + CSS.escape(target.value || result.automatic || "") + '"]');
+        (preferredCell?.querySelector(selector) || view.querySelector(selector) || $("edit-primaries")).focus({preventScroll:true});
+        $("primary-status").textContent = $("primary-title").textContent + " · " + choice;
+      };
+      dialog.showModal();
+      target.focus();
+    };
+    return button;
+  }
   function labeledItem(key, role, entries) {
     const item = element("li");
     Object.assign(item.dataset,{system:key,kind:db.rows[key].kind,state:role});
@@ -129,9 +171,10 @@
     }
     const text = element("span");
     if (entries.length > 1) text.append(names.get(key) + " (");
-    entries.forEach(({name, label, target, reason}, i) => {
+    entries.forEach(({name, label, target, reason, mode}, i) => {
       if (i) text.append(", ");
-      const a = link(entries.length > 1 ? label : name,target);
+      const textLabel = entries.length > 1 ? label : name;
+      const a = $("edit-primaries").checked ? editButton(key,mode,textLabel) : link(textLabel,target);
       a.title = reason;
       if (db.marks[role]) a.setAttribute("aria-describedby","key-" + role);
       text.append(a);
@@ -199,8 +242,6 @@
     const buckets = new Map(), visibleRoles = new Set();
     const lists = columns.map(() => element("ul"));
     const matrix = document.createDocumentFragment();
-    const choices = document.createDocumentFragment();
-    const previousChoice = document.activeElement?.dataset.preference;
     for (const [key,base] of names) {
       const facts = db.rows[key];
       const system = {targets:{}, modes:[], outside:""};
@@ -222,31 +263,13 @@
         Object.assign(row.dataset,{system:key,kind:facts.kind,mode:i,default:result.first});
         const header = element("th");
         header.scope = "row";
-        header.append(link(name,"review.html#" + key));
+        header.append($("edit-primaries").checked ? editButton(key,i,name) : link(name,"review.html#" + key));
         if (result.outside) {
           header.append(element("small", result.outside));
           if (!buckets.has(result.outside)) buckets.set(result.outside,[]);
-          buckets.get(result.outside).push([key,{name,target:"review.html#" + key,reason:result.outside}]);
+          buckets.get(result.outside).push([key,{name,mode:i,target:"review.html#" + key,reason:result.outside}]);
         }
         row.append(header);
-        const available = result.available;
-        if (available.length > 1) {
-          const label = element("label",name);
-          label.dataset.kind = facts.kind;
-          const select = element("select");
-          select.dataset.preference = preference;
-          select.setAttribute("aria-label","Preferred handheld for " + name);
-          select.add(new Option("Automatic · " + deviceName(result.automatic),""));
-          for (const id of available) select.add(new Option(deviceName(id) + (result.layouts?.[id] ? " · " + layoutLabels[result.layouts[id]] : ""),id));
-          select.value = available.includes(picks.get(preference)) ? picks.get(preference) : "";
-          select.onchange = () => {
-            if (select.value) picks.set(preference,select.value);
-            else picks.delete(preference);
-            save();
-          };
-          label.append(select);
-          choices.append(label);
-        }
         devices.forEach((id,index) => {
           const cell = element("td"), role = targets[id];
           const layout = result.layouts?.[id];
@@ -269,7 +292,7 @@
             cell.dataset.state = role;
             visibleRoles.add(role);
             if (!assignments[index].has(role)) assignments[index].set(role,[]);
-            assignments[index].get(role).push({name:placementName,label,target:displayLink(key,id,i,layout),reason});
+            assignments[index].get(role).push({name:placementName,label,mode:i,target:displayLink(key,id,i,layout),reason});
           }
           row.append(cell);
         });
@@ -285,8 +308,6 @@
     }
     table.replaceChildren(matrix);
     columns.forEach((col,index) => col.replaceChildren(lists[index]));
-    $("choices").replaceChildren(choices);
-    if (previousChoice) Array.from($("choices").querySelectorAll("select")).find(s => s.dataset.preference === previousChoice)?.focus({preventScroll:true});
     $("outside").replaceChildren();
     for (const [label,entries] of buckets) {
       const section = element("details");
@@ -312,7 +333,7 @@
     } catch { /* Session-only changes still apply. */ }
   }
   $("criteria").onchange = save;
-  $("placement").onchange = save;
+  $("edit-primaries").onchange = draw;
   $("shape").onchange = draw;
   const search = $("model-query"), results = $("model-results"), status = $("collection-status");
   const normalize = text => text.toLowerCase().replace(/plus/g,"+").replace(/[^a-z0-9+]/g,"");
@@ -415,7 +436,12 @@
         }
       }
       const headers = ids.map(id => {
-        const th = element("th",deviceName(id)); th.scope="col"; th.dataset.device=id;
+        const th = element("th"); th.scope="col"; th.dataset.device=id;
+        const profile = element("button",deviceName(id));
+        profile.type = "button";
+        profile.className = "profile-button";
+        profile.setAttribute("aria-label","View performance for " + deviceName(id));
+        th.append(profile);
         if (extra.get(id)?.device.dual_screen_only || reserved.has(id)) th.append(element("br"),element("small","Dual-screen handheld"));
         return th;
       });
@@ -447,10 +473,6 @@
       selected = [...ids];
       collectionOrder = order;
       showCollectionOrder(groups);
-      const current = profilePicker.value;
-      profilePicker.replaceChildren(...ids.map(id => new Option(deviceName(id),id)));
-      if (ids.includes(current)) profilePicker.value=current;
-      showProfile();
       draw();
       filterModels();
       if (persist) status.textContent=HandheldCollection.save(ids,order) ? "Collection saved · " + ids.length + " handhelds" : "Collection updated for this session. Browser storage is unavailable.";
@@ -480,7 +502,7 @@
   $("collection").hidden=false;
   filterModels();
   await updateCollection(selected,false);
-  $("criteria").hidden = false;
+  $("mapping-settings").hidden = false;
+  $("edit-mode-field").hidden = false;
   $("shape-field").hidden = false;
-  document.querySelector(".preferences").hidden = false;
 })();

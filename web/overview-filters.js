@@ -9,6 +9,7 @@
   const terms = new Map(Object.entries(JSON.parse(document.getElementById("system-search-data").textContent))
     .map(([id, names]) => [id, names.map(normalize)]));
   const group = document.getElementById("group");
+  const shape = document.getElementById("shape");
   const summary = document.getElementById("placement-filter-summary");
   const empty = document.getElementById("placement-filter-empty");
   let allowed = null;
@@ -140,8 +141,9 @@
       if (matrixView() && shown && matchesGroup(row)) visible++;
     }
     for (const input of options.querySelectorAll("input")) input.checked = allows(input.value);
-    summary.textContent = allowed === null ? "· All" : allowed.size === 1
-      ? "· " + labels.get(Array.from(allowed)[0]) : "· " + allowed.size + " selected";
+    const count = [query, group.value, shape.value, allowed !== null].filter(Boolean).length;
+    summary.textContent = count ? " (" + count + ")" : "";
+    document.getElementById("placement-filter-all").disabled = !count;
     empty.hidden = visible > 0;
     scheduleHeaders();
   }
@@ -255,7 +257,15 @@
   views.addEventListener("pointerout", event => { hovered = systemAt(event.relatedTarget); updateHighlight(); });
   views.addEventListener("focusin", event => { focused = systemAt(event.target); hovered = null; updateHighlight(); });
   views.addEventListener("focusout", event => { focused = systemAt(event.relatedTarget); updateHighlight(); });
-  document.getElementById("placement-filter-all").onclick = () => { allowed = null; readTables(); };
+  document.getElementById("placement-filter-all").onclick = () => {
+    allowed = null;
+    search.value = group.value = "";
+    if (shape.value) {
+      shape.value = "";
+      shape.dispatchEvent(new Event("change"));
+    } else readTables();
+    controls.querySelector("summary").focus();
+  };
   document.addEventListener("placements-updated", readTables);
   function syncView() {
     const active = matrixView() ? "matrix" : "by-handheld";
@@ -292,6 +302,7 @@
     for (const head of views.querySelectorAll("thead")) resize.observe(head);
   }
   syncView();
-  controls.hidden = false;
+  document.getElementById("role-filters").hidden = false;
+  document.getElementById("placement-filter-all").hidden = false;
   document.getElementById("system-search-field").hidden = false;
 })();

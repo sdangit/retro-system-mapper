@@ -33,3 +33,10 @@
   }
   .mast nav { gap: .75rem; flex-wrap: wrap; }
 }
+
+.mast nav[aria-label="Site navigation"] { display:flex; align-items:center; flex-wrap:wrap }
+.mast nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.25em }
+.mast .research-nav { position:relative; margin:0 }
+.research-nav summary { color:inherit; cursor:pointer; font-size:.85rem; font-weight:600 }
+.research-nav > div { position:absolute; z-index:5; top:100%; right:0; display:grid; min-width:10rem; padding:.35rem; border:1px solid var(--hair); border-radius:.35rem; background:var(--surface,#fffef7) }
+.mast .research-nav a { color:var(--ink); padding:.45rem .55rem }

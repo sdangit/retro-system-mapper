@@ -10,7 +10,7 @@ from ._shared.catalog import DATA, digest, read_json
 
 def folder_layout(profile):
     if not isinstance(profile, dict) or profile.get("format") != "retro-system-mapper/folders-v1":
-        raise ValueError("Expected a v1 folder mapping exported from Recommendation settings.")
+        raise ValueError("Expected a v1 folder mapping exported from Mapping settings.")
     devices = profile.get("devices")
     known_models = {model["id"] for model in read_json("handheld-models.json")["models"]}
     inventory = {d["id"]: d for d in read_json("devices.json")}

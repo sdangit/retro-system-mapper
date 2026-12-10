@@ -45,10 +45,40 @@
 .placement-table :is(a,button) { scroll-margin-top:var(--pin-height) }
 @media print { .compact-headers { display:none } }
 
-.preferences h2{font-size:1rem;margin:.9rem 0 .25rem}
-.preferences p{max-width:68ch}
 .collection-edit h2{font-size:1rem;margin:.5rem 0 0}
 .collection-edit .order-toggle{display:flex;align-items:center;gap:.4rem}
 .collection-edit .order-toggle input{width:auto}
 #owned-models,#owned-models ol{padding-inline-start:1.6rem;margin:0}
 #owned-models button{font:inherit}
+
+.overview-settings { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin:0 0 .85rem }
+.overview-settings > details { min-width:0; max-width:100%; margin:0 }
+.overview-settings > details[open] { flex-basis:100% }
+.overview-settings summary,.table-filters summary { cursor:pointer; font-weight:600; padding:.35rem 0 }
+#criteria { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); align-items:start; margin-top:.4rem }
+#criteria label { flex-wrap:wrap; padding:.35rem 0 }
+#criteria select { max-width:100% }
+.table-tools { align-items:flex-start; justify-content:flex-start; padding-block:.65rem; border-block:1px solid var(--hair); gap:.5rem 1rem }
+#edit-mode-field { align-self:flex-start; padding:.45rem 0; font-size:.9rem }
+.table-filters { display:flex; align-items:flex-start; flex-wrap:wrap; gap:.4rem .8rem; margin-left:auto }
+.table-filters #placement-filter { margin:0 }
+#placement-filter[open] .filter-panel { display:grid; gap:.6rem; padding:.6rem; border:1px solid var(--hair); border-radius:.35rem; background:var(--surface,#fffef7) }
+.filter-panel fieldset { border:none; padding:0; margin:0; min-width:0 }
+.filter-panel legend { padding:0 }
+#placement-filter-all { justify-self:start }
+.placement-table .profile-button,.placement-table .edit-entry,.outside .edit-entry { font:inherit; color:inherit; text-align:left; border:0; background:transparent; padding:.1em 0; text-decoration:underline dotted; text-underline-offset:.2em }
+.placement-table .edit-entry,.outside .edit-entry { color:var(--accent-ink,var(--ink)); padding:.18em .35em; border:1px solid var(--control-border,#adbbad); border-radius:.3rem }
+#primary-editor,#performance-info { width:min(32rem,92vw); max-height:85vh; overflow:auto; border:1px solid var(--hair); border-radius:.6rem; padding:1.2rem; background:var(--surface,#fff); color:var(--ink) }
+#primary-editor::backdrop,#performance-info::backdrop { background:#0007 }
+#primary-editor h2,#performance-info h2 { font-size:1.2rem; margin:.2rem 0 .8rem }
+#primary-editor label { display:grid; gap:.35rem }
+#primary-target { width:100%; padding:.5rem }
+.dialog-actions,#performance-info form { display:flex; justify-content:flex-end; gap:.6rem }
+.dialog-actions { margin-top:1rem }
+#primary-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-width:720px) {
+  .table-filters { flex-basis:100%; margin:0 }
+  .table-filters:has(details[open]) { display:grid }
+  #placement-filter[open] { width:100% }
+  .filter-panel select { max-width:100% }
+}

@@ -13,7 +13,7 @@ The GBA report shows the largest exact integer image on each full panel, the per
 
 ## Create a device folder tree
 
-In the overview, open **Recommendation settings → Export folder mapping**. The JSON captures your devices, ranking settings, manual picks and assignments for every mode. Folder tools use the combined destinations for each system, creating one folder per target. Table filters affect only the display.
+In the overview, open **Mapping settings → Export folder mapping**. The JSON captures your devices, ranking settings, manual picks and assignments for every mode. Folder tools use the combined destinations for each system, creating one folder per target. Table filters affect only the display.
 
 ```sh
 python3 -m tools.folders --create-folders --profile handheld-mapping.json --output ./handhelds

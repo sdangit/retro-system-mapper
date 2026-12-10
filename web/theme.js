@@ -53,6 +53,18 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const research = document.querySelector(".research-nav");
+    if (research) {
+      document.addEventListener("click", event => {
+        if (!research.contains(event.target)) research.open = false;
+      });
+      research.addEventListener("keydown", event => {
+        if (event.key === "Escape" && research.open) {
+          research.open = false;
+          research.querySelector("summary").focus();
+        }
+      });
+    }
     const select = document.getElementById("color-theme");
     if (!select) return;
     select.value = mode;
