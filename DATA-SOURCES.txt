@@ -1,5 +1,9 @@
 Retro System Mapper — data source credits
 
+The accompanying LICENSE covers Retro System Mapper’s original code and
+documentation. Third-party data and adapted material retain their applicable
+upstream terms.
+
 Handhelds and performance
 
 RetroCatalog, created by Jipsony, supplies the handheld listings, model
@@ -61,6 +65,14 @@ to cross-check MAME packaging.
   https://github.com/mamedev/mame/blob/f34f02505e32c1993c6a782b6814232cbfc74e36/hash/pokemini.xml
   https://github.com/libretro/FBNeo/tree/85c89235d5358aa3282d78d837e7682f77dee82f/dats
   https://pleasuredome.github.io/pleasuredome/mame/
+
+No-Intro (DAT-o-MATIC), Redump and TOSEC supply software and media
+metadata for the preservation inventories. The repository stores counts,
+source fingerprints and selected cross-checks. See docs/research/ for
+the dates, coverage and limitations of each census.
+  https://datomatic.no-intro.org/
+  https://redump.info/downloads
+  https://www.tosecdev.org/downloads
 
 Source records
 

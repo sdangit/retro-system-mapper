@@ -2,7 +2,7 @@
 
 On December 9, 2026, the public Redump index offered **107 main DATs and five Extras DATs**. All 112 downloaded without an account. Every ZIP member passed its CRC check and parsed as XML. This includes Wii U, PlayStation 4, PlayStation 5 and Xbox Series X. The index listed no additional DATs marked as restricted. The project moved to redump.info in June 2026. [Official downloads](https://redump.info/downloads) · [Redump staff announcement](https://forum.redump.info/viewtopic.php?p=117559)
 
-The main DATs contain **138,679 distinct disc IDs**, **94,654 discs categorized as Games**, and 601,606 file records such as tracks and cuesheets. Regions, revisions and discs in multi-disc releases have separate IDs. A compilation can contain dozens of games on one disc. The Extras DATs add 23,957 file records for 6,542 disc IDs already present in the main DATs. Twenty-one main DATs contain zero discs in the Games category. The per-DAT inventory records the official URL, source version, SHA-256 of the decompressed DAT, category counts and file counts for every download. [Per-DAT inventory](../data/imports/redump-dat-inventory.json)
+The main DATs contain **138,679 distinct disc IDs**, **94,654 discs categorized as Games**, and 601,606 file records such as tracks and cuesheets. Regions, revisions and discs in multi-disc releases have separate IDs. A compilation can contain dozens of games on one disc. The Extras DATs add 23,957 file records for 6,542 disc IDs already present in the main DATs. Twenty-one main DATs contain zero discs in the Games category. The per-DAT inventory records the official URL, source version, SHA-256 of the decompressed DAT, category counts and file counts for every download. [Per-DAT inventory](../../data/imports/redump-dat-inventory.json)
 
 ## What the DATs tell us about displays
 
@@ -23,7 +23,7 @@ Across all 112 files, each software record contains a disc ID, name and some com
 | Symbian | 3 | 1 | The catalog covers one game disc across this broad OS family. |
 | Cybiko | 2 | 1 | The game disc lists 35 games. Three MAME handheld profiles agree on the LCD raster. |
 
-Counts use the main system DAT and the exact category `Games`. For FM Towns the core explicitly follows the active mode. For PC-98 the core documents its own 8:5 output aspect. The mapper’s existing display records identify the precise examples used in the comparison. [Geartowns video geometry](https://docs.libretro.com/library/geartowns/) · [Neko Project II Kai geometry](https://docs.libretro.com/library/neko_project_ii_kai/) · [Mapper modes](../data/display-modes.json)
+Counts use the main system DAT and the exact category `Games`. For FM Towns the core explicitly follows the active mode. For PC-98 the core documents its own 8:5 output aspect. The mapper’s existing display records identify the precise examples used in the comparison. [Geartowns video geometry](https://docs.libretro.com/library/geartowns/) · [Neko Project II Kai geometry](https://docs.libretro.com/library/neko_project_ii_kai/) · [Mapper modes](../../data/display-modes.json)
 
 ### Cross-checks against identified software and machines
 
@@ -32,6 +32,15 @@ Counts use the main system DAT and the exact category `Games`. For FM Towns the 
 
 ## Catalog discovery
 
-Forty-two main DAT labels have a reviewed relationship to an existing mapper catalog entry. These links include broader families such as IBM PC and Amiga. They identify a place to start checking individual releases. For example, the IBM PC DAT spans DOS and later systems. A match to that family does not assign all of its discs a common operating system or video mode. [Inventory with catalog links](../data/imports/redump-dat-inventory.json)
+Forty-two main DAT labels have a reviewed relationship to an existing mapper catalog entry. These links include broader families such as IBM PC and Amiga. They identify a place to start checking individual releases. For example, the IBM PC DAT spans DOS and later systems. A match to that family does not assign all of its discs a common operating system or video mode. [Inventory with catalog links](../../data/imports/redump-dat-inventory.json)
 
-The remaining 65 labels include candidate hardware, arcade satellite terminals, peripheral update discs and generic formats such as audio CD and DVD-Video. Among the examples with Games discs, the ZAPiT Game Wave has 16, Apple Pippin has 10, Funworld Photo Play has nine, and Memorex VIS has six. Other labels chiefly identify installation or distribution media. For example, the single Newton disc, three Psion discs, two Sharp Zaurus discs and six TI series discs contain zero records categorized as Games. These classifications cover only published optical-disc records. Virtual machines without an optical-disc category need evidence from their runtime or software catalog. [Redump collection scope](https://wiki.redump.info/Redump) · [Full inventory](../data/imports/redump-dat-inventory.json)
+The remaining 65 labels include candidate hardware, arcade satellite terminals, peripheral update discs and generic formats such as audio CD and DVD-Video. Among the examples with Games discs, the ZAPiT Game Wave has 16, Apple Pippin has 10, Funworld Photo Play has nine, and Memorex VIS has six. Other labels chiefly identify installation or distribution media. For example, the single Newton disc, three Psion discs, two Sharp Zaurus discs and six TI series discs contain zero records categorized as Games. These classifications cover only published optical-disc records. Virtual machines without an optical-disc category need evidence from their runtime or software catalog. [Redump collection scope](https://wiki.redump.info/Redump) · [Full inventory](../../data/imports/redump-dat-inventory.json)
+
+## Reproduce the census
+
+Use the dated downloads index saved as `index.html` beside its ZIPs. Name the main ZIPs by system code and prefix Extras ZIPs with `extras-`. Run from the repository root.
+
+```sh
+python3 -m maintainer.redump_inventory .cache/preservation-dats/redump .cache/redump-census.json --date 2026-12-09
+cmp .cache/redump-census.json data/imports/redump-dat-inventory.json
+```

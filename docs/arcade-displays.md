@@ -2,7 +2,7 @@
 
 The overview compares two common single-raster layouts for each of MAME and FinalBurn Neo. Search for `mame`, `fbneo`, `FinalBurn Neo` or `TATE` in either overview table. The horizontal layout uses a 4:3 reference frame. The vertical layout uses its 3:4 portrait counterpart. The mapper measures how much of each handheld panel the picture fills in the device’s usual playing position. Integer fit uses a named game in each orientation. Deathsmiles supplies a 320 × 240 landscape example. Mushihimesama supplies a 240 × 320 portrait example after cabinet rotation. The lookup gives the actual raster for each set.
 
-The [arcade lookup](../dist/arcade.html) shows the actual recorded displays for a shortname such as `pacman` or `punchout`, or a driver family such as `cps1`. These four recommendations share their parent emulator's ES-DE launch routes. The folders `arcade`, `mame` and `fbneo` retain their upstream names and identities. A launcher listing establishes a frontend route. Game speed, controls and installation depend on the board and the handheld.
+The **arcade lookup** shows the actual recorded displays for a shortname such as `pacman` or `punchout`, or a driver family such as `cps1`. These four recommendations share their parent emulator's ES-DE launch routes. The folders `arcade`, `mame` and `fbneo` retain their upstream names and identities. A launcher listing establishes a frontend route. Game speed, controls and installation depend on the board and the handheld.
 
 ## What the counts measure
 
@@ -36,7 +36,7 @@ Each group lists matched games and the archives needed at its destination. A dep
 
 With the current owned inventory, horizontal sets target Pocket Nova and vertical sets target the RG CubeXX's owner-confirmed `VARCADE` folder. ES-DE folder names are marked as suggestions. Use `--vertical-folder NAME` or `--horizontal-folder NAME` to override a folder, and `--horizontal-device ID` or `--vertical-device ID` to override the target within the eligible owned inventory. Files stay in place throughout the preview.
 
-All seven upstream ES-DE profiles are covered. They declare 195 unique directory names (194 on Haiku, where `vircon32` is absent). Of those names, 180 resolve to one canonical entry and `nds` is shared by Nintendo DS and DSi. The remaining 14 have identity review notes in the [folder index](../dist/directories.html). It distinguishes a listed launcher, a placeholder and an absent definition for each OS. [Pinned ES-DE system configurations](https://git.es-de.org/application/es-de-frontend/src/commit/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems)
+All seven upstream ES-DE profiles are covered. They declare 195 unique directory names (194 on Haiku, where `vircon32` is absent). Of those names, 180 resolve to one canonical entry and `nds` is shared by Nintendo DS and DSi. The remaining 14 have identity review notes in the **folder index**. It distinguishes a listed launcher, a placeholder and an absent definition for each OS. [Pinned ES-DE system configurations](https://git.es-de.org/application/es-de-frontend/src/commit/273f3c207f9c487281232006fd54c95bcf41c592/resources/systems)
 
 ## Emulator routes and 2026 maintenance check
 
@@ -55,7 +55,7 @@ Check cabinet controls separately. A six-button fighter can use the Pocket Class
 
 ## Organize a local ROM folder by orientation
 
-For commands specific to the collections under `/path/to/MAME` and `/path/to/FBNeo`, see the [RG CubeXX organizer guide](arcade-organizer.md).
+For MAME and FBNeo command examples, see the [RG CubeXX organizer guide](arcade-organizer.md).
 
 Run these commands from the repository root. The first previews the split. The second moves the archives and saves the exact move and copy paths. Use a new filename for each manifest.
 

@@ -1,0 +1,33 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled, unlabeled, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: ./.github/actions/setup
+      - run: make check
+      - name: Upload tested beta
+        if: >-
+          github.event_name == 'pull_request' && github.event.action != 'closed' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          contains(github.event.pull_request.labels.*.name, 'beta')
+        uses: actions/upload-artifact@v4
+        with:
+          name: beta-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: dist/
+          if-no-files-found: error
+          overwrite: true

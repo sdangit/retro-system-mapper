@@ -1,22 +1,22 @@
 # Preservation catalogs and unresolved displays
 
-Display Explorer has 231 system entries in this snapshot. Sixty have neither a sourced display mode, paired-screen pixel dimensions nor an aspect-only frame. Nineteen of those are computers or computer families. Another 26 are engines, runtimes, interpreters or fantasy consoles. The other 15 are arcade boards, consoles, dedicated systems or expansions.
+At the start of the December 9, 2026 investigation, Display Explorer had 231 entries. The counts below describe that baseline before the subsequent display-mode review. Sixty have neither a sourced display mode, paired-screen pixel dimensions nor an aspect-only frame. Nineteen of those are computers or computer families. Another 26 are engines, runtimes, interpreters or fantasy consoles. The other 15 are arcade boards, consoles, dedicated systems or expansions.
 
 ## Source coverage
 
-- [TOSEC inventory](research-tosec.md) covers the official Complete pack released March 13, 2025. The Main, ISO and PIX branches each use a different mix of media. The [per-label counts](../data/imports/tosec-census.json) retain that distinction.
-- [Redump inventory](research-redump.md) covers every primary DAT and Extras DAT in the public download index used for this audit. The [per-system counts](../data/imports/redump-dat-inventory.json) retain disc categories. Multi-disc games can have multiple disc IDs.
-- [No-Intro inventory](research-no-intro.md) covers the supplied December 9, 2026 Daily DAT pack. All 427 entries in its index match local DATs, including three filed under the Non-Game directory. Seven additional Redump Custom DATs bring the total to 434. The No-Intro directory has 291 standard DATs and 50 separate Aftermarket DATs. Alternative export and media formats can describe the same platform. [Per-DAT counts](../data/imports/nointro-dat-inventory.json) · [DAT-o-MATIC Daily Pack](https://datomatic.no-intro.org/index.php?page=download&op=daily&s=31)
+- [TOSEC inventory](research-tosec.md) covers the official Complete pack released March 13, 2025. The Main, ISO and PIX branches each use a different mix of media. The [per-label counts](../../data/imports/tosec-census.json) retain that distinction.
+- [Redump inventory](research-redump.md) covers every primary DAT and Extras DAT in the public download index used for this audit. The [per-system counts](../../data/imports/redump-dat-inventory.json) retain disc categories. Multi-disc games can have multiple disc IDs.
+- [No-Intro inventory](research-no-intro.md) covers the supplied December 9, 2026 Daily DAT pack. All 427 entries in its index match local DATs, including three filed under the Non-Game directory. Seven additional Redump Custom DATs bring the total to 434. The No-Intro directory has 291 standard DATs and 50 separate Aftermarket DATs. Alternative export and media formats can describe the same platform. [Per-DAT counts](../../data/imports/nointro-dat-inventory.json) · [DAT-o-MATIC Daily Pack](https://datomatic.no-intro.org/index.php?page=download&op=daily&s=31)
 
 ### Local software available for cross-checks
 
-The mounted Myrient collection had 303 immediate No-Intro directories and 77 immediate Redump directories. Some hold BIOS files, keys, subchannels or alternate formats. File-level completeness requires a checksum comparison. Two small No-Intro collections were checked against the official pack by hashing the decompressed ZIP members. Arduboy matched all 539 distinct expected SHA-1s across 532 sets. Game & Watch matched all 53 main programs and was missing the 256-byte Boxing melody component.
+Two small No-Intro collections were checked against the official pack by hashing the decompressed ZIP members. Arduboy matched all 539 distinct expected SHA-1s across 532 sets. Game & Watch matched all 53 main programs and was missing the 256-byte Boxing melody component.
 
-A search of the first three directory levels on the volume located one TOSEC-named software collection, Sony PocketStation (2012-04-23). All 110 distinct local payload hashes matched the Sony PocketStation Various DAT in the 2025 pack. The separate one-entry Games DAT had no match. Other collections could be stored under different names or deeper paths.
+The Sony PocketStation sample used the 2012-04-23 collection. All 110 distinct local payload hashes matched the Sony PocketStation Various DAT in the 2025 pack. The separate one-entry Games DAT had no match.
 
 ## Computers with unresolved geometry
 
-The table covers all 19 unresolved computer entries. The raster is the emulated machine’s reported display from MAME 0.289. It may include the border, reflect a startup mode, or depend on the attached monitor. The software column counts every software entry in each named MAME XML list. Shared lists occur on several machines. Revisions, utilities and operating systems can each have entries. Use the software lists to identify representative programs for a mode check. [Machine observations](../data/display-observations.json) · [MAME 0.289 software lists](https://github.com/mamedev/mame/tree/mame0289/hash)
+The table covers all 19 unresolved computer entries. The raster is the emulated machine’s reported display from MAME 0.289. It may include the border, reflect a startup mode, or depend on the attached monitor. The software column counts every software entry in each named MAME XML list. Shared lists occur on several machines. Revisions, utilities and operating systems can each have entries. Use the software lists to identify representative programs for a mode check. [Machine observations](../../data/display-observations.json) · [MAME 0.289 software lists](https://github.com/mamedev/mame/tree/mame0289/hash)
 
 | Mapper system | MAME machine | Reported screen raster | Software lists and entry counts |
 |---|---|---|---|

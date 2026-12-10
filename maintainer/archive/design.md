@@ -1,5 +1,7 @@
 # Architecture and delivery plan
 
+Historical design notes from the original collection study. For current placement behavior see [My handhelds](../../docs/my-handhelds.md).
+
 The catalog, evidence and decision rules form a shared library for the future CLI and website. Both clients should request the same eligibility decision and explanation for the same inputs. Keep personal paths, files and overrides local. Public research data should remain reusable with a different device collection.
 
 ## Editing a handheld collection

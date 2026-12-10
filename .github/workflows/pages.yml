@@ -1,0 +1,62 @@
+name: Publish Pages
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions: {}
+
+# Resolve the current main and selected PR after taking the deployment slot.
+concurrency:
+  group: publish-pages
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    if: >-
+      vars.PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: make check
+      - name: Find the current PR's tested artifact
+        id: beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m maintainer.pages select >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.beta.outputs.run_id
+        with:
+          run-id: ${{ steps.beta.outputs.run_id }}
+          name: ${{ steps.beta.outputs.artifact }}
+          github-token: ${{ github.token }}
+          path: dist/beta
+      - name: Identify the beta on every page
+        if: steps.beta.outputs.run_id
+        run: python -m maintainer.pages stamp dist/beta "${{ steps.beta.outputs.pr }}" "${{ steps.beta.outputs.sha }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+name: Set up mapper tools
+description: Install the build and test dependencies used by make
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '26'
+        package-manager-cache: false
+    - run: python -m pip install -r maintainer/requirements-dev.txt
+      shell: bash

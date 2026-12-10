@@ -1,6 +1,6 @@
 # TOSEC DAT census and display evidence
 
-The complete March 13, 2025 release contains 4,743 DATs. All 4,743 opened as Logiqx XML from the official ZIP. The archive is 100,621,631 bytes with SHA-256 `769dbd9cc6b28787a094fcaea83dd9ad91decfdec7de50db4af163fe96b9f25e`. The census contains every source label and branch, including documentation and systems outside the mapper. [Official release and download](https://tosecdev.org/downloads/category/59-2025-03-13) · [Full source-label census](../data/imports/tosec-census.json)
+The complete March 13, 2025 release contains 4,743 DATs. All 4,743 opened as Logiqx XML from the official ZIP. The archive is 100,621,631 bytes with SHA-256 `769dbd9cc6b28787a094fcaea83dd9ad91decfdec7de50db4af163fe96b9f25e`. The census contains every source label and branch, including documentation and systems outside the mapper. [Official release and download](https://tosecdev.org/downloads/category/59-2025-03-13) · [Full source-label census](../../data/imports/tosec-census.json)
 
 | Archive branch | DATs | Source labels | Set records | File records | Sets in Games categories |
 |---|---:|---:|---:|---:|---:|
@@ -13,9 +13,9 @@ A source label is the DAT filename prefix before its first category separator. S
 
 ## What identifies a display mode
 
-Across every DAT, the game element carries only `name`. The file element carries `name`, `size`, `crc`, `md5`, and `sha1`. There are zero structured screen, width, height, or resolution fields. The naming convention's video flags occur in 6,945 set names across all branches. They describe television standards and display adapters. Even a named VGA adapter can run software at multiple resolutions. A missing flag gives no preference among modes. [XML field and video flag census](../data/imports/tosec-census.json) · [TOSEC video flags](https://www.tosecdev.org/tosec-naming-convention)
+Across every DAT, the game element carries only `name`. The file element carries `name`, `size`, `crc`, `md5`, and `sha1`. There are zero structured screen, width, height, or resolution fields. The naming convention's video flags occur in 6,945 set names across all branches. They describe television standards and display adapters. Even a named VGA adapter can run software at multiple resolutions. A missing flag gives no preference among modes. [XML field and video flag census](../../data/imports/tosec-census.json) · [TOSEC video flags](https://www.tosecdev.org/tosec-naming-convention)
 
-A scan for standalone two- to four-digit dimension pairs such as `320x200` found 67 set names across all branches. Only five were in Games categories. Two refer to Sega 32X level expansions, one to a Dreamcast label, and the other two are the game titles *10X10* and *99x67 Maze*. File names also surface a TI-83 game's 15 × 15 icon. None of these identifies a verified gameplay framebuffer. The scan covers literal dimensions with an x or × separator, so free-form clues still need title-level review. [Reproduction script](../maintainer/tosec_inventory.py)
+A scan for standalone two- to four-digit dimension pairs such as `320x200` found 67 set names across all branches. Only five were in Games categories. Two refer to Sega 32X level expansions, one to a Dreamcast label, and the other two are the game titles *10X10* and *99x67 Maze*. File names also surface a TI-83 game's 15 × 15 icon. None of these identifies a verified gameplay framebuffer. The scan covers literal dimensions with an x or × separator, so free-form clues still need title-level review. [Reproduction script](../../maintainer/tosec_inventory.py)
 
 ## Retro computers
 
@@ -28,7 +28,7 @@ A scan for standalone two- to four-digit dimension pairs such as `320x200` found
 | Thomson MO5 / MO6 / TO7 / TO8–TO9 family | 755 / 12 / 128 / 420 | The original MO5 and TO7 use a 320 × 200 graphics mode. Later machines support additional modes. Keeping the model labels separate preserves that distinction. TOSEC combines TO8, TO8D, TO9 and TO9+ in a single family label. [Graphics modes](https://grafx2.gitlab.io/grafX2/doxygen/html/group__moto.html) · [Technical manuals](https://dcmoto.pages-perso.free.fr/documentation/livres.html) |
 | IBM PC Compatibles | 12,724 | Main has 240 video-flagged set names across all categories. An additional 1,148 Games-category records are in ISO. Identifying a game, its graphics adapter, and the running video mode are three distinct steps. [TOSEC video flags](https://www.tosecdev.org/tosec-naming-convention) |
 
-The census also finds 29 Games-category sets for Commander X16, 34 for Spectravideo SVI-318/328 and 33 for Sega Computer 3000. Terak 8510A & 8600 has 18 Main sets and Atari Falcon030 has four. Neither of those two labels has a Main DAT explicitly categorized as Games. These counts quantify the available samples. Regional presets, per-model resolution evidence and hash-matching caveats for the mapper's unresolved systems appear in the companion report. [Source-label census](../data/imports/tosec-census.json) · [Unresolved displays and software checks](preservation-display-research.md)
+The census also finds 29 Games-category sets for Commander X16, 34 for Spectravideo SVI-318/328 and 33 for Sega Computer 3000. Terak 8510A & 8600 has 18 Main sets and Atari Falcon030 has four. Neither of those two labels has a Main DAT explicitly categorized as Games. These counts quantify the available samples. Regional presets, per-model resolution evidence and hash-matching caveats for the mapper's unresolved systems appear in the companion report. [Source-label census](../../data/imports/tosec-census.json) · [Unresolved displays and software checks](preservation-display-research.md)
 
 ## Virtual systems
 
