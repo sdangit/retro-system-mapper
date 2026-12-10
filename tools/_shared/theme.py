@@ -9,7 +9,7 @@ WEB = Path(__file__).resolve().parents[2] / "web"
 def with_theme(markup):
     dark = (WEB / "dark-palette.css").read_text(encoding="utf-8")
     styles = (WEB / "theme.css").read_text(encoding="utf-8").replace("/* DARK_PALETTE */", dark)
-    script = (WEB / "theme.js").read_text(encoding="utf-8")
+    script = "\n".join((WEB / filename).read_text(encoding="utf-8") for filename in ("settings-state.js", "theme.js"))
     head = f'<meta name="color-scheme" content="light dark">\n<style>{styles}</style>\n<script>{script}</script>'
     control = ('<label class="theme-control" hidden>Theme '
                '<select id="color-theme" aria-label="Color theme">'

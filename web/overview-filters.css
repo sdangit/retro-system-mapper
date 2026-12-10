@@ -12,6 +12,8 @@
 #placement-filter-all{border:1px solid var(--control-border,#adbbad);border-radius:.35rem;padding:.25rem .55rem}
 #placement-filter-empty{margin-bottom:.7rem;color:var(--muted)}
 .placement-filter-hidden{display:none!important}
+.mode-list summary{cursor:pointer}
+.mode-list[open]>:is(a,button){display:block;margin:.25rem 0 0 .8rem}
 #matrix td.placement-filter-masked{visibility:hidden}
 #by-handheld .system-highlight,#matrix tr.system-highlight>th,#matrix tr.system-highlight>td{background:var(--selected,#e6eedf)}
 #by-handheld .system-highlight a,#matrix tr.system-highlight>th a{text-decoration:underline;text-decoration-thickness:2px}
@@ -76,9 +78,9 @@
 #placement-filter-all { justify-self:start }
 .placement-table .profile-button,.placement-table .edit-entry,.outside .edit-entry { font:inherit; color:inherit; text-align:left; border:0; background:transparent; padding:.1em 0; text-decoration:underline dotted; text-underline-offset:.2em }
 .placement-table .edit-entry,.outside .edit-entry { color:var(--accent-ink,var(--ink)); padding:.18em .35em; border:1px solid var(--control-border,#adbbad); border-radius:.3rem }
-#primary-editor,#performance-info { width:min(32rem,92vw); max-height:85vh; overflow:auto; border:1px solid var(--hair); border-radius:.6rem; padding:1.2rem; background:var(--surface,#fff); color:var(--ink) }
-#primary-editor::backdrop,#performance-info::backdrop { background:#0007 }
-#primary-editor h2,#performance-info h2 { font-size:1.2rem; margin:.2rem 0 .8rem }
+#restore-settings,#primary-editor,#performance-info { width:min(32rem,92vw); max-height:85vh; overflow:auto; border:1px solid var(--hair); border-radius:.6rem; padding:1.2rem; background:var(--surface,#fff); color:var(--ink) }
+#restore-settings::backdrop,#primary-editor::backdrop,#performance-info::backdrop { background:#0007 }
+#restore-settings h2,#primary-editor h2,#performance-info h2 { font-size:1.2rem; margin:.2rem 0 .8rem }
 #primary-editor label { display:grid; gap:.35rem }
 #primary-target { width:100%; padding:.5rem }
 .dialog-actions,#performance-info form { display:flex; justify-content:flex-end; gap:.6rem }
@@ -90,3 +92,7 @@
   #placement-filter[open] { width:100% }
   .filter-panel select { max-width:100% }
 }
+
+#restore-settings p:not(:empty),#restore-skips-box{margin:.65rem 0}
+#restore-skips{max-height:9rem;overflow:auto;overflow-wrap:anywhere;padding-inline-start:1.4rem}
+#restore-settings button,#backup-settings button{font:inherit}

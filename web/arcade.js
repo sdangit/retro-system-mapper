@@ -5,6 +5,9 @@
   const table = document.getElementById("arcade-results");
   const status = document.getElementById("arcade-status");
   const limit = 40;
+  const last = MapperState.view("arcade");
+  query.value = last.search;
+  source.value = last.source;
 
   function screenLabel(screen) {
     const facts = [screen.type || "unspecified display", screen.orientation];
@@ -15,6 +18,7 @@
   }
 
   function lookup() {
+    MapperState.remember("arcade",{search:query.value,source:source.value});
     const term = query.value.trim().toLowerCase();
     const rows = table.tBodies[0];
     rows.replaceChildren();
@@ -67,4 +71,5 @@
   }
   query.addEventListener("input", lookup);
   source.addEventListener("change", lookup);
+  lookup();
 })();

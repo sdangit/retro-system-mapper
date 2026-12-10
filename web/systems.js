@@ -11,7 +11,7 @@
   const categories = Array.from($("library-category").options).slice(1);
   let saved = SystemSelection.read();
   const changes = new Map();
-  const draftKey = "retro-system-mapper:system-draft:v1:" + location.pathname;
+  const draftKey = MapperState.keys.draft;
   let matches = [];
   const included = row => changes.get(row.system) ?? !saved.has(row.system);
 
@@ -60,8 +60,10 @@
   }
 
   const headings = new Map();
-  const browseCollapsed = new Set();
-  const searchCollapsed = new Set();
+  const lastView = MapperState.view("library");
+  for (const key of ["search","show","category","group","sort"]) $("library-"+key).value = lastView[key];
+  const browseCollapsed = new Set(lastView.collapsed);
+  const searchCollapsed = new Set(lastView.searchCollapsed);
   let collapsed = browseCollapsed;
   let matchingGroups = [];
 
@@ -142,6 +144,8 @@
     });
     matchingGroups = [];
     collapsed = query ? searchCollapsed : browseCollapsed;
+    MapperState.remember("library",{search:$("library-search").value,show,category,group,sort,
+      collapsed:[...browseCollapsed],searchCollapsed:[...searchCollapsed]});
     const ordered = [];
     for (const row of matches) row.check.checked = included(row);
     const appendRows = (items, depth) => {

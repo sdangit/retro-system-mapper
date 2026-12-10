@@ -3,7 +3,7 @@ const HandheldCollection = (() => {
   const profiles = Object.create(null);
   const pending = new Map();
   const storageKey = "retro-system-mapper:collection:v1:" + location.pathname.replace(/[^/]*$/, "");
-  const orderKey = storageKey.replace(":v1:", ":v2:");
+  const orderKey = MapperState.keys.collection;
   function settings(defaults) {
     try {
       const saved = JSON.parse(localStorage.getItem(orderKey));

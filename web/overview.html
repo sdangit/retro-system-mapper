@@ -42,6 +42,12 @@
         </fieldset>
         <button type="button" id="export-mapping" disabled="disabled">Export folder mapping</button>
       </details>
+      <details id="backup-settings" hidden="hidden"><summary>Backup &amp; restore</summary>
+        <button type="button" id="export-settings">Export settings</button>
+        <button type="button" id="import-settings">Import settings</button>
+        <input type="file" id="settings-file" accept=".json,application/json" hidden="hidden"/>
+        <p role="status" id="backup-status"></p>
+      </details>
     </div>
     <div class="table-tools">
       <a id="system-selection-link" href="systems.html">Choose systems</a>
@@ -60,6 +66,7 @@
             <fieldset id="role-filters" hidden="hidden"><legend>Placements</legend>
               <div class="placement-filter-options"></div>
             </fieldset>
+            <label id="hide-modes-field" hidden="hidden"><input type="checkbox" id="hide-modes" aria-controls="by-handheld matrix"/> Hide display modes</label>
             <button type="button" id="placement-filter-all" hidden="hidden">Clear filters</button>
           </div>
         </details>
@@ -88,6 +95,16 @@
     </div>
     <footer><small>Retro System Mapper v<!-- SITE_VERSION --></small> · <a href="DATA-SOURCES.txt">Data source credits</a></footer>
   </main>
+  <dialog id="restore-settings" aria-labelledby="restore-title">
+    <h2 id="restore-title">Replace current settings?</h2>
+    <p id="restore-origin"></p><p id="restore-counts"></p>
+    <p id="restore-catalog" hidden="hidden">The system catalog has changed since this backup.</p>
+    <details id="restore-skips-box" hidden="hidden" open="open"><summary>Unavailable entries to skip</summary><ul id="restore-skips"></ul></details>
+    <p>Placements will be recalculated. Pending system edits will still need Apply changes.</p>
+    <button id="backup-before-restore" type="button">Export current settings</button>
+    <p id="restore-error" role="alert"></p>
+    <form method="dialog" class="dialog-actions"><button autofocus="autofocus">Cancel</button><button type="button" id="confirm-restore">Restore settings</button></form>
+  </dialog>
   <dialog id="performance-info" aria-labelledby="performance-title"><form method="dialog"><button>Close</button></form><h2 id="performance-title"></h2><div id="performance-profile"></div></dialog>
   <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
   <p class="sr-only" role="status" id="primary-status"></p>
@@ -97,6 +114,7 @@
   <script>/* SELECTION_JS */</script>
   <script>/* COLLECTION_JS */</script>
   <script>/* RANKING_JS */</script>
+  <script>/* BACKUP_JS */</script>
   <script>/* OVERVIEW_JS */</script>
   <script>/* OVERVIEW_FILTER_JS */</script>
 </body>

@@ -1,5 +1,5 @@
 (() => {
-  const key = "retro-system-mapper:theme";
+  const key = MapperState.keys.theme;
   const valid = value => ["system", "light", "dark"].includes(value);
   const page = new URL(location.href);
   const offline = page.protocol === "file:";

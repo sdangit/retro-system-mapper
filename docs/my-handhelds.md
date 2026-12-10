@@ -1,5 +1,11 @@
 # My handhelds
 
+## Backup and restore
+
+In **My handhelds → Backup & restore**, choose **Export settings** to download a portable JSON file. Its default name is `retro-system-mapper-settings-YYYY-MM-DD_HH-mm-ss.json` using local time. You can rename the file. **Import settings** previews the backup date, app version, counts and any entries unavailable in the destination catalog. **Restore settings** replaces this installation’s preferences and recalculates placements. The preview also offers **Export current settings** before replacement.
+
+The file includes handhelds in order, mapping rules, manual picks, applied exclusions, pending system edits, theme, and the current tab’s view preferences. Display Explorer comparisons, table filters, system grouping and collapsed groups resume in the destination tab. Pending edits still require **Apply changes**. Backup files work across browsers and site paths, including beta and stable versions that support the backup format. The folder mapping export remains available for the folder CLI.
+
 ## Get started
 
 If you have a release ZIP, extract the entire archive and open `index.html`. Each page shows the website version in its footer.
@@ -14,7 +20,7 @@ Choose **Controls first** to prioritize native controls and original button layo
 
 Open **System explorer** to choose the systems you want to map. Search by name or folder alias, or group by category, generation, or release decade. Click a group name to collapse or expand its rows, or use **Collapse all groups** for a compact index. Search opens matching groups and clearing it restores your previous layout. Group checkboxes and bulk selection apply to every matching system, including those inside collapsed groups. Pending edits stay in the same browser tab when you switch views or reload. Select **Apply changes** to use them for mapping, or **Discard changes** to return to the saved selection. Each exclusion covers all modes of a system and removes it from both mapping tables, unmapped counts, and the folder export. New catalog entries start included. Display Explorer and the research pages still cover the full catalog.
 
-Search by system name or folder alias beside the table switch. Open **Filters** to narrow either view by category or placement. **Clear filters** also clears the search. Select a handheld’s column heading to read its performance estimates and sources.
+Search by system name or folder alias beside the table switch. Open **Filters** to narrow either view by category or placement. Select **Hide display modes** for shorter system names. In **By handheld**, expand a system name to choose among its mapped modes. The **System matrix** keeps one row per mode because assignments can differ. **Clear filters** restores the full labels and clears the search. Select a handheld’s column heading to read its performance estimates and sources.
 
 Open **Edit my handhelds**, type a brand or model, select the matching device and choose **Add handheld**. Under **Collection order**, move aspect-ratio groups and the handhelds within each group using the arrows. Clear **Group by aspect ratio** to move a handheld across groups. When adding to a custom order, a new handheld joins its last matching group or goes before the first wider group. **Sort groups by aspect ratio** restores narrowest-to-widest order and keeps the current device order within each group. Both tables follow this order, and the first handheld wins any remaining tie for a single placement. You can also remove a device here. Both overview tables and the Display Explorer follow the edited collection. The browser saves the selection locally. Keep the generated `dist/models/` folder beside the HTML files when copying the site. The folder CLI uses your [exported mapping](command-line.md#create-a-device-folder-tree). The standalone inventory and arcade tools retain their existing device settings. See [handheld catalog coverage](handheld-models.md).
 

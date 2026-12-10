@@ -133,7 +133,16 @@ def overview(report=None, facts=None, search_terms=None):
                     for outcome, items in sorted(other_destinations.items()))
     if search_terms is None:
         search_terms = system_search_terms(facts)
-    payload = dict(catalog_sha256=digest((DATA / "catalog.json").read_bytes()),
+    system_groups = set(CATEGORIES) | {"Unknown year", "No assigned generation"}
+    system_groups.update(label + "-subgroup" for kinds in CATEGORIES.values() if len(kinds) > 1 for label in kinds.values())
+    for row in facts.values():
+        history = row["history"]
+        if history.get("year"):
+            system_groups.add(f'{history["year"] // 10 * 10}s')
+        if history.get("generation"):
+            system_groups.add(f'Gen {history["generation"]} · {history["generation_family"]}')
+    payload = dict(appVersion=(ROOT / "VERSION").read_text().strip(), systemGroups=sorted(system_groups),
+                   routeProfiles=sorted(read_json("imports/esde-directories.json")["profiles"]), catalog_sha256=digest((DATA / "catalog.json").read_bytes()),
                    handheld_groups=all_groups, models=index(), rows=facts, labels=STATE_LABELS, marks=MARKS,
                    devices={d["id"]: d["name"] for d in devices},
                    history_sources=read_json("system-history.json")["sources"], performance=performance)
@@ -146,6 +155,7 @@ def overview(report=None, facts=None, search_terms=None):
             .replace("/* RANKING_JS */", (WEB / "placement-ranking.js").read_text())
             .replace("/* OVERVIEW_FILTER_JS */", (WEB / "overview-filters.js").read_text())
             .replace("/* OVERVIEW_FILTER_CSS */", (WEB / "overview-filters.css").read_text())
+            .replace("/* BACKUP_JS */", (WEB / "settings-backup.js").read_text())
             .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
             .replace("/* GROUP_FILTERS */", "\n".join(group_styles))
             .replace("<!-- COLGROUPS -->", colgroups)

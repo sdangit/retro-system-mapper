@@ -69,7 +69,7 @@ const ratio = ([w,h]) => {
 let excludedSystems = db.mapping_rows ? SystemSelection.read() : new Set();
 const pick = {system:db.systems.find(s=>s.id==="nintendo.game-boy-advance")?.id ?? db.systems[0].id, device:db.devices[0].id, profile:null, sourceMode:0, contentAspect:"frame"};
 const query = new URLSearchParams(location.search);
-const sessionKey = "retro-system-mapper:explorer:v1:" + location.pathname;
+const sessionKey = db.editable_collection ? MapperState.keys.display : "retro-system-mapper:explorer:v1:" + location.pathname;
 let last = {};
 try { last = JSON.parse(sessionStorage.getItem(sessionKey)) || {}; } catch { /* Use defaults. */ }
 const deepLink = db.systems.some(s => s.id === query.get("system"));
@@ -98,10 +98,15 @@ if (sameSystem) {
 }
 const layoutNames = {stacked:"Stacked", side_by_side:"Side by side", upper:"Upper panel",
   lower:"Lower panel", left:"Left panel", right:"Right panel"};
-const initialMode = Number(query.get("mode") ?? (sameSystem ? last.sourceMode : 0));
 const original = db.systems.find(s => s.id === pick.system);
-if (Number.isInteger(initialMode) && initialMode >= 0 && initialMode <= original.alternate_modes.length) pick.sourceMode = initialMode;
+const variants = [original,...original.alternate_modes];
+const storedIndex = sameSystem && typeof last.modeName === "string"
+  ? variants.findIndex(v => (v.mode?.mode ?? "") === last.modeName) : last.sourceMode;
+const initialMode = Number(query.get("mode") ?? (sameSystem ? storedIndex : 0));
+if (Number.isInteger(initialMode) && initialMode >= 0 && initialMode < variants.length) pick.sourceMode = initialMode;
 function remember() {
+  const base = db.systems.find(s => s.id === pick.system);
+  pick.modeName = (pick.sourceMode ? base.alternate_modes[pick.sourceMode-1] : base)?.mode?.mode ?? "";
   try { sessionStorage.setItem(sessionKey, JSON.stringify(pick)); } catch { /* In-memory exploration still works. */ }
 }
 
@@ -119,8 +124,12 @@ const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
 setupSystemPicker();
 $("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with source modes · "+db.systems.filter(s=>s.frame_dar && !s.mode).length+" with monitor references · "+db.devices.length+" owned handhelds";
 
+pick.testGrid = last.testGrid === true;
+$("pattern").setAttribute("aria-pressed",String(pick.testGrid));
+$("active").classList.toggle("test",pick.testGrid);
 $("pattern").onclick=()=>{
   const on=$("pattern").getAttribute("aria-pressed")!=="true";
+  pick.testGrid = on;
   $("pattern").setAttribute("aria-pressed",String(on));
   $("active").classList.toggle("test",on);
   render();

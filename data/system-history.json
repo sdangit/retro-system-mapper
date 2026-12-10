@@ -1,5 +1,52 @@
 {
   "sources": {
+    "atari.xe-release": "https://www.computinghistory.org.uk/det/11984/Atari-65XE/",
+    "bandai.tamagotchi-p1-release": "https://www.bandainamco.co.jp/en/about/history/bandai.html",
+    "bbk.dictionary-release": "https://tech.sina.com.cn/roll/2020-11-10/doc-iiznctke0652522.shtml",
+    "capcom.cps1-release": "https://www.capcom.co.jp/ir/assets/pdf/oar/2019/value_01.pdf#page=2",
+    "capcom.cps2-release": "https://www.arcade-history.com/?id=69578&n=cp-system-ii&page=detail",
+    "capcom.cps3-release": "https://en.wikipedia.org/wiki/CP_System_III",
+    "coleco.sgm-release": "https://opcodegames.com/supergamemodule/",
+    "commander.x16-release": "https://voidstar.blog/voidstars-commander-x16-notes/",
+    "commodore.amiga-600-release": "https://www.computinghistory.org.uk/det/11989/Commodore-Amiga-A600HD/",
+    "commodore.amiga-family-release": "https://www.computerhistory.org/revolution/personal-computers/17/298/1177",
+    "commodore.c64dtv-release": "https://www.c64-wiki.com/wiki/C64DTV",
+    "commodore.supercpu-release": "https://commodorefree.com/magazine/vol7/issue76.html",
+    "computer.ibm-pc-release": "https://www.ibm.com/history/personal-computer",
+    "computer.oberon-risc-release": "https://lists.inf.ethz.ch/pipermail/oberon/2013/006922.html",
+    "dragon-data.dragon-32-release": "https://www.computinghistory.org.uk/det/10396/Dragon-32-Released/",
+    "elektor.tvgc-release": "https://www.elektormagazine.com/magazine/elektor-200810/18930",
+    "engine.ags-release": "https://ensadi.github.io/AGSBook/part1/chapter0/introduction.html",
+    "engine.chailove-release": "https://www.libretro.com/index.php/chailove/",
+    "engine.future-pinball-release": "https://www.videopinball.org/game/future-pinball/",
+    "engine.gamemaker-release": "https://gamemaker.io/en/blog/gamemaker-25",
+    "engine.lutro-release": "https://www.lakka.tv/articles/2015/03/08/release-for-raspberry-pi-2-and-odroid-c1-and-more/",
+    "engine.omicron-release": "https://github.com/msx80/Omicron/commit/f7dd4820bcf6f28acbab945efe630b1a7eedff12",
+    "engine.onscripter-release": "https://wiki.kanotype.net/ja/ONScripter",
+    "engine.openbor-release": "https://github.com/DCurrent/openbor#history",
+    "engine.puzzlescript-release": "https://www.gamedeveloper.com/design/open-source-html5-puzzle-game-engine-puzzlescript-now-available",
+    "engine.rgss-release": "https://www.pcgamer.com/the-secret-history-of-underdog-game-engine-rpg-maker-and-how-it-got-its-bad-reputation/",
+    "fantasy.eternal-release": "https://www.eternal-software.org/",
+    "fantasy.microw8-release": "https://github.com/exoticorn/microw8/commit/32345876b90ad1bb45125cf9ea3784ae25545525",
+    "fantasy.vaporspec-release": "https://github.com/minkcv/vm/releases/tag/v1.0.1",
+    "gaelco.powervr-release": "https://github.com/mamedev/mame/blob/mame0289/src/mame/gaelco/atvtrack.cpp",
+    "pioneer.ld-rom2-release": "https://laseractive.wordpress.com/wp-content/uploads/2013/06/laseractive-press-release-compilation.pdf#page=2",
+    "rumbledethumps.rp6502-release": "https://hackaday.io/project/185608-picocomputer-6502",
+    "runtime.android-release": "https://android-developers.googleblog.com/2008/09/announcing-android-10-sdk-release-1.html",
+    "runtime.chip8-release": "https://laurencescotford.net/2020/08/23/rebuilding-chip-8/",
+    "runtime.lavax-release": "https://www.emsky.net/bbs/forum.php?extra=page%3D1&mod=viewthread&tid=12320",
+    "runtime.palm-os-release": "https://www.penbasedcomputing.com/timeline/us-robotics-delivers-next-generation-handheld-computing-operating-system/",
+    "runtime.symbian-release": "https://find-and-update.company-information.service.gov.uk/company/01520131/filing-history/MTA5Mzg4ODQ2YWRpcXprY3g/document#page=33",
+    "runtime.uxn-release": "https://wiki.xxiivv.com/site/2021.html",
+    "microsoft-history": "https://news.microsoft.com/microsoft-50/",
+    "runtime.z-machine-release": "https://mirrors.ibiblio.org/interactive-fiction/infocom/info/infocom-paper.pdf#page=4",
+    "sega.naomi-gd-release": "https://www.sega.jp/history/arcade/product/15563/",
+    "sega.st-v-release": "https://www.sega.jp/history/arcade/product/7621/",
+    "sinclair.zx-spectrum-next-release": "https://www.specnext.com/the-zx-spectrum-next-history-so-far/",
+    "spectravideo.svi-318-328-release": "https://www.esocop.org/model.php?id=283",
+    "taito.type-x-release": "https://www.arcade-museum.com/Videogame/taito-type-x",
+    "ti.ti83-release": "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/general-information/12662",
+    "wqx.dictionary-release": "https://www.jiemian.com/article/6518745.html",
     "batocera": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/5b17f4530a0cfdf1194102a77ad5c95de9ca3e38/package/batocera/emulationstation/batocera-es-system/es_systems.yml",
     "nintendo-history": "https://www.nintendo.co.jp/corporate/en/history/index.html",
     "igdb-gen-2": "https://www.igdb.com/platforms/generation/2",
@@ -52,6 +99,222 @@
     "gemei-release": "https://handheldsarena.com/brands/gemei/"
   },
   "systems": {
+    "apple.macintosh-family": {
+      "year": 1984,
+      "year_source": "batocera#macintosh"
+    },
+    "atari.xe": {
+      "year": 1985,
+      "year_source": "atari.xe-release"
+    },
+    "bandai.tamagotchi-p1": {
+      "year": 1996,
+      "year_source": "bandai.tamagotchi-p1-release"
+    },
+    "bbk.dictionary": {
+      "year": 2001,
+      "year_source": "bbk.dictionary-release"
+    },
+    "capcom.cps1": {
+      "year": 1988,
+      "year_source": "capcom.cps1-release"
+    },
+    "capcom.cps2": {
+      "year": 1993,
+      "year_source": "capcom.cps2-release"
+    },
+    "capcom.cps3": {
+      "year": 1996,
+      "year_source": "capcom.cps3-release"
+    },
+    "coleco.sgm": {
+      "year": 2012,
+      "year_source": "coleco.sgm-release"
+    },
+    "commander.x16": {
+      "year": 2023,
+      "year_source": "commander.x16-release"
+    },
+    "commodore.amiga-1200": {
+      "year": 1992,
+      "year_source": "batocera#amiga1200"
+    },
+    "commodore.amiga-600": {
+      "year": 1992,
+      "year_source": "commodore.amiga-600-release"
+    },
+    "commodore.amiga-family": {
+      "year": 1985,
+      "year_source": "commodore.amiga-family-release"
+    },
+    "commodore.c64dtv": {
+      "year": 2004,
+      "year_source": "commodore.c64dtv-release"
+    },
+    "commodore.supercpu": {
+      "year": 1996,
+      "year_source": "commodore.supercpu-release"
+    },
+    "computer.ibm-pc": {
+      "year": 1981,
+      "year_source": "computer.ibm-pc-release"
+    },
+    "computer.oberon-risc": {
+      "year": 2013,
+      "year_source": "computer.oberon-risc-release"
+    },
+    "dragon-data.dragon-32": {
+      "year": 1982,
+      "year_source": "dragon-data.dragon-32-release"
+    },
+    "elektor.tvgc": {
+      "year": 1979,
+      "year_source": "elektor.tvgc-release"
+    },
+    "engine.ags": {
+      "year": 1997,
+      "year_source": "engine.ags-release"
+    },
+    "engine.bennugd": {
+      "year": 2008,
+      "year_source": "batocera#bennugd"
+    },
+    "engine.chailove": {
+      "year": 2017,
+      "year_source": "engine.chailove-release"
+    },
+    "engine.future-pinball": {
+      "year": 2005,
+      "year_source": "engine.future-pinball-release"
+    },
+    "engine.gamemaker": {
+      "year": 1999,
+      "year_source": "engine.gamemaker-release"
+    },
+    "engine.lutro": {
+      "year": 2015,
+      "year_source": "engine.lutro-release"
+    },
+    "engine.omicron": {
+      "year": 2018,
+      "year_source": "engine.omicron-release"
+    },
+    "engine.onscripter": {
+      "year": 2002,
+      "year_source": "engine.onscripter-release"
+    },
+    "engine.openbor": {
+      "year": 2005,
+      "year_source": "engine.openbor-release"
+    },
+    "engine.puzzlescript": {
+      "year": 2013,
+      "year_source": "engine.puzzlescript-release"
+    },
+    "engine.rgss": {
+      "year": 2004,
+      "year_source": "engine.rgss-release"
+    },
+    "engine.visual-pinball": {
+      "year": 2000,
+      "year_source": "batocera#vpinball"
+    },
+    "fantasy.eternal": {
+      "year": 2026,
+      "year_source": "fantasy.eternal-release"
+    },
+    "fantasy.microw8": {
+      "year": 2021,
+      "year_source": "fantasy.microw8-release"
+    },
+    "fantasy.vaporspec": {
+      "year": 2017,
+      "year_source": "fantasy.vaporspec-release"
+    },
+    "gaelco.powervr": {
+      "year": 2000,
+      "year_source": "gaelco.powervr-release"
+    },
+    "pioneer.ld-rom2": {
+      "year": 1993,
+      "year_source": "pioneer.ld-rom2-release"
+    },
+    "rumbledethumps.rp6502": {
+      "year": 2022,
+      "year_source": "rumbledethumps.rp6502-release"
+    },
+    "runtime.android": {
+      "year": 2008,
+      "year_source": "runtime.android-release"
+    },
+    "runtime.chip8": {
+      "year": 1977,
+      "year_source": "runtime.chip8-release"
+    },
+    "runtime.lavax": {
+      "year": 2003,
+      "year_source": "runtime.lavax-release"
+    },
+    "runtime.palm-os": {
+      "year": 1996,
+      "year_source": "runtime.palm-os-release"
+    },
+    "runtime.symbian": {
+      "year": 2000,
+      "year_source": "runtime.symbian-release"
+    },
+    "runtime.uxn": {
+      "year": 2021,
+      "year_source": "runtime.uxn-release"
+    },
+    "runtime.windows-3x": {
+      "year": 1990,
+      "year_source": "microsoft-history"
+    },
+    "runtime.windows-9x": {
+      "year": 1995,
+      "year_source": "microsoft-history"
+    },
+    "runtime.z-machine": {
+      "year": 1980,
+      "year_source": "runtime.z-machine-release"
+    },
+    "sega.lindbergh": {
+      "year": 2005,
+      "year_source": "batocera#lindbergh"
+    },
+    "sega.naomi-gd": {
+      "year": 2000,
+      "year_source": "sega.naomi-gd-release"
+    },
+    "sega.st-v": {
+      "year": 1994,
+      "year_source": "sega.st-v-release"
+    },
+    "sinclair.zx-spectrum-next": {
+      "year": 2017,
+      "year_source": "sinclair.zx-spectrum-next-release"
+    },
+    "spectravideo.svi-318-328": {
+      "year": 1983,
+      "year_source": "spectravideo.svi-318-328-release"
+    },
+    "taito.type-x": {
+      "year": 2004,
+      "year_source": "taito.type-x-release"
+    },
+    "thomson.to8": {
+      "year": 1986,
+      "year_source": "mame-driver-thomson-thomson"
+    },
+    "ti.ti83": {
+      "year": 1996,
+      "year_source": "ti.ti83-release"
+    },
+    "wqx.dictionary": {
+      "year": 1995,
+      "year_source": "wqx.dictionary-release"
+    },
     "acorn.archimedes": {
       "year": 1987,
       "year_source": "batocera#archimedes"
@@ -967,5 +1230,5 @@
       "year_source": "batocera#gametank"
     }
   },
-  "checked": "2026-11-26"
+  "checked": "2026-12-10"
 }

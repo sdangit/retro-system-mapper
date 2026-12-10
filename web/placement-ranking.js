@@ -8,7 +8,7 @@ const layoutLabels = {stacked:"stacked", side_by_side:"side by side", upper:"upp
 const pickKey = (key, mode) => JSON.stringify([key, mode.name]);
 
 function mappingStorageKey() {
-  return "retro-system-mapper:criteria:v2:" + location.pathname.replace(/[^/]*$/, "index.html");
+  return MapperState.keys.mapping;
 }
 
 function readMappingSettings(rows) {

@@ -9,9 +9,14 @@
   const terms = new Map(Object.entries(JSON.parse(document.getElementById("system-search-data").textContent))
     .map(([id, names]) => [id, names.map(normalize)]));
   const group = document.getElementById("group");
+  const hideModes = document.getElementById("hide-modes");
   const summary = document.getElementById("placement-filter-summary");
   const empty = document.getElementById("placement-filter-empty");
-  let allowed = null;
+  const last = MapperState.view("table");
+  search.value = last.search;
+  group.value = last.category;
+  if (!location.hash && last.view === "matrix") history.replaceState(history.state,"","#matrix");
+  let allowed = last.roles === null ? null : new Set(last.roles);
   let labels = new Map();
   let list;
   let rows;
@@ -98,6 +103,8 @@
   }
 
   function renderFilters() {
+    MapperState.remember("table",{view:matrixView() ? "matrix" : "by-handheld",search:search.value,
+      category:group.value,roles:allowed === null ? null : [...allowed],hideModes:hideModes.checked,editPrimaries:document.getElementById("edit-primaries").checked});
     const query = normalize(search.value);
     const matches = new Set();
     for (const [id, names] of terms) {
@@ -140,7 +147,7 @@
       if (matrixView() && shown && matchesGroup(row)) visible++;
     }
     for (const input of options.querySelectorAll("input")) input.checked = allows(input.value);
-    const count = [query, group.value, allowed !== null].filter(Boolean).length;
+    const count = [query, group.value, allowed !== null, hideModes.checked].filter(Boolean).length;
     summary.textContent = count ? " (" + count + ")" : "";
     document.getElementById("placement-filter-all").disabled = !count;
     empty.hidden = visible > 0;
@@ -259,7 +266,10 @@
   document.getElementById("placement-filter-all").onclick = () => {
     allowed = null;
     search.value = group.value = "";
-    readTables();
+    if (hideModes.checked) {
+      hideModes.checked = false;
+      hideModes.dispatchEvent(new Event("change"));
+    } else readTables();
     controls.querySelector("summary").focus();
   };
   document.addEventListener("placements-updated", readTables);

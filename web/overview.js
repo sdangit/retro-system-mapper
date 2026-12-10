@@ -13,6 +13,9 @@
     return anchor;
   }
   let excludedSystems = SystemSelection.read();
+  $("edit-primaries").checked = MapperState.view("table").editPrimaries;
+  const hideModes = $("hide-modes");
+  hideModes.checked = MapperState.view("table").hideModes;
   const saved = readMappingSettings(db.rows);
   function moveButtons(name, items, index, applyOrder) {
     return [-1, 1].map(step => {
@@ -128,7 +131,9 @@
         save();
         const selector = '[data-system="' + CSS.escape(key) + '"] button.edit-entry[data-mode="' + index + '"]';
         const preferredCell = previousCell && view.querySelector('td[data-device="' + CSS.escape(target.value || result.automatic || "") + '"]');
-        (preferredCell?.querySelector(selector) || view.querySelector(selector) || $("edit-primaries")).focus({preventScroll:true});
+        const next = preferredCell?.querySelector(selector) || view.querySelector(selector) || $("edit-primaries");
+        for (let detail = next.closest("details"); detail; detail = detail.parentElement.closest("details")) detail.open = true;
+        next.focus({preventScroll:true});
         $("primary-status").textContent = $("primary-title").textContent + " · " + choice;
       };
       dialog.showModal();
@@ -146,17 +151,26 @@
       mark.title = labels[role];
       item.append(mark);
     }
-    const text = element("span");
-    if (entries.length > 1) text.append(names.get(key) + " (");
+    const base = names.get(key);
+    const grouped = entries.length > 1;
+    const folded = hideModes.checked && grouped;
+    const text = element(folded ? "details" : "span");
+    if (folded) {
+      text.className = "mode-list";
+      const summary = element("summary",base);
+      if (db.marks[role]) summary.setAttribute("aria-describedby","key-" + role);
+      text.append(summary);
+    } else if (grouped) text.append(base + " (");
     entries.forEach(({name, label, target, reason, mode}, i) => {
-      if (i) text.append(", ");
-      const textLabel = entries.length > 1 ? label : name;
+      if (i && !folded) text.append(", ");
+      const textLabel = grouped ? label : hideModes.checked ? base : name;
       const a = $("edit-primaries").checked ? editButton(key,mode,textLabel) : link(textLabel,target);
-      a.title = reason;
+      a.title = hideModes.checked ? name + " · " + reason : reason;
+      if (hideModes.checked && !grouped && a.tagName === "A") a.setAttribute("aria-label",name);
       if (db.marks[role]) a.setAttribute("aria-describedby","key-" + role);
       text.append(a);
     });
-    if (entries.length > 1) text.append(")");
+    if (grouped && !folded) text.append(")");
     item.append(text);
     return item;
   }
@@ -195,15 +209,7 @@
   }
   const exportButton = $("export-mapping");
   let snapshot;
-  exportButton.onclick = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2) + "\n"], {type:"application/json"}));
-    const download = link("Download mapping", url);
-    download.download = "handheld-mapping.json";
-    document.body.append(download);
-    download.click();
-    download.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  exportButton.onclick = () => downloadJson("handheld-mapping.json",snapshot);
   function settings() {
     return {priority:$("priority").value, scaling:$("scaling").value, allowDifferent:$("allow-different").checked,
       combineScreens:$("combine-screens").checked, useOnePanel:$("use-one-panel").checked,
@@ -245,11 +251,17 @@
         Object.assign(row.dataset,{system:key,kind:facts.kind,mode:i,default:result.first});
         const header = element("th");
         header.scope = "row";
-        header.append($("edit-primaries").checked ? editButton(key,i,name) : link(name,"review.html#" + key));
+        const rowLabel = hideModes.checked ? base : name;
+        const action = $("edit-primaries").checked ? editButton(key,i,rowLabel) : link(rowLabel,"review.html#" + key);
+        if (hideModes.checked && mode.label) {
+          action.title = name;
+          if (action.tagName === "A") action.setAttribute("aria-label",name);
+        }
+        header.append(action);
         if (result.outside) {
           header.append(element("small", result.outside));
           if (!buckets.has(result.outside)) buckets.set(result.outside,[]);
-          buckets.get(result.outside).push([key,{name,mode:i,target:"review.html#" + key,reason:result.outside}]);
+          buckets.get(result.outside).push([key,{name,label:mode.label,mode:i,target:"review.html#" + key,reason:result.outside}]);
         }
         row.append(header);
         devices.forEach((id,index) => {
@@ -299,7 +311,16 @@
       count.className = "total";
       summary.append(count);
       const ul = element("ul");
-      for (const [key,entry] of entries) ul.append(labeledItem(key,"unplaced",[entry]));
+      if (hideModes.checked) {
+        const systems = new Map();
+        for (const [key,entry] of entries) {
+          if (!systems.has(key)) systems.set(key,[]);
+          systems.get(key).push(entry);
+        }
+        for (const [key,modes] of systems) ul.append(labeledItem(key,"unplaced",modes));
+      } else {
+        for (const [key,entry] of entries) ul.append(labeledItem(key,"unplaced",[entry]));
+      }
       section.append(summary,ul);
       $("outside").append(section);
     }
@@ -316,6 +337,7 @@
   }
   $("criteria").onchange = save;
   $("edit-primaries").onchange = draw;
+  hideModes.onchange = draw;
   const search = $("model-query"), results = $("model-results"), status = $("collection-status");
   const normalize = text => text.toLowerCase().replace(/plus/g,"+").replace(/[^a-z0-9+]/g,"");
   const ordered = [...db.models].sort((a,b)=>a.name.localeCompare(b.name));
@@ -483,7 +505,9 @@
   $("collection").hidden=false;
   filterModels();
   await updateCollection(selected,false);
+  setupBackup(db,() => ({ids:[...selected],order:collectionOrder}),settings,defaults);
   $("mapping-settings").hidden = false;
   $("edit-mode-field").hidden = false;
+  $("hide-modes-field").hidden = false;
   SystemSelection.onChange(next => { excludedSystems = next; draw(); });
 })();

@@ -40,7 +40,11 @@
   const rows = [...document.querySelectorAll("tbody tr")];
   const count = document.getElementById("folder-count");
   const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const last = MapperState.view("directories");
+  query.value = last.search;
+  os.value = last.profile;
   function update() {
+    MapperState.remember("directories",{search:query.value,profile:os.value});
     const words = normalize(query.value).split(" ").filter(Boolean);
     let visible = 0;
     for (const row of rows) {

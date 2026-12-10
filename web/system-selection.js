@@ -1,5 +1,5 @@
 const SystemSelection = (() => {
-  const key = "retro-system-mapper:excluded-systems:v1:" + location.pathname.replace(/[^/]*$/, "");
+  const key = MapperState.keys.excluded;
   function read() {
     try {
       const ids = JSON.parse(localStorage.getItem(key));
