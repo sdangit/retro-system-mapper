@@ -1018,36 +1018,6 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   margin-bottom: 0.3rem;
 }
 
-.collection-edit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.55rem;
-  max-width: 32rem;
-  padding: 0.75rem 0;
-}
-.collection-edit label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.25rem;
-}
-.collection-edit input,
-.collection-edit select {
-  width: 100%;
-}
-.collection-edit button {
-  justify-self: start;
-}
-.collection-edit p,
-.collection-edit ul {
-  margin: 0;
-}
-.collection-edit li {
-  margin: 0.3rem 0;
-}
-.collection-edit li button {
-  margin-inline-start: 0.3rem;
-}
-
 .paired-active canvas {
   position: absolute;
   inset: 0;

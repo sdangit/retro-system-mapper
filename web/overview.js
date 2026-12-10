@@ -23,17 +23,18 @@
       const button = element("button", step < 0 ? "↑" : "↓");
       button.type = "button";
       button.disabled = position < 0 || position >= items.length;
-      const label = "Move " + name + (step < 0 ? " up" : " down");
+      const label = (step < 0 ? "Move up, " : "Move down, ") + name;
       button.setAttribute("aria-label", label);
+      button.title = label;
       button.onclick = async () => {
         const next = [...items];
         [next[index], next[position]] = [next[position], next[index]];
         await applyOrder(next);
-        const other = "Move " + name + (step < 0 ? " down" : " up");
+        const other = (step < 0 ? "Move down, " : "Move up, ") + name;
         const target =
           document.querySelector('button[aria-label="' + CSS.escape(label) + '"]:enabled') ||
           document.querySelector('button[aria-label="' + CSS.escape(other) + '"]:enabled');
-        target?.focus({ preventScroll: true });
+        target?.focus();
       };
       return button;
     });
@@ -486,7 +487,9 @@
     results.selectedIndex = results.length ? 0 : -1;
     showModel();
     $("add-model").disabled = !results.length;
-    status.textContent = results.length ? results.length + " matching models" : "No matching models";
+    $("model-count").textContent = results.length
+      ? results.length + " matching models"
+      : "No matching models";
   }
   const aspectOf = new Map(db.handheld_groups.flatMap((g) => g.devices.map((id) => [id, g.label])));
   const aspectRank = new Map(db.handheld_groups.map((g, i) => [g.label, i]));
@@ -511,24 +514,104 @@
     }
     return groups;
   }
+  const picker = $("collection-picker");
+  const wideEditor = matchMedia("(min-width: 52rem)");
+  function setPickerLayout() {
+    picker.open = wideEditor.matches || !selected.length || picker.contains(document.activeElement);
+  }
+  setPickerLayout();
+  wideEditor.addEventListener("change", setPickerLayout);
+
+  const list = $("owned-models");
+  const reorder = $("reorder-collection");
+  function setReordering(active) {
+    list.classList.toggle("reordering", active);
+    reorder.setAttribute("aria-expanded", String(active));
+    reorder.textContent = active ? "Done" : "Reorder";
+  }
+  reorder.onclick = () => setReordering(!list.classList.contains("reordering"));
+  $("collection").addEventListener("toggle", () => {
+    if (!$("collection").open) setReordering(false);
+  });
+
+  const removeAllStart = $("remove-all-start");
+  const removeAllPrompt = $("remove-all-prompt");
+  function confirmRemoval(show) {
+    removeAllStart.hidden = show;
+    removeAllPrompt.hidden = !show;
+    if (show) {
+      $("remove-all-question").textContent =
+        selected.length === 1 ? "Remove the only handheld?" : "Remove all " + selected.length + " handhelds?";
+      $("remove-all-cancel").focus();
+    }
+  }
+  removeAllStart.onclick = () => confirmRemoval(true);
+  $("remove-all-cancel").onclick = () => {
+    confirmRemoval(false);
+    removeAllStart.focus();
+  };
+  $("remove-all-confirm").onclick = async () => {
+    await updateCollection([], true);
+    if (!selected.length) {
+      search.value = "";
+      filterModels();
+      search.focus();
+    }
+  };
+
   function showCollectionOrder(groups) {
     const individual = collectionOrder === "individual";
     $("group-collection").checked = !individual;
+    $("collection-empty").hidden = selected.length > 0;
+    $("collection-removal").hidden = !selected.length;
+    confirmRemoval(false);
+    reorder.hidden = !selected.length;
+    if (!selected.length) {
+      picker.open = true;
+      setReordering(false);
+    }
+
+    function orderRow(key, ratio, title, buttons, group = false) {
+      const row = element("li");
+      const heading = element("div");
+      heading.className = group ? "order-row order-group" : "order-row";
+      heading.dataset.key = key;
+      const shape = element("span", ratio);
+      shape.className = "order-aspect";
+      const name = element("span", title);
+      if (group) name.className = "order-group-count";
+      heading.append(shape, name);
+      if (buttons.length) {
+        const actions = element("div");
+        actions.className = "row-actions";
+        actions.append(...buttons);
+        heading.append(actions);
+      }
+      row.append(heading);
+      return row;
+    }
     function deviceRow(ids, index, move) {
       const id = ids[index],
         name = deviceName(id);
-      const row = element("li", name);
-      row.append(...moveButtons(name, ids, index, move));
+      const shape = aspectOf.get(id);
+      const buttons = ids.length > 1 ? moveButtons(name, ids, index, move) : [];
       const remove = element("button", "Remove");
+      remove.className = "remove-device";
       remove.type = "button";
       remove.setAttribute("aria-label", "Remove " + name);
-      remove.onclick = () =>
-        updateCollection(
+      remove.onclick = async () => {
+        const nextIndex = selected.indexOf(id);
+        await updateCollection(
           selected.filter((existing) => existing !== id),
           true,
         );
-      row.append(remove);
-      return row;
+        const nextId = selected[Math.min(nextIndex, selected.length - 1)];
+        const target = nextId
+          ? list.querySelector('[data-key="' + CSS.escape(nextId) + '"] .remove-device')
+          : search;
+        target?.focus();
+      };
+      return orderRow(id, shape, name, [...buttons, remove]);
     }
     const applyGroups = (next) =>
       updateCollection(
@@ -539,9 +622,17 @@
     const rows = individual
       ? selected.map((_, i) => deviceRow(selected, i, (next) => updateCollection(next, true)))
       : groups.map((group, i) => {
-          const row = element("li", group.label);
-          row.append(...moveButtons(group.label + " group", groups, i, applyGroups));
+          const count = group.members.length;
+          const row = orderRow(
+            "group-" + group.label,
+            group.label,
+            count + (count === 1 ? " handheld" : " handhelds"),
+            groups.length > 1 ? moveButtons(group.label + " group", groups, i, applyGroups) : [],
+            true,
+          );
+
           const members = element("ol");
+          members.setAttribute("role", "list");
           members.append(
             ...group.members.map((_, j) =>
               deviceRow(group.members, j, (next) =>
@@ -552,7 +643,7 @@
           row.append(members);
           return row;
         });
-    $("owned-models").replaceChildren(...rows);
+    list.replaceChildren(...rows);
   }
   $("group-collection").onchange = () =>
     updateCollection(selected, true, $("group-collection").checked ? "grouped" : "individual");
@@ -565,6 +656,7 @@
 
   async function updateCollection(requested, persist, order = collectionOrder) {
     const editor = $("collection");
+    const previousFocus = editor.contains(document.activeElement) ? document.activeElement : null;
     editor.inert = true;
     exportButton.disabled = true;
     try {
@@ -643,6 +735,9 @@
         "Could not load a local model profile. Keep the models folder beside this page and retry.";
     } finally {
       editor.inert = false;
+      if (previousFocus?.isConnected && document.activeElement === document.body) {
+        (previousFocus.disabled ? search : previousFocus).focus({ preventScroll: true });
+      }
       exportButton.disabled = !snapshot;
     }
   }

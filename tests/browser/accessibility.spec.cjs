@@ -8,6 +8,11 @@ for (const view of ["index", "display", "systems"]) {
       await page
         .getByRole("searchbox", { name: "Filter systems by name or folder alias" })
         .fill("Atari Lynx");
+      await page.getByText("Edit my handhelds", { exact: true }).click();
+      const search = page.getByLabel("Find a handheld");
+      if (!(await search.isVisible())) await page.locator("#collection-picker > summary").click();
+      await search.fill("Predator Atlas");
+      await page.getByRole("button", { name: "Reorder" }).click();
       await page.locator("#mapping-settings summary").click();
       await page.locator("#placement-filter summary").click();
     } else if (view === "systems") {

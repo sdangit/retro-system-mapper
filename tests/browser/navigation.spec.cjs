@@ -4,6 +4,8 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await page.goto("/index.html");
   // A non-bundled handheld makes the explorer load a model before replacing its static report.
   await page.getByText("Edit my handhelds", { exact: true }).click();
+  const addPicker = page.locator("#collection-picker");
+  if (!(await addPicker.evaluate((el) => el.open))) await addPicker.locator("summary").click();
   await page.getByLabel("Find a handheld").fill("Predator Atlas 8");
   await page.getByRole("button", { name: "Add handheld", exact: true }).click();
   await expect(page.locator("#owned-models")).toContainText("Predator Atlas 8");

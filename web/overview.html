@@ -18,14 +18,34 @@
     <div class="page-head"><h1>My handhelds</h1></div>
     <div class="overview-settings">
       <details id="collection" hidden="hidden"><summary>Edit my handhelds</summary>
-        <div class="collection-edit"><label>Find a handheld <input type="search" id="model-query" autocomplete="off" placeholder="Brand or model" /></label>
-        <label>Matching models <select id="model-results" size="5"></select></label>
-        <div id="model-details"></div><button type="button" id="add-model">Add handheld</button><p id="collection-status" role="status"></p>
-        <h2>Collection order</h2>
-        <p>Earlier handhelds win remaining ties for primary.</p>
-        <label class="order-toggle"><input type="checkbox" id="group-collection" checked="checked"/> Group by aspect ratio</label>
-        <button type="button" id="sort-aspect">Sort groups by aspect ratio</button>
-        <ol id="owned-models" aria-label="Collection order"></ol></div>
+        <div class="collection-edit">
+          <details id="collection-picker"><summary>Add a handheld</summary>
+            <div class="picker-fields">
+              <label>Find a handheld<input type="search" id="model-query" autocomplete="off" spellcheck="false" placeholder="Brand or model…"/></label>
+              <label>Matching models<select id="model-results" size="5"></select></label>
+              <div id="model-details"></div>
+              <div class="picker-actions"><small id="model-count" role="status"></small><button type="button" id="add-model">Add handheld</button></div>
+            </div>
+          </details>
+          <section class="collection-order" aria-labelledby="order-title">
+            <div class="order-heading"><h2 id="order-title">Collection order</h2>
+              <button type="button" id="reorder-collection" aria-expanded="false" aria-controls="owned-models">Reorder</button></div>
+            <p>Earlier handhelds win ties for primary.</p>
+            <div class="order-options"><label><input type="checkbox" id="group-collection" checked="checked"/> Group by aspect ratio</label>
+              <button type="button" id="sort-aspect">Sort by aspect ratio</button></div>
+            <ol id="owned-models" role="list" aria-label="Collection order"></ol>
+            <div id="collection-removal" hidden="hidden">
+              <button type="button" id="remove-all-start">Remove all handhelds…</button>
+              <div id="remove-all-prompt" role="group" aria-labelledby="remove-all-question" hidden="hidden">
+                <span id="remove-all-question"></span>
+                <button type="button" id="remove-all-cancel">Cancel</button>
+                <button type="button" id="remove-all-confirm">Remove all</button>
+              </div>
+            </div>
+            <p id="collection-empty" hidden="hidden">Your collection is empty.</p>
+            <p id="collection-status" role="status"></p>
+          </section>
+        </div>
       </details>
       <details id="mapping-settings" hidden="hidden"><summary>Mapping settings</summary>
         <fieldset id="criteria"><legend>Rank handhelds</legend>
