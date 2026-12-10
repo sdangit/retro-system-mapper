@@ -1,14 +1,14 @@
 """Rebuild the Redump metadata census from a saved downloads index and DAT ZIPs."""
+
 import argparse
-from collections import Counter, defaultdict
 import hashlib
 import html
 import json
-from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from pathlib import Path
 from zipfile import ZipFile
-
 
 # Reviewed associations between Redump system codes and mapper catalog IDs.
 SYSTEMS = {
@@ -53,7 +53,7 @@ SYSTEMS = {
     "X68K": "sharp.x68000",
     "XBOX": "microsoft.xbox",
     "XBOX360": "microsoft.xbox-360",
-    "XBOXONE": "microsoft.xbox-one"
+    "XBOXONE": "microsoft.xbox-one",
 }
 
 
@@ -65,7 +65,7 @@ def inventory(folder, checked):
         for kind, system in re.findall(r'href="/(datfile|extras)/([a-zA-Z0-9_-]+)"', row):
             filename = system if kind == "datfile" else "extras-" + system
             with ZipFile(folder / (filename + ".zip")) as archive:
-                member, = archive.namelist()
+                (member,) = archive.namelist()
                 if not member.lower().endswith(".dat"):
                     raise ValueError(f"Expected one DAT in {filename}.zip")
                 raw = archive.read(member)
@@ -75,19 +75,28 @@ def inventory(folder, checked):
             for game in games:
                 for element in game.iter():
                     record_fields[element.tag].update(element.attrib)
-            record = dict(system=system, label=html.unescape(re.search(r"<td>(.*?)</td>", row)[1]),
-                          kind=kind, url=f"https://redump.info/{kind}/{system}",
-                          version=root.findtext("header/version"), dat_sha256=hashlib.sha256(raw).hexdigest(),
-                          records=len(games), categories=dict(sorted(categories.items())),
-                          file_records=sum(len(game.findall("rom")) for game in games))
+            record = dict(
+                system=system,
+                label=html.unescape(re.search(r"<td>(.*?)</td>", row)[1]),
+                kind=kind,
+                url=f"https://redump.info/{kind}/{system}",
+                version=root.findtext("header/version"),
+                dat_sha256=hashlib.sha256(raw).hexdigest(),
+                records=len(games),
+                categories=dict(sorted(categories.items())),
+                file_records=sum(len(game.findall("rom")) for game in games),
+            )
             if kind == "datfile" and system in SYSTEMS:
                 record["related_catalog_id"] = SYSTEMS[system]
             downloads.append(record)
     if not downloads or len(downloads) != len(re.findall(r'href="/(?:datfile|extras)/', index)):
         raise ValueError("Could not account for the DAT links in the saved Redump downloads index.")
-    return dict(source="https://redump.info/downloads", checked=checked,
-                record_elements_and_attributes={k: sorted(v) for k, v in sorted(record_fields.items())},
-                downloads=downloads)
+    return dict(
+        source="https://redump.info/downloads",
+        checked=checked,
+        record_elements_and_attributes={k: sorted(v) for k, v in sorted(record_fields.items())},
+        downloads=downloads,
+    )
 
 
 if __name__ == "__main__":

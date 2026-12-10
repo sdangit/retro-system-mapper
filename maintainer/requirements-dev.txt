@@ -1,2 +1,9 @@
-jsonschema==4.23.0
-PyYAML==6.0.3
+# Use the latest compatible releases on older development interpreters.
+jsonschema==4.25.1; python_version < "3.10"
+jsonschema==4.26.0; python_version >= "3.10"
+PyYAML==6.0.3; python_version < "3.10"
+PyYAML==6.0.4; python_version >= "3.10"
+coverage[toml]==7.10.7; python_version < "3.10"
+coverage[toml]==7.16.2; python_version == "3.10"
+coverage==7.18.0; python_version >= "3.11"
+ruff==0.17.7

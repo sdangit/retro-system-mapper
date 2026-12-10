@@ -1,12 +1,14 @@
 """Render the evidence and disposition behind each matrix row."""
+
 from collections import defaultdict
 from html import escape
+
+from tools.explorer import WEB
+from tools.mapping import REFERENCE_KINDS
 
 from .catalog import read_json
 from .controllers import LABELS, layout_profiles
 from .handheld_evidence import LEVEL_LABELS, RESULT_LABELS
-from tools.explorer import WEB
-from tools.mapping import REFERENCE_KINDS
 from .theme import page_template
 
 OUTCOMES = {
@@ -16,8 +18,15 @@ OUTCOMES = {
     "open": "No destination established",
     "resolve_member_system": "Resolve the underlying system",
 }
-PROFILES = {"esde-android": "Android", "esde-linux": "Linux desktop", "esde-linuxarm": "Linux AArch64",
-            "esde-haiku":"Haiku", "esde-unix":"FreeBSD", "esde-macos": "macOS", "esde-windows": "Windows"}
+PROFILES = {
+    "esde-android": "Android",
+    "esde-linux": "Linux desktop",
+    "esde-linuxarm": "Linux AArch64",
+    "esde-haiku": "Haiku",
+    "esde-unix": "FreeBSD",
+    "esde-macos": "macOS",
+    "esde-windows": "Windows",
+}
 
 
 def finding_label(finding):
@@ -27,7 +36,7 @@ def finding_label(finding):
 
 
 def handheld_section(research, sources):
-    content = ["<h3>Handheld evidence</h3>", f'<p>{escape(research["summary"])}</p>']
+    content = ["<h3>Handheld evidence</h3>", f"<p>{escape(research['summary'])}</p>"]
     by_ownership = defaultdict(list)
     for finding in research["findings"]:
         tag = finding_label(finding)
@@ -39,16 +48,21 @@ def handheld_section(research, sources):
         metadata = [str(finding[k]) for k in ("os", "emulator", "build", "game") if finding.get(k)]
         context = " · " + escape(" · ".join(metadata)) if metadata else ""
         by_ownership[group].append(
-            f'<li><strong>{escape(finding["model_label"])}</strong> · {tag}{context}'
-            f'<p>{escape(finding["note"])} {" · ".join(citations)}</p></li>')
+            f"<li><strong>{escape(finding['model_label'])}</strong> · {tag}{context}"
+            f"<p>{escape(finding['note'])} {' · '.join(citations)}</p></li>"
+        )
     for group in ("Owned models", "Other handhelds"):
         if group in by_ownership:
-            content.append(f'<details><summary>{group} ({len(by_ownership[group])})</summary>'
-                           f'<ul>{"".join(by_ownership[group])}</ul></details>')
+            content.append(
+                f"<details><summary>{group} ({len(by_ownership[group])})</summary>"
+                f"<ul>{''.join(by_ownership[group])}</ul></details>"
+            )
     if research["background_sources"]:
-        links = [f'<a href="{escape(sources[key]["url"])}">{escape(sources[key]["title"])}</a>'
-                 for key in research["background_sources"]]
-        content.append('<p>Background sources · ' + " · ".join(links) + '</p>')
+        links = [
+            f'<a href="{escape(sources[key]["url"])}">{escape(sources[key]["title"])}</a>'
+            for key in research["background_sources"]
+        ]
+        content.append("<p>Background sources · " + " · ".join(links) + "</p>")
     if not research["findings"]:
         terms = "".join(f"<li>{escape(q)}</li>" for q in research["queries"])
         content.append(f"<details><summary>Searches checked</summary><ul>{terms}</ul></details>")
@@ -61,42 +75,49 @@ def input_tables(tables):
         headers = "".join(f'<th scope="col">{escape(c)}</th>' for c in table["columns"])
         rows = []
         for row in table["rows"]:
-            cells = "".join(f'<td>{escape(c)}</td>' for c in row)
+            cells = "".join(f"<td>{escape(c)}</td>" for c in row)
             rows.append(f"<tr>{cells}</tr>")
-        parts.append(f'<table><caption>{escape(table["section"])}</caption><thead><tr>{headers}</tr></thead>'
-                     f'<tbody>{"".join(rows)}</tbody></table>')
-    return '<details><summary>Documented input tables</summary>' + "".join(parts) + '</details>'
+        parts.append(
+            f"<table><caption>{escape(table['section'])}</caption><thead><tr>{headers}</tr></thead>"
+            f"<tbody>{''.join(rows)}</tbody></table>"
+        )
+    return "<details><summary>Documented input tables</summary>" + "".join(parts) + "</details>"
 
 
 def core_reference(core_id, entry, library):
     return entry.get("source") or (
-        f'https://github.com/libretro/libretro-core-info/blob/{library["info_revision"]}/{core_id}_libretro.info')
+        f"https://github.com/libretro/libretro-core-info/blob/{library['info_revision']}/{core_id}_libretro.info"
+    )
 
 
 def input_section(system, records, candidates, library):
     items = []
     for record in records:
-        parts = [f'<strong>{escape(record["core"])}</strong> · {escape(record["note"])}']
+        parts = [f"<strong>{escape(record['core'])}</strong> · {escape(record['note'])}"]
         for route in record["routes"]:
             needs = ", ".join(f"{count} × {LABELS[key]}" for key, count in route["needs"].items())
             label = "Title-specific" if route.get("scope") == "per_title" else "Controls"
-            parts.append(f'<p>{label} · {escape(route["name"])} ({escape(needs)}). {escape(route.get("limit", ""))}</p>')
+            parts.append(
+                f"<p>{label} · {escape(route['name'])} ({escape(needs)}). {escape(route.get('limit', ''))}</p>"
+            )
         for v in record.get("variants", []):
-            parts.append(f'<p>Optional controller · {escape(v["name"])}. {escape(v["note"])} '
-                         f'<a href="{escape(v["source"])}">Controller bindings</a></p>')
+            parts.append(
+                f"<p>Optional controller · {escape(v['name'])}. {escape(v['note'])} "
+                f'<a href="{escape(v["source"])}">Controller bindings</a></p>'
+            )
         if record.get("gaps"):
-            parts.append(f'<p>{escape(record["gaps"])}</p>')
+            parts.append(f"<p>{escape(record['gaps'])}</p>")
         parts.append(f'<a href="{escape(record["source"])}">Core input evidence</a>')
         for i, url in enumerate(record.get("sources", []), 1):
             parts.append(f' · <a href="{escape(url)}">Binding reference {i}</a>')
         items.append("<li>" + "".join(parts) + "</li>")
-    content = '<h3>Core input bindings</h3>'
+    content = "<h3>Core input bindings</h3>"
     if items:
-        content += '<ul>' + "".join(items) + '</ul>'
+        content += "<ul>" + "".join(items) + "</ul>"
     elif candidates:
-        content += '<p>The core index lists a candidate. Its system-specific bindings are unverified.</p>'
+        content += "<p>The core index lists a candidate. Its system-specific bindings are unverified.</p>"
     else:
-        content += '<p>The catalog has no Libretro core indexed for this system.</p>'
+        content += "<p>The catalog has no Libretro core indexed for this system.</p>"
     if candidates:
         links = []
         for key, entry in sorted(candidates):
@@ -112,14 +133,16 @@ def input_section(system, records, candidates, library):
             if link.get("esde_folders"):
                 item += " · ES-DE: " + escape(", ".join(link["esde_folders"]))
             if "doc" in entry and not entry.get("source"):
-                doc = f'https://github.com/libretro/docs/blob/{library["docs_revision"]}/docs/library/{entry["doc"]}.md'
+                doc = f"https://github.com/libretro/docs/blob/{library['docs_revision']}/docs/library/{entry['doc']}.md"
                 item += f' · <a href="{escape(doc)}">Core guide</a>'
             if entry.get("tables"):
                 item += input_tables(entry["tables"])
-            links.append('<li>' + item + '</li>')
-        content += (f'<details><summary>Indexed core candidates ({len(links)})</summary>'
-                    '<p>Each link identifies the source of the association.</p>'
-                    '<ul>' + "".join(links) + '</ul></details>')
+            links.append("<li>" + item + "</li>")
+        content += (
+            f"<details><summary>Indexed core candidates ({len(links)})</summary>"
+            "<p>Each link identifies the source of the association.</p>"
+            "<ul>" + "".join(links) + "</ul></details>"
+        )
     return content
 
 
@@ -143,8 +166,14 @@ def review_page(report):
         proposals = []
         for p in r["proposals"]:
             target = escape(devices[p["device"]])
-            labels = {"secondary": "Overlap", "unranked": "Candidate", "equivalent": "Equal fit", "test_lead": "To test",
-                      "first_try": "Try first", "trial_option": "Alternate trial"}
+            labels = {
+                "secondary": "Overlap",
+                "unranked": "Candidate",
+                "equivalent": "Equal fit",
+                "test_lead": "To test",
+                "first_try": "Try first",
+                "trial_option": "Alternate trial",
+            }
             state = labels.get(p["proposed_state"], p["proposed_state"].capitalize())
             reason = p.get("review_reason", p["rationale"])
             if p.get("reviewed_state") == "test_lead" and p["rationale"] != reason:
@@ -155,7 +184,9 @@ def review_page(report):
             for ref in p.get("review_sources", []):
                 source = report["handheld_sources"][ref]
                 citations.append(f'<a href="{escape(source["url"])}">{escape(source["title"])}</a>')
-            proposals.append(f'<li><strong>{target}</strong> · {state}<p>{escape(reason)} {" · ".join(citations)}</p></li>')
+            proposals.append(
+                f"<li><strong>{target}</strong> · {state}<p>{escape(reason)} {' · '.join(citations)}</p></li>"
+            )
         evidence = []
         for ref in r["evidence"]:
             source = sources[ref.split("#")[0]]
@@ -169,15 +200,21 @@ def review_page(report):
             for folder, info in folders.items():
                 labels = list(map(escape, info["listed"]))
                 labels.extend(escape(label) + " (placeholder)" for label in info["placeholders"])
-                rows.append(f'<li>{escape(folder)} · {", ".join(labels) or "No commands"}</li>')
-            profiles.append(f'<details><summary>{PROFILES[profile]}</summary><ul>{"".join(rows)}</ul></details>')
-        section = [f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
-                   f'<p>{OUTCOMES[r["outcome"]]}</p>']
+                rows.append(f"<li>{escape(folder)} · {', '.join(labels) or 'No commands'}</li>")
+            profiles.append(
+                f"<details><summary>{PROFILES[profile]}</summary><ul>{''.join(rows)}</ul></details>"
+            )
+        section = [
+            f'<section class="review-detail" id="{key}"><h2>{name}</h2>',
+            f"<p>{OUTCOMES[r['outcome']]}</p>",
+        ]
         if r["kind"] not in REFERENCE_KINDS:
             layout = layouts[key]
             description = layout.get("per_title") or layout.get("note", "")
-            section.append(f'<h3>Controller layout</h3><p>{escape(layout["name"])}. {escape(description)} '
-                           f'<a href="{escape(layout["source"])}">Layout source</a></p>')
+            section.append(
+                f"<h3>Controller layout</h3><p>{escape(layout['name'])}. {escape(description)} "
+                f'<a href="{escape(layout["source"])}">Layout source</a></p>'
+            )
             section.append(input_section(key, layout["core_inputs"], candidates[key], library))
         dates = history["systems"].get(key, {})
         details = []
@@ -189,24 +226,32 @@ def review_page(report):
         if details:
             section.append("<p>" + " · ".join(details) + "</p>")
         if dates.get("generation_note"):
-            section.append(f'<p>{escape(dates["generation_note"])}</p>')
+            section.append(f"<p>{escape(dates['generation_note'])}</p>")
         default = r.get("default_destination", {})
         if default.get("first"):
             name_first = escape(devices[default["first"]])
-            section.append(f'<p><strong>Reviewed gameplay placement · {name_first}</strong><br/>{escape(default["reason"])}</p>')
+            section.append(
+                f"<p><strong>Reviewed gameplay placement · {name_first}</strong><br/>{escape(default['reason'])}</p>"
+            )
         comparisons = default.get("display_comparison", [])
         if comparisons:
             fits = []
             for mode in comparisons:
-                cells = ", ".join(f'{escape(devices[d])} {aspect:g}%' + (f' / {whole:g}%' if whole is not None else " frame fit")
-                                  for d, (aspect, whole) in mode["coverage"].items())
-                fits.append(f'<li>{escape(mode["mode"])} · {cells}</li>')
-            section.append('<details><summary>Picture fit used for placement</summary>'
-                           '<p>Each pair shows the percentage of the panel used by the active picture '
-                           'with proportional scaling and with whole pixels or whole scanlines.</p><ul>'
-                           + "".join(fits) + '</ul></details>')
+                cells = ", ".join(
+                    f"{escape(devices[d])} {aspect:g}%"
+                    + (f" / {whole:g}%" if whole is not None else " frame fit")
+                    for d, (aspect, whole) in mode["coverage"].items()
+                )
+                fits.append(f"<li>{escape(mode['mode'])} · {cells}</li>")
+            section.append(
+                "<details><summary>Picture fit used for placement</summary>"
+                "<p>Each pair shows the percentage of the panel used by the active picture "
+                "with proportional scaling and with whole pixels or whole scanlines.</p><ul>"
+                + "".join(fits)
+                + "</ul></details>"
+            )
         if proposals:
-            section.append('<h3>Destination review</h3><ul>' + "".join(proposals) + '</ul>')
+            section.append("<h3>Destination review</h3><ul>" + "".join(proposals) + "</ul>")
         if "handheld_research" in r:
             research = r["handheld_research"]
             section.append(handheld_section(research, report["handheld_sources"]))
@@ -219,10 +264,12 @@ def review_page(report):
             section.append('<p><a href="arcade.html">Look up arcade sets and cabinet displays</a></p>')
         if r["kind"] not in REFERENCE_KINDS:
             section.append(f'<p><a href="display.html?system={key}#system-{key}">Compare displays</a></p>')
-        section.append(f'<details><summary>Initial assessment</summary><p>{escape(r["assessment"])}</p></details>')
+        section.append(
+            f"<details><summary>Initial assessment</summary><p>{escape(r['assessment'])}</p></details>"
+        )
         if profiles:
-            section.append('<h3>Upstream ES-DE launchers</h3>' + "".join(profiles))
-        section.append('<p>Evidence · ' + " · ".join(evidence) + '</p></section>')
+            section.append("<h3>Upstream ES-DE launchers</h3>" + "".join(profiles))
+        section.append("<p>Evidence · " + " · ".join(evidence) + "</p></section>")
         sections.append("".join(section))
     index = []
     names = {r["entity"]: r["name"] for r in report["records"]}
@@ -238,40 +285,58 @@ def review_page(report):
                 label += " (database)" if "databases" in evidence else " (launcher)"
             systems.append(label)
         note = " ".join(filter(None, [core.get("scope", {}).get("note"), core.get("platform_note")]))
-        core_rows.append(f'<li><a href="{escape(url)}">{escape(core_id)}</a> · {escape(core["platform"])}'
-                         + (" · " + ", ".join(systems) if systems else "")
-                         + (" · " + escape(note) if note else "") + '</li>')
-    index.append(f'<details id="libretro"><summary>Browse by Libretro core ({len(core_rows)})</summary>'
-                 '<p>System links include declared targets, database associations and ES-DE launcher candidates. '
-                 'Each system assessment shows its evidence.</p>'
-                 '<p><a href="discovery.html#mame-machines">Browse MAME machine families</a></p>'
-                 '<ul>' + "".join(core_rows) + '</ul></details>')
+        core_rows.append(
+            f'<li><a href="{escape(url)}">{escape(core_id)}</a> · {escape(core["platform"])}'
+            + (" · " + ", ".join(systems) if systems else "")
+            + (" · " + escape(note) if note else "")
+            + "</li>"
+        )
+    index.append(
+        f'<details id="libretro"><summary>Browse by Libretro core ({len(core_rows)})</summary>'
+        "<p>System links include declared targets, database associations and ES-DE launcher candidates. "
+        "Each system assessment shows its evidence.</p>"
+        '<p><a href="discovery.html#mame-machines">Browse MAME machine families</a></p>'
+        "<ul>" + "".join(core_rows) + "</ul></details>"
+    )
     if model_index:
         models = []
         for model, evidence in sorted(model_index.items(), key=lambda pair: pair[0].casefold()):
             items = []
             for label, entries in evidence.items():
                 links = [f'<a href="#{key}">{name}</a>' for name, key in sorted(entries)]
-                items.append(f'<p><strong>{label}</strong> · {" · ".join(links)}</p>')
-            models.append(f'<details><summary>{escape(model)}</summary>{"".join(items)}</details>')
-        index.append('<details class="model-index"><summary>Browse evidence by handheld model</summary>' +
-                     "".join(models) + '</details>')
+                items.append(f"<p><strong>{label}</strong> · {' · '.join(links)}</p>")
+            models.append(f"<details><summary>{escape(model)}</summary>{''.join(items)}</details>")
+        index.append(
+            '<details class="model-index"><summary>Browse evidence by handheld model</summary>'
+            + "".join(models)
+            + "</details>"
+        )
     if without_tests:
-        index.append(f'<details><summary>No handheld test located ({len(without_tests)})</summary>'
-                     f'<p>{" · ".join(without_tests)}</p></details>')
-    open_entries = sorted((r for r in report["records"] if r["outcome"] == "open"),
-                          key=lambda r: r["name"].casefold())
+        index.append(
+            f"<details><summary>No handheld test located ({len(without_tests)})</summary>"
+            f"<p>{' · '.join(without_tests)}</p></details>"
+        )
+    open_entries = sorted(
+        (r for r in report["records"] if r["outcome"] == "open"), key=lambda r: r["name"].casefold()
+    )
     if open_entries:
         links = [f'<a href="#{escape(r["entity"])}">{escape(r["name"])}</a>' for r in open_entries]
-        index.append(f'<details><summary>Awaiting a destination ({len(links)})</summary>'
-                     f'<p>{" · ".join(links)}</p></details>')
+        index.append(
+            f"<details><summary>Awaiting a destination ({len(links)})</summary>"
+            f"<p>{' · '.join(links)}</p></details>"
+        )
     for kind, links in sorted(groups.items()):
-        index.append(f'<details><summary>{escape(kind.replace("_", " ").title())} ({len(links)})</summary>'
-                     f'<p>{" · ".join(links)}</p></details>')
-    return (page_template("review.html")
-            .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
-            .replace("<!-- INDEX -->", "".join(index)).replace("<!-- REVIEWS -->", "".join(sections))
-            .replace("<!-- TOTAL -->", str(len(sections))))
+        index.append(
+            f"<details><summary>{escape(kind.replace('_', ' ').title())} ({len(links)})</summary>"
+            f"<p>{' · '.join(links)}</p></details>"
+        )
+    return (
+        page_template("review.html")
+        .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
+        .replace("<!-- INDEX -->", "".join(index))
+        .replace("<!-- REVIEWS -->", "".join(sections))
+        .replace("<!-- TOTAL -->", str(len(sections)))
+    )
 
 
 def discovery_page(audit):
@@ -281,8 +346,9 @@ def discovery_page(audit):
     for record in sorted(audit["records"], key=lambda r: r["name"].casefold()):
         assessment, identity = record["assessment"], record["identity"]
         name = escape(record["name"])
-        links = [f'<a href="review.html#{escape(k)}">{escape(entities[k])}</a>'
-                 for k in identity["canonical_ids"]]
+        links = [
+            f'<a href="review.html#{escape(k)}">{escape(entities[k])}</a>' for k in identity["canonical_ids"]
+        ]
         if identity["status"] == "canonical":
             content = "Catalog assessment · " + ", ".join(links)
         else:
@@ -296,30 +362,45 @@ def discovery_page(audit):
         example = assessment.get("mame_example")
         if example:
             machine = audit["mame_evidence"]["machines"][example]
-            content += (f' MAME driver · {escape(machine["description"])} '
-                        f'({escape(example)}, {escape(machine["driver_status"])}).')
-        groups[record["category"]].append(f'<li><strong>{name}</strong><p>{content}</p></li>')
+            content += (
+                f" MAME driver · {escape(machine['description'])} "
+                f"({escape(example)}, {escape(machine['driver_status'])})."
+            )
+        groups[record["category"]].append(f"<li><strong>{name}</strong><p>{content}</p></li>")
     sections = []
     for category, items in sorted(groups.items()):
-        sections.append(f'<details><summary>{escape(category.capitalize())} ({len(items)})</summary>'
-                        f'<ul>{"".join(items)}</ul></details>')
+        sections.append(
+            f"<details><summary>{escape(category.capitalize())} ({len(items)})</summary>"
+            f"<ul>{''.join(items)}</ul></details>"
+        )
     inventory = read_json("imports/libretro-mame-machines.json")
     drivers = defaultdict(list)
     for key, machine in inventory["machines"].items():
-        matches = [f'<a href="review.html#{escape(k)}">{escape(entities[k])}</a>'
-                   for k in machine.get("catalog_samples", [])]
+        matches = [
+            f'<a href="review.html#{escape(k)}">{escape(entities[k])}</a>'
+            for k in machine.get("catalog_samples", [])
+        ]
         details = ", ".join(matches) if matches else "Machine discovery lead"
         if machine.get("parent"):
             details += " · variant of " + escape(machine["parent"])
-        drivers[machine["driver"]].append(f'<li>{escape(machine["name"])} (<code>{escape(key)}</code>)'
-                                        f' · {details} · {escape(", ".join(machine["software_lists"]))}</li>')
-    machine_groups = [f'<details><summary>{escape(driver)} ({len(items)})</summary><ul>{"".join(items)}</ul></details>'
-                      for driver, items in sorted(drivers.items())]
-    sections.append(f'<details id="mame-machines"><summary>MAME machines with software lists '
-                    f'({len(inventory["machines"])})</summary><p>{escape(inventory["scope"])} '
-                    '<a href="libretro-mame-machines.json">Download machine evidence</a></p>'
-                    + "".join(machine_groups) + '</details>')
-    return (page_template("discovery.html")
-            .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
-            .replace("<!-- RECORDS -->", "".join(sections))
-            .replace("<!-- TOTAL -->", str(len(audit["records"]))))
+        drivers[machine["driver"]].append(
+            f"<li>{escape(machine['name'])} (<code>{escape(key)}</code>)"
+            f" · {details} · {escape(', '.join(machine['software_lists']))}</li>"
+        )
+    machine_groups = [
+        f"<details><summary>{escape(driver)} ({len(items)})</summary><ul>{''.join(items)}</ul></details>"
+        for driver, items in sorted(drivers.items())
+    ]
+    sections.append(
+        f'<details id="mame-machines"><summary>MAME machines with software lists '
+        f"({len(inventory['machines'])})</summary><p>{escape(inventory['scope'])} "
+        '<a href="libretro-mame-machines.json">Download machine evidence</a></p>'
+        + "".join(machine_groups)
+        + "</details>"
+    )
+    return (
+        page_template("discovery.html")
+        .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
+        .replace("<!-- RECORDS -->", "".join(sections))
+        .replace("<!-- TOTAL -->", str(len(audit["records"])))
+    )

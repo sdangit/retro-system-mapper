@@ -18,7 +18,7 @@
   }
 
   function lookup() {
-    MapperState.remember("arcade",{search:query.value,source:source.value});
+    MapperState.remember("arcade", { search: query.value, source: source.value });
     const term = query.value.trim().toLowerCase();
     const rows = table.tBodies[0];
     rows.replaceChildren();
@@ -32,12 +32,12 @@
       if (source.value && source.value !== catalog) continue;
       for (const group of groups) {
         const driverMatch = group.driver.toLowerCase().includes(term);
-        const sets = driverMatch ? group.sets : group.sets.filter(name => name.includes(term));
-        if (sets.length) matches.push({catalog, group, sets, exact: sets.includes(term)});
+        const sets = driverMatch ? group.sets : group.sets.filter((name) => name.includes(term));
+        if (sets.length) matches.push({ catalog, group, sets, exact: sets.includes(term) });
       }
     }
     matches.sort((a, b) => Number(b.exact) - Number(a.exact));
-    for (const {catalog, group, sets, exact} of matches.slice(0, limit)) {
+    for (const { catalog, group, sets, exact } of matches.slice(0, limit)) {
       const row = rows.insertRow();
       const driver = row.insertCell();
       driver.textContent = group.driver;
@@ -65,9 +65,13 @@
     }
     const count = matches.length;
     table.hidden = count === 0;
-    status.textContent = count === 0 ? "No matching sets or drivers." :
-      count + " matching driver / display group" + (count === 1 ? "." : "s.") +
-      (count > limit ? " Showing the first " + limit + ". Refine your search to see more." : "");
+    status.textContent =
+      count === 0
+        ? "No matching sets or drivers."
+        : count +
+          " matching driver / display group" +
+          (count === 1 ? "." : "s.") +
+          (count > limit ? " Showing the first " + limit + ". Refine your search to see more." : "");
   }
   query.addEventListener("input", lookup);
   source.addEventListener("change", lookup);

@@ -2,10 +2,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from xml.etree import ElementTree as XML
 from zipfile import ZipFile
 from zlib import crc32
-from pathlib import Path
 
 from tools.arcade_organize import apply, export_parents, matches_machine, plan, rename_exclusive, reservation
 
@@ -15,11 +15,20 @@ class ArcadeOrganizerTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
-        self.snapshot = dict(version="test", sha256="test", bios_sets=["bios"], device_sets=[],
-                             dependencies={"clone": ["parent", "bios"], "parent": ["bios"]},
-                             unresolved_dependencies=[], groups=[])
-        for key, orientation, dar in [("parent", "horizontal", "16:9"), ("clone", "vertical", "3:4"),
-                                      ("ambiguous", "horizontal", "2:3")]:
+        self.snapshot = dict(
+            version="test",
+            sha256="test",
+            bios_sets=["bios"],
+            device_sets=[],
+            dependencies={"clone": ["parent", "bios"], "parent": ["bios"]},
+            unresolved_dependencies=[],
+            groups=[],
+        )
+        for key, orientation, dar in [
+            ("parent", "horizontal", "16:9"),
+            ("clone", "vertical", "3:4"),
+            ("ambiguous", "horizontal", "2:3"),
+        ]:
             screen = dict(orientation=orientation, dar=dar)
             self.snapshot["groups"].append(dict(displays=[screen], sets=[key]))
         for key in ("bios", "parent", "clone", "unknown", "ambiguous"):
@@ -35,9 +44,9 @@ class ArcadeOrganizerTests(unittest.TestCase):
         apply(self.root, first)
         for name in ("bios", "parent"):
             for layout in ("horizontal", "vertical"):
-                self.assertEqual((self.root/layout/(name+".zip")).read_bytes(), name.encode())
-        self.assertEqual((self.root/"vertical/clone.zip").read_bytes(), b"clone")
-        self.assertFalse((self.root/"clone.zip").exists())
+                self.assertEqual((self.root / layout / (name + ".zip")).read_bytes(), name.encode())
+        self.assertEqual((self.root / "vertical/clone.zip").read_bytes(), b"clone")
+        self.assertFalse((self.root / "clone.zip").exists())
         rerun = self.manifest()
         self.assertEqual((rerun["moves"], rerun["copies"]), ([], []))
         apply(self.root, rerun)
@@ -47,25 +56,25 @@ class ArcadeOrganizerTests(unittest.TestCase):
         apply(self.root, dict(first, moves=[]))
         retry = self.manifest()
         self.assertEqual(retry["copies"], [])
-        (self.root/"vertical/bios.zip").write_bytes(b"conflict")
+        (self.root / "vertical/bios.zip").write_bytes(b"conflict")
         with self.assertRaisesRegex(ValueError, "Conflicting copies"):
             apply(self.root, retry)
-        self.assertTrue((self.root/"clone.zip").exists())
+        self.assertTrue((self.root / "clone.zip").exists())
         with self.assertRaises(FileExistsError):
-            rename_exclusive(self.root/"clone.zip", self.root/"vertical/bios.zip")
-        self.assertEqual((self.root/"vertical/bios.zip").read_bytes(), b"conflict")
+            rename_exclusive(self.root / "clone.zip", self.root / "vertical/bios.zip")
+        self.assertEqual((self.root / "vertical/bios.zip").read_bytes(), b"conflict")
 
     def test_media_stays_together_and_missing_dependencies_are_reported(self):
         self.snapshot["unresolved_dependencies"] = ["clone"]
         self.snapshot["dependencies"]["clone"].append("absent")
         self.assertIn("clone", self.manifest()["warnings"])
-        (self.root/"clone").mkdir()
+        (self.root / "clone").mkdir()
         result = self.manifest()
         self.assertIn("clone", result["review"])
         self.assertIn("clone", result["vertical_sets"])
         apply(self.root, result)
-        self.assertTrue((self.root/"parent.zip").is_file())
-        self.assertTrue((self.root/"horizontal/parent.zip").is_file())
+        self.assertTrue((self.root / "parent.zip").is_file())
+        self.assertTrue((self.root / "horizontal/parent.zip").is_file())
 
     def test_interrupted_destination_reservation(self):
         folder = self.root / "vertical"
@@ -86,8 +95,12 @@ class ArcadeOrganizerTests(unittest.TestCase):
             if label == "shared":
                 attributes["merge"] = "parent.bin"
             XML.SubElement(machine, "rom", attributes)
-        for contents, expected in [([b"child"], True), ([b"child", b"parent"], True),
-                                   ([b"parent"], False), ([b"child", b"other"], False)]:
+        for contents, expected in [
+            ([b"child"], True),
+            ([b"child", b"parent"], True),
+            ([b"parent"], False),
+            ([b"child", b"other"], False),
+        ]:
             with ZipFile(archive, "w") as z:
                 for i, entry in enumerate(contents):
                     z.writestr(str(i), entry)
@@ -95,8 +108,12 @@ class ArcadeOrganizerTests(unittest.TestCase):
 
     def test_mame_rotation_and_legacy_dat_precedence(self):
         self.snapshot["groups"][0]["displays"] = [dict(orientation="vertical", dar=None)]
-        record = dict(source="historical", displays=[dict(orientation="horizontal", dar="4:3")],
-                      dependencies=["bios"], external=False)
+        record = dict(
+            source="historical",
+            displays=[dict(orientation="horizontal", dar="4:3")],
+            dependencies=["bios"],
+            external=False,
+        )
         legacy = dict(sets={"parent": record, "unknown": record})
         manifest = plan(self.root, self.snapshot, "fbneo", legacy=legacy)
         self.assertIn(["parent.zip", "vertical/parent.zip"], manifest["moves"])
@@ -127,14 +144,24 @@ class ArcadeOrganizerTests(unittest.TestCase):
             <game name="clone" cloneof="parent"><video type="raster" orientation="vertical"/></game>
             </datafile>""")
         with tempfile.TemporaryDirectory() as output:
-            dest = Path(output)/"selected"
-            command = [sys.executable, "-m", "tools.arcade_organize", str(self.root), "--catalog", "fbneo",
-                       "--dat", str(dat), "--copy-parents-to", str(dest)]
+            dest = Path(output) / "selected"
+            command = [
+                sys.executable,
+                "-m",
+                "tools.arcade_organize",
+                str(self.root),
+                "--catalog",
+                "fbneo",
+                "--dat",
+                str(dat),
+                "--copy-parents-to",
+                str(dest),
+            ]
             subprocess.run(command, check=True, capture_output=True)
             self.assertFalse(dest.exists())
             subprocess.run(command + ["--apply"], check=True, capture_output=True)
             self.assertEqual(sorted(p.name for p in dest.rglob("*.zip")), ["bios.zip", "parent.zip"])
-            (self.root/"parent.zip").unlink()
+            (self.root / "parent.zip").unlink()
             result = subprocess.run(command, check=True, capture_output=True, text=True)
             self.assertIn("0 archive placements", result.stdout)
 
@@ -159,6 +186,7 @@ class ArcadeOrganizerTests(unittest.TestCase):
 
     def test_mame_packaging_changes_rom_dependencies_and_keeps_media_notes(self):
         from tools._shared.catalog import read_json
+
         snapshot = read_json("imports/mame-machines.json")
         # tharrierb adds an MCU dependency to its merged parent archive.
         for name in ("tharrier", "m68705r3", "galagao", "galaga", "namco51", "namco54", "kinst"):

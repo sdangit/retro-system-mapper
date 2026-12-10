@@ -1,24 +1,31 @@
 """Sort intact arcade archives into horizontal/ and vertical/. Defaults to a dry run."""
+
 import argparse
-from collections import Counter, defaultdict
 import ctypes
-from contextlib import contextmanager, nullcontext
 import errno
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import stat
-import sys
 import subprocess
+import sys
+from collections import Counter, defaultdict
+from contextlib import contextmanager, nullcontext
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from xml.etree import ElementTree as XML
 from zipfile import BadZipFile, ZipFile
-from tempfile import NamedTemporaryFile
 
-from .arcade_plan import LAYOUTS, closure, device_arcade_folder
-from ._shared.arcade_sets import MAME_PACKAGING, archive_packaging, inventory, mame_machine_layout, packaged_dependencies
+from ._shared.arcade_sets import (
+    MAME_PACKAGING,
+    archive_packaging,
+    inventory,
+    mame_machine_layout,
+    packaged_dependencies,
+)
 from ._shared.catalog import read_json
+from .arcade_plan import LAYOUTS, closure, device_arcade_folder
 
 
 def orientation(displays):
@@ -50,6 +57,7 @@ def writer_lock(root):
         yield
         return
     import fcntl
+
     fd = os.open(root / ".arcade-organize.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
@@ -89,8 +97,10 @@ def scan(root, folders=LAYOUTS):
 def matches_machine(path, machine):
     # Compare ZIP directory CRCs and sizes. The archive payload stays compressed.
     roms = [r for r in machine.findall("rom") if r.get("crc") and r.get("status") != "nodump"]
+
     def fingerprint(rom):
         return int(rom.get("crc"), 16), int(rom.get("size"))
+
     known = {fingerprint(r) for r in roms}
     distinctive = {fingerprint(r) for r in roms if not r.get("merge")}
     try:
@@ -103,11 +113,12 @@ def matches_machine(path, machine):
 
 def mame_matches(root, files, candidates, mame):
     groups = {key: group for group in mame["groups"] for key in group["sets"]}
-    keys = sorted(k for k in candidates & groups.keys()
-                  if next(iter(files[k].values())).lower().endswith(".zip"))
+    keys = sorted(
+        k for k in candidates & groups.keys() if next(iter(files[k].values())).lower().endswith(".zip")
+    )
     result = {}
     for i in range(0, len(keys), 100):
-        batch = keys[i:i + 100]
+        batch = keys[i : i + 100]
         raw = subprocess.check_output(["mame", "-noreadconfig", "-listxml", *batch])
         xml = XML.fromstring(raw)
         if xml.get("build") != mame["version"]:
@@ -121,8 +132,17 @@ def mame_matches(root, files, candidates, mame):
     return result
 
 
-def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame=None, parents_only=False,
-         cubexx=False, packaging=None):
+def plan(
+    root,
+    snapshot,
+    catalog,
+    alternate_dependencies=None,
+    legacy=None,
+    mame=None,
+    parents_only=False,
+    cubexx=False,
+    packaging=None,
+):
     folders = {layout: layout for layout in LAYOUTS}
     if cubexx:
         device = next(d for d in read_json("devices.json") if d["id"] == "cube-xx")
@@ -186,7 +206,9 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
             deps.update((alternate_dependencies or {}).get(key, []))
         elif not layouts[key] and not (cubexx and catalog == "mame"):
             reason = display_review.get(key, "Ambiguous or multiple displays")
-        elif ({key} | deps) & companions or (({key} | deps) & external and companions & {"samples", "chd", "chds", "roms"}):
+        elif ({key} | deps) & companions or (
+            ({key} | deps) & external and companions & {"samples", "chd", "chds", "roms"}
+        ):
             reason = "Companion directory or linked path needs review"
         if parents_only and not reason and (absent := deps.difference(files)):
             reason = "Missing dependency: " + ", ".join(sorted(absent))
@@ -221,11 +243,25 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
                 origin = folder if folder in locations else next(iter(sorted(locations)))
                 name = locations[origin]
                 copies.append([(Path(origin) / name).as_posix(), f"{folder}/{name}"])
-        return dict(root=str(root), catalog=catalog, version=snapshot["version"], dat_sha256=snapshot["sha256"],
-                    selection="DAT parents only", packaging=packaging, folders=folders, games=dict(Counter(ready.values())), selected=ready,
-                    undetermined=undetermined, vertical_sets=vertical_sets,
-                    skipped_clones=skipped_clones, review=review, warnings=warnings, copies=copies,
-                    historical_matches=historical, mame_matches=sorted(verified))
+        return dict(
+            root=str(root),
+            catalog=catalog,
+            version=snapshot["version"],
+            dat_sha256=snapshot["sha256"],
+            selection="DAT parents only",
+            packaging=packaging,
+            folders=folders,
+            games=dict(Counter(ready.values())),
+            selected=ready,
+            undetermined=undetermined,
+            vertical_sets=vertical_sets,
+            skipped_clones=skipped_clones,
+            review=review,
+            warnings=warnings,
+            copies=copies,
+            historical_matches=historical,
+            mame_matches=sorted(verified),
+        )
 
     moves, copies, verify = [], [], []
     for key, locations in sorted(files.items()):
@@ -237,7 +273,14 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
         source_folder = "" if "" in locations else next(iter(sorted(locations)))
         source = Path(source_folder, filename).as_posix()
         move = home and source_folder not in wanted and home not in locations
-        if catalog == "fbneo" and not cubexx and home and "" in locations and "" not in wanted and home in locations:
+        if (
+            catalog == "fbneo"
+            and not cubexx
+            and home
+            and "" in locations
+            and "" not in wanted
+            and home in locations
+        ):
             raise ValueError(f"Both source and destination exist: {source}, {home}/{filename}")
         if catalog == "fbneo" and not cubexx and home and source_folder and not set(locations) <= wanted:
             raise ValueError(f"Archive in unexpected orientation folder: {key}, {locations}")
@@ -250,13 +293,29 @@ def plan(root, snapshot, catalog, alternate_dependencies=None, legacy=None, mame
                 verify.append([source, (Path(folder) / filename).as_posix()])
         for extra in sorted(set(locations) - wanted - {source_folder}):
             verify.append([source, (Path(extra) / filename).as_posix()])
-    return dict(root=str(root), catalog=catalog, version=snapshot["version"], dat_sha256=snapshot["sha256"],
-                mame_matches=sorted(verified), mame_version=mame["version"] if mame else None,
-                historical_matches=historical, historical_sources=(legacy or {}).get("sources", {}),
-                folders=folders, packaging=packaging, games=dict(Counter(ready.values())), selected=ready, undetermined=undetermined,
-                vertical_sets=vertical_sets,
-                review=review, warnings=warnings, support=sorted(files.keys() & support),
-                scanned_archives=sum(map(len, files.values())), moves=moves, copies=copies, verify_identical=verify)
+    return dict(
+        root=str(root),
+        catalog=catalog,
+        version=snapshot["version"],
+        dat_sha256=snapshot["sha256"],
+        mame_matches=sorted(verified),
+        mame_version=mame["version"] if mame else None,
+        historical_matches=historical,
+        historical_sources=(legacy or {}).get("sources", {}),
+        folders=folders,
+        packaging=packaging,
+        games=dict(Counter(ready.values())),
+        selected=ready,
+        undetermined=undetermined,
+        vertical_sets=vertical_sets,
+        review=review,
+        warnings=warnings,
+        support=sorted(files.keys() & support),
+        scanned_archives=sum(map(len, files.values())),
+        moves=moves,
+        copies=copies,
+        verify_identical=verify,
+    )
 
 
 def rename_exclusive(source, target):
@@ -269,7 +328,9 @@ def rename_exclusive(source, target):
         if sys.platform == "darwin":
             result = libc.renamex_np(os.fsencode(source), os.fsencode(target), 4)  # RENAME_EXCL
         elif sys.platform.startswith("linux") and hasattr(libc, "renameat2"):
-            result = libc.renameat2(-100, os.fsencode(source), -100, os.fsencode(target), 1)  # RENAME_NOREPLACE
+            result = libc.renameat2(
+                -100, os.fsencode(source), -100, os.fsencode(target), 1
+            )  # RENAME_NOREPLACE
         else:
             result = None
         if result == 0:
@@ -388,18 +449,38 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--catalog", choices=("fbneo", "mame"), required=True)
-    parser.add_argument("--packaging", choices=MAME_PACKAGING,
-                        help="Override MAME packaging. Fully non-merged embeds BIOS and device ROMs as well as parent ROMs.")
-    parser.add_argument("--dat", type=Path, help="Matching FBNeo arcade DAT or MAME listxml instead of the pinned snapshot")
+    parser.add_argument(
+        "--packaging",
+        choices=MAME_PACKAGING,
+        help="Override MAME packaging. Fully non-merged embeds BIOS and device ROMs as well as parent ROMs.",
+    )
+    parser.add_argument(
+        "--dat", type=Path, help="Matching FBNeo arcade DAT or MAME listxml instead of the pinned snapshot"
+    )
     parser.add_argument("--manifest", type=Path, help="Write the exact planned paths to a new JSON file")
-    parser.add_argument("--cubexx", action="store_true", help="Use RG CubeXX stock folder names (MAME or FBNEO, and VARCADE)")
-    parser.add_argument("--verify-mame", action="store_true", help="For FBNeo shortnames missing from its DATs, check ZIP member CRCs and sizes against the pinned MAME version installed locally")
-    parser.add_argument("--copy-parents-to", type=Path, metavar="DIR",
-                        help="Export only DAT parent games and required archives to a separate directory")
+    parser.add_argument(
+        "--cubexx", action="store_true", help="Use RG CubeXX stock folder names (MAME or FBNEO, and VARCADE)"
+    )
+    parser.add_argument(
+        "--verify-mame",
+        action="store_true",
+        help="For FBNeo shortnames missing from its DATs, check ZIP member CRCs and sizes against the pinned MAME version installed locally",
+    )
+    parser.add_argument(
+        "--copy-parents-to",
+        type=Path,
+        metavar="DIR",
+        help="Export only DAT parent games and required archives to a separate directory",
+    )
     action = parser.add_mutually_exclusive_group()
-    action.add_argument("--apply", action="store_true", help="Perform the plan and verify the resulting inventory")
-    action.add_argument("--list-vertical", action="store_true",
-                        help="List known vertical shortnames, including games awaiting dependency or media review")
+    action.add_argument(
+        "--apply", action="store_true", help="Perform the plan and verify the resulting inventory"
+    )
+    action.add_argument(
+        "--list-vertical",
+        action="store_true",
+        help="List known vertical shortnames, including games awaiting dependency or media review",
+    )
     args = parser.parse_args()
     root = args.folder.expanduser().absolute()
     try:
@@ -411,7 +492,11 @@ def main():
         else:
             snapshot = catalogs["fbneo"]
         alternate = catalogs["mame"]["dependencies"] if args.catalog == "fbneo" else {}
-        legacy = read_json("imports/fbneo-legacy-layouts.json") if args.catalog == "fbneo" and not args.dat else None
+        legacy = (
+            read_json("imports/fbneo-legacy-layouts.json")
+            if args.catalog == "fbneo" and not args.dat
+            else None
+        )
         if args.verify_mame and args.catalog != "fbneo":
             raise ValueError("--verify-mame is a fallback for FBNeo only")
         fallback = catalogs["mame"] if args.verify_mame else None
@@ -422,38 +507,76 @@ def main():
             source = root.resolve()
             if source == destination or source in destination.parents or destination in source.parents:
                 raise ValueError("Parent export and source must be separate directories")
-            manifest = plan(root, snapshot, args.catalog, alternate, legacy, fallback, parents_only=True,
-                            cubexx=args.cubexx, packaging=args.packaging)
+            manifest = plan(
+                root,
+                snapshot,
+                args.catalog,
+                alternate,
+                legacy,
+                fallback,
+                parents_only=True,
+                cubexx=args.cubexx,
+                packaging=args.packaging,
+            )
             manifest["destination"] = str(destination)
             if args.manifest:
                 write_manifest(args.manifest, manifest)
             if args.list_vertical:
                 print_vertical(manifest)
                 return
-            print(f"Parent games by orientation {manifest['games']}; {len(manifest['skipped_clones'])} clones skipped; "
-                  f"{len(manifest['copies'])} archive placements including dependencies; {len(manifest['review'])} for review.")
+            print(
+                f"Parent games by orientation {manifest['games']}; {len(manifest['skipped_clones'])} clones skipped; "
+                f"{len(manifest['copies'])} archive placements including dependencies; {len(manifest['review'])} for review."
+            )
             if args.apply:
                 destination.mkdir(parents=True, exist_ok=True)
                 with writer_lock(destination):
                     copied = export_parents(root, destination, manifest)
-                print(f"Copied {copied} archives. Verified {len(manifest['copies']) - copied} existing copies.")
+                print(
+                    f"Copied {copied} archives. Verified {len(manifest['copies']) - copied} existing copies."
+                )
             return
         with writer_lock(root) if args.apply else nullcontext():
-            manifest = plan(root, snapshot, args.catalog, alternate, legacy, fallback, cubexx=args.cubexx, packaging=args.packaging)
+            manifest = plan(
+                root,
+                snapshot,
+                args.catalog,
+                alternate,
+                legacy,
+                fallback,
+                cubexx=args.cubexx,
+                packaging=args.packaging,
+            )
             if args.manifest:
                 write_manifest(args.manifest, manifest)
             if args.list_vertical:
                 print_vertical(manifest)
                 return
-            print(f"{manifest['scanned_archives']} archives; games by orientation {manifest['games']}; "
-                  f"{len(manifest['moves'])} moves, {len(manifest['copies'])} dependency copies, "
-                  f"{len(manifest['review'])} unplaced, {len(manifest['warnings'])} placed with media notes.", flush=True)
+            print(
+                f"{manifest['scanned_archives']} archives; games by orientation {manifest['games']}; "
+                f"{len(manifest['moves'])} moves, {len(manifest['copies'])} dependency copies, "
+                f"{len(manifest['review'])} unplaced, {len(manifest['warnings'])} placed with media notes.",
+                flush=True,
+            )
             if args.apply:
                 apply(root, manifest)
-                after = plan(root, snapshot, args.catalog, alternate, legacy, fallback, cubexx=args.cubexx, packaging=args.packaging)
-                if (after["moves"] or after["copies"] or after["games"] != manifest["games"]
-                        or after["review"] != manifest["review"]
-                        or after["scanned_archives"] != manifest["scanned_archives"] + len(manifest["copies"])):
+                after = plan(
+                    root,
+                    snapshot,
+                    args.catalog,
+                    alternate,
+                    legacy,
+                    fallback,
+                    cubexx=args.cubexx,
+                    packaging=args.packaging,
+                )
+                if (
+                    after["moves"]
+                    or after["copies"]
+                    or after["games"] != manifest["games"]
+                    or after["review"] != manifest["review"]
+                    or after["scanned_archives"] != manifest["scanned_archives"] + len(manifest["copies"])
+                ):
                     raise ValueError("Post-move inventory differs from the plan")
                 print("Verified the resulting inventory. No further moves or dependency copies are pending.")
     except (ValueError, OSError, subprocess.CalledProcessError) as err:

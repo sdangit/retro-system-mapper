@@ -16,8 +16,11 @@ def display_gate(system_screens, device_screens, *, title_screens=None, per_titl
 def screen_requirement(entity):
     """Describe the minimum simultaneous gameplay displays in the catalog's reference setup."""
     rule = entity.get("screen_rule")
-    variable = {"per-title": "Varies by model or title", "host-defined": "Depends on host software",
-                "cabinet-dependent": "Depends on the cabinet"}
+    variable = {
+        "per-title": "Varies by model or title",
+        "host-defined": "Depends on host software",
+        "cabinet-dependent": "Depends on the cabinet",
+    }
     if rule in variable:
         return variable[rule]
     count = entity.get("required_physical_screens")

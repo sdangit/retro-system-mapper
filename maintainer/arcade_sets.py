@@ -1,4 +1,5 @@
 """Refresh the arcade display inventory from FBNeo and MAME metadata."""
+
 import argparse
 import json
 from pathlib import Path
@@ -11,8 +12,12 @@ def write_catalog(out, catalog):
     # Keep geometry groups and dependency records on separate lines for review.
     metadata = {k: v for k, v in catalog.items() if k not in ("dependencies", "groups")}
     out.write(json.dumps(metadata)[:-1] + ',"dependencies":{\n')
-    out.write(",\n".join(json.dumps(key) + ":" + json.dumps(deps, separators=(",", ":"))
-                         for key, deps in catalog["dependencies"].items()))
+    out.write(
+        ",\n".join(
+            json.dumps(key) + ":" + json.dumps(deps, separators=(",", ":"))
+            for key, deps in catalog["dependencies"].items()
+        )
+    )
     out.write('},"groups":[\n')
     out.write(",\n".join(json.dumps(g, separators=(",", ":")) for g in catalog["groups"]))
     out.write("]}")

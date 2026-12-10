@@ -1,4 +1,5 @@
 """Generate the browsable, offline system selection table."""
+
 from html import escape
 
 from .theme import WEB, page_template
@@ -11,36 +12,48 @@ CATEGORIES = {
     "Arcade": {"arcade_board": "Arcade boards", "arcade_layout": "Arcade layouts"},
     "Dedicated systems": {"dedicated_family": "Dedicated families"},
     "Add-ons": {"expansion": "Expansions", "adapter": "Adapters"},
-    "Software platforms": {"engine": "Engines", "runtime": "Runtimes", "interpreter": "Interpreters",
-                           "fantasy_console": "Fantasy consoles"},
+    "Software platforms": {
+        "engine": "Engines",
+        "runtime": "Runtimes",
+        "interpreter": "Interpreters",
+        "fantasy_console": "Fantasy consoles",
+    },
 }
 
 
 def category_options():
-    return "".join(f'<option value="{category}" data-kinds="{" ".join(kinds)}">{category}</option>'
-                   for category, kinds in CATEGORIES.items())
+    return "".join(
+        f'<option value="{category}" data-kinds="{" ".join(kinds)}">{category}</option>'
+        for category, kinds in CATEGORIES.items()
+    )
 
 
 def systems_page(facts, search_terms):
-    categories = {kind: (category, label) for category, kinds in CATEGORIES.items() for kind, label in kinds.items()}
+    categories = {
+        kind: (category, label) for category, kinds in CATEGORIES.items() for kind, label in kinds.items()
+    }
     rows = []
     for key, row in sorted(facts.items(), key=lambda item: item[1]["name"].casefold()):
         category, kind = categories[row["kind"]]
         history = row["history"]
         gen = history.get("generation")
-        generation = f'Gen {gen} · {history["generation_family"]}' if gen else ""
+        generation = f"Gen {gen} · {history['generation_family']}" if gen else ""
         year = history.get("year", "")
         name = escape(row["name"])
-        rows.append(f'<tr data-system="{escape(key)}" data-category="{category}" data-kind="{kind}" '
-                    f'data-generation="{generation}" data-year="{year}" data-search="{escape(chr(10).join(search_terms[key]))}">'
-                    f'<td class="include-cell"><input type="checkbox" checked disabled aria-label="Include {name}"></td>'
-                    f'<th scope="row"><a href="review.html#{escape(key)}">{name}</a></th>'
-                    f'<td class="category-cell">{category}</td><td class="generation-cell">{generation or "—"}</td>'
-                    f'<td class="year-cell">{year or "—"}</td></tr>')
-    return (page_template("systems.html")
-            .replace("/* BASE_CSS */", (WEB / "explorer.css").read_text())
-            .replace("/* SYSTEMS_CSS */", (WEB / "systems.css").read_text())
-            .replace("/* SELECTION_JS */", (WEB / "system-selection.js").read_text())
-            .replace("/* SYSTEMS_JS */", (WEB / "systems.js").read_text())
-            .replace("<!-- CATEGORY_OPTIONS -->", category_options())
-            .replace("<!-- SYSTEM_ROWS -->", "".join(rows)))
+        rows.append(
+            f'<tr data-system="{escape(key)}" data-category="{category}" data-kind="{kind}" '
+            f'data-generation="{generation}" data-year="{year}" data-search="{escape(chr(10).join(search_terms[key]))}">'
+            f'<td class="include-cell"><input type="checkbox" checked disabled aria-label="Include {name}"></td>'
+            f'<th scope="row"><a href="review.html#{escape(key)}">{name}</a></th>'
+            f'<td class="category-cell">{category}</td><td class="generation-cell">{generation or "—"}</td>'
+            f'<td class="year-cell">{year or "—"}</td></tr>'
+        )
+    return (
+        page_template("systems.html")
+        .replace("/* BASE_CSS */", (WEB / "explorer.css").read_text())
+        .replace("/* SYSTEMS_CSS */", (WEB / "systems.css").read_text())
+        .replace("/* SELECTION_JS */", (WEB / "system-selection.js").read_text())
+        .replace("/* SYSTEMS_JS */", (WEB / "systems.js").read_text())
+        .replace("<!-- CATEGORY_OPTIONS -->", category_options())
+        .replace("<!-- SYSTEM_ROWS -->", "".join(rows))
+    )

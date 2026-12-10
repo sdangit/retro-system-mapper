@@ -16,11 +16,17 @@ class FolderWorkflow(unittest.TestCase):
         self.root = Path(tmp.name)
         self.output = self.root / "handhelds"
         self.profile = self.root / "export.json"
-        self.data = {"format": "retro-system-mapper/folders-v1", "devices": ["rg-sp", "pocket-nova"],
-                     "catalog_sha256": digest((DATA / "catalog.json").read_bytes()), "placement": "overlap",
-                     "systems": {"nintendo.game-boy-advance": {"targets": {"rg-sp": "primary", "pocket-nova": "secondary"}},
-                                 "sega.32x": {"targets": {"pocket-nova": "selected"}},
-                                 "nintendo.3ds": {"targets": {}}}}
+        self.data = {
+            "format": "retro-system-mapper/folders-v1",
+            "devices": ["rg-sp", "pocket-nova"],
+            "catalog_sha256": digest((DATA / "catalog.json").read_bytes()),
+            "placement": "overlap",
+            "systems": {
+                "nintendo.game-boy-advance": {"targets": {"rg-sp": "primary", "pocket-nova": "secondary"}},
+                "sega.32x": {"targets": {"pocket-nova": "selected"}},
+                "nintendo.3ds": {"targets": {}},
+            },
+        }
         self.profile.write_text(json.dumps(self.data))
 
     def cli(self, *args):
@@ -71,8 +77,18 @@ class FolderWorkflow(unittest.TestCase):
         first = self.root / "first"
         first.mkdir()
         with self.assertRaises(SystemExit):
-            self.cli("--move-folders", "--device", "pocket-nova", "--apply",
-                     "--from-folder", "nintendo.game-boy-advance", first, "--from-folder", "sega.32x", source)
+            self.cli(
+                "--move-folders",
+                "--device",
+                "pocket-nova",
+                "--apply",
+                "--from-folder",
+                "nintendo.game-boy-advance",
+                first,
+                "--from-folder",
+                "sega.32x",
+                source,
+            )
         self.assertTrue(first.is_dir())
         self.data["systems"]["../outside"] = {"targets": {"pocket-nova": "primary"}}
         with self.assertRaises(ValueError):

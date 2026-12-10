@@ -1,0 +1,52 @@
+{
+  "files": {
+    "includes": [
+      "web/**/*.js",
+      "web/**/*.css",
+      "tests/**/*.cjs",
+      "!web/dark-palette.css"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "linter": {
+    "rules": {
+      "preset": "none",
+      "correctness": {
+        "noConstAssign": "error",
+        "noUndeclaredVariables": "error",
+        "noUnreachable": "error"
+      },
+      "suspicious": {
+        "noDoubleEquals": "error",
+        "noDuplicateObjectKeys": "error",
+        "noFallthroughSwitchClause": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "web/**/*.js"
+      ],
+      "javascript": {
+        "globals": [
+          "MapperState",
+          "HandheldCollection",
+          "SystemSelection",
+          "readMappingSettings",
+          "pickKey",
+          "rankPlacements",
+          "DEFAULT_MINIMUM_COVERAGE",
+          "layoutLabels",
+          "downloadJson",
+          "mappingStorageKey",
+          "setupBackup"
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """Render all ES-DE directories, including unresolved aliases and OS-specific placeholders."""
-from html import escape
+
 import re
+from html import escape
 
 from .catalog import read_json
 from .theme import WEB, page_template
@@ -9,7 +10,7 @@ from .theme import WEB, page_template
 def profile_cell(profile, route):
     attr = f'data-profile="{escape(profile)}"'
     if route is None:
-        return f'<td {attr}>Absent</td>'
+        return f"<td {attr}>Absent</td>"
     listed, placeholders = route["listed"], route["placeholders"]
     label = f"{len(listed)} listed" if listed else "Placeholder" if placeholders else "No command"
     if listed and placeholders:
@@ -19,9 +20,9 @@ def profile_cell(profile, route):
         body.append(escape(route["name"]))
     for title, labels in (("Launchers", listed), ("Placeholders", placeholders)):
         if labels:
-            items = "".join(f'<li>{escape(item)}</li>' for item in labels)
-            body.append(f'<strong>{title}</strong><ul>{items}</ul>')
-    return f'<td {attr}><details><summary>{label}</summary>{"".join(body)}</details></td>'
+            items = "".join(f"<li>{escape(item)}</li>" for item in labels)
+            body.append(f"<strong>{title}</strong><ul>{items}</ul>")
+    return f"<td {attr}><details><summary>{label}</summary>{''.join(body)}</details></td>"
 
 
 def directories_page():
@@ -45,17 +46,21 @@ def directories_page():
         elif not ids:
             decision = reviews.get(f"esde/{key}")
             identity = escape(decision[1]) if decision else "Catalog identity pending review."
-        caption = f'<code>{escape(key)}</code><small>{escape(folder["name"])}</small>'
+        caption = f"<code>{escape(key)}</code><small>{escape(folder['name'])}</small>"
         identity_label = "Catalog identity" if ids else "Identity review"
-        heading = f'<th scope="row">{caption}<details><summary>{identity_label}</summary>{identity}</details></th>'
+        heading = (
+            f'<th scope="row">{caption}<details><summary>{identity_label}</summary>{identity}</details></th>'
+        )
         search.extend(r["name"] for r in folder["profiles"].values() if r.get("name"))
         terms = re.sub(r"[^a-z0-9]+", " ", " ".join(search).lower()).strip()
         cells = "".join(profile_cell(p, folder["profiles"].get(p)) for p, _ in profiles)
         rows.append(f'<tr id="folder-{escape(key)}" data-search="{escape(terms)}">{heading}{cells}</tr>')
-    return (page_template("directories.html")
-            .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
-            .replace("<!-- COUNT -->", str(len(rows)))
-            .replace("<!-- OPTIONS -->", "".join(options))
-            .replace("<!-- LABELS -->", "".join(headings))
-            .replace("<!-- ROWS -->", "\n".join(rows))
-            .replace("<!-- SOURCES -->", "Pinned ES-DE configurations · " + " · ".join(sources)))
+    return (
+        page_template("directories.html")
+        .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
+        .replace("<!-- COUNT -->", str(len(rows)))
+        .replace("<!-- OPTIONS -->", "".join(options))
+        .replace("<!-- LABELS -->", "".join(headings))
+        .replace("<!-- ROWS -->", "\n".join(rows))
+        .replace("<!-- SOURCES -->", "Pinned ES-DE configurations · " + " · ".join(sources))
+    )

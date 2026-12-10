@@ -1,6 +1,6 @@
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from xml.etree import ElementTree as ET
 
 from tools.arcade_1g1r import select, write_dats
@@ -18,20 +18,28 @@ def game(name, title, parent=None, status="good"):
 
 class ArcadeSelectionTests(unittest.TestCase):
     def test_region_then_build_date_and_natural_revision(self):
-        variants = [game("parent", "Test (Europe 980101)"), game("world", "Test (World 970101)", "parent"),
-                    game("old", "Test (US 950101, Rev 20)", "parent"),
-                    game("rev2", "Test (USA 960101, Rev 2)", "parent"),
-                    game("rev10", "Test (USA 960101, Rev 10)", "parent"),
-                    game("boot", "Test (USA 990101 Phoenix Edition) (bootleg)", "parent"),
-                    game("bad", "Test (USA 000101)", "parent", status="preliminary")]
+        variants = [
+            game("parent", "Test (Europe 980101)"),
+            game("world", "Test (World 970101)", "parent"),
+            game("old", "Test (US 950101, Rev 20)", "parent"),
+            game("rev2", "Test (USA 960101, Rev 2)", "parent"),
+            game("rev10", "Test (USA 960101, Rev 10)", "parent"),
+            game("boot", "Test (USA 990101 Phoenix Edition) (bootleg)", "parent"),
+            game("bad", "Test (USA 000101)", "parent", status="preliminary"),
+        ]
         _, selected, excluded = select({g.get("name"): g for g in reversed(variants)})
         self.assertEqual(selected, {"parent": "rev10"})
         self.assertEqual(excluded, {"boot": "bootleg", "bad": "preliminary driver"})
 
     def test_aliases_set_numbers_override_and_shared_bios(self):
-        variants = [game("repulse", "Repulse"), game("set1", "'99: The Last War (set 1)", "repulse"),
-                    game("set2", "'99: The Last War (set 2)", "set1"), game("kyugo", "'99: The Last War (Kyugo)", "repulse"),
-                    game("other", "Other"), ET.Element("game", name="bios", isbios="yes")]
+        variants = [
+            game("repulse", "Repulse"),
+            game("set1", "'99: The Last War (set 1)", "repulse"),
+            game("set2", "'99: The Last War (set 2)", "set1"),
+            game("kyugo", "'99: The Last War (Kyugo)", "repulse"),
+            game("other", "Other"),
+            ET.Element("game", name="bios", isbios="yes"),
+        ]
         variants[0].set("romof", "bios")
         variants[4].set("romof", "bios")
         games = {g.get("name"): g for g in variants}

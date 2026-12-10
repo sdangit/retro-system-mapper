@@ -20,12 +20,14 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup
       - run: make check
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
       - name: Upload tested beta
         if: >-
           github.event_name == 'pull_request' && github.event.action != 'closed' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           contains(github.event.pull_request.labels.*.name, 'beta')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: beta-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
           path: dist/

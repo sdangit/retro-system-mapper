@@ -6,6 +6,8 @@ Find a home for each retro system in your handheld collection. Compare how its p
 
 Extract the complete release ZIP and open `index.html` in your browser. To build from a checkout, run `make build` from the repository root with Python and Node.js installed, then open `dist/index.html`. Keep the `models/` directory beside the pages so additional handheld profiles can load. The site works offline.
 
+Edge and Brave can remember a different zoom level for each local file URL. To keep one browser zoom level across views, run `make serve` from your checkout and open [the local site](http://127.0.0.1:8000/).
+
 1. Open **Edit my handhelds** and choose your devices.
 2. Select **Display first** or **Controls first**, then **Aspect fit** or **Integer fit**.
 3. Browse **By handheld** to see what to play on each device. Open a system to compare its display modes, or use **System matrix** to inspect why a placement qualifies.

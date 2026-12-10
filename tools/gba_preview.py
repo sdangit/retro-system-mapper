@@ -1,11 +1,12 @@
 """Preview native GBA cartridges for the RG SP. Produces a read-only planning manifest."""
+
 import argparse
-from collections import Counter
 import hashlib
 import json
 import os
-from pathlib import Path
 import unicodedata
+from collections import Counter
+from pathlib import Path
 
 from ._shared.catalog import read_json
 from .inventory import SKIP_DIRS
@@ -17,19 +18,30 @@ def path_key(path):
 
 def scan_paths(root, gba_only):
     paths = {}
+
     def fail(exc):
         raise exc
+
     for parent, dirs, names in os.walk(root, onerror=fail, followlinks=False):
         # Include destination directories and symlinks as occupied paths.
         if not gba_only:
             for name in dirs:
                 path = Path(parent, name)
                 paths.setdefault(path_key(path.relative_to(root)), []).append(path)
-        dirs[:] = [n for n in dirs if not (Path(parent) / n).is_symlink()
-                   and (not gba_only or (not n.startswith(".") and n.lower() not in SKIP_DIRS))]
+        dirs[:] = [
+            n
+            for n in dirs
+            if not (Path(parent) / n).is_symlink()
+            and (not gba_only or (not n.startswith(".") and n.lower() not in SKIP_DIRS))
+        ]
         for name in names:
             path = Path(parent, name)
-            if gba_only and (name.startswith(".") or path.suffix.lower() != ".gba" or path.is_symlink() or not path.is_file()):
+            if gba_only and (
+                name.startswith(".")
+                or path.suffix.lower() != ".gba"
+                or path.is_symlink()
+                or not path.is_file()
+            ):
                 continue
             paths.setdefault(path_key(path.relative_to(root)), []).append(path)
     return paths
@@ -63,8 +75,11 @@ def preview(source, target=None):
             digest = None
             if len(paths) > 1 or len(matches) > 1:
                 action = "name_collision"
-            elif any(len(existing[k]) != 1 or existing[k][0].is_symlink() or not existing[k][0].is_dir()
-                     for k in (path_key(p) for p in rel.parents) if k in existing):
+            elif any(
+                len(existing[k]) != 1 or existing[k][0].is_symlink() or not existing[k][0].is_dir()
+                for k in (path_key(p) for p in rel.parents)
+                if k in existing
+            ):
                 action = "parent_conflict"
             elif matches:
                 dst = matches[0]
@@ -74,14 +89,26 @@ def preview(source, target=None):
                     digest = sha256(src)
                     action = "already_present" if digest == sha256(dst) else "conflict"
             entries.append(dict(relative_path=rel.as_posix(), bytes=size, action=action, sha256=digest))
-    candidate = next(r for r in read_json("assignment-candidates.json")
-                     if r["entity"] == "nintendo.game-boy-advance" and r["device"] == "rg-sp")
-    return dict(version=1, dry_run=True, source=str(source), target_gba_directory=str(target) if target else None,
-                entity=candidate["entity"], device=candidate["device"], proposed_state=candidate["proposed_state"],
-                assignment_status=candidate["status"], reason=candidate["rationale"],
-                scope="Native .gba files by extension. No archive identification, save handling or game testing.",
-                total_bytes=sum(e["bytes"] for e in entries), counts=dict(Counter(e["action"] for e in entries)),
-                items=entries)
+    candidate = next(
+        r
+        for r in read_json("assignment-candidates.json")
+        if r["entity"] == "nintendo.game-boy-advance" and r["device"] == "rg-sp"
+    )
+    return dict(
+        version=1,
+        dry_run=True,
+        source=str(source),
+        target_gba_directory=str(target) if target else None,
+        entity=candidate["entity"],
+        device=candidate["device"],
+        proposed_state=candidate["proposed_state"],
+        assignment_status=candidate["status"],
+        reason=candidate["rationale"],
+        scope="Native .gba files by extension. No archive identification, save handling or game testing.",
+        total_bytes=sum(e["bytes"] for e in entries),
+        counts=dict(Counter(e["action"] for e in entries)),
+        items=entries,
+    )
 
 
 if __name__ == "__main__":
@@ -89,7 +116,9 @@ if __name__ == "__main__":
     parser.add_argument("source_gba_directory", type=Path)
     targets = parser.add_mutually_exclusive_group()
     targets.add_argument("--target-gba-directory", type=Path)
-    targets.add_argument("--target-rom-root", type=Path, help="RG SP ROM root containing the observed GBA folder")
+    targets.add_argument(
+        "--target-rom-root", type=Path, help="RG SP ROM root containing the observed GBA folder"
+    )
     args = parser.parse_args()
     try:
         target = args.target_gba_directory

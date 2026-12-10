@@ -1,10 +1,11 @@
 """Rebuild the offline Libretro input research index from pinned upstream archives."""
+
 import argparse
 import json
-from pathlib import Path
 import re
 import tarfile
 from collections import defaultdict
+from pathlib import Path
 
 from tools._shared.catalog import CACHE, DATA, es_records, read_json, verified
 
@@ -13,16 +14,36 @@ DOCS_REV = "54c0f6dd30f01b01af6323b8ea089230bcea6895"
 
 # Core-info IDs whose Libretro Docs page uses a different name.
 DOC_PAGES = {
-    "doukutsu_rs": "doukutsu-rs", "nestopia": "nestopia_ue", "nside_sfc_balanced": "nside_balanced",
-    "81": "eightyone", "cap32": "caprice32", "desmume2015": "desmume_2015",
-    "ep128emu_core": "ep128emu", "lowresnx": "lowres_nx", "mame2003": "mame_2003",
-    "mame2010": "mame_2010", "mednafen_gba": "beetle_gba", "mednafen_lynx": "beetle_lynx",
-    "mednafen_ngp": "beetle_neopop", "mednafen_pce_fast": "beetle_pce_fast",
-    "mednafen_pcfx": "beetle_pc_fx", "mednafen_psx": "beetle_psx", "mednafen_psx_hw": "beetle_psx_hw",
-    "mednafen_saturn": "beetle_saturn", "mednafen_supergrafx": "beetle_sgx", "mednafen_vb": "beetle_vb",
-    "mednafen_wswan": "beetle_cygne", "melondsds": "melonds_ds", "np2kai": "neko_project_ii_kai",
-    "pcsx2": "lrps2", "pokket": "pokketstation", "tgbdual": "tgb_dual", "vbam": "vba_m", "virtualjaguar": "virtual_jaguar",
-    "wasm4": "wasm-4", **{f"snes9x{v}": f"snes9x_{v}" for v in ("2002", "2005", "2005_plus", "2010")},
+    "doukutsu_rs": "doukutsu-rs",
+    "nestopia": "nestopia_ue",
+    "nside_sfc_balanced": "nside_balanced",
+    "81": "eightyone",
+    "cap32": "caprice32",
+    "desmume2015": "desmume_2015",
+    "ep128emu_core": "ep128emu",
+    "lowresnx": "lowres_nx",
+    "mame2003": "mame_2003",
+    "mame2010": "mame_2010",
+    "mednafen_gba": "beetle_gba",
+    "mednafen_lynx": "beetle_lynx",
+    "mednafen_ngp": "beetle_neopop",
+    "mednafen_pce_fast": "beetle_pce_fast",
+    "mednafen_pcfx": "beetle_pc_fx",
+    "mednafen_psx": "beetle_psx",
+    "mednafen_psx_hw": "beetle_psx_hw",
+    "mednafen_saturn": "beetle_saturn",
+    "mednafen_supergrafx": "beetle_sgx",
+    "mednafen_vb": "beetle_vb",
+    "mednafen_wswan": "beetle_cygne",
+    "melondsds": "melonds_ds",
+    "np2kai": "neko_project_ii_kai",
+    "pcsx2": "lrps2",
+    "pokket": "pokketstation",
+    "tgbdual": "tgb_dual",
+    "vbam": "vba_m",
+    "virtualjaguar": "virtual_jaguar",
+    "wasm4": "wasm-4",
+    **{f"snes9x{v}": f"snes9x_{v}" for v in ("2002", "2005", "2005_plus", "2010")},
 }
 
 
@@ -55,8 +76,11 @@ def binding_tables(markdown):
             continue
         if len(cells) != len(header) or all(re.fullmatch(r"[: -]+", s) for s in cells):
             continue
-        if (table is None and not any("retropad" in s.lower() for s in header)
-                and not any("/image/retropad/" in s for s in cells)):
+        if (
+            table is None
+            and not any("retropad" in s.lower() for s in header)
+            and not any("/image/retropad/" in s for s in cells)
+        ):
             continue
         if table is None:
             table = dict(section=heading, columns=header, rows=[])
@@ -77,15 +101,20 @@ def launcher_cores():
             for option in r["launchers"]:
                 if option["placeholder"]:
                     continue
-                for core in re.findall(r"[/\\]([\w-]+)_libretro(?:_android)?\.(?:so|dll|dylib)", option["command"] or ""):
+                for core in re.findall(
+                    r"[/\\]([\w-]+)_libretro(?:_android)?\.(?:so|dll|dylib)", option["command"] or ""
+                ):
                     for system in r["candidates"]:
                         found[core][system].add(r["key"])
     return found
 
 
 def build(info_archive, docs_archive):
-    documents = {Path(path).stem: text for path, text in archive_files(docs_archive, DOCS_REV, ".md")
-                 if Path(path).parent.as_posix() == "docs/library"}
+    documents = {
+        Path(path).stem: text
+        for path, text in archive_files(docs_archive, DOCS_REV, ".md")
+        if Path(path).parent.as_posix() == "docs/library"
+    }
     databases = read_json("libretro-databases.json")
     review = read_json("libretro-system-review.json")
     catalog = {row["id"] for row in read_json("catalog.json")}
@@ -116,10 +145,15 @@ def build(info_archive, docs_archive):
             targets[system]["platform_name"] = info["systemname"]
         for system in decision.get("systems", []):
             targets[system]["core_source"] = decision.get("source") or (
-                f"https://github.com/libretro/libretro-core-info/blob/{INFO_REV}/{name}")
+                f"https://github.com/libretro/libretro-core-info/blob/{INFO_REV}/{name}"
+            )
         if targets.keys() - catalog:
             raise ValueError(f"Unknown systems for {key}: {targets.keys() - catalog}")
-        entry = dict(name=info.get("corename") or info.get("display_name") or key, databases=dbs, systems=dict(sorted(targets.items())))
+        entry = dict(
+            name=info.get("corename") or info.get("display_name") or key,
+            databases=dbs,
+            systems=dict(sorted(targets.items())),
+        )
         entry["platform"] = info.get("systemname") or info.get("display_name")
         if scope:
             entry["scope"] = scope
@@ -140,8 +174,15 @@ def build(info_archive, docs_archive):
         targets = {system: {"core_source": url} for system in guide["systems"]}
         if targets.keys() - catalog or not (targets or key in review["core_scopes"]):
             raise ValueError(f"Invalid platform review for {key}")
-        cores[key] = dict(name=guide["name"], platform=guide["platform"], source=url, doc=key,
-                          databases=[], systems=targets, tables=binding_tables(documents[key]))
+        cores[key] = dict(
+            name=guide["name"],
+            platform=guide["platform"],
+            source=url,
+            doc=key,
+            databases=[],
+            systems=targets,
+            tables=binding_tables(documents[key]),
+        )
         if key in review["core_scopes"]:
             cores[key]["scope"] = review["core_scopes"][key]
     reviewed_pages = {core["doc"] for core in cores.values() if "doc" in core} | review["other_guides"].keys()
@@ -150,10 +191,17 @@ def build(info_archive, docs_archive):
     stale = (review["core_targets"].keys() | review["core_scopes"].keys()) - cores.keys()
     unresolved = database_names - databases.keys() - review["database_scopes"].keys()
     if stale or unresolved:
-        raise ValueError(f"Stale core reviews: {sorted(stale)}. Unreviewed database labels: {sorted(unresolved)}")
-    return dict(info_revision=INFO_REV, docs_revision=DOCS_REV, guide_count=len(documents),
-                other_guides=review["other_guides"], database_scopes=review["database_scopes"],
-                cores=dict(sorted(cores.items())))
+        raise ValueError(
+            f"Stale core reviews: {sorted(stale)}. Unreviewed database labels: {sorted(unresolved)}"
+        )
+    return dict(
+        info_revision=INFO_REV,
+        docs_revision=DOCS_REV,
+        guide_count=len(documents),
+        other_guides=review["other_guides"],
+        database_scopes=review["database_scopes"],
+        cores=dict(sorted(cores.items())),
+    )
 
 
 if __name__ == "__main__":
@@ -162,4 +210,6 @@ if __name__ == "__main__":
     parser.add_argument("docs_archive", type=Path)
     args = parser.parse_args()
     output = build(args.info_archive, args.docs_archive)
-    (DATA / "imports/libretro-cores.json").write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (DATA / "imports/libretro-cores.json").write_text(
+        json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n"
+    )

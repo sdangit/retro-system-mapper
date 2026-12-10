@@ -1,7 +1,7 @@
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from tools._shared.arcade_page import arcade_page
 from tools._shared.arcade_sets import fbneo_layout, inventory, mame_layout, mame_machine_layout
@@ -34,8 +34,10 @@ class ArcadeInventoryTests(unittest.TestCase):
         self.assertEqual(data["aspects"], {"unspecified": 3})
         self.assertEqual(data["skipped"], {"no_coin_inputs": 1, "bios_device_mechanical_or_nonrunnable": 1})
         group = next(g for g in data["groups"] if g["sets"] == ["v", "v2"])
-        self.assertEqual(group["displays"], [dict(type="raster", orientation="vertical",
-                                                  grid=[320, 240], rotate=270, dar=None)])
+        self.assertEqual(
+            group["displays"],
+            [dict(type="raster", orientation="vertical", grid=[320, 240], rotate=270, dar=None)],
+        )
 
     def test_fbneo_oriented_grid_and_explicit_aspect(self):
         xml = """<datafile><header><version>example</version></header>
@@ -70,8 +72,9 @@ class ArcadeInventoryTests(unittest.TestCase):
             path = Path(directory) / "mame.xml"
             path.write_text(xml)
             data = inventory(path, False)
-        self.assertEqual(data["dependencies"], {"clone": ["bios", "game", "soundcard"],
-                                                "game": ["bios", "soundcard"]})
+        self.assertEqual(
+            data["dependencies"], {"clone": ["bios", "game", "soundcard"], "game": ["bios", "soundcard"]}
+        )
         self.assertEqual(data["device_sets"], ["soundcard"])
         self.assertEqual(data["bios_sets"], ["bios"])
         self.assertEqual(data["unresolved_dependencies"], ["clone", "game", "missingdev"])
@@ -119,8 +122,13 @@ class ArcadeInventoryTests(unittest.TestCase):
         self.assertEqual(len(by_name.keys() | support), 50368)
         self.assertTrue(by_name.keys().isdisjoint(support))
         for name, layout in {
-            "conquest": "vertical", "vectrex": "vertical", "gnw_ssparky": "vertical",
-            "gp32": "horizontal", "iphone2g": None, "punchout": None, "m4andycp": None,
+            "conquest": "vertical",
+            "vectrex": "vertical",
+            "gnw_ssparky": "vertical",
+            "gp32": "horizontal",
+            "iphone2g": None,
+            "punchout": None,
+            "m4andycp": None,
         }.items():
             with self.subTest(name=name):
                 self.assertEqual(mame_machine_layout(by_name[name]), layout)
@@ -128,11 +136,13 @@ class ArcadeInventoryTests(unittest.TestCase):
 
     def test_offline_page_contains_search_data_and_presets(self):
         page = arcade_page()
-        data = json.loads(page.split('<script id="arcade-data" type="application/json">', 1)[1].split("</script>", 1)[0])
+        data = json.loads(
+            page.split('<script id="arcade-data" type="application/json">', 1)[1].split("</script>", 1)[0]
+        )
         for catalog in ("mame", "fbneo"):
             self.assertTrue(any("pacman" in g["sets"] for g in data[catalog]))
             for orientation in ("horizontal", "vertical"):
-                self.assertIn(f'display.html?system=arcade.{catalog}-{orientation}', page)
+                self.assertIn(f"display.html?system=arcade.{catalog}-{orientation}", page)
         self.assertIn("19,224", page)
         self.assertIn("8,815", page)
         self.assertIn("6,028 (68.4%)", page)

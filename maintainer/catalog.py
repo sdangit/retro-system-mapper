@@ -1,16 +1,17 @@
 """Inspect pinned metadata and reconcile ES-DE records with reviewed catalog IDs."""
+
 import argparse
 import configparser
 import csv
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 from xml.etree import ElementTree as XML
 
-from tools._shared.catalog import CACHE, ES_PLATFORMS, digest, es_records, read_json, verified
+from tools._shared.catalog import CACHE, digest, es_records, read_json, verified
 
 
 def fetch(sources, cache):
@@ -37,8 +38,9 @@ def launch_option(launcher):
     tokens = (launcher["command"] or "").split()
     form, host = "unknown", None
     if not launcher["placeholder"]:
-        if "%EMULATOR_RETROARCH%" in tokens and ("-L" in tokens or any(
-                token.startswith("%EXTRA_LIBRETRO%=") for token in tokens)):
+        if "%EMULATOR_RETROARCH%" in tokens and (
+            "-L" in tokens or any(token.startswith("%EXTRA_LIBRETRO%=") for token in tokens)
+        ):
             form, host = "libretro_core", "RetroArch"
         elif "%PRECOMMAND_WINE%" in tokens:
             form, host = "standalone", "Wine"
@@ -67,13 +69,18 @@ def core_record(raw):
         name = fields.get(prefix + "path", fields.get(f"firmware{i}"))
         flag = fields.get(prefix + "opt")
         firmware.append(dict(path=name, optional={"true": True, "false": False}.get(flag)))
-    return dict(name=fields["display_name"], system=fields.get("systemname"),
-                declared_version=fields.get("display_version"),
-                experimental={"true": True, "false": False}.get(fields.get("is_experimental")),
-                upstream_experimental={"true": True, "false": False}.get(fields.get("is_experimental")),
-                databases=fields.get("database", "").split("|") if fields.get("database") else [],
-                extensions=fields.get("supported_extensions", "").split("|") if fields.get("supported_extensions") else [],
-                firmware=firmware)
+    return dict(
+        name=fields["display_name"],
+        system=fields.get("systemname"),
+        declared_version=fields.get("display_version"),
+        experimental={"true": True, "false": False}.get(fields.get("is_experimental")),
+        upstream_experimental={"true": True, "false": False}.get(fields.get("is_experimental")),
+        databases=fields.get("database", "").split("|") if fields.get("database") else [],
+        extensions=fields.get("supported_extensions", "").split("|")
+        if fields.get("supported_extensions")
+        else [],
+        firmware=firmware,
+    )
 
 
 def machines(raw):
@@ -83,15 +90,22 @@ def machines(raw):
         if m.get("isdevice") == "yes" or m.get("isbios") == "yes" or m.get("runnable") == "no":
             continue
         inputs = m.find("input")
-        records.append(dict(key=m.attrib["name"], title=m.findtext("description"),
-                            driver_file=m.get("sourcefile"), parent=m.get("cloneof"),
-                            rom_parent=m.get("romof"), sample_parent=m.get("sampleof"),
-                            device_refs=[d.attrib["name"] for d in m.findall("device_ref")],
-                            disks=[d.attrib for d in m.findall("disk")],
-                            displays=[d.attrib for d in m.findall("display")],
-                            input=inputs.attrib if inputs is not None else {},
-                            controls=[c.attrib for c in m.findall("input/control")],
-                            driver=m.find("driver").attrib))
+        records.append(
+            dict(
+                key=m.attrib["name"],
+                title=m.findtext("description"),
+                driver_file=m.get("sourcefile"),
+                parent=m.get("cloneof"),
+                rom_parent=m.get("romof"),
+                sample_parent=m.get("sampleof"),
+                device_refs=[d.attrib["name"] for d in m.findall("device_ref")],
+                disks=[d.attrib for d in m.findall("disk")],
+                displays=[d.attrib for d in m.findall("display")],
+                input=inputs.attrib if inputs is not None else {},
+                controls=[c.attrib for c in m.findall("input/control")],
+                driver=m.find("driver").attrib,
+            )
+        )
     return dict(build=root.attrib["build"], machines=records)
 
 
@@ -99,8 +113,14 @@ def software_list(raw):
     root = XML.fromstring(raw)
     rows = []
     for s in root.findall("software"):
-        rows.append(dict(key=s.attrib["name"], title=s.findtext("description"),
-                         parent=s.get("cloneof"), interfaces=[p.get("interface") for p in s.findall("part")]))
+        rows.append(
+            dict(
+                key=s.attrib["name"],
+                title=s.findtext("description"),
+                parent=s.get("cloneof"),
+                interfaces=[p.get("interface") for p in s.findall("part")],
+            )
+        )
     return dict(list=root.attrib["name"], titles=rows)
 
 
@@ -120,7 +140,8 @@ def summarize(sources, aliases, cache, verbose=False):
                     if len(row["candidates"]) != 1:
                         raise ValueError(f"Unresolved CRT catalog identity for {key} / {row['key']}")
                     crt_routes[row["candidates"][0]] = dict(
-                        source_key=row["key"], options=[launch_option(x) for x in row["launchers"]])
+                        source_key=row["key"], options=[launch_option(x) for x in row["launchers"]]
+                    )
             report["crt_frontend_routes"][key] = crt_routes
             buckets = [0, 0, 0]
             for row in records:
@@ -130,8 +151,9 @@ def summarize(sources, aliases, cache, verbose=False):
                     report["review_queue"].setdefault(row["key"], []).append(key)
                 elif size > 1:
                     report["ambiguous"].setdefault(key, {})[row["key"]] = row["candidates"]
-            report["profiles"][key] = dict(total=len(records), resolved=buckets[1],
-                                           ambiguous=buckets[2], pending=buckets[0])
+            report["profiles"][key] = dict(
+                total=len(records), resolved=buckets[1], ambiguous=buckets[2], pending=buckets[0]
+            )
             if verbose:
                 report.setdefault("frontend_records", {})[key] = records
         elif key.startswith("core-"):
@@ -143,13 +165,22 @@ def summarize(sources, aliases, cache, verbose=False):
         elif key == "recalbox-gba":
             ini = configparser.ConfigParser(interpolation=None)
             ini.read_string(raw.decode())
-            report[key] = dict(folder=ini["system"]["roms.folder"].strip('"'),
-                               core_candidates=[ini[g]["core"].strip('"') for g in ini if g.startswith("core.")])
+            report[key] = dict(
+                folder=ini["system"]["roms.folder"].strip('"'),
+                core_candidates=[ini[g]["core"].strip('"') for g in ini if g.startswith("core.")],
+            )
         elif key == "emudeck-nintendo":
             rows = csv.DictReader(raw.decode().splitlines())
-            report[key] = [dict(system=r["System"].strip("*"), folder=r["ROM Folder Name"],
-                                formats=r["File Format"], bios=r["BIOS Files"]) for r in rows
-                           if r["ROM Folder Name"] == "gba"]
+            report[key] = [
+                dict(
+                    system=r["System"].strip("*"),
+                    folder=r["ROM Folder Name"],
+                    formats=r["File Format"],
+                    bios=r["BIOS Files"],
+                )
+                for r in rows
+                if r["ROM Folder Name"] == "gba"
+            ]
     return report
 
 

@@ -1,13 +1,13 @@
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
-from tools._shared.catalog import read_json
-from tools.compare import compare
 from maintainer.crosswalk import crosswalk
+from tools._shared.catalog import read_json
+from tools._shared.presentation import crt_view
+from tools.compare import compare
 from tools.gba_preview import preview
 from tools.inventory import scan
-from tools._shared.presentation import crt_view
 from tools.staging_report import render
 
 
@@ -26,8 +26,12 @@ class StagingTests(unittest.TestCase):
         self.assertIn("6 face buttons for 6 actions", compare("mame:sf2"))
 
     def test_cross_source_collisions_are_suggestions(self):
-        rows = crosswalk(b'example:\n  name: New Name\n  hardware: computer',
-                         [{"id": "name", "name": "New Name"}], {"example": ["key"]}, [])
+        rows = crosswalk(
+            b"example:\n  name: New Name\n  hardware: computer",
+            [{"id": "name", "name": "New Name"}],
+            {"example": ["key"]},
+            [],
+        )
         self.assertEqual(rows[0]["targets"], [])
         self.assertEqual(rows[0]["suggestions"], ["key", "name"])
 
@@ -36,7 +40,9 @@ class StagingTests(unittest.TestCase):
             root = Path(tmp)
             game = root / "custom-folder"
             game.mkdir()
-            (game / "systeminfo.txt").write_text("System name:\npsx\n\nSupported file extensions:\n.m3u .cue .bin")
+            (game / "systeminfo.txt").write_text(
+                "System name:\npsx\n\nSupported file extensions:\n.m3u .cue .bin"
+            )
             (game / "Game.m3u").write_text("Game.cue\nMissing.cue\n../outside\n")
             (game / "Game.cue").write_text('FILE "Game track.bin" BINARY\n')
             (game / "Game track.bin").touch()
@@ -64,7 +70,9 @@ class StagingTests(unittest.TestCase):
             (dst / "same.gba").write_bytes(b"src")
             (dst / "diff.gba").write_bytes(b"dst")
             self.assertEqual(preview(src)["counts"], {"target_unknown": 3})
-            self.assertEqual(preview(src, dst)["counts"], {"already_present": 1, "conflict": 1, "would_copy": 1})
+            self.assertEqual(
+                preview(src, dst)["counts"], {"already_present": 1, "conflict": 1, "would_copy": 1}
+            )
             self.assertFalse((dst / "new.gba").exists())
             self.assertEqual((dst / "diff.gba").read_bytes(), b"dst")
             with self.assertRaises(ValueError):

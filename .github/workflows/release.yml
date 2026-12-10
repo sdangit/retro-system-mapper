@@ -18,7 +18,7 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
       - uses: ./.github/actions/setup
       - run: make release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: offline-release
           path: releases/*.zip
@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: offline-release
           path: releases

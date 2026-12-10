@@ -1,13 +1,13 @@
 """Count TOSEC source labels, sets, and display clues from a complete official DAT pack."""
+
 import argparse
-from collections import Counter, defaultdict
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
 import re
 import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
-
 
 VIDEO = re.compile(r"\((CGA|EGA|HGC|MCGA|MDA|NTSC|NTSC-PAL|PAL|PAL-60|PAL-NTSC|SVGA|VGA|XGA)\)", re.I)
 DIMENSIONS = re.compile(r"(?<![\w])\d{2,4}\s*[x×]\s*\d{2,4}(?![\w])", re.I)
@@ -45,7 +45,10 @@ def inventory(path):
                 if game_dat:
                     row["game_category_sets"] += 1
                 name = item.get("name", "")
-                for field, values in (("description", item.findall("description")), ("comment", item.findall("comment"))):
+                for field, values in (
+                    ("description", item.findall("description")),
+                    ("comment", item.findall("comment")),
+                ):
                     for value in values:
                         if value.text and value.text != name and DIMENSIONS.search(value.text):
                             free_text[field + "_with_additional_dimension_text"] += 1
@@ -65,14 +68,42 @@ def inventory(path):
             branches[branch].update(row)
             platforms[(parts[0], branch)].update(row)
     return dict(
-        archive=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-        branches=dict(sorted(branches.items())), xml_elements_and_attributes={k: sorted(v) for k,v in sorted(tags.items())},
-        parenthesized_video_flags=dict(flags.most_common()), text_scan=dict(sorted(free_text.items())),
-        columns=["source_label", "branch", "dats", "sets", "files", "game_category_sets",
-                 "video_flag_sets", "dimension_text_sets", "game_category_dimension_text_sets"],
-        rows=[[label, branch, *(row[key] for key in ("dats", "sets", "files", "game_category_sets",
-                "video_flag_sets", "dimension_text_sets", "game_category_dimension_text_sets"))]
-              for (label, branch), row in sorted(platforms.items())],
+        archive=path.name,
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        branches=dict(sorted(branches.items())),
+        xml_elements_and_attributes={k: sorted(v) for k, v in sorted(tags.items())},
+        parenthesized_video_flags=dict(flags.most_common()),
+        text_scan=dict(sorted(free_text.items())),
+        columns=[
+            "source_label",
+            "branch",
+            "dats",
+            "sets",
+            "files",
+            "game_category_sets",
+            "video_flag_sets",
+            "dimension_text_sets",
+            "game_category_dimension_text_sets",
+        ],
+        rows=[
+            [
+                label,
+                branch,
+                *(
+                    row[key]
+                    for key in (
+                        "dats",
+                        "sets",
+                        "files",
+                        "game_category_sets",
+                        "video_flag_sets",
+                        "dimension_text_sets",
+                        "game_category_dimension_text_sets",
+                    )
+                ),
+            ]
+            for (label, branch), row in sorted(platforms.items())
+        ],
     ), samples
 
 
@@ -86,7 +117,11 @@ if __name__ == "__main__":
     # One row per line keeps the full source inventory readable in a text diff.
     rows = result.pop("rows")
     body = json.dumps(result, indent=2, ensure_ascii=False)[:-2]
-    args.output.write_text(body + ',\n  "rows": [\n' + ",\n".join("    " + json.dumps(row, ensure_ascii=False)
-                           for row in rows) + "\n  ]\n}\n")
+    args.output.write_text(
+        body
+        + ',\n  "rows": [\n'
+        + ",\n".join("    " + json.dumps(row, ensure_ascii=False) for row in rows)
+        + "\n  ]\n}\n"
+    )
     if args.dimension_examples:
         args.dimension_examples.write_text(json.dumps(matches, ensure_ascii=False, indent=2) + "\n")

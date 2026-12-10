@@ -20,6 +20,12 @@
 <span id="system-count" class="picker-announcement" role="status"></span></div></div>
 <section class="inspector" aria-label="Selected handheld">
 <div class="preview"><div class="preview-head"><strong>Viewport preview</strong><button type="button" id="pattern" aria-pressed="false">Test grid</button></div>
+<div class="preview-handhelds" role="group" aria-label="Handheld in preview">
+  <button type="button" id="previous-handheld" aria-label="Previous handheld">‹</button>
+  <select id="preview-handheld" aria-label="Choose handheld"></select>
+  <span id="handheld-position"></span>
+  <button type="button" id="next-handheld" aria-label="Next handheld">›</button>
+</div>
 <div id="stage" class="stage" role="img" aria-label="Panel viewport">
 <div id="paired-preview" hidden></div><div class="panel" id="panel"><div id="aperture"></div><div id="active"><canvas id="landscape" width="240" height="160" aria-hidden="true"></canvas><div class="grid-art" aria-hidden="true"><span></span></div></div><div id="gate-icon" aria-hidden="true">×</div></div></div>
 <div class="preview-foot"><span id="diagram-caption"></span><span id="panel-aspect"></span></div></div>

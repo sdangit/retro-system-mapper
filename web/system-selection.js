@@ -3,13 +3,15 @@ const SystemSelection = (() => {
   function read() {
     try {
       const ids = JSON.parse(localStorage.getItem(key));
-      if (Array.isArray(ids)) return new Set(ids.filter(id => typeof id === "string"));
-    } catch { /* Keep the catalog available when storage is disabled. */ }
+      if (Array.isArray(ids)) return new Set(ids.filter((id) => typeof id === "string"));
+    } catch {
+      /* Keep the catalog available when storage is disabled. */
+    }
     return new Set();
   }
   function apply(changes) {
     const excluded = read();
-    for (const [id,include] of changes) {
+    for (const [id, include] of changes) {
       if (include) excluded.delete(id);
       else excluded.add(id);
     }
@@ -17,10 +19,12 @@ const SystemSelection = (() => {
     return excluded;
   }
   function onChange(update) {
-    window.addEventListener("storage", event => {
+    window.addEventListener("storage", (event) => {
       if (event.key === key || event.key === null) update(read());
     });
-    window.addEventListener("pageshow", event => { if (event.persisted) update(read()); });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) update(read());
+    });
   }
-  return {read,apply,onChange};
+  return { read, apply, onChange };
 })();

@@ -5,8 +5,8 @@
 <title>ES-DE folders · Retro System Mapper</title>
 <style>/* EXPLORER_CSS */
 .controls{display:flex;align-items:end;gap:1rem;flex-wrap:wrap;margin:1rem 0}
-.controls label{display:grid;gap:.3rem;font-weight:600}
-.controls input,.controls select{font:inherit;color:var(--ink);background:var(--surface,#fbfaf5);padding:.45rem .6rem;border-radius:.35rem;border:1px solid var(--control-border,#aab6a7)}
+.controls label{display:grid;gap:.3rem;min-width:0;max-width:100%}
+.controls input,.controls select{color:var(--ink);background:var(--surface,#fbfaf5);padding:.45rem .6rem;border-radius:.35rem;border:1px solid var(--control-border,#aab6a7)}
 #esde th,#esde td{min-width:6rem;padding:.5rem .65rem;border-bottom:1px solid var(--hair)}
 #esde th[scope=row]{font-weight:400;min-width:13rem;max-width:22rem}
 #esde th code{font-weight:bold}
@@ -18,7 +18,7 @@
 </style><!-- THEME_HEAD -->
 </head>
 <body>
-<header class="mast"><div class="mast-in"><div class="brand">Retro System Mapper</div>
+<header class="mast"><div class="mast-in"><div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div>
 <!-- SITE_NAV --></div></header>
 <main id="esde"><div class="page-head"><div><h1>ES-DE folders</h1>
 <p>Open a cell for its folder path and launcher names. A placeholder reserves the folder. A listed launcher still needs a compatible emulator installed.</p></div></div>
