@@ -31,8 +31,11 @@
         <fieldset id="criteria"><legend>Rank handhelds</legend>
           <label>Priority <select id="priority"><option value="display">Display first</option><option value="controls">Controls first</option></select></label>
           <label>Scaling <select id="scaling"><option value="aspect">Aspect fit</option><option value="integer">Integer fit</option></select></label>
-          <label><input type="checkbox" id="allow-different" checked="checked"/> Allow different aspect ratios</label>
-          <label>Minimum aspect-fit coverage for different ratios (%) <input type="number" id="minimum" min="0" max="100" step="1" value="60"/></label>
+          <div class="aspect-options">
+            <input type="checkbox" id="allow-different" checked="checked"/>
+            <label for="allow-different">Allow other aspect ratios</label>
+            <label class="coverage-option">Min. coverage <input type="number" id="minimum" aria-label="Minimum aspect-fit coverage (percent)" min="0" max="100" step="1" value="60"/> %</label>
+          </div>
           <label><input type="checkbox" id="combine-screens"/> Allow one-screen fallback for dual-screen games</label>
           <label><input type="checkbox" id="use-one-panel"/> Allow dual-screen handhelds as fallback for single-screen games</label>
           <label>Placement <select id="placement"><option value="overlap">Allow overlap within the primary’s aspect-ratio group</option><option value="single">Primary only</option></select></label>
