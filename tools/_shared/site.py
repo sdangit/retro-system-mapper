@@ -84,7 +84,7 @@ def overview(report=None, facts=None, search_terms=None):
         assignments = {device: {} for device in columns}
         for i, (mode, default) in enumerate(zip(facts[key]["display_modes"], ranked[key])):
             label = escape(mode["label"])
-            name = f"{base} ({label})" if label else base
+            name = f'{base}<span class="mode-suffix"> ({label})</span>' if label else base
             cells = []
             for device in columns:
                 state = default["states"].get(device)
@@ -109,7 +109,7 @@ def overview(report=None, facts=None, search_terms=None):
             for state, entries in placements.items():
                 links = [f'<a href="{href}" aria-describedby="key-{state}" title="{reason}">'
                          f'{name if len(entries) == 1 else label}</a>' for label, name, href, reason in entries]
-                display = links[0] if len(links) == 1 else f'{base} ({", ".join(links)})'
+                display = links[0] if len(links) == 1 else f'{base}<span class="mode-suffix"> ({", ".join(links)})</span>'
                 columns[device].append(
                     f'<li {cell_data} data-state="{state}"><span class="assignment-mark" aria-hidden="true" '
                     f'title="{STATE_LABELS[state]}">{MARKS[state]}</span><span>{display}</span></li>')

@@ -141,6 +141,11 @@
     };
     return button;
   }
+  function modeSuffix(text) {
+    const span = element("span",text);
+    span.className = "mode-suffix";
+    return span;
+  }
   function labeledItem(key, role, entries) {
     const item = element("li");
     Object.assign(item.dataset,{system:key,kind:db.rows[key].kind,state:role});
@@ -160,17 +165,20 @@
       const summary = element("summary",base);
       if (db.marks[role]) summary.setAttribute("aria-describedby","key-" + role);
       text.append(summary);
-    } else if (grouped) text.append(base + " (");
+    } else if (grouped) text.append(base);
+    const links = grouped ? modeSuffix(folded ? "" : " (") : text;
+    if (grouped) text.append(links);
     entries.forEach(({name, label, target, reason, mode}, i) => {
-      if (i && !folded) text.append(", ");
-      const textLabel = grouped ? label : hideModes.checked ? base : name;
+      if (i && !folded) links.append(", ");
+      const textLabel = grouped ? label : base;
       const a = $("edit-primaries").checked ? editButton(key,mode,textLabel) : link(textLabel,target);
+      if (!grouped && !hideModes.checked && label) a.append(modeSuffix(" (" + label + ")"));
       a.title = hideModes.checked ? name + " · " + reason : reason;
       if (hideModes.checked && !grouped && a.tagName === "A") a.setAttribute("aria-label",name);
       if (db.marks[role]) a.setAttribute("aria-describedby","key-" + role);
-      text.append(a);
+      links.append(a);
     });
-    if (grouped && !folded) text.append(")");
+    if (grouped && !folded) links.append(")");
     item.append(text);
     return item;
   }
@@ -205,7 +213,7 @@
     params.set("device", id);
     if (layout) params.set("layout",layout);
     if (sourceMode != null) params.set("mode", sourceMode);
-    return "display.html?" + params + "#system-" + key;
+    return "display.html?" + params;
   }
   const exportButton = $("export-mapping");
   let snapshot;
@@ -251,8 +259,8 @@
         Object.assign(row.dataset,{system:key,kind:facts.kind,mode:i,default:result.first});
         const header = element("th");
         header.scope = "row";
-        const rowLabel = hideModes.checked ? base : name;
-        const action = $("edit-primaries").checked ? editButton(key,i,rowLabel) : link(rowLabel,"review.html#" + key);
+        const action = $("edit-primaries").checked ? editButton(key,i,base) : link(base,"review.html#" + key);
+        if (!hideModes.checked && mode.label) action.append(modeSuffix(" (" + mode.label + ")"));
         if (hideModes.checked && mode.label) {
           action.title = name;
           if (action.tagName === "A") action.setAttribute("aria-label",name);

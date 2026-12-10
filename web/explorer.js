@@ -122,6 +122,24 @@ const kindNames={console:"Consoles", handheld:"Handhelds", computer:"Computers",
   computer_family:"Computer families", fantasy_console:"Fantasy consoles", arcade_layout:"Arcade layouts", arcade_board:"Arcade boards", expansion:"Expansions", engine:"Engines",
   runtime:"Runtimes", adapter:"Adapters", dedicated_family:"Dedicated systems", interpreter:"Interpreters"};
 setupSystemPicker();
+const handheldPicker = $("preview-handheld");
+const handheldPosition = $("handheld-position");
+for (const device of db.devices) handheldPicker.add(new Option(device.name,device.id));
+if (db.devices.length === 1) {
+  handheldPicker.hidden = $("previous-handheld").hidden = $("next-handheld").hidden = true;
+  handheldPosition.textContent = db.devices[0].name;
+}
+function selectHandheld(id) {
+  pick.device = id;
+  render();
+}
+function cycleHandheld(step) {
+  const next = (handheldPicker.selectedIndex + step + db.devices.length) % db.devices.length;
+  selectHandheld(db.devices[next].id);
+}
+handheldPicker.onchange = () => selectHandheld(handheldPicker.value);
+$("previous-handheld").onclick = () => cycleHandheld(-1);
+$("next-handheld").onclick = () => cycleHandheld(1);
 $("scope").textContent=db.systems.length+" systems · "+db.systems.filter(s=>s.mode).length+" with source modes · "+db.systems.filter(s=>s.frame_dar && !s.mode).length+" with monitor references · "+db.devices.length+" owned handhelds";
 
 pick.testGrid = last.testGrid === true;
@@ -313,9 +331,7 @@ function renderFleet(s,steps){
   $("devices").replaceChildren();
   for(const device of db.devices){
     const r=s.results[device.id], d=r.panel ? {...device,panel_px:r.panel} : device, v=r.views[viewForScaling(r.views)], selected=pick.device===d.id;
-    const b=actionButton("",selected,()=>{
-      pick.device=d.id;render();
-    });b.className="card";b.dataset.device=d.id;
+    const b=actionButton("",selected,()=>selectHandheld(d.id));b.className="card";b.dataset.device=d.id;
     const wrap=el("span"),mini=el("span"),picture=el("i");
     wrap.className="mini-wrap";mini.className="mini";
     if (d.panel_px) mini.style.setProperty("--ratio",d.panel_px[0]/d.panel_px[1]);
@@ -480,6 +496,8 @@ function renderPaired(fits, d, system) {
 }
 function render(){
   const base=db.systems.find(x=>x.id===pick.system),device=db.devices.find(x=>x.id===pick.device);
+  handheldPicker.value = device.id;
+  if (db.devices.length > 1) handheldPosition.textContent = (handheldPicker.selectedIndex + 1) + " of " + db.devices.length;
   const variants=[base,...base.alternate_modes];
   const selected=variants[pick.sourceMode] || base;
   const s={...base,mode:selected.mode,results:{...selected.results}};

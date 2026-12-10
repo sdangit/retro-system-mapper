@@ -57,6 +57,8 @@ Integer fit requires a known source grid or documented CRT scanline reference an
 
 Cards follow collection order. **★ Primary** and **◎ Also fits** show the placements in My handhelds for the selected source mode. The checkmark identifies the handheld in the viewport. When an Explorer setting changes the winner, **☆ Preview primary** appears on its card. A manual primary keeps its place while it qualifies.
 
+Use the arrows above the preview image to cycle through your collection. The arrows wrap from the last handheld to the first and back. Select the handheld name to jump directly to another device while keeping the current comparison settings.
+
 Under integer scaling, **Compare next integer step** shows the crop each single-screen raster needs to gain one whole step on each handheld. The limit applies separately to each edge of the centered active image. A 0% limit allows trimming a CRT border while keeping the whole active image. The calculation requires an existing 1× or larger fit and preserves the mapping’s aspect-ratio and controller criteria. When the limit covers the next step, the viewport zooms to that scale and clips the picture at the panel edges. The coverage percentage counts the visible picture area. Actual games may place important content in the cropped area.
 
 Scaling and the crop experiment travel with you across handhelds, systems, and views in the same tab. Returning through the navigation restores the last comparison. Opening a specific table entry takes you to its handheld, source mode, and mapping scale. Selecting a different system starts with its default source mode and layout.
