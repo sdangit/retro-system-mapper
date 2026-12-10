@@ -21,6 +21,8 @@ For original LCD handhelds, research the physical display and pixel shape. For a
 
 Nintendo specifies a 240 × 160 raster and a 61.2 × 40.8 mm screen for GBA. Both ratios reduce to 3:2. An RG SP's 720 × 480 panel gives an exact 3× fit with square source pixels. [Nintendo technical data](https://www.nintendo.com/en-gb/Support/Legacy-system/Technical-data-619479.html) · [Anbernic RG SP](https://anbernic.com/products/rg-sp)
 
+![Display Explorer showing the Game Boy Advance raster at 3× integer scale on the RG SP, filling all 720 × 480 panel pixels.](images/display-integer-fit.png)
+
 The NTSC NES timing example uses 256 × 240 active samples and 8:7 PAR. Its active-image DAR is 128:105. Including horizontal border to form a 280 × 240 reference frame produces 4:3 at that same PAR. Overscan on a specific television can hide more. Keep the active image and reference frame separate when drawing the preview. [NESdev timing derivation and measurements](https://www.nesdev.org/w/index.php?title=Overscan&oldid=22760)
 
 For a 256 × 224 mode using 8:7 PAR, raw grid aspect is 8:7 and corrected active aspect is 64:49. Neither value alone describes a full CRT. A SNES candidate therefore gets no automatic advantage from the Pocket Classic's near-8:7 screen. Likewise, DOS 320 × 200 artwork intended for a 4:3 monitor should be evaluated at its intended geometry. Raw pixels, forced full-frame 4:3 and widescreen hacks are alternate presentations with explicit labels.

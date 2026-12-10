@@ -4,6 +4,10 @@ The overview compares two common single-raster layouts for each of MAME and Fina
 
 The **arcade lookup** shows the actual recorded displays for a shortname such as `pacman` or `punchout`, or a driver family such as `cps1`. These four recommendations share their parent emulator's ES-DE launch routes. The folders `arcade`, `mame` and `fbneo` retain their upstream names and identities. A launcher listing establishes a frontend route. Game speed, controls and installation depend on the board and the handheld.
 
+Search for `19xxu` and leave **Inventory** set to **Both** to compare how the two catalogs describe the same vertical game. FBNeo gives the displayed 224 × 384 picture and its intended 3:4 shape. MAME gives the 384 × 224 grid and the cabinet’s 270° rotation.
+
+![Two results for 19xxu. The Recorded display column shows a vertical raster for both drivers and a 270° rotation for MAME.](images/arcade-lookup.png)
+
 ## What the counts measure
 
 | Pinned input | Counted sets | Horizontal single raster | Vertical single raster | Remaining |
