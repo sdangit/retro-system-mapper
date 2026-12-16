@@ -42,6 +42,7 @@
   const picks = new Map(Object.entries(saved.picks || {}));
   $("priority").value = saved.priority === "controls" ? "controls" : "display";
   $("combine-screens").checked = saved.combineScreens === true;
+  $("screen-emphasis").value = saved.screenEmphasis || "equal";
   $("use-one-panel").checked = saved.useOnePanel === true;
   $("allow-different").checked = saved.allowDifferent ?? true;
   $("minimum").value = Number.isFinite(saved.minimum)
@@ -286,6 +287,7 @@
       scaling: $("scaling").value,
       allowDifferent: $("allow-different").checked,
       combineScreens: $("combine-screens").checked,
+      screenEmphasis: $("screen-emphasis").value,
       useOnePanel: $("use-one-panel").checked,
       minimum: $("minimum").valueAsNumber,
       placement: $("placement").value,
@@ -297,6 +299,7 @@
     const options = settings();
     const count = [...names.keys()].filter((key) => !excludedSystems.has(key)).length;
     $("system-selection-link").textContent = "Systems included: " + count + " of " + names.size + " · Edit";
+    $("screen-emphasis").disabled = !options.combineScreens;
     $("minimum").disabled = !options.allowDifferent;
     document.querySelector('.mast nav a[href^="display.html"]').href = displayLink();
     snapshot = {
@@ -340,6 +343,7 @@
           primary: result.first,
           targets,
           layouts,
+          emphases: Object.fromEntries(Object.entries(result.emphases || {}).filter(([id]) => targets[id])),
           outside: result.outside,
         });
         for (const [id, role] of Object.entries(targets)) {
@@ -373,11 +377,14 @@
           const cell = element("td"),
             role = targets[id];
           const layout = result.layouts?.[id];
+          const emphasis = result.emphases?.[id];
+          const emphasisLabel =
+            emphasis && options.screenEmphasis !== "equal" ? emphasisLabels[emphasis] : "";
           const pairedLCD = mode.layout === "stacked" || mode.layout === "side_by_side";
           const label =
             pairedLCD && layout
               ? mode.label + " → " + layoutLabels[layout] + " on one display"
-              : [mode.label, layoutLabels[layout]].filter(Boolean).join(" · ");
+              : [mode.label, layoutLabels[layout], emphasisLabel].filter(Boolean).join(" · ");
           const placementName = label ? base + " (" + label + ")" : base;
           const reason = result.reasons[id] || "Outside this device’s placement scope.";
           if (role || !result.states[id]) {

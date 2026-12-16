@@ -2,14 +2,14 @@
   "sources": {
     "retrocatalog": {
       "url": "https://retrocatalog.com/retro-handhelds",
-      "sha256": "cbce305ae45744ec94a977375aa24a2733ed62aae8fb0c6828a5ec7318c59859"
+      "sha256": "a423a4b6f981aaf1f0a5e23122dd6012b526549e5a020d16a67b086686254c13"
     },
     "handhelds_sheet": {
       "url": "https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/edit?gid=0",
-      "sha256": "f37712ba7f043dab90658494c4bd1ae895064a6a11532c8a451d9f5ec42bd12d"
+      "sha256": "76fb59bcac43db3b994df7cfc55494c196f475e0f2676bcbabda0222d63cbfd9"
     }
   },
-  "checked": "2026-12-07",
+  "checked": "2026-12-11",
   "models": [
     {
       "id": "cube-xx",
@@ -36,7 +36,7 @@
         "triggers": 2
       },
       "physical_screens": 1,
-      "performance_ceiling": "dreamcast",
+      "performance_ceiling": "n64",
       "performance_scores": {
         "gb": 100,
         "nes": 100,
@@ -46,7 +46,7 @@
         "ps": 100,
         "ds": 85,
         "n64": 80,
-        "dreamcast": 80,
+        "dreamcast": 50,
         "psp": 50,
         "saturn": 40,
         "gamecube": 10,
@@ -210,6 +210,7 @@
         "sticks": 0,
         "touch": true,
         "dpads": 1,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2,
         "face_buttons": 6,
@@ -280,6 +281,7 @@
         "sticks": 0,
         "touch": true,
         "dpads": 1,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2,
         "face_buttons": 4,
@@ -411,7 +413,10 @@
       "controls": {
         "sticks": 1,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -450,9 +455,12 @@
           "px": [
             320,
             240
-          ]
+          ],
+          "touch": true
         }
       },
+      "face_buttons_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "hardware_source": "https://www.ifixit.com/Guide/Nintendo+2DS+Screen+Replacement/35845"
     },
     {
@@ -474,7 +482,10 @@
       "controls": {
         "sticks": 1,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -513,11 +524,14 @@
           "px": [
             320,
             240
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-3ds-xl",
@@ -538,7 +552,10 @@
       "controls": {
         "sticks": 1,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -577,11 +594,14 @@
           "px": [
             320,
             240
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-abxylute-cloud",
@@ -602,7 +622,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -630,7 +655,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 197,
+        "name": "Abxylute Cloud Gaming Handheld",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks with L3/R3\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-abxylute-one-pro",
@@ -1008,8 +1040,8 @@
       "aspect": "5:3, 4:3",
       "size": "4.7, 4.0",
       "form": "Dual-Screen",
-      "released": "9998 / 01",
-      "upcoming": true,
+      "released": "2026 / 12",
+      "upcoming": false,
       "controls": {
         "sticks": 2,
         "touch": true,
@@ -1057,9 +1089,11 @@
           "px": [
             960,
             720
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.geeky-gadgets.com/anbernic-rg-dds-console-review/",
       "panel_arrangement": "stacked",
       "hardware_source": "https://anbernic.com/a/shop/content/articles/news/anbernic-rg-dds-first-look",
       "sheet": {
@@ -1091,6 +1125,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -1132,9 +1167,11 @@
           "px": [
             1024,
             768
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://anbernic.com/blogs/news/anbernic-rg-ds-plus-first-look",
       "panel_arrangement": "stacked",
       "hardware_source": "https://anbernic.com/blogs/news/anbernic-rg-ds-plus-first-look",
       "sheet": {
@@ -1166,6 +1203,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -1223,7 +1261,11 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -1251,7 +1293,14 @@
       "panel_px": [
         720,
         720
-      ]
+      ],
+      "sheet": {
+        "row": 31,
+        "name": "RG Rotate",
+        "resolution": "720 x 720",
+        "analogs": "❌",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-anbernic-rg-vita",
@@ -1761,12 +1810,14 @@
       "released": "2025 / 04",
       "upcoming": false,
       "controls": {
+        "sticks": 2,
         "touch": true,
         "dpads": 1,
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -1801,7 +1852,8 @@
         "resolution": "1920 x 1080",
         "analogs": "Dual thumbsticks (L3/R3 / Hall)\nCustomizable placement",
         "face_buttons": "4 Buttons / \n6 Buttons"
-      }
+      },
+      "face_buttons_source": "https://www.ayaneo.com/product/AYANEO-3.html"
     },
     {
       "id": "rc-ayaneo-air",
@@ -2115,9 +2167,11 @@
           "px": [
             960,
             640
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://store.ayaneo.com/article/810",
       "panel_arrangement": "stacked",
       "hardware_source": "https://store.ayaneo.com/article/810",
       "sheet": {
@@ -2152,7 +2206,8 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "text_entry": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -2199,7 +2254,7 @@
       ],
       "chip": "AMD Ryzen 7 7840U",
       "ram": "16 GB",
-      "resolution": "1920 x 1200",
+      "resolution": "1920 x 1200 or 1280 x 800",
       "aspect": "16:10",
       "size": "7.0",
       "form": "Horizontal",
@@ -2238,17 +2293,15 @@
         "ps3": 93,
         "currentGen": 90
       },
-      "panel_px": [
-        1920,
-        1200
-      ],
+      "panel_px": null,
       "sheet": {
         "row": 196,
         "name": "AYANEO Geek 1S",
         "resolution": "1920 x 1200 / 1280 x 800",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLeft: Upper placement\nRight: Lower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "display_source": "https://www.ayaneo.com/product/AYANEOGEEK1S.html"
     },
     {
       "id": "rc-ayaneo-kun",
@@ -2581,7 +2634,8 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "motion": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -2639,6 +2693,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -2757,7 +2812,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "3ds",
@@ -2785,7 +2844,14 @@
       "panel_px": [
         960,
         640
-      ]
+      ],
+      "sheet": {
+        "row": 123,
+        "name": "AYANEO Pocket Micro / \nAntech Core Micro",
+        "resolution": "960 x 640",
+        "analogs": "Dual thumbsticks (L3/R3 / Hall)\nLower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-ayaneo-pocket-micro-2",
@@ -2868,6 +2934,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -3042,9 +3109,11 @@
       "released": "2026 / 01",
       "upcoming": false,
       "controls": {
+        "sticks": 0,
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -3103,7 +3172,13 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true,
+        "text_entry": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -3131,7 +3206,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 172,
+        "name": "AYANEO Slide /\nAntech Core HS",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3 / Hall)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-ayn-odin-3-portal",
@@ -3212,6 +3294,7 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
         "stick_clicks": 2,
@@ -3332,6 +3415,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -3395,7 +3479,7 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 0
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -3449,6 +3533,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -3506,7 +3591,10 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3545,11 +3633,14 @@
           "px": [
             256,
             192
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16905/~/nintendo-ds-manuals"
     },
     {
       "id": "rc-ds-lite",
@@ -3570,7 +3661,10 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3609,11 +3703,14 @@
           "px": [
             256,
             192
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16905/~/nintendo-ds-manuals"
     },
     {
       "id": "rc-dsi",
@@ -3634,7 +3731,10 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3673,11 +3773,14 @@
           "px": [
             256,
             192
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16905/~/nintendo-ds-manuals"
     },
     {
       "id": "rc-dsi-xl",
@@ -3698,7 +3801,10 @@
       "controls": {
         "sticks": 0,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "ds",
@@ -3737,11 +3843,14 @@
           "px": [
             256,
             192
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16905/~/nintendo-ds-manuals"
     },
     {
       "id": "rc-funkey-s",
@@ -3763,6 +3872,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -3941,6 +4051,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -3999,7 +4110,9 @@
         "sticks": 2,
         "touch": true,
         "dpads": 1,
-        "stick_clicks": 2
+        "stick_clicks": 2,
+        "motion": true,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "saturn",
@@ -4034,7 +4147,8 @@
         "resolution": "1280 x 720",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLeft: Upper placement\nRight: Lower placement",
         "face_buttons": ""
-      }
+      },
+      "face_buttons_source": "https://manuals.plus/ae/1005009632177316"
     },
     {
       "id": "rc-gamemt-e6",
@@ -4054,8 +4168,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -4296,6 +4412,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -4356,6 +4473,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -4470,10 +4588,10 @@
       "released": "2023 / 01",
       "upcoming": false,
       "controls": {
-        "sticks": 2,
+        "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
-        "stick_clicks": 2,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -4591,6 +4709,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -4649,6 +4768,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -4711,7 +4831,8 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "text_entry": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4834,7 +4955,8 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "text_entry": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4896,7 +5018,8 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "text_entry": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -4957,7 +5080,8 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
-        "analog_triggers": true
+        "analog_triggers": true,
+        "text_entry": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5074,6 +5198,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -5132,6 +5257,7 @@
         "sticks": 2,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -5431,6 +5557,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -5490,6 +5617,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -5547,7 +5675,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5575,7 +5708,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 52,
+        "name": "KONKR Pocket Fit G3 Gen 3",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-konkr-pocket-fit-elite",
@@ -5596,7 +5736,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -5624,7 +5769,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 53,
+        "name": "KONKR Pocket Fit 8 Elite",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-kt-r1",
@@ -5643,6 +5795,7 @@
       "released": "2023 / 07",
       "upcoming": false,
       "controls": {
+        "sticks": 2,
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
@@ -5702,8 +5855,13 @@
       "released": "2026 / 04",
       "upcoming": false,
       "controls": {
+        "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -5731,7 +5889,14 @@
       "panel_px": [
         1620,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 32,
+        "name": "KT-R2",
+        "resolution": "1620 x 1080 (3:2),\n1280 x 960 (4:3)",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nCustomizable left stick placement (multiple models)",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-kt-r2-43",
@@ -5750,8 +5915,13 @@
       "released": "2026 / 04",
       "upcoming": false,
       "controls": {
+        "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -5779,7 +5949,14 @@
       "panel_px": [
         1280,
         960
-      ]
+      ],
+      "sheet": {
+        "row": 32,
+        "name": "KT-R2",
+        "resolution": "1620 x 1080 (3:2),\n1280 x 960 (4:3)",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nCustomizable left stick placement (multiple models)",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-legion-go-gen-2",
@@ -6294,7 +6471,7 @@
         "sticks": 2,
         "dpads": 1,
         "face_buttons": 4,
-        "stick_clicks": 2,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -6351,7 +6528,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -6379,7 +6560,14 @@
       "panel_px": [
         480,
         272
-      ]
+      ],
+      "sheet": {
+        "row": 169,
+        "name": "M18 / R43 Pro",
+        "resolution": "480 x 272",
+        "analogs": "Dual thumbsticks\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-m19",
@@ -6401,6 +6589,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -6700,6 +6889,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -6878,6 +7068,7 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
         "stick_clicks": 2,
@@ -6939,6 +7130,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -6995,7 +7187,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -7023,7 +7219,14 @@
       "panel_px": [
         640,
         480
-      ]
+      ],
+      "sheet": {
+        "row": 147,
+        "name": "Miyoo A30 / 282",
+        "resolution": "640 x 480",
+        "analogs": "Single thumbstick with L3*\nLower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-miyoo-flip",
@@ -7104,6 +7307,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -7162,6 +7366,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -7220,6 +7425,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -7399,7 +7605,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "currentGen",
@@ -7427,7 +7638,14 @@
       "panel_px": [
         1920,
         1200
-      ]
+      ],
+      "sheet": {
+        "row": 29,
+        "name": "MSI Claw 8 EX AI+",
+        "resolution": "1920 x 1200",
+        "analogs": "Dual thumbsticks (L3/R3 / Hall)\nLeft: Upper placement\nRight: Lower placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-msi-claw-a1m",
@@ -7571,6 +7789,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -7628,7 +7847,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -7667,11 +7890,14 @@
           "px": [
             320,
             240
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-new-3ds",
@@ -7692,7 +7918,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -7731,11 +7961,14 @@
           "px": [
             320,
             240
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-new-3ds-xl",
@@ -7756,7 +7989,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -7795,11 +8032,14 @@
           "px": [
             320,
             240
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
+      "hardware_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html",
+      "face_buttons_source": "https://www.nintendo.com/en-gb/Corporate/Consumer-Information/Manuals-and-additional-documents/Manuals-and-additional-documents-622121.html"
     },
     {
       "id": "rc-odin",
@@ -8127,6 +8367,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 2,
+        "stick_clicks": 0,
         "shoulders": 0,
         "triggers": 0
       },
@@ -8185,6 +8426,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -8243,7 +8485,7 @@
         "sticks": 2,
         "dpads": 1,
         "face_buttons": 4,
-        "stick_clicks": 2,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -8303,6 +8545,7 @@
         "touch": true,
         "dpads": 2,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -9077,9 +9320,11 @@
           "px": [
             1240,
             1080
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://onexplayerstore.com/collections/all-products/products/onexsugar-sugar-1-the-world-s-first-transformable-dual-screen-handheld-console",
       "panel_arrangement": "stacked",
       "hardware_source": "https://onexplayerstore.com/pages/onexsugar-sugar-console-fusion-function-guide",
       "sheet": {
@@ -9229,7 +9474,10 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9256,7 +9504,8 @@
       "panel_px": [
         960,
         544
-      ]
+      ],
+      "face_buttons_source": "https://www.sony.com/en/SonyInfo/IR/news/sce1_G.pdf#page=3"
     },
     {
       "id": "rc-pocket-ace",
@@ -9383,9 +9632,11 @@
           "px": [
             1024,
             768
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://store.ayaneo.com/article/892",
       "panel_arrangement": "stacked",
       "hardware_source": "https://store.ayaneo.com/article/892",
       "sheet": {
@@ -9476,6 +9727,7 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
         "stick_clicks": 2,
@@ -9536,8 +9788,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -9714,6 +9968,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -9832,6 +10087,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -9947,7 +10203,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -9974,7 +10233,8 @@
       "panel_px": [
         480,
         272
-      ]
+      ],
+      "face_buttons_source": "https://sonyinteractive.com/en/press-releases/2004/sony-computer-entertainment-inc-announces-product-specifications-of-handheld-video-game-system-playstationportable-psp/"
     },
     {
       "id": "rc-psp-2000",
@@ -9994,7 +10254,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -10021,7 +10284,8 @@
       "panel_px": [
         480,
         272
-      ]
+      ],
+      "face_buttons_source": "https://www.sony.com/en/SonyInfo/IR/news/qfhh7c00000d2yu7-att/psp.pdf#page=3"
     },
     {
       "id": "rc-psp-3000",
@@ -10041,7 +10305,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -10068,7 +10335,8 @@
       "panel_px": [
         480,
         272
-      ]
+      ],
+      "face_buttons_source": "https://sonyinteractive.com/en/press-releases/new-psp-playstationportable-comes-with-advanced-high-contrast-lcd-screen-and--built-in-microphone/"
     },
     {
       "id": "rc-psp-go",
@@ -10088,7 +10356,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -10115,7 +10386,8 @@
       "panel_px": [
         480,
         272
-      ]
+      ],
+      "face_buttons_source": "https://www.sony.com/en/SonyInfo/IR/news/8ido18000001tb03-att/PSPgo.pdf#page=4"
     },
     {
       "id": "rc-psp-street",
@@ -10135,7 +10407,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -10162,7 +10437,8 @@
       "panel_px": [
         480,
         272
-      ]
+      ],
+      "face_buttons_source": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/psp-docs/ENEU_PSP%20E-1000_Web.pdf#page=11"
     },
     {
       "id": "rc-qrd-vortex-f5",
@@ -10243,6 +10519,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -10515,7 +10792,8 @@
         "resolution": "640 x 480",
         "analogs": "Dual thumbsticks (No L3/R3)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://genretrogames.com/pages/r36s-user-manual"
     },
     {
       "id": "rc-r39s",
@@ -10542,7 +10820,7 @@
         "triggers": 0
       },
       "physical_screens": 1,
-      "performance_ceiling": "psp",
+      "performance_ceiling": "ds",
       "performance_scores": {
         "gb": 100,
         "nes": 100,
@@ -10550,15 +10828,15 @@
         "gba": 100,
         "snes": 100,
         "ps": 100,
-        "ds": 100,
-        "n64": 85,
-        "dreamcast": 80,
-        "psp": 70,
-        "saturn": 50,
-        "gamecube": 20,
-        "3ds": 10,
+        "ds": 80,
+        "n64": 50,
+        "dreamcast": 50,
+        "psp": 50,
+        "saturn": 20,
+        "gamecube": 0,
+        "3ds": 0,
         "wii": 0,
-        "ps2": 10,
+        "ps2": 0,
         "switch": 0,
         "wiiu": 0,
         "ps3": 0,
@@ -10714,6 +10992,7 @@
         "sticks": 2,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -10831,8 +11110,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -10889,8 +11170,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 1,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 6,
+        "stick_clicks": 0,
         "shoulders": 0,
         "triggers": 0
       },
@@ -10947,8 +11230,10 @@
       "upcoming": false,
       "controls": {
         "sticks": 2,
+        "touch": false,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -11370,6 +11655,7 @@
       "released": "2026 / 01",
       "upcoming": false,
       "controls": {
+        "sticks": 2,
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
@@ -11478,9 +11764,11 @@
           "px": [
             1280,
             960
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://arkivo.dev/handhelds/retroid-pocket-duo",
       "panel_arrangement": "stacked",
       "hardware_source": "https://www.goretroid.com/products/retroid-pocket-duo-handheld",
       "sheet": {
@@ -11554,9 +11842,11 @@
           "px": [
             1280,
             960
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://wiki.gammaos.net/duo-lite",
       "panel_arrangement": "stacked",
       "hardware_source": "https://www.goretroid.com/products/retroid-pocket-duo-lite-handheld",
       "sheet": {
@@ -11631,9 +11921,11 @@
           "px": [
             1280,
             960
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.handheldsarena.com/devices/retroid/pocket-duo-lite-plus/",
       "panel_arrangement": "stacked",
       "hardware_source": "https://www.goretroid.com/products/retroid-pocket-duo-lite-handheld",
       "sheet": {
@@ -11724,7 +12016,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -11752,7 +12049,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 82,
+        "name": "Retroid Pocket Flip 2",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nUpper, outer placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-retroid-pocket-flip-2-sd865",
@@ -11774,7 +12078,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -11802,7 +12111,14 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "sheet": {
+        "row": 82,
+        "name": "Retroid Pocket Flip 2",
+        "resolution": "1920 x 1080",
+        "analogs": "Dual thumbsticks (L3/R3, Hall)\nUpper, outer placement",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-retroid-pocket-g2",
@@ -12009,6 +12325,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -12037,7 +12354,7 @@
       },
       "panel_px": [
         320,
-        480
+        240
       ],
       "sheet": {
         "row": 308,
@@ -12045,7 +12362,8 @@
         "resolution": "320 x 480",
         "analogs": "❌",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "display_source": "https://github.com/anthonycaccese/sm-theme-art-book"
     },
     {
       "id": "rc-rg-28xx",
@@ -12067,6 +12385,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -12125,6 +12444,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -12270,8 +12590,8 @@
         "currentGen": 0
       },
       "panel_px": [
-        320,
-        480
+        480,
+        320
       ],
       "sheet": {
         "row": 300,
@@ -12279,7 +12599,8 @@
         "resolution": "320 x 480",
         "analogs": "Dual thumbsticks with L3/R3\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "display_source": "https://github.com/berickphilip/es-theme-epic-optimizedportable-RG351PM"
     },
     {
       "id": "rc-rg-351mp",
@@ -12388,8 +12709,8 @@
         "currentGen": 0
       },
       "panel_px": [
-        320,
-        480
+        480,
+        320
       ],
       "sheet": {
         "row": 312,
@@ -12397,7 +12718,8 @@
         "resolution": "320 x 480",
         "analogs": "Dual thumbsticks with L3/R3\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "display_source": "https://github.com/berickphilip/es-theme-epic-optimizedportable-RG351PM"
     },
     {
       "id": "rc-rg-351v",
@@ -12419,6 +12741,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -12778,6 +13101,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -12809,8 +13133,8 @@
         480
       ],
       "sheet": {
-        "row": 230,
-        "name": "RG35XX",
+        "row": 155,
+        "name": "RG35XX 2024",
         "resolution": "640 x 480",
         "analogs": "❌",
         "face_buttons": "4 Buttons"
@@ -12895,6 +13219,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -13012,6 +13337,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -13370,6 +13696,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -13792,6 +14119,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 6,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -13850,6 +14178,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 6,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -13969,6 +14298,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -14146,6 +14476,7 @@
         "sticks": 1,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -14927,7 +15258,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -14954,7 +15289,8 @@
       "panel_px": [
         1280,
         720
-      ]
+      ],
+      "face_buttons_source": "https://www.nintendo.com/us/gaming-systems/switch/tech-specs/"
     },
     {
       "id": "rc-switch-2",
@@ -14975,7 +15311,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -15002,7 +15342,8 @@
       "panel_px": [
         1920,
         1080
-      ]
+      ],
+      "face_buttons_source": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/"
     },
     {
       "id": "rc-switch-lite",
@@ -15023,7 +15364,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -15050,7 +15395,8 @@
       "panel_px": [
         1280,
         720
-      ]
+      ],
+      "face_buttons_source": "https://www.nintendo.com/us/gaming-systems/switch/tech-specs/"
     },
     {
       "id": "rc-switch-oled",
@@ -15071,7 +15417,11 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -15098,7 +15448,8 @@
       "panel_px": [
         1280,
         720
-      ]
+      ],
+      "face_buttons_source": "https://www.nintendo.com/us/gaming-systems/switch/tech-specs/"
     },
     {
       "id": "rc-thor",
@@ -15164,9 +15515,11 @@
           "px": [
             1240,
             1080
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.ayntec.com/products/ayn-thor",
       "panel_arrangement": "stacked",
       "hardware_source": "https://www.ayntec.com/products/ayn-thor",
       "sheet": {
@@ -15196,7 +15549,12 @@
       "controls": {
         "sticks": 2,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 2,
+        "shoulders": 2,
+        "triggers": 2,
+        "analog_triggers": true,
+        "face_buttons": 4
       },
       "physical_screens": 2,
       "performance_ceiling": "ps2",
@@ -15236,11 +15594,14 @@
           "px": [
             1240,
             1080
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://www.ayntec.com/products/ayn-thor",
       "panel_arrangement": "stacked",
-      "hardware_source": "https://www.ayntec.com/products/ayn-thor"
+      "hardware_source": "https://www.ayntec.com/products/ayn-thor",
+      "face_buttons_source": "https://device.report/m/ab3ccfc85bf6e464c4179c8a202edeba921a5961085c195cf0e22f3b39e4c371"
     },
     {
       "id": "rc-thumby",
@@ -15262,6 +15623,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 2,
+        "stick_clicks": 0,
         "shoulders": 0,
         "triggers": 0
       },
@@ -15384,7 +15746,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": true
       },
       "physical_screens": 1,
       "performance_ceiling": "ps2",
@@ -15439,7 +15802,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -15467,7 +15834,14 @@
       "panel_px": [
         1024,
         768
-      ]
+      ],
+      "sheet": {
+        "row": 114,
+        "name": "TRIMUI Smart Brick",
+        "resolution": "1024 x 768",
+        "analogs": "❌",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-trimui-brick-hammer",
@@ -15487,7 +15861,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "dreamcast",
@@ -15515,7 +15893,8 @@
       "panel_px": [
         1024,
         768
-      ]
+      ],
+      "face_buttons_source": "https://manuals.plus/asin/B0FQ2VQ142.pdf#page=3"
     },
     {
       "id": "rc-trimui-brick-hammer-pro-u",
@@ -15655,7 +16034,11 @@
       "upcoming": false,
       "controls": {
         "sticks": 0,
-        "dpads": 1
+        "dpads": 1,
+        "face_buttons": 4,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "triggers": 0
       },
       "physical_screens": 1,
       "performance_ceiling": "gba",
@@ -15683,7 +16066,14 @@
       "panel_px": [
         320,
         240
-      ]
+      ],
+      "sheet": {
+        "row": 307,
+        "name": "TRIMUI Model S / PowKiddy A66",
+        "resolution": "320 x 240",
+        "analogs": "❌",
+        "face_buttons": "4 Buttons"
+      }
     },
     {
       "id": "rc-trimui-smart",
@@ -15705,6 +16095,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 0
       },
@@ -15763,7 +16154,7 @@
         "sticks": 2,
         "dpads": 1,
         "face_buttons": 4,
-        "stick_clicks": 2,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -15940,8 +16331,11 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 0,
-        "triggers": 0
+        "triggers": 0,
+        "text_entry": true,
+        "mouse_buttons": 2
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -15998,6 +16392,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -16115,6 +16510,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -16408,9 +16804,12 @@
       "released": "2011 / 04",
       "upcoming": false,
       "controls": {
-        "sticks": 2,
+        "sticks": 0,
         "touch": true,
-        "dpads": 1
+        "dpads": 1,
+        "stick_clicks": 0,
+        "shoulders": 2,
+        "face_buttons": 4
       },
       "physical_screens": 1,
       "performance_ceiling": "n64",
@@ -16437,7 +16836,9 @@
       "panel_px": [
         854,
         480
-      ]
+      ],
+      "face_buttons_source": "https://www.rogers.com/cms/support/pdfs/Wireless/English/Sony_XperiaPlayR800a_EN.pdf#page=28",
+      "controls_source": "https://www.gsmarena.com/sony_ericsson_xperia_play-review-582p2.php"
     },
     {
       "id": "rc-xu-mini-m",
@@ -16578,6 +16979,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },
@@ -16638,6 +17040,7 @@
         "touch": true,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 1,
         "shoulders": 2,
         "triggers": 2
       },
@@ -16860,9 +17263,11 @@
           "px": [
             640,
             480
-          ]
+          ],
+          "touch": true
         }
       },
+      "lower_touch_source": "https://win.anbernic.com/product/637.html",
       "panel_arrangement": "stacked",
       "hardware_source": "https://win.anbernic.com/product/637.html",
       "sheet": {
@@ -16893,6 +17298,7 @@
         "sticks": 0,
         "dpads": 1,
         "face_buttons": 4,
+        "stick_clicks": 0,
         "shoulders": 2,
         "triggers": 2
       },

@@ -90,6 +90,40 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(integer["parts"], [[800, 480], [640, 480]])
         self.assertEqual(integer["pixels"], (800 + 640) * 480)
 
+    def test_larger_screen_geometry_preserves_original_order_in_both_orientations(self):
+        ds = self.systems["nintendo.ds"]["results"]
+        for device, orientation, sizes, coverage in (
+            ("cube-xx", "stacked", [[704, 528], [256, 192]], 81.185185),
+            ("odin-3", "side_by_side", [[1440, 1080], [480, 360]], 83.333333),
+        ):
+            emphases = ds[device]["fallbacks"][orientation]["emphases"]
+            for side, expected in (("upper", sizes), ("lower", sizes[::-1])):
+                result = emphases[side]
+                self.assertEqual(result["views"]["Aspect fit"]["parts"], expected)
+                self.assertAlmostEqual(result["aspect_coverage"], coverage, places=4)
+        tiled = self.systems["nintendo.3ds"]["results"]["odin-3"]["fallbacks"]["side_by_side"]
+        self.assertEqual(
+            tiled["emphases"]["upper"]["views"]["Integer scale"]["parts"], [[1600, 960], [320, 240]]
+        )
+        self.assertEqual(
+            tiled["emphases"]["lower"]["views"]["Integer scale"]["parts"], [[400, 240], [1280, 960]]
+        )
+
+    def test_small_panel_preserves_equal_aspect_fit_below_one_times(self):
+        from tools._shared.display_geometry import fallback_layouts
+
+        layouts = fallback_layouts(
+            2,
+            {"upper": [256, 192], "lower": [256, 192]},
+            None,
+            None,
+            {"physical_screens": 1, "panel_px": [240, 320]},
+        )
+        stack = layouts["stacked"]
+        self.assertEqual(stack["emphases"], {})
+        self.assertEqual(stack["views"]["Aspect fit"]["parts"], [[213, 160], [213, 160]])
+        self.assertNotIn("Integer scale", stack["views"])
+
     def test_all_originals_have_a_count_or_a_contextual_screen_rule(self):
         from tools._shared.policy import screen_requirement
 

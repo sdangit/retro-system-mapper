@@ -10,6 +10,7 @@ from tools.mapping import REFERENCE_KINDS, mapping_review
 
 from ._shared.catalog import ROOT, crt_route_observations, read_json
 from ._shared.collection import default_devices
+from ._shared.controllers import ds_stylus, target_controls
 from ._shared.display_geometry import device_results
 from ._shared.policy import screen_requirement
 from ._shared.theme import page_template
@@ -87,6 +88,8 @@ def build_data(devices=None):
         raise ValueError(f"Unrecognized display system IDs: {sorted(unknown)}")
     if devices is None:
         devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    controls = target_controls(devices)
+    devices = [dict(d, ds_stylus=ds_stylus(d, controls[d["id"]])) for d in devices]
     baseline = read_json("imports/baseline.json")
     aliases = system_folder_aliases(devices, baseline)
     launcher_profiles = read_json("imports/mapping-routes.json")
@@ -350,7 +353,13 @@ def render(*, include_overview=False, mapping_rows=None):
             "/* EXPLORER_JS */",
             "\n".join(
                 (WEB / file).read_text(encoding="utf-8")
-                for file in ("system-selection.js", "collection.js", "placement-ranking.js", "explorer.js")
+                for file in (
+                    "system-selection.js",
+                    "collection.js",
+                    "placement-ranking.js",
+                    "screen-balance.js",
+                    "explorer.js",
+                )
             ),
         )
         .replace("EXPLORER_DATA", data)

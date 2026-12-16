@@ -65,6 +65,8 @@ function createSettingsBackup(db, collection, mapping, theme, date) {
         device: last.device ?? collection.ids[0] ?? null,
         scaling: last.scaling ?? mapping.scaling,
         layout: last.layout ?? "",
+        systemLayouts: last.systemLayouts ?? {},
+        balance: last.balance ?? { upper: 0, equal: 50, lower: 100 }[last.emphasis] ?? null,
         contentAspect: last.contentAspect ?? "frame",
         profile: last.profile ?? null,
         cropEnabled: last.cropEnabled ?? false,
@@ -136,13 +138,14 @@ function prepareSettingsRestore(file, db, categories) {
   collection.ids = collection.ids.filter((id) => known(devices, id, "Handheld"));
   const scaling = oneOf("integer", "aspect");
   const mapping = fields(
-    file.mapping,
+    { screenEmphasis: "equal", ...file.mapping },
     {
       priority: oneOf("display", "controls"),
       scaling,
       minimum: (v) => Number.isInteger(v) && range(100)(v),
       allowDifferent: boolean,
       combineScreens: boolean,
+      screenEmphasis: oneOf("equal", "upper", "lower"),
       useOnePanel: boolean,
       placement: oneOf("single", "overlap"),
       picks: list,
@@ -214,14 +217,21 @@ function prepareSettingsRestore(file, db, categories) {
   const directories = fields(views.directories, { search: text, profile: text }, "directories");
   const profiles = new Set(["", ...db.routeProfiles]);
   if (!known(profiles, directories.profile, "Directory profile")) directories.profile = "";
+  const playbackLayout = oneOf("", "stacked", "side_by_side", "upper", "lower", "left", "right");
   const display = fields(
-    views.display,
+    {
+      systemLayouts: {},
+      balance: { upper: 0, equal: 50, lower: 100 }[views.display?.emphasis] ?? null,
+      ...views.display,
+    },
     {
       system: text,
       mode: text,
       device: (v) => v === null || text(v),
       scaling,
-      layout: oneOf("", "stacked", "side_by_side", "upper", "lower", "left", "right"),
+      layout: playbackLayout,
+      systemLayouts: (v) => object(v) && Object.values(v).every(playbackLayout),
+      balance: (v) => v === null || range(100)(v),
       contentAspect: oneOf("frame", "", "4:3", "16:9"),
       profile: (v) => v === null || text(v),
       cropEnabled: boolean,
@@ -229,6 +239,9 @@ function prepareSettingsRestore(file, db, categories) {
       testGrid: boolean,
     },
     "display explorer",
+  );
+  display.systemLayouts = Object.fromEntries(
+    Object.entries(display.systemLayouts).filter(([id]) => known(systems, id, "Playback layout system")),
   );
   if (display.profile !== null && !known(profiles, display.profile, "Emulator profile"))
     display.profile = null;

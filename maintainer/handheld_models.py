@@ -10,6 +10,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from maintainer.handheld_controls import reviewed_face_buttons
 from tools._shared.catalog import DATA
 
 LIST = "https://retrocatalog.com/retro-handhelds"
@@ -26,6 +27,30 @@ LOCAL = {
     "anbernic-rg-ds": "rg-ds",
 }
 SCORES = "gb nes genesis gba snes ps ds n64 dreamcast psp saturn gamecube 3ds wii ps2 switch wiiu ps3 currentGen".split()
+
+# Names reviewed against the model's chip, revision and screen. Shared family
+# rows supply controls only where both listed editions use the same layout.
+SHEET_NAMES = {
+    "rg-35xx": "RG35XX 2024",
+    "anbernic-rg-rotate-metal": "RG Rotate",
+    "abxylute-cloud": "Abxylute Cloud Gaming Handheld",
+    "konkr-pocket-fit": "KONKR Pocket Fit G3 Gen 3",
+    "konkr-pocket-fit-elite": "KONKR Pocket Fit 8 Elite",
+    "kt-r2-32": "KT-R2",
+    "kt-r2-43": "KT-R2",
+    "msi-claw-8-ex-ai": "MSI Claw 8 EX AI+",
+    "retroid-pocket-flip-2-d1100": "Retroid Pocket Flip 2",
+    "retroid-pocket-flip-2-sd865": "Retroid Pocket Flip 2",
+    "trimui-brick": "TRIMUI Smart Brick",
+}
+
+# Pixel grids used by emulators in playing orientation. Keep the quoted raw
+# panel dimensions separately for provenance (RG280V has rectangular pixels).
+PLAYBACK_GRIDS = {
+    "rg-351m": ([480, 320], "https://github.com/berickphilip/es-theme-epic-optimizedportable-RG351PM"),
+    "rg-351p": ([480, 320], "https://github.com/berickphilip/es-theme-epic-optimizedportable-RG351PM"),
+    "rg-280v": ([320, 240], "https://github.com/anthonycaccese/sm-theme-art-book"),
+}
 
 # Physical panel positions verified from the manufacturer's hardware illustrations.
 # A newly listed dual-screen model still needs its arrangement reviewed.
@@ -50,6 +75,29 @@ STACKED_PANEL_SOURCES = {
 }
 
 
+# Panel-specific evidence for stylus placement. A device-wide touchscreen flag
+# does not establish which physical panel accepts taps.
+LOWER_TOUCH_SOURCES = {
+    **{slug: source for slug, source in STACKED_PANEL_SOURCES.items() if source == NINTENDO_MANUALS},
+    **{
+        slug: STACKED_PANEL_SOURCES[slug]
+        for slug in (
+            "anbernic-rg-ds",
+            "anbernic-rg-ds-plus",
+            "thor",
+            "thor-lite",
+            "ayaneo-flip-ds",
+            "pocket-ds",
+        )
+    },
+    "anbernic-rg-dds": "https://www.geeky-gadgets.com/anbernic-rg-dds-console-review/",
+    "onexsugar-sugar-1": "https://onexplayerstore.com/collections/all-products/products/onexsugar-sugar-1-the-world-s-first-transformable-dual-screen-handheld-console",
+    "retroid-pocket-duo": "https://arkivo.dev/handhelds/retroid-pocket-duo",
+    "retroid-pocket-duo-lite": "https://wiki.gammaos.net/duo-lite",
+    "retroid-pocket-duo-lite-plus": "https://www.handheldsarena.com/devices/retroid/pocket-duo-lite-plus/",
+}
+
+
 def key(text):
     return re.sub(r"[^a-z0-9]", "", text.lower().replace("+", "plus"))
 
@@ -65,18 +113,101 @@ def listing(raw):
     raise ValueError("Missing or duplicate model inventory in listing")
 
 
+def imported_controls(record, row):
+    controls = {}
+    layout = record.get("thumbstickLayout") or ""
+    analogs = row[45].strip() if row else ""
+    first = analogs.partition("\n")[0].strip()
+    if first.startswith("With optional mini dock:") or first == "❌":
+        controls["sticks"] = 0
+    elif first.startswith(("Dual thumbsticks", "Dual slidepads")):
+        controls["sticks"] = 2
+    elif first.startswith("Single thumbstick"):
+        controls["sticks"] = 1
+    elif layout.startswith(("Double", "Single", "No Thumbsticks")):
+        controls["sticks"] = 2 if layout.startswith("Double") else int(layout.startswith("Single"))
+    elif record.get("analogs") is False:
+        controls["sticks"] = 0
+
+    if record["id"] == "xperia-play":
+        controls["sticks"] = 0  # Capacitive touchpads replace the physical thumbsticks.
+    negatives = {item["text"] for item in record.get("cons", [])}
+    no_clicks = {
+        "No support for L3/R3 inputs (button clicks on analog sticks)",
+        "No L3/R3 (button presses on analog sticks aren't mapped to anything)",
+    }
+    if isinstance(record.get("touchScreen"), bool):
+        controls["touch"] = record["touchScreen"]
+    elif negatives & {
+        "No touchscreen makes Android navigation difficult",
+        "Android without a touchscreen can be frustrating at times",
+    }:
+        controls["touch"] = False
+    pad = (record.get("dpad") or "").splitlines()
+    if pad and pad[0].startswith(("Cross", "Disc", "Separated")):
+        controls["dpads"] = 2 if pad[0] == "Cross x2" else 1
+    if row and (face := re.fullmatch(r"(\d+) Buttons", row[46].strip())):
+        controls["face_buttons"] = int(face[1])
+    sticks = controls.get("sticks")
+    if record["id"] == "r36s":
+        # The standard R36S exposes BTN_THUMBL/R; the sheet says “No L3/R3”.
+        controls["stick_clicks"] = 2
+    elif sticks == 0 or "No L3/R3" in first or negatives & no_clicks or record.get("l3r3") is False:
+        controls["stick_clicks"] = 0
+    elif sticks and (record.get("l3r3") is True or re.search(r"\bL3(?:/R3)?\b(?![?/])", first)):
+        controls["stick_clicks"] = sticks
+
+    rear = row[47].splitlines() if row else []
+    keys = {part.strip() for part in rear[0].split(",")} if rear else set()
+    for field, flag, buttons in (("shoulders", "l1r1", {"L1", "R1"}), ("triggers", "l2r2", {"L2", "R2"})):
+        if record.get(flag) is True or keys >= buttons:
+            controls[field] = 2
+        elif record.get(flag) is False or keys == {"❌"} or keys >= {"L1", "R1"}:
+            controls[field] = 0
+    if record.get("analogTriggers") is True or "Analog Triggers" in rear:
+        controls["analog_triggers"] = True
+    # Shake input uses an accelerometer. A gyroscope alone measures rotation.
+    if row and "accelerometer" in row[56].lower():
+        controls["motion"] = True
+    if row and re.search(r"\bfull QWERTY keyboard\b|QWERTY keyboard \(physical keys\)", row[48], re.I):
+        controls["text_entry"] = True
+    if row and "L/R Mouse Buttons" in row[48]:
+        controls["mouse_buttons"] = 2
+    return controls
+
+
 def normalize(raw, sheet, checked):
     sheets = list(csv.reader(io.StringIO(sheet.decode("utf-8-sig"))))
-    if not sheets or sheets[0][1].splitlines()[0] != "Handheld" or sheets[0][2] != "Brand":
+    columns = {
+        1: "Handheld",
+        2: "Brand",
+        38: "Resolution",
+        45: "Analogs",
+        46: "Face Buttons",
+        47: "Shoulder Buttons",
+        56: "Sensors",
+    }
+    if (
+        not sheets
+        or len(sheets[0]) <= max(columns)
+        or any(sheets[0][i].partition("\n")[0] != name for i, name in columns.items())
+    ):
         raise ValueError("Unexpected spreadsheet layout")
     rows = defaultdict(list)
     for i, r in enumerate(sheets[1:], 2):
         if r[1] and r[2] and r[1].splitlines()[0] != "Handheld":
-            for term in {key(r[1]), key(r[2].split("/")[0] + r[1])}:
+            names = {r[1], *re.split(r"\s+/\s+", r[1])}
+            for term in {key(prefix + name) for name in names for prefix in ("", r[2].split("/")[0])}:
                 rows[term].append((i, r))
     models = []
     for x in listing(raw):
         slug = x["id"]
+        if any(
+            type(x[k]) not in (int, float) or not 0 <= x[k] <= 100 for k in SCORES if x.get(k) is not None
+        ):
+            raise ValueError(f"Invalid performance score for {slug}")
+        if not isinstance(x.get("isDualScreen"), bool) or not isinstance(x.get("isUpcoming"), bool):
+            raise ValueError(f"Missing screen count or release status for {slug}")
         if not re.fullmatch(r"[a-z0-9-]+", slug):
             raise ValueError(f"Unexpected model slug {slug}")
         model = dict(
@@ -113,22 +244,19 @@ def normalize(raw, sheet, checked):
             ]:
                 model["panel_px"] = [400, 240]  # one eye of the stereoscopic panel
             model["panels"] = dict(upper=dict(px=model["panel_px"]), lower=dict(px=lower))
+            if slug in LOWER_TOUCH_SOURCES:
+                model["panels"]["lower"]["touch"] = True
+                model["lower_touch_source"] = LOWER_TOUCH_SOURCES[slug]
             if slug in STACKED_PANEL_SOURCES:
                 model.update(panel_arrangement="stacked", hardware_source=STACKED_PANEL_SOURCES[slug])
-        layout = x.get("thumbstickLayout") or ""
-        if layout.startswith(("Double", "Single", "No Thumbsticks")):
-            model["controls"]["sticks"] = (
-                2 if layout.startswith("Double") else int(layout.startswith("Single"))
-            )
-        if isinstance(x.get("touchScreen"), bool):
-            model["controls"]["touch"] = x["touchScreen"]
+        names = [SHEET_NAMES[slug]] if slug in SHEET_NAMES else (x["fullName"], x["name"])
         matches = {
             i: r
-            for term in (x["fullName"], x["name"])
+            for term in names
             for i, r in rows[key(term)]
             if key(x["company"]) in key(r[2]) or key(x["company"]) in key(r[1])
         }
-        if not matches and x["name"].startswith(x["company"] + " "):
+        if not matches and slug not in SHEET_NAMES and x["name"].startswith(x["company"] + " "):
             # Some listings repeat the manufacturer in both name fields (e.g. AYN Odin 3).
             short = x["name"][len(x["company"]) + 1 :]
             matches = {i: r for i, r in rows[key(short)] if key(x["company"]) in key(r[2])}
@@ -138,7 +266,8 @@ def normalize(raw, sheet, checked):
                 resolved = re.findall(r"(\d+)\s*[x×]\s*(\d+)", r[38])
                 if not model["panel_px"] and len(resolved) == 2 and "Secondary:" in r[38]:
                     upper, lower = [list(map(int, pair)) for pair in resolved]
-                    model.update(panel_px=upper, panels=dict(upper=dict(px=upper), lower=dict(px=lower)))
+                    model["panel_px"] = model["panels"]["upper"]["px"] = upper
+                    model["panels"]["lower"]["px"] = lower
                 elif (
                     model["panel_px"]
                     and "(x2)" in r[38]
@@ -147,27 +276,25 @@ def normalize(raw, sheet, checked):
                 ):
                     model["panels"]["lower"]["px"] = model["panel_px"]
             model["sheet"] = dict(row=i, name=r[1], resolution=r[38], analogs=r[45], face_buttons=r[46])
-        controls = model["controls"]
-        pad = (x.get("dpad") or "").splitlines()
-        if pad and pad[0].startswith(("Cross", "Disc", "Separated")):
-            controls["dpads"] = 2 if pad[0] == "Cross x2" else 1
-        if len(matches) == 1:
-            face = re.fullmatch(r"(\d+) Buttons", r[46].strip())
-            if face:
-                controls["face_buttons"] = int(face[1])
-            if "L3/R3" in r[45]:
-                controls["stick_clicks"] = 2
-            rear = r[47].splitlines()
-            if rear:
-                keys = {part.strip() for part in rear[0].split(",")}
-                if keys == {"❌"} or keys >= {"L1", "R1"}:
-                    controls["shoulders"] = len(keys & {"L1", "R1"})
-                    controls["triggers"] = len(keys & {"L2", "R2"})
-                if "Analog Triggers" in rear:
-                    controls["analog_triggers"] = True
+        controls = imported_controls(x, next(iter(matches.values())) if len(matches) == 1 else None)
+        model["controls"] = controls
+        if "face_buttons" not in controls and (reviewed := reviewed_face_buttons(slug)):
+            controls["face_buttons"], model["face_buttons_source"] = reviewed
+        if slug == "xperia-play":
+            model["controls_source"] = "https://www.gsmarena.com/sony_ericsson_xperia_play-review-582p2.php"
+        if slug == "r36s":
+            model["controls_source"] = "https://genretrogames.com/pages/r36s-user-manual"
+        if slug in PLAYBACK_GRIDS:
+            model["panel_px"], model["display_source"] = PLAYBACK_GRIDS[slug]
+        if slug == "ayaneo-geek-1s":
+            model["panel_px"] = None
+            model["resolution"] = "1920 x 1200 or 1280 x 800"
+            model["display_source"] = "https://www.ayaneo.com/product/AYANEOGEEK1S.html"
         if slug == "2ds":
             # The original slab has two viewing areas on one LCD. Preserve both viewport dimensions.
             model["physical_screens"] = 1
+            model["panels"]["lower"]["touch"] = True
+            model["lower_touch_source"] = NINTENDO_MANUALS
             model["hardware_source"] = "https://www.ifixit.com/Guide/Nintendo+2DS+Screen+Replacement/35845"
         if slug == "retroid-pocket-classic":
             # One source listing covers two physical layouts. Keep the existing owned ID.

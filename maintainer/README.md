@@ -145,6 +145,7 @@ The source-linked [hardware research](../data/conditional-hardware-research.json
 
 ## Project guide
 
+- [Proposed iCloud settings sync](docs/icloud-settings-sync.md) covers Apple authentication, offline conflicts, and the beta feasibility test after developer account renewal.
 - [Original requirements and mapping policy](archive/requirements.md) covers ownership, practical controls, computer fallback and overlap.
 - [Historical architecture and delivery plan](archive/design.md) covers source reconciliation, performance evidence, the future library CLI and web gap analyzer.
 - [Research ledger](archive/research.md) records what the sources actually establish, open hardware questions and the next import passes.

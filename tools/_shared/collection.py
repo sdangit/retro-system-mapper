@@ -3,6 +3,7 @@
 import json
 
 from .catalog import read_json
+from .controllers import ds_stylus, target_controls
 from .criteria import criteria_data
 from .display_geometry import device_results
 from .performance import model_performance
@@ -12,7 +13,9 @@ DEFAULT_COLLECTION = ("cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nov
 
 def default_devices():
     inventory = {d["id"]: d for d in read_json("devices.json")}
-    return [inventory[key] for key in DEFAULT_COLLECTION]
+    devices = [inventory[key] for key in DEFAULT_COLLECTION]
+    controls = target_controls(devices)
+    return [dict(d, controls=controls[d["id"]]) for d in devices]
 
 
 def index():
@@ -24,7 +27,9 @@ def index():
             name=m["name"],
             aliases=[m.get("sheet", {}).get("name", ""), *m.get("aliases", [])],
             chip=m["chip"],
-            resolution=m["resolution"] or m.get("sheet", {}).get("resolution", ""),
+            resolution=" × ".join(map(str, m["panel_px"]))
+            if m.get("display_source") and m["panel_px"]
+            else m["resolution"] or m.get("sheet", {}).get("resolution", ""),
             os=m["os_options"],
             sheet=sources["handhelds_sheet"]["url"] + "#gid=0&range=B" + str(m["sheet"]["row"])
             if m.get("sheet")
@@ -63,12 +68,23 @@ def build_profiles(dist, report, systems):
         if "panel_arrangement" in m:
             device["panel_arrangement"] = m["panel_arrangement"]
         device.update(inventory.get(key, {}))
+        device["controls"] = {**m["controls"], **device["controls"]}
+        device["ds_stylus"] = ds_stylus(device, device["controls"])
         url = sources_meta["retrocatalog"]["url"] + "/" + m["source_id"]
         sources = {
             m["source_id"]: dict(url=url, description="RetroCatalog · " + m.get("source_name", m["name"]))
         }
         if m.get("hardware_source"):
             sources["hardware-" + key] = dict(url=m["hardware_source"], description="Hardware construction")
+        for field, label in (
+            ("display_source", "Playback display geometry"),
+            ("face_buttons_source", "Face-button layout"),
+            ("controls_source", "Controller inputs"),
+        ):
+            if m.get(field):
+                sources[field + "-" + key] = dict(url=m[field], description=label)
+        if m.get("lower_touch_source") and m["lower_touch_source"] != m.get("hardware_source"):
+            sources["lower-touch-" + key] = dict(url=m["lower_touch_source"], description="Lower touchscreen")
         if m.get("sheet"):
             sources["sheet-" + m["source_id"]] = dict(
                 url=sources_meta["handhelds_sheet"]["url"] + "#gid=0&range=B" + str(m["sheet"]["row"]),

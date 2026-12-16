@@ -58,6 +58,21 @@ def target_controls(devices):
     return {d["id"]: {**models.get(d["id"], {}), **d.get("controls", {})} for d in devices}
 
 
+def ds_stylus(device, controls):
+    """DS-family lower-screen input on one panel or the physical lower panel."""
+    touch = (
+        device.get("panels", {}).get("lower", {}).get("touch")
+        if device.get("panels")
+        else controls.get("touch")
+    )
+    if touch:
+        return "Direct touch"
+    # In the reviewed melonDS DS and Citra routes, the right stick points and R3 presses.
+    if (controls.get("sticks") or 0) >= 2 and (controls.get("stick_clicks") or 0) >= 2:
+        return "Virtual stylus · right stick and R3"
+    return "Lower-screen touch route unverified"
+
+
 def differences(needs, controls):
     missing, unknown = [], []
     for key, count in needs.items():

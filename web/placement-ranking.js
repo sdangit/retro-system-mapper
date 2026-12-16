@@ -27,6 +27,7 @@ function readMappingSettings(rows) {
     placement: "overlap",
     picks: {},
     combineScreens: false,
+    screenEmphasis: "equal",
     useOnePanel: false,
   };
   try {
@@ -71,6 +72,46 @@ function compareFit(a, b) {
   return 0;
 }
 
+const emphasisLabels = {
+  equal: "Equal scale",
+  upper: "Maximize upper screen",
+  lower: "Maximize lower screen",
+};
+
+function geometryIssue(s, settings) {
+  const different = s.source !== s.target;
+  if (different && !settings.allowDifferent)
+    return { mismatch: true, issue: "Requires " + s.source + " · target is " + s.target + "." };
+  const minimum = settings.minimum ?? DEFAULT_MINIMUM_COVERAGE;
+  if (different && s.aspect_coverage < minimum)
+    return {
+      issue:
+        s.label +
+        " has " +
+        Number(s.aspect_coverage.toFixed(1)) +
+        "% aspect-fit coverage. Minimum is " +
+        minimum +
+        "%.",
+    };
+  if (settings.scaling === "integer") {
+    if (s.scale == null) return { issue: s.label + " · source resolution unknown." };
+    if (!s.scale) return { issue: s.label + " · minimum aspect-correct 1× fit exceeds panel dimensions." };
+  }
+  return null;
+}
+
+function selectedEmphasis(measure, settings) {
+  const requested = settings.screenEmphasis;
+  const preferred = measure?.emphases?.[requested];
+  if (!preferred) return "equal";
+  const sameScale =
+    settings.scaling === "integer"
+      ? preferred.scales[0] === preferred.scales[1]
+      : preferred.equal_aspect_scale;
+  if (sameScale) return "equal";
+  return geometryIssue(preferred, settings) && !geometryIssue(measure, settings) ? "equal" : requested;
+}
+
 // Assess a system mode on one target before comparing it with the collection.
 function assessFit(row, mode, facts, settings) {
   if (row.per_title_layout) return { issue: "Screen layout varies by model." };
@@ -83,21 +124,14 @@ function assessFit(row, mode, facts, settings) {
     return { issue: "Segmented LCDs have no native pixel grid for integer scaling." };
   const incompatible = screens.find((s) => s.issue);
   if (incompatible) return { issue: incompatible.issue };
-  const minimum = settings.minimum ?? DEFAULT_MINIMUM_COVERAGE;
   const coverage = [],
     detail = [],
     notes = [];
   for (const s of screens) {
     const different = s.source !== s.target;
-    if (different && !settings.allowDifferent)
-      return { mismatch: true, issue: "Requires " + s.source + " · target is " + s.target + "." };
+    const issue = geometryIssue(s, settings);
+    if (issue) return issue;
     const aspectFit = Number(s.aspect_coverage.toFixed(1)) + "%";
-    if (different && s.aspect_coverage < minimum) {
-      return { issue: s.label + " has " + aspectFit + " aspect-fit coverage. Minimum is " + minimum + "%." };
-    }
-    if (integer && s.scale == null) return { issue: s.label + " · source resolution unknown." };
-    if (integer && !s.scale)
-      return { issue: s.label + " · minimum aspect-correct 1× fit exceeds panel dimensions." };
     const percent = integer ? s.integer_coverage : s.aspect_coverage;
     const used = Number(percent.toFixed(1)) + "%";
     coverage.push(percent);
@@ -105,7 +139,7 @@ function assessFit(row, mode, facts, settings) {
     const scalingNote = integer
       ? used +
         " coverage at " +
-        s.scale +
+        (s.scales ? s.scales.join("× / ") : s.scale) +
         (s.whole_lines ? "× whole scanlines" : "× integer scale") +
         (s.output_setting ? " using " + s.output_setting : "")
       : s.pixels.toLocaleString("en-US") + " active pixels";
@@ -139,6 +173,7 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
     states = {};
   let ratioMismatches = 0;
   const layouts = {};
+  const emphases = {};
   for (const [id, facts] of Object.entries(row.devices)) {
     const alternatives = facts.fallbacks?.[modeIndex];
     const candidates = Object.entries(alternatives || {}).filter(([name]) =>
@@ -148,21 +183,39 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
     let result = assessFit(row, mode, facts, settings);
     if (candidates.length) {
       const fits = candidates.map(([name, measure]) => {
-        const label = layoutLabels[name];
+        const emphasis = selectedEmphasis(measure, settings);
+        const preferred = measure.emphases && settings.screenEmphasis && settings.screenEmphasis !== "equal";
+        const label = preferred ? layoutLabels[name] + " · " + emphasisLabels[emphasis] : layoutLabels[name];
+        const selected = measure.emphases?.[emphasis] || measure;
+        const parts = settings.scaling === "integer" ? selected.integer_parts : selected.aspect_parts;
+        const favoredPixels = preferred && parts ? parts[settings.screenEmphasis === "upper" ? 0 : 1] : 0;
         const fit = assessFit(
           row,
           { ...mode, measures: [0] },
-          { ...facts, limit: facts.fallback_limit, display: [{ ...measure, label }] },
+          {
+            ...facts,
+            limit: facts.fallback_limit,
+            display: [{ ...selected, label }],
+          },
           settings,
         );
-        return { ...fit, layout: name };
+        if (preferred && !fit.issue) {
+          fit.fit.splice(settings.priority === "controls" ? 1 : 0, 0, Number(emphasis !== "equal"));
+          if (emphasis === "equal") fit.reason += " Equal scale meets the settings for this layout.";
+        }
+        return { ...fit, layout: name, emphasis: measure.emphases ? emphasis : null, favoredPixels };
       });
-      const passing = fits.filter((f) => !f.issue).sort((a, b) => compareFit(b.fit, a.fit));
+      const passing = fits
+        .filter((f) => !f.issue)
+        .sort((a, b) => b.favoredPixels - a.favoredPixels || compareFit(b.fit, a.fit));
       result = passing[0] || {
         issue: [...new Set(fits.map((f) => f.issue))].join(" "),
         mismatch: fits.every((f) => f.mismatch),
       };
-      if (passing.length) layouts[id] = result.layout;
+      if (passing.length) {
+        layouts[id] = result.layout;
+        if (result.emphasis) emphases[id] = result.emphasis;
+      }
     }
     reasons[id] = result.issue || result.reason;
     if (result.mismatch) ratioMismatches++;
@@ -250,6 +303,7 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
     states,
     reasons,
     layouts,
+    emphases,
     outside: "",
   };
 }

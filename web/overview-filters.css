@@ -222,23 +222,21 @@
 #criteria select {
   max-width: 100%;
 }
-.aspect-options {
+.mapping-option {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
   gap: 0.2rem 0.3rem;
   padding-block: 0.35rem;
 }
-.aspect-options > input {
+#criteria input[type="checkbox"] {
   margin: 0;
 }
-#criteria .aspect-options label {
+#criteria .mapping-option label {
+  grid-column: 2;
   padding: 0;
 }
-.coverage-option {
-  grid-column: 2;
-}
-.coverage-option:has(:disabled) {
+.mapping-option label:has(:disabled) {
   color: var(--muted);
 }
 .table-tools {
