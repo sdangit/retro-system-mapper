@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 
 from tools._shared.catalog import read_json
 from tools._shared.site import overview
-from tools.explorer import build_data, render
+from tools.explorer import build_data, panel_diagonals, render
 from tools.mapping import REFERENCE_KINDS
 
 
@@ -40,6 +40,17 @@ class ExplorerTests(unittest.TestCase):
     def setUpClass(cls):
         cls.snapshot = build_data()
         cls.systems = {s["id"]: s for s in cls.snapshot["systems"]}
+
+    def test_panel_size_formats(self):
+        for raw, expected in (
+            ("4.0 x2", [4.0, 4.0]),
+            ("3.53, 3.02", [3.53, 3.02]),
+            ("Main:\r\n7.0 Secondary: 3.5", [7.0, 3.5]),
+            ("4.2", None),
+        ):
+            self.assertEqual(panel_diagonals(dict(size=raw, physical_screens=2)), expected)
+        for raw in ("", "0", "5.5 es", "3.53, 3.02"):
+            self.assertIsNone(panel_diagonals(dict(size=raw, physical_screens=1)))
 
     def test_geometry_and_physical_display_limits(self):
         self.assertEqual(len(self.snapshot["devices"]), 6)

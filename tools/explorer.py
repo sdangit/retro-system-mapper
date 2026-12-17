@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -331,6 +332,31 @@ def comparison_report(data):
     return "\n".join(parts)
 
 
+def panel_diagonals(model):
+    """Parse only explicit catalog sizes, in upper/lower order for paired panels."""
+    size = " ".join((model.get("size") or "").split())
+    number = r"(\d+(?:\.\d+)?)"
+    if model["physical_screens"] == 1:
+        match = re.fullmatch(number, size)
+        if not match:
+            return None
+        values = [float(match[1])]
+    elif model["physical_screens"] == 2:
+        repeated = re.fullmatch(number + r"\s*x2", size)
+        pair = re.fullmatch(number + r",\s*" + number, size) or re.fullmatch(
+            "Main: " + number + " Secondary: " + number, size
+        )
+        if repeated:
+            values = [float(repeated[1])] * 2
+        elif pair:
+            values = list(map(float, pair.groups()))
+        else:
+            return None
+    else:
+        return None
+    return values if min(values) > 0 else None
+
+
 def render(*, include_overview=False, mapping_rows=None):
     template = page_template("explorer.html", standalone=not include_overview)
     template = template.replace(
@@ -339,6 +365,11 @@ def render(*, include_overview=False, mapping_rows=None):
     )
     snapshot = build_data(default_devices() if include_overview else None)
     snapshot["editable_collection"] = include_overview
+    snapshot["panel_inches"] = {
+        model["id"]: sizes
+        for model in read_json("handheld-models.json")["models"]
+        if (sizes := panel_diagonals(model))
+    }
     if include_overview:
         from ._shared.criteria import criteria_data
 

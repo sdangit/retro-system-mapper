@@ -157,8 +157,8 @@
     }
   }
 
-  function viewForScaling(views) {
-    if (pick.scaling === "integer") {
+  function viewForScaling(views, scaling = pick.scaling) {
+    if (scaling === "integer") {
       if (views["Integer scale"]) return "Integer scale";
       if (views["Whole scanlines"]) return "Whole scanlines";
       return null;
@@ -505,6 +505,98 @@
     return { saved, preview, manual, label };
   }
 
+  const inches = (n) => n.toFixed(2) + "″";
+  const areaText = (n) => n.toFixed(2) + " in²";
+
+  function physicalSize(system, device, result, scaling) {
+    const diagonals = db.panel_inches[device.id];
+    const images = [];
+    function measure(label, size, panel, index = 0) {
+      const diagonal = diagonals?.[index];
+      if (!size || !panel || !diagonal) return;
+      const ppi = Math.hypot(...panel) / diagonal;
+      const [w, h] = visibleSize(size, panel).map((n) => n / ppi);
+      images.push({ label, diagonal, ppi, w, h, inches: Math.hypot(w, h), area: w * h });
+    }
+    const view = result.views[viewForScaling(result.views, scaling)];
+    const paired = result.screen_fits || view?.parts;
+    const labels =
+      system.mode?.layout === "side_by_side"
+        ? ["Left", "Right"]
+        : system.tv_output_panel
+          ? ["TV frame", "GamePad"]
+          : ["Upper", "Lower"];
+    let coverage;
+    let kind = "Visible image";
+    if (result.screen_fits) {
+      const sides = system.mode?.layout === "side_by_side" ? ["left", "right"] : ["upper", "lower"];
+      if (!sides.some((side) => result.screen_fits[side]?.[scaling])) return null;
+      sides.forEach((side, i) => {
+        const fit = result.screen_fits[side];
+        if (fit) measure(labels[i], fit[scaling], fit.panel, i);
+      });
+    } else if (view) {
+      const panel = result.panel || device.panel_px;
+      coverage = fillPct(view, { panel_px: panel }, result);
+      if (view.parts) {
+        view.parts.forEach((size, i) => measure(labels[i], size, panel));
+      } else {
+        let size = view.active;
+        if (system.mode?.basis === "output" || view.frame_only) {
+          kind = "Display frame";
+          if (pick.contentAspect && pick.contentAspect !== "frame") {
+            kind = "Example picture";
+            size = pictureInFrame(size, pick.contentAspect);
+            coverage = fillPct({ active: visibleSize(size, panel) }, { panel_px: panel });
+          }
+        }
+        measure(kind, size, panel, result.panel && ["lower", "right"].includes(pick.layout) ? 1 : 0);
+      }
+    } else return null;
+    // A partial pair has no comparable total. Never count the gap between images.
+    const area =
+      images.length === (paired ? 2 : 1) ? images.reduce((sum, image) => sum + image.area, 0) : null;
+    return { images, area, coverage, view, kind };
+  }
+
+  function physicalDetails(size, separatePanels) {
+    if (!size) return;
+    const { images, area } = size;
+    if (!images.length) {
+      fact("Estimated image size", "Unavailable");
+      return;
+    }
+    for (const [i, image] of images.entries()) {
+      const { label, diagonal, ppi, w, h } = image;
+      if (separatePanels || !i)
+        fact(
+          separatePanels ? label + " panel estimate" : "Panel estimate",
+          inches(diagonal) + " · " + Math.round(ppi) + " PPI",
+        );
+      fact(label + " estimate", inches(image.inches) + " diagonal · " + areaText(image.area));
+      fact(
+        label + " dimensions",
+        inches(w) + " × " + inches(h) + " · " + (w * 25.4).toFixed(1) + " × " + (h * 25.4).toFixed(1) + " mm",
+      );
+    }
+    if (images.length > 1 || separatePanels)
+      fact("Combined visible area", area == null ? "Unavailable" : areaText(area));
+  }
+
+  function sizeLine(scaling, size) {
+    const whole = scaling === "integer";
+    const view = size.view;
+    const label = whole ? (view?.frame ? "Scanlines" : "Integer") : "Aspect";
+    const scale = view?.scale ? " " + (view.scales?.join("×/") || view.scale) + "×" : "";
+    const coverage = size.coverage == null ? "" : " · " + pc(size.coverage);
+    const dimensions =
+      size.area == null ? "Size unavailable" : size.images.map((image) => inches(image.inches)).join(" / ");
+    const line = el("small", label + scale + coverage + " · " + dimensions);
+    line.className = "size-line";
+    if (scaling === pick.scaling) line.classList.add("current-size");
+    return line;
+  }
+
   function renderFleet(s, steps) {
     const oldFocus = document.activeElement?.dataset.device;
     $("crop-options").hidden = !steps.size;
@@ -530,6 +622,20 @@
           : placements.saved.first
             ? ""
             : "This mode is unmapped in My handhelds and in this preview.";
+    const sizes = new Map();
+    const areas = [];
+    for (const device of db.devices) {
+      const result = s.results[device.id];
+      const pair = {
+        aspect: physicalSize(s, device, result, "aspect"),
+        integer: physicalSize(s, device, result, "integer"),
+      };
+      sizes.set(device.id, pair);
+      const area = pair[pick.scaling]?.area;
+      if (area) areas.push(area);
+    }
+    const largest = areas.length > 1 ? Math.max(...areas) : 0;
+    physicalDetails(sizes.get(pick.device)[pick.scaling], !!s.results[pick.device].screen_fits);
     $("devices").replaceChildren();
     for (const device of db.devices) {
       const r = s.results[device.id],
@@ -563,28 +669,25 @@
       }
       mini.append(picture);
       wrap.append(mini);
-      const fit = r.views["Aspect fit"] || r.views["Reference fit"];
-      const integer = r.views["Integer scale"] || r.views["Whole scanlines"];
-      let info = v ? pc(fillPct(v, d, r)) + " panel area" : screenStatus(s, d, r.gate);
-      if (frameOnly) {
-        info = pc(fillPct(v, d, r)) + (output ? " output" : " monitor frame");
-        if (example && pick.contentAspect !== "frame")
-          info += " · " + pc(fillPct({ active: visibleSize(example, d.panel_px) }, d)) + " example";
-        info +=
-          " · " +
-          (v.scale != null ? v.scale + (v.frame ? "× whole scanlines" : "× integer scale") : "aspect fit");
-      } else if (fit) {
-        info =
-          pc(fillPct(fit, d, r)) +
-          " aspect fit · " +
-          (integer
-            ? pc(fillPct(integer, d)) + (integer.frame ? " whole scanlines" : " integer scale")
-            : r.lcd
-              ? "segmented LCD"
-              : "no integer fit");
-      }
-      if (r.screen_fits) info = Object.keys(r.screen_fits).length + " of 2 panel fits modeled";
-      b.append(wrap, el("b", d.name), el("small", info));
+      b.append(wrap, el("b", d.name));
+      const pair = sizes.get(d.id);
+      const current = pair[pick.scaling];
+      if (pair.aspect || pair.integer) {
+        if (r.screen_fits)
+          b.append(el("small", Object.keys(r.screen_fits).length + " of 2 panel fits modeled"));
+        else if (pair.aspect?.kind && pair.aspect.kind !== "Visible image")
+          b.append(el("small", pair.aspect.kind));
+        else if (current?.images.length) b.append(el("small", inches(current.images[0].diagonal) + " panel"));
+        for (const [scaling, size] of Object.entries(pair)) {
+          if (size) b.append(sizeLine(scaling, size));
+        }
+        if (!pair.integer) b.append(el("small", r.lcd ? "Segmented LCD" : "No integer fit"));
+        if (largest && current?.area && Math.abs(current.area - largest) < 1e-9) {
+          const badge = el("span", "◇ Largest image · " + areaText(current.area));
+          badge.className = "placement-role largest-image";
+          b.append(badge);
+        } else if (current?.area) b.append(el("small", "Visible area · " + areaText(current.area)));
+      } else b.append(el("small", screenStatus(s, d, r.gate)));
       const role = placements?.saved.states[d.id];
       if (role === "primary" || (role === "secondary" && mapping.placement === "overlap")) {
         const label = role === "primary" ? "★ Primary" : "◎ Also fits";

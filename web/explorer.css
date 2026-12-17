@@ -1241,3 +1241,12 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   border-radius: 50%;
   background: currentColor;
 }
+
+.card .size-line {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.card .current-size {
+  font-weight: 650;
+  color: inherit;
+}
