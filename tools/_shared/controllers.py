@@ -34,6 +34,14 @@ def reviewed_core_inputs():
     return by_system
 
 
+def check_input_scheme(system, scheme):
+    """Only a documented system-wide exception may require both touch and buttons."""
+    needs = scheme.get("needs", {})
+    if "touch" in needs and len(needs) > 1 and scheme.get("scope") != "per_title":
+        if not scheme.get("mixed_reason"):
+            raise ValueError(f"{system}: document why mixed input is required or split the routes")
+
+
 def layout_profiles():
     catalog = read_json("controller-layouts.json")
     reviewed = reviewed_core_inputs()
@@ -49,6 +57,11 @@ def layout_profiles():
             )
             family = "Gamepad" if within_pad else "Specialized controls"
         for key in profile["systems"]:
+            check_input_scheme(key, profile)
+            check_input_scheme(key, profile.get("alternative", {}))
+            for core in reviewed[key]:
+                for route in core["routes"]:
+                    check_input_scheme(key, route)
             layouts[key] = dict(profile, family=family, core_inputs=reviewed[key])
     return layouts
 
@@ -142,6 +155,8 @@ def controller_fit(profile, controls):
         routes = [
             (core, route) for core in records for route in core["routes"] if route.get("scope") != "per_title"
         ]
+        # Prefer a complete physical binding when several alternatives score equally.
+        routes.sort(key=lambda pair: "touch" in pair[1]["needs"])
         unmet = []
         for core, route in routes:
             missing, unknown = differences(route["needs"], controls)

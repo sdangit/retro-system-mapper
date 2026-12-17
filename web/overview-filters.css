@@ -621,3 +621,17 @@
 #add-model {
   margin-inline-start: auto;
 }
+
+.game-note {
+  margin-top: 0.2rem;
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--muted);
+}
+.game-note summary {
+  cursor: pointer;
+  color: var(--accent-ink, var(--ink));
+}
+.game-note[open] {
+  margin-bottom: 0.5rem;
+}

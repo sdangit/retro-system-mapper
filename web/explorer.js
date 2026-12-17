@@ -1361,6 +1361,8 @@
     if (alt && s.mode?.layout && view)
       $("result-note").textContent =
         "Game & Watch LCD playfields. Repositioning requires separate screen views, such as MAME artwork layouts.";
+    const gameNote = db.mapping_rows?.[s.id]?.game_note;
+    if (gameNote) fact("Game notes", gameNote);
     renderFleet(s, steps);
     renderEvidence(s, d);
     remember();

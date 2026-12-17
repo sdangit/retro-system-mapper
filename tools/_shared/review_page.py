@@ -215,6 +215,8 @@ def review_page(report):
                 f"<h3>Controller layout</h3><p>{escape(layout['name'])}. {escape(description)} "
                 f'<a href="{escape(layout["source"])}">Layout source</a></p>'
             )
+            if note := layout.get("game_note"):
+                section.append(f"<p><strong>Game notes</strong> · {escape(note)}</p>")
             section.append(input_section(key, layout["core_inputs"], candidates[key], library))
         dates = history["systems"].get(key, {})
         details = []

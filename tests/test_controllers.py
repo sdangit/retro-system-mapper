@@ -3,6 +3,7 @@ import unittest
 from tools._shared.catalog import read_json
 from tools._shared.controllers import (
     LABELS,
+    check_input_scheme,
     controller_fit,
     layout_profiles,
     reviewed_core_inputs,
@@ -76,13 +77,13 @@ class ControllerProfiles(unittest.TestCase):
         models = target_controls([{"id": k} for k in ("pocket-classic", "pocket-classic-4", "rg477v")])
         level, detail = controller_fit(profile, models["pocket-classic"])
         self.assertEqual(level, 2)
-        self.assertIn("touchscreen keypad", detail)
+        self.assertIn("standard play", detail)
         self.assertIn("RetroPad X, L2 and R2", detail)
         self.assertNotIn(
             "optional Jaguar Pro Controller after remapping",
             controller_fit(profile, models["pocket-classic-4"])[1],
         )
-        self.assertNotEqual(controller_fit(profile, dict(models["pocket-classic"], touch=False))[0], 2)
+        self.assertEqual(controller_fit(profile, dict(models["pocket-classic"], touch=False))[0], 2)
         self.assertEqual(controller_fit(profile, models["rg477v"])[0], 2)
         self.assertEqual(controller_fit(profile, profile["needs"])[0], 3)
 
@@ -116,7 +117,7 @@ class ControllerProfiles(unittest.TestCase):
                 profile = profiles[key]
                 self.assertEqual(controller_fit(profile, profile["needs"])[0], 3)
                 self.assertEqual(controller_fit(profile, profile["alternative"]["needs"])[0], 2)
-        self.assertIsNone(controller_fit(profiles["atari.jaguar"], dict(pad, face_buttons=3))[0])
+        self.assertEqual(controller_fit(profiles["atari.jaguar"], dict(pad, face_buttons=3))[0], 2)
         self.assertEqual(controller_fit(profiles["snk.pocket"], pad)[0], 3)
         self.assertEqual(controller_fit(profiles["bandai.playdia"], pad)[0], 2)
         self.assertIsNone(controller_fit(profiles["sega.pico"], dict(pad, touch=True))[0])
@@ -125,8 +126,50 @@ class ControllerProfiles(unittest.TestCase):
             controller_fit(
                 profiles["sony.vita"], dict(pad, face_buttons=4, sticks=2, shoulders=2, touch=False)
             )[0],
-            1,
+            3,
         )
+
+    def test_standard_gameplay_is_independent_of_touch_and_game_notes(self):
+        profiles = layout_profiles()
+        controls = target_controls([{"id": "g350"}])["g350"]
+        for system in (
+            "nintendo.ds",
+            "nintendo.dsi",
+            "nintendo.3ds",
+            "nintendo.wii-u",
+            "sony.vita",
+            "tiger.game-com",
+            "atari.jaguar",
+            "atari.jaguar-cd",
+            "bally.astrocade",
+            "runtime.coolbar",
+            "runtime.nicai",
+        ):
+            with self.subTest(system=system):
+                profile = profiles[system]
+                self.assertTrue(profile["game_note"])
+                score, reason = controller_fit(profile, controls)
+                self.assertGreaterEqual(score, 2)
+                for touch in (False, True):
+                    self.assertEqual(controller_fit(profile, dict(controls, touch=touch)), [score, reason])
+                self.assertEqual(controller_fit(dict(profile, game_note="Other"), controls)[0], score)
+        for system in ("runtime.coolbar", "runtime.nicai"):
+            self.assertEqual(controller_fit(profiles[system], {"touch": True})[0], 2)
+            self.assertNotIn(controller_fit(profiles[system], dict(controls, triggers=0))[0], (2, 3))
+        astro = profiles["bally.astrocade"]
+        classic = target_controls([{"id": "pocket-classic"}])["pocket-classic"]
+        score, reason = controller_fit(astro, dict(classic, touch=False))
+        self.assertEqual(score, 2)
+        self.assertIn("Paddle Analog Dec", reason)
+        self.assertNotIn(controller_fit(astro, dict(controls, sticks=0, shoulders=0, touch=True))[0], (2, 3))
+        self.assertEqual(controller_fit(profiles["nintendo.3ds"], dict(controls, sticks=0))[0], 1)
+
+    def test_mixed_input_requires_a_documented_exception(self):
+        mixed = {"needs": {"touch": 1, "face_buttons": 1}}
+        with self.assertRaisesRegex(ValueError, "mixed input"):
+            check_input_scheme("example", mixed)
+        check_input_scheme("example", dict(mixed, scope="per_title"))
+        check_input_scheme("example", dict(mixed, mixed_reason="Both inputs needed at launch"))
 
     def test_unknown_travel_leaves_original_xbox_bumper_binding_open(self):
         profile = layout_profiles()["microsoft.xbox"]

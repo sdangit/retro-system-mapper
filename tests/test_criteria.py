@@ -246,11 +246,11 @@ class CriteriaTests(unittest.TestCase):
             check(ds, ["rg-ds", magic], pick=magic, combineScreens=True)["states"], {magic: "primary"}
         )
         self.assertEqual(rows[ds]["devices"][dds]["controller"][0], 3)
-        # A touchscreen elsewhere on a two-panel device cannot supply native lower-screen input.
+        # Lower touch is informational for standard button play.
         device = next(d for d in devices if d["id"] == dds)
         lower = dict(device["panels"]["lower"], touch=False)
         trial = dict(device, panels={**device["panels"], "lower": lower})
-        self.assertEqual(criteria_data(mapping_review(), [trial])[ds]["devices"][dds]["controller"][0], 2)
+        self.assertEqual(criteria_data(mapping_review(), [trial])[ds]["devices"][dds]["controller"][0], 3)
         rp6 = "rc-retroid-pocket-6"
         for key in (ds, "nintendo.dsi", "nintendo.3ds"):
             for side in ("upper", "lower"):
@@ -260,7 +260,7 @@ class CriteriaTests(unittest.TestCase):
                         self.assertEqual(r["layouts"][id_], "side_by_side")
                         self.assertEqual(r["emphases"][id_], side)
                         self.assertEqual(rows[key]["devices"][id_]["controller"][0], 3)
-        self.assertEqual(rows[ds]["devices"]["cube-xx"]["controller"][0], 2)
+        self.assertEqual(rows[ds]["devices"]["cube-xx"]["controller"][0], 3)
         self.assertEqual(
             check(ds, [magic], combineScreens=True, screenEmphasis="upper", scaling="integer")["emphases"][
                 magic
@@ -276,7 +276,7 @@ class CriteriaTests(unittest.TestCase):
                 scaling="integer",
                 priority="controls",
             )["first"],
-            magic,
+            "cube-xx",  # Same standard buttons, so screen fit breaks the tie.
         )
         self.assertEqual(
             check(

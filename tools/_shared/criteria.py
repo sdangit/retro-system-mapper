@@ -159,8 +159,6 @@ def hardware_limit(entity, device, *, check_count=True):
         "text_entry"
     ):
         return "Command entry unverified."
-    if entity["id"] == "nintendo.wii-u" and device.get("panels", {}).get("lower", {}).get("touch") is False:
-        return "The lower panel lacks touch input."
     return ""
 
 
@@ -265,6 +263,7 @@ def criteria_data(report, devices=None, performance=None):
             history=historical,
             kind=row["kind"],
             controller_source=layout["source"],
+            game_note=layout.get("game_note"),
             binding_source=layout.get("binding_source"),
             controller_per_title="per_title" in layout,
             per_title_layout=entity.get("screen_rule") == "per-title" and not obs.get("lcd_layouts"),

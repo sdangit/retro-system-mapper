@@ -195,6 +195,16 @@
     span.className = "mode-suffix";
     return span;
   }
+  function addGameNote(parent, key) {
+    const note = db.rows[key].game_note;
+    if (!note) return;
+    const details = element("details");
+    details.className = "game-note";
+    const summary = element("summary", "Game notes");
+    summary.setAttribute("aria-label", "Game notes for " + names.get(key));
+    details.append(summary, element("span", note));
+    parent.append(details);
+  }
   function labeledItem(key, role, entries) {
     const item = element("li");
     Object.assign(item.dataset, { system: key, kind: db.rows[key].kind, state: role });
@@ -228,13 +238,17 @@
       links.append(a);
     });
     if (grouped && !folded) links.append(")");
-    item.append(text);
+    const content = element("div");
+    content.append(text);
+    addGameNote(content, key);
+    item.append(content);
     return item;
   }
   function inspect(key, id, reason, sourceMode, name, layout) {
     const dialog = $("fit-info");
     dialog.querySelector("h2").textContent = name + " · " + deviceName(id);
-    dialog.querySelector("p").textContent = reason;
+    const note = db.rows[key].game_note;
+    dialog.querySelector("p").textContent = reason + (note ? " Game notes · " + note : "");
     const links = dialog.querySelector("div");
     links.replaceChildren(
       link("Compare displays", displayLink(key, id, sourceMode, layout)),
@@ -362,6 +376,7 @@
           if (action.tagName === "A") action.setAttribute("aria-label", name);
         }
         header.append(action);
+        addGameNote(header, key);
         if (result.outside) {
           header.append(element("small", result.outside));
           if (!buckets.has(result.outside)) buckets.set(result.outside, []);

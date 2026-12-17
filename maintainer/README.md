@@ -33,7 +33,9 @@ python3 -m maintainer.core_machines /path/to/mame.lst .cache/mame-0.289.xml
 
 Download `mame.lst` from the [pinned full Libretro MAME registry](https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/mame.lst).
 
-The database-name crosswalk lives in `data/libretro-databases.json`. Files in `data/core-inputs/` record reviewed system/core pairs. Each route names the physical controls needed and cites the source through its record. A route scoped to `per_title` and an optional controller in `variants` are informational. An empty route list records an unresolved binding. The offline review page and its downloadable corpus include the evidence used for these decisions.
+The [physical and touch input audit](../docs/research/input-methods.md) covers system eligibility and game-specific exceptions. The [controller inventory](../docs/research/input-inventory.md) preserves the pre-change baseline. Run `python3 -m maintainer.input_audit` to compare current data without changing placement rules.
+
+The database-name crosswalk lives in `data/libretro-databases.json`. Files in `data/core-inputs/` record reviewed system/core pairs. Each route names the physical controls needed and cites the source through its record. Put exceptions in `game_note` on the controller profile. Record independently usable control schemes as separate routes. A general route requiring touch alongside physical controls must document the unavoidable shared task in `mixed_reason`. A route scoped to `per_title` and an optional controller in `variants` are informational. An empty route list records an unresolved binding. The offline review page and its downloadable corpus include the evidence used for these decisions.
 
 The public commands live in [tools](../tools/). Their shared implementation and the site builder live in [tools/_shared](../tools/_shared/). The [test suite](../tests/) validates the build and commands. The [archive](archive/) holds the dated research ledger and a one-time staging audit.
 

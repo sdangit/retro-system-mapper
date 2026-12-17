@@ -788,6 +788,23 @@
     "note": "The upstream core was renamed from NicaiEmu to CoolbarEmu. It supports keypad events and pointer input.",
     "routes": [
       {
+        "name": "Use the RetroPad phone keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2
+        },
+        "limit": "Hold Select for digits. L2 and R2 supply star and hash."
+      },
+      {
+        "name": "Tap the game’s on-screen controls",
+        "needs": {
+          "touch": 1
+        },
+        "limit": "Enable pointer input. Games that need separate keypad commands require another binding."
+      },
+      {
         "name": "Use the RetroPad number layer and touch for pointer actions",
         "needs": {
           "dpads": 1,
@@ -796,17 +813,7 @@
           "triggers": 2,
           "touch": 1
         },
-        "limit": "Hold Select for digits. L2 and R2 supply star and hash."
-      },
-      {
-        "name": "Use the number layer for keypad-only games",
-        "needs": {
-          "dpads": 1,
-          "face_buttons": 4,
-          "shoulders": 1,
-          "triggers": 2
-        },
-        "limit": "Touch-driven titles also require a pointer.",
+        "limit": "Hold Select for digits. L2 and R2 supply star and hash.",
         "scope": "per_title"
       }
     ],
@@ -869,6 +876,23 @@
     "note": "The NicaiEmu guide documents the keypad number layer and touch pointer before the rename to CoolbarEmu.",
     "routes": [
       {
+        "name": "Use the RetroPad phone keypad",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "shoulders": 1,
+          "triggers": 2
+        },
+        "limit": "Hold Select for digits. L2 and R2 supply star and hash."
+      },
+      {
+        "name": "Tap the game’s on-screen controls",
+        "needs": {
+          "touch": 1
+        },
+        "limit": "Enable pointer input. Games that need separate keypad commands require another binding."
+      },
+      {
         "name": "Use the RetroPad number layer and touch for pointer actions",
         "needs": {
           "dpads": 1,
@@ -877,17 +901,7 @@
           "triggers": 2,
           "touch": 1
         },
-        "limit": "Hold Select for digits. L2 and R2 supply star and hash."
-      },
-      {
-        "name": "Use the number layer for keypad-only games",
-        "needs": {
-          "dpads": 1,
-          "face_buttons": 4,
-          "shoulders": 1,
-          "triggers": 2
-        },
-        "limit": "Touch-driven titles also require a pointer.",
+        "limit": "Hold Select for digits. L2 and R2 supply star and hash.",
         "scope": "per_title"
       }
     ],
