@@ -197,7 +197,15 @@ class CriteriaTests(unittest.TestCase):
         self.assertFalse(self.rank(key, 4, allowDifferent=True, minimum=90)["available"])
 
     def test_screen_fallbacks_respect_tiers_layouts_and_cutoffs(self):
-        ids = {"rc-anbernic-rg-dds", "rc-zero-40", "odin-3", "g350", "rg-ds"}
+        ids = {
+            "rc-anbernic-rg-dds",
+            "rc-zero-40",
+            "odin-3",
+            "rc-retroid-pocket-6",
+            "g350",
+            "rg-ds",
+            "cube-xx",
+        }
         devices = [
             dict(m, dual_screen_only=m["physical_screens"] == 2)
             for m in read_json("handheld-models.json")["models"]
@@ -236,6 +244,53 @@ class CriteriaTests(unittest.TestCase):
         )
         self.assertEqual(
             check(ds, ["rg-ds", magic], pick=magic, combineScreens=True)["states"], {magic: "primary"}
+        )
+        self.assertEqual(rows[ds]["devices"][dds]["controller"][0], 3)
+        # Lower touch is informational for standard button play.
+        device = next(d for d in devices if d["id"] == dds)
+        lower = dict(device["panels"]["lower"], touch=False)
+        trial = dict(device, panels={**device["panels"], "lower": lower})
+        self.assertEqual(criteria_data(mapping_review(), [trial])[ds]["devices"][dds]["controller"][0], 3)
+        rp6 = "rc-retroid-pocket-6"
+        for key in (ds, "nintendo.dsi", "nintendo.3ds"):
+            for side in ("upper", "lower"):
+                for scaling in ("aspect", "integer"):
+                    for id_ in ("odin-3", rp6):
+                        r = check(key, [id_], combineScreens=True, screenEmphasis=side, scaling=scaling)
+                        self.assertEqual(r["layouts"][id_], "side_by_side")
+                        self.assertEqual(r["emphases"][id_], side)
+                        self.assertEqual(rows[key]["devices"][id_]["controller"][0], 3)
+        self.assertEqual(rows[ds]["devices"]["cube-xx"]["controller"][0], 3)
+        self.assertEqual(
+            check(ds, [magic], combineScreens=True, screenEmphasis="upper", scaling="integer")["emphases"][
+                magic
+            ],
+            "equal",
+        )
+        self.assertEqual(
+            check(
+                ds,
+                [magic, "cube-xx"],
+                combineScreens=True,
+                screenEmphasis="upper",
+                scaling="integer",
+                priority="controls",
+            )["first"],
+            "cube-xx",  # Same standard buttons, so screen fit breaks the tie.
+        )
+        self.assertEqual(
+            check(
+                ds,
+                [magic, "cube-xx"],
+                combineScreens=True,
+                screenEmphasis="upper",
+                scaling="integer",
+                priority="display",
+            )["first"],
+            "cube-xx",
+        )
+        self.assertEqual(
+            check(ds, ["odin-3", "rg-ds"], combineScreens=True, screenEmphasis="upper")["first"], "rg-ds"
         )
         gw = "nintendo.game-and-watch"
         for mode in (4, 5):

@@ -101,4 +101,4 @@ class DisplayReferenceTests(unittest.TestCase):
         self.assertFalse(display_facts(trial, modes, obs))
         self.assertEqual(display_shortlist(obs, modes, devices)[1], [])
         trial["panels"]["lower"]["touch"] = False
-        self.assertIn("touch", hardware_limit(obs, trial))
+        self.assertEqual(hardware_limit(obs, trial), "")

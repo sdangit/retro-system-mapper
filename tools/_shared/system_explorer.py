@@ -43,7 +43,8 @@ def systems_page(facts, search_terms):
         rows.append(
             f'<tr data-system="{escape(key)}" data-category="{category}" data-kind="{kind}" '
             f'data-generation="{generation}" data-year="{year}" data-search="{escape(chr(10).join(search_terms[key]))}">'
-            f'<td class="include-cell"><input type="checkbox" checked disabled aria-label="Include {name}"></td>'
+            f'<td class="include-cell"><label class="include-target">'
+            f'<input type="checkbox" checked disabled aria-label="Include {name}"></label></td>'
             f'<th scope="row"><a href="review.html#{escape(key)}">{name}</a></th>'
             f'<td class="category-cell">{category}</td><td class="generation-cell">{generation or "—"}</td>'
             f'<td class="year-cell">{year or "—"}</td></tr>'

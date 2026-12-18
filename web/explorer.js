@@ -104,20 +104,26 @@
   if (db.systems.some((s) => s.id === requestedSystem)) pick.system = requestedSystem;
   let mapping = db.mapping_rows && readMappingSettings(db.mapping_rows);
   const sameSystem = pick.system === last.system && !deepLink;
-  function preferPairedDevice() {
+  const requestedDevice = query.get("device") || (!deepLink && last.device);
+  if (db.devices.some((d) => d.id === requestedDevice)) pick.device = requestedDevice;
+  else {
     const system = db.systems.find((s) => s.id === pick.system);
     if (system.screen_pixels && !system.results[pick.device]?.screen_fits) {
       const candidate = db.devices.find((d) => system.results[d.id]?.screen_fits);
       if (candidate) pick.device = candidate.id;
     }
   }
-  const requestedDevice = query.get("device") || (!deepLink && last.device);
-  if (db.devices.some((d) => d.id === requestedDevice)) pick.device = requestedDevice;
-  else preferPairedDevice();
   const scaling =
     (deepLink ? query.get("scaling") : last.scaling) || query.get("scaling") || mapping?.scaling;
   pick.scaling = scaling === "integer" ? "integer" : "aspect";
+  pick.systemLayouts = { ...last.systemLayouts };
+  if (last.system && last.layout) pick.systemLayouts[last.system] ??= last.layout;
   pick.layout = query.get("layout") || (sameSystem && last.layout) || "";
+  const balancePositions = { upper: 0, equal: 50, lower: 100 };
+  pick.balance =
+    deepLink && query.has("layout") && performance.getEntriesByType("navigation")[0]?.type !== "reload"
+      ? null
+      : (last.balance ?? balancePositions[last.emphasis] ?? null);
   pick.cropEnabled = last.cropEnabled === true;
   pick.cropLimit = Number.isFinite(last.cropLimit) ? last.cropLimit : 0;
   if (sameSystem) {
@@ -151,8 +157,8 @@
     }
   }
 
-  function viewForScaling(views) {
-    if (pick.scaling === "integer") {
+  function viewForScaling(views, scaling = pick.scaling) {
+    if (scaling === "integer") {
       if (views["Integer scale"]) return "Integer scale";
       if (views["Whole scanlines"]) return "Whole scanlines";
       return null;
@@ -453,29 +459,142 @@
       mode = row.display_modes[index];
     const manual = mapping.picks[pickKey(system.id, mode)];
     const saved = rankPlacements(row, index, mapping, manual);
-    const settings = { ...mapping, scaling: pick.scaling };
+    const settings = {
+      ...mapping,
+      scaling: pick.scaling,
+      screenEmphasis:
+        pick.balance === null
+          ? mapping.screenEmphasis
+          : pick.balance === 0
+            ? "upper"
+            : pick.balance === 100
+              ? "lower"
+              : "equal",
+    };
     if (pick.layout) {
       if (["stacked", "side_by_side"].includes(pick.layout)) settings.combineScreens = true;
       else settings.useOnePanel = true;
     }
     const devices = {};
+    const cropped = {};
     for (const [id, original] of Object.entries(row.devices)) {
       const facts = { ...original };
       const alternatives = facts.fallbacks?.[index];
       if (pick.layout && alternatives) {
-        const selected = alternatives[pick.layout];
+        const selected = system.results[id]?.balanceMeasure || alternatives[pick.layout];
         facts.fallbacks = { ...facts.fallbacks, [index]: selected ? { [pick.layout]: selected } : {} };
       }
+      devices[id] = facts;
       const step = steps.get(id),
         j = mode.measures[0];
       if (step?.applied && mode.measures.length === 1 && facts.display[j]?.scale) {
-        facts.display = [...facts.display];
-        facts.display[j] = { ...facts.display[j], scale: step.scale, integer_coverage: step.coverage };
+        const display = [...facts.display];
+        display[j] = { ...display[j], scale: step.scale, integer_coverage: step.coverage };
+        cropped[id] = { ...facts, display };
       }
-      devices[id] = facts;
     }
-    const preview = rankPlacements({ ...row, devices }, index, settings, manual);
-    return { saved, preview, manual };
+    // Compare against the same Explorer settings without cropping to isolate its effect.
+    const uncropped = rankPlacements({ ...row, devices }, index, settings, manual);
+    const preview = Object.keys(cropped).length
+      ? rankPlacements({ ...row, devices: { ...devices, ...cropped } }, index, settings, manual)
+      : uncropped;
+    let label = "Preview primary";
+    if (preview.first !== uncropped.first) label = "Primary with crop";
+    else if (pick.scaling !== mapping.scaling)
+      label = pick.scaling === "integer" ? "Integer primary" : "Aspect primary";
+    return { saved, preview, manual, label };
+  }
+
+  const inches = (n) => n.toFixed(2) + "″";
+  const areaText = (n) => n.toFixed(2) + " in²";
+
+  function physicalSize(system, device, result, scaling) {
+    const diagonals = db.panel_inches[device.id];
+    const images = [];
+    function measure(label, size, panel, index = 0) {
+      const diagonal = diagonals?.[index];
+      if (!size || !panel || !diagonal) return;
+      const ppi = Math.hypot(...panel) / diagonal;
+      const [w, h] = visibleSize(size, panel).map((n) => n / ppi);
+      images.push({ label, diagonal, ppi, w, h, inches: Math.hypot(w, h), area: w * h });
+    }
+    const view = result.views[viewForScaling(result.views, scaling)];
+    const paired = result.screen_fits || view?.parts;
+    const labels =
+      system.mode?.layout === "side_by_side"
+        ? ["Left", "Right"]
+        : system.tv_output_panel
+          ? ["TV frame", "GamePad"]
+          : ["Upper", "Lower"];
+    let coverage;
+    let kind = "Visible image";
+    if (result.screen_fits) {
+      const sides = system.mode?.layout === "side_by_side" ? ["left", "right"] : ["upper", "lower"];
+      if (!sides.some((side) => result.screen_fits[side]?.[scaling])) return null;
+      sides.forEach((side, i) => {
+        const fit = result.screen_fits[side];
+        if (fit) measure(labels[i], fit[scaling], fit.panel, i);
+      });
+    } else if (view) {
+      const panel = result.panel || device.panel_px;
+      coverage = fillPct(view, { panel_px: panel }, result);
+      if (view.parts) {
+        view.parts.forEach((size, i) => measure(labels[i], size, panel));
+      } else {
+        let size = view.active;
+        if (system.mode?.basis === "output" || view.frame_only) {
+          kind = "Display frame";
+          if (pick.contentAspect && pick.contentAspect !== "frame") {
+            kind = "Example picture";
+            size = pictureInFrame(size, pick.contentAspect);
+            coverage = fillPct({ active: visibleSize(size, panel) }, { panel_px: panel });
+          }
+        }
+        measure(kind, size, panel, result.panel && ["lower", "right"].includes(pick.layout) ? 1 : 0);
+      }
+    } else return null;
+    // A partial pair has no comparable total. Never count the gap between images.
+    const area =
+      images.length === (paired ? 2 : 1) ? images.reduce((sum, image) => sum + image.area, 0) : null;
+    return { images, area, coverage, view, kind };
+  }
+
+  function physicalDetails(size, separatePanels) {
+    if (!size) return;
+    const { images, area } = size;
+    if (!images.length) {
+      fact("Estimated image size", "Unavailable");
+      return;
+    }
+    for (const [i, image] of images.entries()) {
+      const { label, diagonal, ppi, w, h } = image;
+      if (separatePanels || !i)
+        fact(
+          separatePanels ? label + " panel estimate" : "Panel estimate",
+          inches(diagonal) + " · " + Math.round(ppi) + " PPI",
+        );
+      fact(label + " estimate", inches(image.inches) + " diagonal · " + areaText(image.area));
+      fact(
+        label + " dimensions",
+        inches(w) + " × " + inches(h) + " · " + (w * 25.4).toFixed(1) + " × " + (h * 25.4).toFixed(1) + " mm",
+      );
+    }
+    if (images.length > 1 || separatePanels)
+      fact("Combined visible area", area == null ? "Unavailable" : areaText(area));
+  }
+
+  function sizeLine(scaling, size) {
+    const whole = scaling === "integer";
+    const view = size.view;
+    const label = whole ? (view?.frame ? "Scanlines" : "Integer") : "Aspect";
+    const scale = view?.scale ? " " + (view.scales?.join("×/") || view.scale) + "×" : "";
+    const coverage = size.coverage == null ? "" : " · " + pc(size.coverage);
+    const dimensions =
+      size.area == null ? "Size unavailable" : size.images.map((image) => inches(image.inches)).join(" / ");
+    const line = el("small", label + scale + coverage + " · " + dimensions);
+    line.className = "size-line";
+    if (scaling === pick.scaling) line.classList.add("current-size");
+    return line;
   }
 
   function renderFleet(s, steps) {
@@ -496,11 +615,27 @@
         : changed
           ? "My handhelds · " +
             name(placements.saved.first) +
-            " → Preview · " +
+            " → " +
+            placements.label +
+            " · " +
             name(placements.preview.first)
           : placements.saved.first
             ? ""
             : "This mode is unmapped in My handhelds and in this preview.";
+    const sizes = new Map();
+    const areas = [];
+    for (const device of db.devices) {
+      const result = s.results[device.id];
+      const pair = {
+        aspect: physicalSize(s, device, result, "aspect"),
+        integer: physicalSize(s, device, result, "integer"),
+      };
+      sizes.set(device.id, pair);
+      const area = pair[pick.scaling]?.area;
+      if (area) areas.push(area);
+    }
+    const largest = areas.length > 1 ? Math.max(...areas) : 0;
+    physicalDetails(sizes.get(pick.device)[pick.scaling], !!s.results[pick.device].screen_fits);
     $("devices").replaceChildren();
     for (const device of db.devices) {
       const r = s.results[device.id],
@@ -521,33 +656,38 @@
       const example = frameOnly ? pictureInFrame(v.active, pick.contentAspect) : null;
       if (v) {
         position(picture, visibleSize(example || v.active, d.panel_px), d.panel_px);
+        if (v.parts) {
+          picture.className = "mini-pair " + (pick.layout === "stacked" ? "stacked" : "tiled");
+          for (const size of v.parts) {
+            const part = el("span");
+            position(part, size, v.active);
+            picture.append(part);
+          }
+        }
       } else {
         picture.hidden = true;
       }
       mini.append(picture);
       wrap.append(mini);
-      const fit = r.views["Aspect fit"] || r.views["Reference fit"];
-      const integer = r.views["Integer scale"] || r.views["Whole scanlines"];
-      let info = v ? pc(fillPct(v, d, r)) + " panel area" : screenStatus(s, d, r.gate);
-      if (frameOnly) {
-        info = pc(fillPct(v, d, r)) + (output ? " output" : " monitor frame");
-        if (example && pick.contentAspect !== "frame")
-          info += " · " + pc(fillPct({ active: visibleSize(example, d.panel_px) }, d)) + " example";
-        info +=
-          " · " +
-          (v.scale != null ? v.scale + (v.frame ? "× whole scanlines" : "× integer scale") : "aspect fit");
-      } else if (fit) {
-        info =
-          pc(fillPct(fit, d, r)) +
-          " aspect fit · " +
-          (integer
-            ? pc(fillPct(integer, d)) + (integer.frame ? " whole scanlines" : " integer scale")
-            : r.lcd
-              ? "segmented LCD"
-              : "no integer fit");
-      }
-      if (r.screen_fits) info = Object.keys(r.screen_fits).length + " of 2 panel fits modeled";
-      b.append(wrap, el("b", d.name), el("small", info));
+      b.append(wrap, el("b", d.name));
+      const pair = sizes.get(d.id);
+      const current = pair[pick.scaling];
+      if (pair.aspect || pair.integer) {
+        if (r.screen_fits)
+          b.append(el("small", Object.keys(r.screen_fits).length + " of 2 panel fits modeled"));
+        else if (pair.aspect?.kind && pair.aspect.kind !== "Visible image")
+          b.append(el("small", pair.aspect.kind));
+        else if (current?.images.length) b.append(el("small", inches(current.images[0].diagonal) + " panel"));
+        for (const [scaling, size] of Object.entries(pair)) {
+          if (size) b.append(sizeLine(scaling, size));
+        }
+        if (!pair.integer) b.append(el("small", r.lcd ? "Segmented LCD" : "No integer fit"));
+        if (largest && current?.area && Math.abs(current.area - largest) < 1e-9) {
+          const badge = el("span", "◇ Largest image · " + areaText(current.area));
+          badge.className = "placement-role largest-image";
+          b.append(badge);
+        } else if (current?.area) b.append(el("small", "Visible area · " + areaText(current.area)));
+      } else b.append(el("small", screenStatus(s, d, r.gate)));
       const role = placements?.saved.states[d.id];
       if (role === "primary" || (role === "secondary" && mapping.placement === "overlap")) {
         const label = role === "primary" ? "★ Primary" : "◎ Also fits";
@@ -557,11 +697,13 @@
         );
         const layout = placements.saved.layouts?.[d.id];
         if (layout) badge.append(" · " + layoutNames[layout]);
+        const emphasis = placements.saved.emphases?.[d.id];
+        if (emphasis && mapping.screenEmphasis !== "equal") badge.append(" · " + emphasisLabels[emphasis]);
         badge.className = "placement-role";
         b.append(badge);
       }
       if (changed && placements.preview.first === d.id) {
-        const badge = el("span", "☆ Preview primary");
+        const badge = el("span", "☆ " + placements.label);
         badge.className = "placement-role preview-role";
         b.append(badge);
       }
@@ -766,6 +908,71 @@
         ? system.mode?.note || system.display_note
         : "Standard 2D layout. Touch routing, emulator speed and internal rendering resolution depend on the software.";
   }
+  function renderBalance(balance, position) {
+    const slider = $("preview-emphasis");
+    const integer = pick.scaling === "integer";
+    const chosen = balance.sample(pick.scaling, position);
+    const stops = balance.integerStops.map((stop) => stop.at);
+    const marks = integer ? stops : balance.aspectMarks;
+    slider.disabled = integer ? stops.length < 2 : !balance.enabledAspect;
+    slider.value = chosen?.at ?? 50;
+    const value = chosen
+      ? chosen.scales.map((n, i) => (i === 0 ? "Upper " : "Lower ") + Number(n.toFixed(3)) + "×").join(" · ")
+      : "No integer fit";
+    slider.setAttribute("aria-valuetext", value);
+    $("balance-value").textContent = value;
+    $("balance-hint").textContent = !chosen
+      ? "Both screens need room for 1×."
+      : slider.disabled
+        ? "Equal scale is the only layout at this size."
+        : integer
+          ? "Each stop is a whole-number scale pair."
+          : marks.length
+            ? "Notches mark whole-number scales on both screens."
+            : "No exact integer pairs along this range.";
+    const ticks = marks.map((at) => {
+      const tick = el("i");
+      tick.style.left = at + "%";
+      return tick;
+    });
+    $("balance-marks").replaceChildren(...ticks);
+    const update = (at) => {
+      pick.balance = Math.max(0, Math.min(100, at));
+      render();
+    };
+    slider.oninput = () => {
+      const at = slider.valueAsNumber;
+      const snap = integer
+        ? balance.sample("integer", at).at
+        : [50, ...marks].find((p) => Math.abs(p - at) < 0.5);
+      update(snap ?? at);
+    };
+    slider.onkeydown = (event) => {
+      const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+      if (!direction && !["Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === "Home" || event.key === "End") {
+        const edge = event.key === "Home" ? 0 : 100;
+        update(integer ? balance.sample("integer", edge).at : edge);
+      } else if (integer) {
+        const i = stops.indexOf(chosen.at);
+        update(stops[Math.max(0, Math.min(stops.length - 1, i + direction))]);
+      } else {
+        const at = slider.valueAsNumber;
+        const next = at + direction * (event.shiftKey ? 10 : 1);
+        const crossed = [50, ...marks].filter(
+          (p) => (p - at) * direction > 1e-7 && (next - p) * direction >= 0,
+        );
+        update(crossed.sort((a, b) => direction * (a - b))[0] ?? next);
+      }
+    };
+    $("balance-reset").disabled = pick.balance === null;
+    $("balance-reset").textContent = mapping ? "Use mapping setting" : "Reset to equal";
+    $("balance-reset").onclick = () => {
+      pick.balance = null;
+      render();
+    };
+  }
   function render() {
     const base = db.systems.find((x) => x.id === pick.system),
       device = db.devices.find((x) => x.id === pick.device);
@@ -796,13 +1003,64 @@
     picker.value = layout;
     picker.onchange = () => {
       pick.layout = picker.value;
+      pick.systemLayouts[pick.system] = pick.layout;
       render();
     };
+    $("emphasis-field").hidden = !alt?.emphases;
+    const savedEmphasis = mapping?.screenEmphasis || "equal";
     if (Object.hasOwn(layoutNames, pick.layout)) {
       for (const [id, result] of Object.entries(selected.results)) {
         const fallback = result.fallbacks?.[pick.layout];
-        if (fallback)
-          s.results[id] = { ...fallback, gate: "pass", reason: layoutNames[pick.layout] + " fallback" };
+        if (!fallback) continue;
+        const reason = layoutNames[pick.layout] + " fallback";
+        s.results[id] = { ...fallback, gate: "pass", reason };
+        if (!fallback.emphases) continue;
+
+        const measure = db.mapping_rows?.[s.id]?.devices[id]?.fallbacks?.[pick.sourceMode]?.[pick.layout];
+        const balance = screenBalance(fallback, s.screen_pixels, pick.layout);
+        function positionFor(scaling) {
+          if (pick.balance !== null) return pick.balance;
+          const side = measure ? selectedEmphasis(measure, { ...mapping, scaling }) : savedEmphasis;
+          return balance.mappingPosition(side, scaling);
+        }
+        const position = positionFor(pick.scaling);
+        if (id === device.id) renderBalance(balance, position);
+        const aspect = balance.geometry("aspect", positionFor("aspect"));
+        const integer = balance.geometry("integer", positionFor("integer"));
+        const views = { "Aspect fit": aspect.view };
+        if (integer) views["Integer scale"] = integer.view;
+        const composed = {
+          ...fallback,
+          views,
+          gate: "pass",
+          shape: aspect.view.active,
+          aspect_coverage: aspect.coverage,
+          reason,
+        };
+        // Preserve the exact source ratio and mapping rules until the user moves the slider.
+        if (pick.balance === null) {
+          const inherited = measure
+            ? selectedEmphasis(measure, { ...mapping, scaling: "aspect" })
+            : savedEmphasis;
+          composed.shape = (fallback.emphases[inherited] || fallback).shape;
+        } else if (measure && pick.balance > 0 && pick.balance < 100) {
+          const [w, h] = fallback.panel;
+          const matchesPanel = Math.abs(aspect.shape[0] * h - aspect.shape[1] * w) < 1e-6;
+          composed.balanceMeasure = {
+            source: matchesPanel
+              ? measure.target
+              : ratio(aspect.view.active) === measure.target
+                ? "Custom screen layout"
+                : ratio(aspect.view.active),
+            target: measure.target,
+            aspect_coverage: aspect.coverage,
+            pixels: aspect.view.pixels,
+            scale: integer?.view.scale || 0,
+            scales: integer?.view.scales,
+            integer_coverage: integer?.coverage ?? null,
+          };
+        }
+        s.results[id] = composed;
       }
     }
     const steps = previewIntegerSteps(s);
@@ -830,7 +1088,6 @@
     sourceSelect.value = String(pick.sourceMode);
     sourceSelect.onchange = () => {
       pick.sourceMode = Number(sourceSelect.value);
-      pick.layout = "";
       render();
     };
     const r = s.results[d.id],
@@ -943,7 +1200,9 @@
       ? view.scale != null
         ? view.pixel_block
           ? view.pixel_block.join(" × ")
-          : view.scale + "×"
+          : view.scales
+            ? view.scales.join("× / ") + "×"
+            : view.scale + "×"
         : view.frame
           ? ratio(s.mode.display_dar)
           : ratio(r.shape || s.mode?.active_dar || s.mode?.display_dar || s.frame_dar)
@@ -1068,6 +1327,8 @@
     $("panel").hidden = !!r.screen_fits;
     $("paired-preview").hidden = !r.screen_fits;
     if (r.screen_fits) renderPaired(r.screen_fits, d, s);
+    const stylus = s.screen_pixels?.upper && s.screen_pixels?.lower && d.ds_stylus;
+    if (stylus && (view?.parts || r.screen_fits)) fact("Lower-screen input", stylus);
     $("panel").querySelector(".composed-pictures")?.remove();
     if (view?.parts) {
       const stack = pick.layout === "stacked";
@@ -1085,7 +1346,10 @@
         image.getContext("2d").drawImage($("landscape"), 0, 0);
         rect.append(image, el("b", labels[i]));
         pictures.append(rect);
-        fact(labels[i] + " picture", px(size) + " px");
+        fact(
+          labels[i] + " picture",
+          px(size) + " px" + (view.scale ? " · " + (view.scales?.[i] || view.scale) + "×" : ""),
+        );
       });
       $("panel").append(pictures);
       $("diagram-caption").textContent = layoutNames[pick.layout] + " on one panel";
@@ -1097,6 +1361,8 @@
     if (alt && s.mode?.layout && view)
       $("result-note").textContent =
         "Game & Watch LCD playfields. Repositioning requires separate screen views, such as MAME artwork layouts.";
+    const gameNote = db.mapping_rows?.[s.id]?.game_note;
+    if (gameNote) fact("Game notes", gameNote);
     renderFleet(s, steps);
     renderEvidence(s, d);
     remember();
@@ -1257,10 +1523,14 @@
 
     function choose(id) {
       if (id !== pick.system) {
+        const previousLayout = $("playback-layout").value;
+        if (previousLayout) pick.systemLayouts[pick.system] ??= previousLayout;
+        const next = db.systems.find((system) => system.id === id);
+        const alternatives = next.results[pick.device].fallbacks || {};
+        pick.layout =
+          pick.systemLayouts[id] ?? (Object.hasOwn(alternatives, previousLayout) ? previousLayout : "");
         pick.system = id;
-        preferPairedDevice();
         pick.sourceMode = 0;
-        pick.layout = "";
         pick.contentAspect = "frame";
         pick.profile = null;
         render();

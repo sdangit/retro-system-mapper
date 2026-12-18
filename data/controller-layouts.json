@@ -193,15 +193,15 @@
         "nintendo.ds",
         "nintendo.dsi"
       ],
-      "name": "DS buttons and touch screen",
+      "name": "DS buttons",
       "source": "https://docs.libretro.com/library/melonds_ds/",
       "needs": {
         "dpads": 1,
         "face_buttons": 4,
-        "shoulders": 2,
-        "touch": 1
+        "shoulders": 2
       },
-      "note": "Microphone input and lid events can need a separate emulator binding."
+      "note": "The lower screen accepts stylus input. melonDS DS can move the cursor with the right stick and tap with R3.",
+      "game_note": "Some games need a stylus for menus, drawing or aiming. Microphone and lid actions may need separate bindings."
     },
     {
       "systems": [
@@ -331,22 +331,22 @@
       "systems": [
         "nintendo.3ds"
       ],
-      "name": "Original Nintendo 3DS controls",
+      "name": "Nintendo 3DS buttons and Circle Pad",
       "source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16903/",
       "needs": {
         "dpads": 1,
         "face_buttons": 4,
         "sticks": 1,
-        "shoulders": 2,
-        "touch": 1
+        "shoulders": 2
       },
-      "note": "The Circle Pad and lower touch screen are standard. New 3DS and Circle Pad Pro bindings add a second directional control and ZL/ZR for supporting games."
+      "note": "Citra can use the right stick and R3 for the stylus. New 3DS games can also use the C-stick and ZL/ZR.",
+      "game_note": "Some games combine touch aiming with movement. A virtual stylus can share the right stick with the C-stick."
     },
     {
       "systems": [
         "nintendo.wii-u"
       ],
-      "name": "Wii U GamePad",
+      "name": "Wii U GamePad buttons and sticks",
       "source": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16886",
       "needs": {
         "dpads": 1,
@@ -354,10 +354,10 @@
         "sticks": 2,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2,
-        "touch": 1
+        "triggers": 2
       },
-      "note": "ZL/ZR are digital. Games can also use motion, a Wii Remote or a Pro Controller."
+      "note": "ZL/ZR are digital. Cemu accepts a mouse or touchscreen for the GamePad pointer.",
+      "game_note": "Some games need GamePad drawing, motion or a Wii Remote. Pro Controller support varies by game."
     },
     {
       "systems": [
@@ -396,16 +396,15 @@
       "systems": [
         "sony.vita"
       ],
-      "name": "PlayStation Vita controls",
+      "name": "PlayStation Vita buttons and sticks",
       "source": "https://manuals.playstation.net/document/en/psvita/basic/partnames.html",
       "needs": {
         "dpads": 1,
         "face_buttons": 4,
         "sticks": 2,
-        "shoulders": 2,
-        "touch": 1
+        "shoulders": 2
       },
-      "note": "This comparison includes the front touch screen. Rear touch and motion need separate bindings for games that use them."
+      "game_note": "Some games need front touch, rear touch or motion. Vita3K uses the pointer for front touch. Hold L2 for rear touch."
     },
     {
       "systems": [
@@ -802,13 +801,13 @@
       "systems": [
         "tiger.game-com"
       ],
-      "name": "Game.com buttons and stylus",
+      "name": "Game.com directional pad and buttons",
       "source": "https://github.com/mamedev/mame/blob/mame0289/src/mame/tiger/gamecom.cpp",
       "needs": {
         "dpads": 1,
-        "face_buttons": 4,
-        "touch": 1
-      }
+        "face_buttons": 4
+      },
+      "game_note": "Some games and cartridge menus use the stylus. Launching from the system menu with buttons alone is unverified."
     },
     {
       "systems": [
@@ -882,7 +881,8 @@
         "face_buttons": 3,
         "keypad": 1
       },
-      "note": "The standard pad has A/B/C and twelve keypad keys. Games can supply keypad overlays. Pro Controller buttons duplicate selected keypad inputs."
+      "note": "The standard pad has A/B/C and twelve keypad keys. Games can supply keypad overlays. Pro Controller buttons duplicate selected keypad inputs.",
+      "game_note": "Some games need extra keypad keys or simultaneous presses. Use a custom remap or the optional touchscreen keypad."
     },
     {
       "systems": [
@@ -1011,7 +1011,8 @@
         "face_buttons": 1,
         "paddle": 1
       },
-      "note": "The grip combines a digital joystick, trigger and rotary paddle. The console keypad may also be used."
+      "note": "The grip combines a digital joystick, trigger and rotary paddle. The console keypad may also be used.",
+      "game_note": "Some games need console keypad keys during setup. FBNeo maps Start to 1. Other keys may need separate bindings."
     },
     {
       "systems": [
@@ -1766,24 +1767,24 @@
         "runtime.coolbar"
       ],
       "source": "https://github.com/AloysHF/CoolbarEmu/blob/9292e8984abdbfc7e06715c4eb99ad95808840f8/docs/RetroArch-Core.md",
-      "name": "CBE phone keypad and touch input",
+      "name": "CBE phone keypad",
       "needs": {
-        "keypad": 1,
-        "touch": 1
+        "keypad": 1
       },
-      "note": "CoolbarEmu, previously named NicaiEmu, supports both the keypad and pointer. Games differ in their use of touch."
+      "note": "CoolbarEmu, previously named NicaiEmu, supports both the keypad and pointer. Games differ in their use of touch.",
+      "game_note": "Some games need pointer actions, phone keys or both. Check the game’s menus and controls."
     },
     {
       "systems": [
         "runtime.nicai"
       ],
       "source": "https://github.com/AloysHF/CoolbarEmu/blob/a8ff7d0f2f93c3c6f3e5296b84d8c42212e58ade/docs/RetroArch-Core.md",
-      "name": "CBE phone keypad and touch input",
+      "name": "CBE phone keypad",
       "needs": {
-        "keypad": 1,
-        "touch": 1
+        "keypad": 1
       },
-      "note": "CoolbarEmu, previously named NicaiEmu, supports both the keypad and pointer. Games differ in their use of touch."
+      "note": "CoolbarEmu, previously named NicaiEmu, supports both the keypad and pointer. Games differ in their use of touch.",
+      "game_note": "Some games need pointer actions, phone keys or both. Check the game’s menus and controls."
     },
     {
       "systems": [

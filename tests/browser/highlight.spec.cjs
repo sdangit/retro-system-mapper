@@ -9,9 +9,9 @@ test("opening display modes does not pin the hover highlight", async ({ page }) 
 
   const table = page.locator("#by-handheld .table-scroll");
   const item = table.locator("li[data-system]:has(.mode-list)").first();
-  const disclosure = item.locator("summary");
+  const disclosure = item.locator(".mode-list > summary");
   await disclosure.click();
-  await expect(item.locator("details")).toHaveAttribute("open", "");
+  await expect(item.locator(".mode-list")).toHaveAttribute("open", "");
   await expect(item).toHaveClass(/system-highlight/);
 
   const id = await item.getAttribute("data-system");
@@ -31,7 +31,7 @@ test("opening display modes does not pin the hover highlight", async ({ page }) 
   await expect(item).toHaveClass(/system-highlight/);
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Enter");
-  await expect(item.locator("details")).not.toHaveAttribute("open", "");
+  await expect(item.locator(".mode-list")).not.toHaveAttribute("open", "");
   await expect(disclosure).toBeFocused();
   await expect(item).toHaveClass(/system-highlight/);
 });

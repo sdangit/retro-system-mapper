@@ -1,0 +1,36 @@
+const { test, expect } = require("@playwright/test");
+const { AxeBuilder } = require("@axe-core/playwright");
+
+test("appearance follows the system or saves an explicit choice across views", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/index.html");
+  const trigger = page.getByRole("button", { name: /^Appearance,/ });
+  const menu = page.getByRole("menu", { name: "Appearance" });
+  const option = (name) => menu.getByRole("menuitemradio", { name, exact: true });
+  await expect(trigger).toHaveAccessibleName("Appearance, currently System");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await trigger.click();
+  await expect(option("System")).toBeFocused();
+  await expect(option("System")).toHaveAttribute("aria-checked", "true");
+  expect((await new AxeBuilder({ page }).include(".theme-control").analyze()).violations).toEqual([]);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(trigger).toBeFocused();
+  await expect(menu).toBeHidden();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await page.goto("/display.html");
+  await expect(trigger).toHaveAccessibleName("Appearance, currently Light");
+  await trigger.click();
+  await option("Dark").click();
+  await trigger.click();
+  await expect(option("Dark")).toHaveAttribute("aria-checked", "true");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await option("System").click();
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await trigger.click();
+  await page.locator(".brand").click();
+  await expect(menu).toBeHidden();
+});

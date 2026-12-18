@@ -42,6 +42,9 @@
           "rankPlacements",
           "DEFAULT_MINIMUM_COVERAGE",
           "layoutLabels",
+          "emphasisLabels",
+          "selectedEmphasis",
+          "screenBalance",
           "downloadJson",
           "mappingStorageKey",
           "setupBackup"

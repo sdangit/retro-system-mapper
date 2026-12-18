@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -10,6 +11,7 @@ from tools.mapping import REFERENCE_KINDS, mapping_review
 
 from ._shared.catalog import ROOT, crt_route_observations, read_json
 from ._shared.collection import default_devices
+from ._shared.controllers import ds_stylus, target_controls
 from ._shared.display_geometry import device_results
 from ._shared.policy import screen_requirement
 from ._shared.theme import page_template
@@ -87,6 +89,8 @@ def build_data(devices=None):
         raise ValueError(f"Unrecognized display system IDs: {sorted(unknown)}")
     if devices is None:
         devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
+    controls = target_controls(devices)
+    devices = [dict(d, ds_stylus=ds_stylus(d, controls[d["id"]])) for d in devices]
     baseline = read_json("imports/baseline.json")
     aliases = system_folder_aliases(devices, baseline)
     launcher_profiles = read_json("imports/mapping-routes.json")
@@ -328,6 +332,31 @@ def comparison_report(data):
     return "\n".join(parts)
 
 
+def panel_diagonals(model):
+    """Parse only explicit catalog sizes, in upper/lower order for paired panels."""
+    size = " ".join((model.get("size") or "").split())
+    number = r"(\d+(?:\.\d+)?)"
+    if model["physical_screens"] == 1:
+        match = re.fullmatch(number, size)
+        if not match:
+            return None
+        values = [float(match[1])]
+    elif model["physical_screens"] == 2:
+        repeated = re.fullmatch(number + r"\s*x2", size)
+        pair = re.fullmatch(number + r",\s*" + number, size) or re.fullmatch(
+            "Main: " + number + " Secondary: " + number, size
+        )
+        if repeated:
+            values = [float(repeated[1])] * 2
+        elif pair:
+            values = list(map(float, pair.groups()))
+        else:
+            return None
+    else:
+        return None
+    return values if min(values) > 0 else None
+
+
 def render(*, include_overview=False, mapping_rows=None):
     template = page_template("explorer.html", standalone=not include_overview)
     template = template.replace(
@@ -336,6 +365,11 @@ def render(*, include_overview=False, mapping_rows=None):
     )
     snapshot = build_data(default_devices() if include_overview else None)
     snapshot["editable_collection"] = include_overview
+    snapshot["panel_inches"] = {
+        model["id"]: sizes
+        for model in read_json("handheld-models.json")["models"]
+        if (sizes := panel_diagonals(model))
+    }
     if include_overview:
         from ._shared.criteria import criteria_data
 
@@ -350,7 +384,13 @@ def render(*, include_overview=False, mapping_rows=None):
             "/* EXPLORER_JS */",
             "\n".join(
                 (WEB / file).read_text(encoding="utf-8")
-                for file in ("system-selection.js", "collection.js", "placement-ranking.js", "explorer.js")
+                for file in (
+                    "system-selection.js",
+                    "collection.js",
+                    "placement-ranking.js",
+                    "screen-balance.js",
+                    "explorer.js",
+                )
             ),
         )
         .replace("EXPLORER_DATA", data)

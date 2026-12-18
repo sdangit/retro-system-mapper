@@ -99,6 +99,37 @@ def display_facts(device, modes, observation):
     return measures
 
 
+def fallback_measure(result):
+    views = result["views"]
+    aspect = next(v for v in views.values() if v.get("scale") is None)
+    whole = views.get("Whole scanlines") or views.get("Integer scale") or {}
+    panel = result["panel"]
+    fact = dict(
+        source=ratio(result["shape"]),
+        target=ratio(panel),
+        aspect_coverage=result["aspect_coverage"],
+        pixels=aspect.get("pixels", prod(aspect["active"])),
+        scale=whole.get("scale"),
+        integer_coverage=None,
+    )
+    if whole:
+        fact["integer_coverage"] = 100 * whole.get("pixels", prod(whole["active"])) / prod(panel)
+        if "output_setting" in whole:
+            fact["output_setting"] = whole["output_setting"]
+        if "Whole scanlines" in views:
+            fact["whole_lines"] = True
+    elif not result["lcd"] and not aspect.get("frame_only"):
+        fact["scale"] = 0
+    if aspect.get("parts") and not result["lcd"]:
+        fact["aspect_parts"] = [prod(part) for part in aspect["parts"]]
+        if whole:
+            fact["integer_parts"] = [prod(part) for part in whole["parts"]]
+    if whole.get("scales"):
+        fact["scales"] = whole["scales"]
+        fact["equal_aspect_scale"] = aspect["equal_scale"]
+    return fact
+
+
 def fallback_measures(entity, device, modes, observation):
     options = {}
     for i, mode in enumerate(modes or [None]):
@@ -110,26 +141,9 @@ def fallback_measures(entity, device, modes, observation):
             device,
         )
         for name, result in alternatives.items():
-            views = result["views"]
-            aspect = next(v for v in views.values() if v.get("scale") is None)
-            whole = views.get("Whole scanlines") or views.get("Integer scale") or {}
-            panel = result["panel"]
-            fact = dict(
-                source=ratio(result["shape"]),
-                target=ratio(panel),
-                aspect_coverage=result["aspect_coverage"],
-                pixels=aspect.get("pixels", prod(aspect["active"])),
-                scale=whole.get("scale"),
-                integer_coverage=None,
-            )
-            if whole:
-                fact["integer_coverage"] = 100 * whole.get("pixels", prod(whole["active"])) / prod(panel)
-                if "output_setting" in whole:
-                    fact["output_setting"] = whole["output_setting"]
-                if "Whole scanlines" in views:
-                    fact["whole_lines"] = True
-            elif not result["lcd"] and not aspect.get("frame_only"):
-                fact["scale"] = 0
+            fact = fallback_measure(result)
+            if "emphases" in result:
+                fact["emphases"] = {side: fallback_measure(r) for side, r in result["emphases"].items()}
             options.setdefault(i, {})[name] = fact
     return options
 
@@ -145,11 +159,6 @@ def hardware_limit(entity, device, *, check_count=True):
         "text_entry"
     ):
         return "Command entry unverified."
-    if (
-        entity["id"] in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds", "nintendo.wii-u")
-        and device.get("panels", {}).get("lower", {}).get("touch") is False
-    ):
-        return "The lower panel lacks touch input."
     return ""
 
 
@@ -197,6 +206,7 @@ def criteria_data(report, devices=None, performance=None):
         devices = [d for d in read_json("devices.json") if d["role"] == "owned"]
     layouts = layout_profiles()
     controls = target_controls(devices)
+    devices = [dict(d, controls=controls[d["id"]]) for d in devices]
     entities = {e["id"]: e for e in read_json("catalog.json")}
     observations = read_json("display-observations.json")["systems"]
     if performance is None:
@@ -228,10 +238,13 @@ def criteria_data(report, devices=None, performance=None):
             proxy = generation_estimate(
                 entity["kind"], historical.get("generation"), demand[key]["tier"], model
             )
+            inputs = controls[d["id"]]
+            if key in ("nintendo.ds", "nintendo.dsi", "nintendo.3ds") and d.get("panels"):
+                inputs = {**inputs, "touch": d["panels"].get("lower", {}).get("touch")}
             data[d["id"]] = dict(
                 limit=hardware_limit(entity, d),
                 display=display_facts(d, available, obs),
-                controller=controller_fit(layout, controls[d["id"]]),
+                controller=controller_fit(layout, inputs),
                 catalog_score=score,
                 proxy=proxy,
                 catalog_upcoming=model.get("catalog_upcoming", False),
@@ -250,6 +263,7 @@ def criteria_data(report, devices=None, performance=None):
             history=historical,
             kind=row["kind"],
             controller_source=layout["source"],
+            game_note=layout.get("game_note"),
             binding_source=layout.get("binding_source"),
             controller_per_title="per_title" in layout,
             per_title_layout=entity.get("screen_rule") == "per-title" and not obs.get("lcd_layouts"),

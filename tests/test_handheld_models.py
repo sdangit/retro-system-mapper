@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from maintainer.handheld_models import imported_controls
 from tools._shared.catalog import read_json
 from tools._shared.collection import DEFAULT_COLLECTION, build_profiles, index
 from tools._shared.performance import SCORE_SYSTEMS
@@ -44,7 +45,7 @@ class ModelCollectionTests(unittest.TestCase):
     def test_variants_and_two_physical_panels(self):
         models = {m["id"]: m for m in read_json("handheld-models.json")["models"]}
         self.assertEqual(models["rc-thor"]["panels"]["lower"]["px"], [1240, 1080])
-        self.assertEqual(models["rc-ayaneo-flip-ds"]["panels"]["lower"]["px"], [960, 640])
+        self.assertEqual(models["rc-ayaneo-flip-ds"]["panels"]["lower"], {"px": [960, 640], "touch": True})
         self.assertEqual(models["rc-anbernic-rg-ds-plus"]["panels"]["lower"]["px"], [1024, 768])
         self.assertIsNone(models["rc-ayaneo-pocket-s"]["panel_px"])
         self.assertTrue(models["rc-ayaneo-flip-ds"]["sheet"]["row"] > 1)
@@ -54,6 +55,38 @@ class ModelCollectionTests(unittest.TestCase):
         for key in ("rg-ds", "rc-thor", "rc-anbernic-rg-ds-plus", "rc-anbernic-rg-dds"):
             self.assertEqual(models[key]["panel_arrangement"], "stacked")
             self.assertTrue(models[key]["hardware_source"].startswith("https://"))
+
+    def test_input_descriptions_distinguish_optional_uncertain_and_absent_controls(self):
+        record = {"id": "sample", "thumbstickLayout": "Double", "analogs": True}
+        row = [""] * 57
+        for description, expected in (
+            ("Dual thumbsticks (No L3/R3)", 0),
+            ("Dual thumbsticks (L3/R3?)", None),
+            ("Dual thumbsticks (L3/R3, Hall?)", 2),
+            ("Single thumbstick (L3?)", None),
+            ("Single thumbstick (L3, Hall)", 1),
+            ("With optional mini dock:\nDual thumbsticks (L3/R3)", 0),
+        ):
+            row[45] = description
+            self.assertEqual(imported_controls(record, row).get("stick_clicks"), expected, description)
+        row[48] = "Onscreen Keyboard button"
+        self.assertNotIn("text_entry", imported_controls(record, row))
+        row[48] = "Full QWERTY keyboard (backlit)"
+        self.assertTrue(imported_controls(record, row)["text_entry"])
+
+    def test_imported_hardware_matches_the_reviewed_model_and_revision(self):
+        models = {m["id"]: m for m in read_json("handheld-models.json")["models"]}
+        self.assertEqual(models["rc-rg-35xx"]["sheet"]["name"], "RG35XX 2024")
+        self.assertEqual(models["rc-retroid-pocket-6"]["controls"]["sticks"], 2)
+        self.assertEqual(models["rc-r36s"]["controls"]["stick_clicks"], 2)
+        self.assertEqual(models["rc-trimui-smart-pro"]["controls"]["stick_clicks"], 0)
+        self.assertEqual(models["rc-gkd-mini-plus"]["controls"]["sticks"], 0)
+        self.assertEqual(models["rc-psp-go"]["controls"]["face_buttons"], 4)
+        self.assertEqual(models["rc-rg-351p"]["panel_px"], [480, 320])
+        self.assertEqual(models["rc-rg-280v"]["panel_px"], [320, 240])
+        self.assertIsNone(models["rc-ayaneo-geek-1s"]["panel_px"])
+        self.assertNotIn("ps3", models["rc-ds"]["performance_scores"])
+        self.assertEqual(models["cube-xx"]["performance_scores"]["ps3"], 0)
 
     def test_built_assets_cover_picker_and_systems(self):
         report = mapping_review()
@@ -73,6 +106,9 @@ class ModelCollectionTests(unittest.TestCase):
                 self.assertEqual(payload["views"].keys(), {s["id"] for s in systems})
                 for s in systems:
                     self.assertEqual(len(payload["views"][s["id"]]), 1 + len(s["alternate_modes"]))
+                if key == "odin-3":
+                    self.assertEqual(payload["device"]["controls"]["face_buttons"], 4)
+                    self.assertEqual(payload["device"]["controls"]["sticks"], 2)
                 if key == "pocket-classic-4":
                     self.assertEqual(payload["device"]["controls"]["face_buttons"], 4)
                     self.assertNotIn(

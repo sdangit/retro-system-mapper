@@ -103,7 +103,10 @@
       check.type = "checkbox";
       check.dataset.group = key;
       check.setAttribute("aria-label", "Include " + label);
-      wrapper.append(check, toggle, detail);
+      const target = document.createElement("label");
+      target.className = "include-target";
+      target.append(check);
+      wrapper.append(target, toggle, detail);
       th.append(wrapper);
       tr.append(th);
       headings.set(key, { tr, th, check, toggle, detail });

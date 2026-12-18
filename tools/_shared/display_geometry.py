@@ -204,29 +204,78 @@ def lcd_layout_result(mode, device):
     return dict(gate="unknown", reason="Target panel dimensions unverified.", views={})
 
 
+def composition_bounds(parts, axis):
+    bounds = [max(dim) for dim in zip(*parts)]
+    bounds[axis] = sum(part[axis] for part in parts)
+    return bounds
+
+
+def composition_view(pictures, scales, axis, first=0):
+    exact = [[n * scale for n in size] for size, scale in zip(pictures, scales)]
+    bounds = composition_bounds(exact, axis)
+    active = [round(n) for n in bounds]
+    parts = [[round(n) for n in size] for size in exact]
+    parts[1 - first][axis] = active[axis] - parts[first][axis]
+    return dict(active=active, parts=parts, pixels=sum(w * h for w, h in parts))
+
+
 def composed_layout(pictures, panel, layout, segmented):
-    """Scale both pictures together, counting only the area they actually occupy."""
+    """Fit both pictures at the same scale and count their occupied area."""
     axis = 1 if layout == "stacked" else 0
-    bounds = [max(dim) for dim in zip(*pictures)]
-    bounds[axis] = sum(p[axis] for p in pictures)
+    bounds = composition_bounds(pictures, axis)
     scale = min(Fraction(n, b) for n, b in zip(panel, bounds))
     area = sum(w * h for w, h in pictures)
-
-    def view(multiplier):
-        active = [round(n * multiplier) for n in bounds]
-        parts = [[round(n * multiplier) for n in p] for p in pictures]
-        parts[-1][axis] = active[axis] - parts[0][axis]
-        return dict(active=active, parts=parts, pixels=sum(w * h for w, h in parts))
-
-    views = {"Aspect fit": view(scale)}
+    views = {"Aspect fit": composition_view(pictures, [scale, scale], axis)}
     if not segmented and int(scale):
-        views["Integer scale"] = dict(view(int(scale)), scale=int(scale))
+        views["Integer scale"] = dict(composition_view(pictures, [int(scale)] * 2, axis), scale=int(scale))
     return dict(
         panel=panel,
         shape=bounds,
         views=views,
         lcd=segmented,
         aspect_coverage=float(100 * area * scale**2 / (panel[0] * panel[1])),
+    )
+
+
+def maximized_layout(pictures, panel, layout, first):
+    """Reserve the other screen at 1×, maximize the favored one, then fill the remainder."""
+    axis = 1 if layout == "stacked" else 0
+    cross = 1 - axis
+
+    def max_scale(index, occupied):
+        return min(
+            Fraction(panel[cross], pictures[index][cross]),
+            Fraction(panel[axis] - occupied, pictures[index][axis]),
+        )
+
+    other = 1 - first
+    maximum = max_scale(first, pictures[other][axis])
+    if maximum < 1 or pictures[other][cross] > panel[cross]:
+        return None
+    aspect = [maximum, maximum]
+    aspect[other] = max_scale(other, pictures[first][axis] * maximum)
+    whole = [int(maximum), int(maximum)]
+    whole[other] = int(max_scale(other, pictures[first][axis] * whole[first]))
+
+    # The composed aspect ratio is based on the exact rectangles, before pixel rounding.
+    bounds = composition_bounds([[n * k for n in size] for size, k in zip(pictures, aspect)], axis)
+    shape = bounds[0] / bounds[1]
+    area = sum(w * h * k**2 for (w, h), k in zip(pictures, aspect))
+    return dict(
+        panel=panel,
+        shape=[shape.numerator, shape.denominator],
+        lcd=False,
+        aspect_coverage=float(100 * area / (panel[0] * panel[1])),
+        views={
+            "Aspect fit": dict(
+                composition_view(pictures, aspect, axis, first),
+                scales=[float(k) for k in aspect],
+                equal_scale=aspect[0] == aspect[1],
+            ),
+            "Integer scale": dict(
+                composition_view(pictures, whole, axis, first), scale=whole[first], scales=whole
+            ),
+        },
     )
 
 
@@ -244,7 +293,15 @@ def fallback_layouts(screens, screen_pixels, frame_dar, mode, device):
         else:
             return {}  # A separately required TV and GamePad have no shared source layout.
         order = ("side_by_side", "stacked") if layout == "side_by_side" else ("stacked", "side_by_side")
-        return {name: composed_layout(pictures, device["panel_px"], name, bool(layout)) for name in order}
+        options = {name: composed_layout(pictures, device["panel_px"], name, bool(layout)) for name in order}
+        if not layout:  # Independent upper/lower rasters. LCD artwork has no pixel grid.
+            for name, result in options.items():
+                result["emphases"] = {
+                    side: variant
+                    for first, side in enumerate(("upper", "lower"))
+                    if (variant := maximized_layout(pictures, device["panel_px"], name, first)) is not None
+                }
+        return options
     if screens != 1 or count != 2:
         return {}
     shape = mode["display_dar"] if mode else frame_dar

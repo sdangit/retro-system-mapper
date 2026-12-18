@@ -884,6 +884,15 @@
     "note": "The frontend pointer operates the front touchscreen. Holding L2 switches it to the rear pad.",
     "routes": [
       {
+        "name": "Use the RetroPad buttons and both sticks",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 4,
+          "sticks": 2,
+          "shoulders": 2
+        }
+      },
+      {
         "name": "Use the Vita controls and touch input",
         "needs": {
           "dpads": 1,
@@ -892,7 +901,8 @@
           "shoulders": 2,
           "touch": 1,
           "triggers": 1
-        }
+        },
+        "scope": "per_title"
       }
     ],
     "gaps": "Motion sensors depend on frontend accelerometer and gyroscope input. The pointer selects one touch surface at a time.",

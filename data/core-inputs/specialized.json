@@ -22,13 +22,22 @@
         "limit": "Enable Core Options Remapping. For example, keep 0–4 on X and the rear buttons and assign the other seven keys to stick directions. Keypad-heavy titles may need a custom layout for chords."
       },
       {
+        "name": "Use the D-pad and A, B and Y for standard play",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 3
+        },
+        "limit": "Pause and Option use Select and Start. Additional keypad bindings depend on the game."
+      },
+      {
         "name": "Use the physical Jaguar controls and the touchscreen keypad",
         "needs": {
           "dpads": 1,
           "face_buttons": 3,
           "touch": 1
         },
-        "limit": "Select Number Row Keys in the port’s Numpad Buttons to Keyboard Keys option. Enable the Atari - Jaguar overlay in RetroArch, keep it visible with a controller connected and tap its # icon to open the twelve-key pad."
+        "limit": "Select Number Row Keys in the port’s Numpad Buttons to Keyboard Keys option. Enable the Atari - Jaguar overlay in RetroArch, keep it visible with a controller connected and tap its # icon to open the twelve-key pad.",
+        "scope": "per_title"
       }
     ],
     "variants": [
@@ -78,6 +87,32 @@
     "systems": [
       "bally.astrocade"
     ],
+    "core_id": "fbneo",
+    "core": "FinalBurn Neo",
+    "source": "https://github.com/libretro/FBNeo/blob/85c89235d5358aa3282d78d837e7682f77dee82f/src/burn/drv/pre90s/d_astrocde.cpp#L329-L336",
+    "revision": "85c89235d5358aa3282d78d837e7682f77dee82f",
+    "note": "The home driver exposes digital directions, trigger and a separate analog knob. Start supplies keypad 1.",
+    "routes": [
+      {
+        "name": "Use the D-pad for movement, a face button for the trigger and the left stick for the knob",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1,
+          "sticks": 1
+        },
+        "limit": "Keep analog-to-digital conversion off so turning the knob does not send movement."
+      }
+    ],
+    "sources": [
+      "https://github.com/libretro/FBNeo/blob/85c89235d5358aa3282d78d837e7682f77dee82f/src/burner/libretro/retro_input.cpp#L2332-L2355",
+      "https://github.com/libretro/FBNeo/blob/85c89235d5358aa3282d78d837e7682f77dee82f/src/burn/drv/pre90s/d_astrocde.cpp#L2438-L2452",
+      "https://ballyalley.com/cart_manuals/html_manuals/amazing_maze.htm"
+    ]
+  },
+  {
+    "systems": [
+      "bally.astrocade"
+    ],
     "core_id": "mame",
     "core": "MAME",
     "source": "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/devices/bus/astrocde/joy.cpp#L40-L51",
@@ -85,21 +120,34 @@
     "note": "MAME emulates the eight-way grip, trigger and rotary knob. Z/X step the knob in either direction. The console keypad is a separate set of keyboard inputs.",
     "routes": [
       {
+        "name": "Use the D-pad and trigger button with two shoulders for the knob",
+        "needs": {
+          "dpads": 1,
+          "face_buttons": 1,
+          "shoulders": 2
+        },
+        "limit": "In MAME input assignments, bind Paddle Analog Dec and Analog Inc to the shoulder buttons. Clear any conflicting paddle axis. Rotation moves in steps."
+      },
+      {
         "name": "Use RetroArch’s US-101 touch keyboard for the Astrocade keypad and paddle",
         "needs": {
           "dpads": 1,
           "face_buttons": 1,
           "touch": 1
         },
-        "limit": "Select keyboards/US-101/US-101.cfg as an on-screen overlay and keep touch overlays visible when a gamepad is connected. Use the physical D-pad and fire button, touch Z/X to turn the knob, and use the keyboard for the console keypad. The knob moves in steps."
+        "limit": "Select keyboards/US-101/US-101.cfg as an on-screen overlay and keep touch overlays visible when a gamepad is connected. Use the physical D-pad and fire button, touch Z/X to turn the knob, and use the keyboard for the console keypad. The knob moves in steps.",
+        "scope": "per_title"
       }
     ],
-    "gaps": "The overlay occupies screen space. A complete physical gamepad-only assignment for both the keypad and knob is unverified.",
+    "gaps": "The left stick can also send movement in MAME. Keep movement on the D-pad and assign a separate axis to the paddle. Check keypad bindings for each game.",
     "sources": [
       "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/mame/bally/astrohome.cpp#L122-L159",
       "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/osd/modules/input/input_retro.cpp#L646-L657",
       "https://github.com/libretro/common-overlays/blob/8cc97a529fc642ec9e40e2c2f7e7e5c53ea88428/keyboards/US-101/US-101.cfg",
-      "https://github.com/libretro/RetroArch/blob/bf2763bab8b0024ae187b2ec37dab56f39a4c93e/input/input_driver.c#L7757-L7778"
+      "https://github.com/libretro/RetroArch/blob/bf2763bab8b0024ae187b2ec37dab56f39a4c93e/input/input_driver.c#L7757-L7778",
+      "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/osd/modules/input/input_retro.cpp#L1439-L1459",
+      "https://github.com/libretro/mame/blob/cbcc82810e126c0fdb6fbae4ecef66bf71ff3dde/src/osd/modules/input/assignmenthelper.cpp#L193-L219",
+      "https://docs.mamedev.org/usingmame/ui.html"
     ]
   },
   {

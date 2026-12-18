@@ -46,6 +46,46 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await expect(selected).toHaveAttribute("data-device", "cube-xx");
 });
 
+test("changing original systems keeps the handheld and recalls each playback layout", async ({ page }) => {
+  const params = new URLSearchParams({
+    system: "nintendo.game-boy-advance",
+    collection: JSON.stringify(["rg-ds", "odin-3"]),
+  });
+  await page.goto("/display.html?" + params);
+  const handheld = page.getByRole("combobox", { name: "Choose handheld" });
+  await handheld.selectOption("odin-3");
+  const original = page.getByRole("combobox", { name: "Original system" });
+  const layout = page.locator("#playback-layout");
+  async function choose(name) {
+    await original.fill(name);
+    await original.press("Enter");
+    await expect(original).toHaveValue(name);
+    await expect(handheld).toHaveValue("odin-3");
+  }
+
+  await original.fill("Nintendo DS");
+  await page.getByRole("option", { name: "Nintendo DS", exact: true }).click();
+  await expect(handheld).toHaveValue("odin-3");
+  await layout.selectOption("stacked");
+  await choose("Nintendo 3DS");
+  await expect(layout).toHaveValue("stacked");
+  await layout.selectOption("side_by_side");
+  await choose("Nintendo DS");
+  await expect(layout).toHaveValue("stacked");
+
+  params.delete("system");
+  await page.goto("/display.html?" + params);
+  await choose("Nintendo 3DS");
+  await expect(layout).toHaveValue("side_by_side");
+  await layout.selectOption("");
+  await choose("Nintendo Game Boy Advance");
+  await expect(layout).toBeHidden();
+  await choose("Nintendo DS");
+  await expect(layout).toHaveValue("stacked");
+  await choose("Nintendo 3DS");
+  await expect(layout).toHaveValue("");
+});
+
 test("system exclusions survive navigation as a draft and affect placements only after Apply", async ({
   page,
 }) => {
@@ -53,7 +93,9 @@ test("system exclusions survive navigation as a draft and affect placements only
   await page.getByLabel("Search systems").fill("Atari Lynx");
   const include = page.getByRole("checkbox", { name: "Include Atari Lynx", exact: true });
   const apply = page.getByRole("button", { name: "Apply changes" });
-  await include.uncheck();
+  // Tapping the edge of the inclusion cell toggles the checkbox without opening the system link.
+  await page.locator('tr[data-system="atari.lynx"] .include-cell').click({ position: { x: 2, y: 2 } });
+  await expect(include).not.toBeChecked();
   await expect(apply).toBeEnabled();
   const nav = page.getByRole("navigation", { name: "Site navigation" });
   const placements = page.locator('#by-handheld td [data-system="atari.lynx"] a[href*="collection="]');
@@ -71,4 +113,69 @@ test("system exclusions survive navigation as a draft and affect placements only
   await expect(page.getByLabel("Edit primaries")).toBeVisible();
   await expect(placements).toHaveCount(0);
   await expect(page.locator('#matrix tr[data-system="atari.lynx"]')).toHaveCount(0);
+});
+
+test("DS screen emphasis follows the original screen across wide and vertical handhelds", async ({
+  page,
+}) => {
+  await page.goto("/index.html");
+  await page.locator("#mapping-settings summary").click();
+  const sizes = page.getByRole("combobox", { name: "Screen sizes" });
+  await expect(sizes).toBeVisible();
+  await expect(sizes).toBeDisabled();
+  await page.getByLabel("Allow dual-screen games on single-screen handhelds").check();
+  await expect(sizes).toBeEnabled();
+  await sizes.selectOption("upper");
+  const params = new URLSearchParams({
+    system: "nintendo.ds",
+    device: "odin-3",
+    layout: "side_by_side",
+    collection: JSON.stringify(["odin-3", "rc-retroid-pocket-6", "rc-zero-40", "cube-xx", "rg477v"]),
+  });
+  await page.goto("/display.html?" + params);
+  const details = page.locator("#detail-list");
+  await expect(page.locator("#metric-a")).toHaveText("83.3%");
+  await expect(details).toContainText("1440 × 1080 px");
+  await expect(details).toContainText("Direct touch");
+  const slider = page.getByRole("slider", { name: "Screen balance" });
+  await expect(slider).toHaveValue("0");
+  await expect(page.locator("#balance-marks i")).toHaveCount(0);
+  await slider.click({ position: { x: (await slider.boundingBox()).width / 2, y: 10 } });
+  await expect(slider).toHaveValue("50");
+  await expect(page.locator("#metric-a")).toHaveText("66.7%");
+  await slider.press("Home");
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("1");
+  await expect(page.locator("#metric-a")).not.toHaveText("83.3%");
+  await slider.press("End");
+  await page.locator("#preview-handheld").selectOption("rc-retroid-pocket-6");
+  await page.locator("#views").getByRole("button", { name: "Integer scale" }).click();
+  await expect(page.locator("#metric-b")).toHaveText("2× / 5×");
+  await expect(page.locator("#metric-a")).toHaveText("68.7%");
+  await expect(page.locator(".composed-pictures span").first()).toContainText("Upper");
+  await page.locator("#preview-handheld").selectOption("rc-zero-40");
+  await page.locator("#playback-layout").selectOption("stacked");
+  await expect(slider).toBeDisabled();
+  await expect(slider).toHaveAttribute("aria-valuetext", "Upper 1× · Lower 1×");
+  await expect(page.locator("#metric-b")).toHaveText("1×");
+  await page.locator("#preview-handheld").selectOption("cube-xx");
+  await expect(details).toContainText("Virtual stylus");
+  await expect(slider).toHaveValue("100");
+  await page.locator("#preview-handheld").selectOption("odin-3");
+  await page.locator("#playback-layout").selectOption("side_by_side");
+  for (const expected of ["3× / 4×", "3×", "4× / 3×", "5× / 2×"]) {
+    await slider.press("ArrowLeft");
+    await expect(page.locator("#metric-b")).toHaveText(expected);
+  }
+  await slider.press("End");
+  await page.getByRole("button", { name: "Use mapping setting" }).click();
+  await expect(slider).toHaveValue("0");
+  await page.locator("#preview-handheld").selectOption("rg477v");
+  await page.locator("#views").getByRole("button", { name: "Aspect fit" }).click();
+  await expect(page.locator("#balance-marks i")).toHaveCount(4);
+  for (let i = 0; i < 4; i++) await slider.press("Shift+ArrowRight");
+  await expect(slider).toHaveAttribute("aria-valuetext", "Upper 3× · Lower 2×");
+  await page.goto("/index.html");
+  await page.locator("#mapping-settings summary").click();
+  await expect(page.locator("#screen-emphasis")).toHaveValue("upper");
 });
