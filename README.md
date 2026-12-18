@@ -2,6 +2,10 @@
 
 Find a home for each retro system in your handheld collection. Compare how its picture fills each screen, how its original controls map to the handheld, and which device best fits each display mode. Emulator and firmware availability have separate evidence on the Review page.
 
+![My handhelds groups six devices by aspect ratio. Stars mark primary placements, including Atari Lynx in portrait on the RG CubeXX and landscape on the RG SP.](docs/images/my-handhelds-overview.png)
+
+[Open Retro System Mapper](https://sdangit.github.io/retro-system-mapper/)
+
 ## Get started
 
 Extract the complete release ZIP and open `index.html` in your browser. To build from a checkout, run `make build` from the repository root with Python and Node.js installed, then open `dist/index.html`. Keep the `models/` directory beside the pages so additional handheld profiles can load. The site works offline.
