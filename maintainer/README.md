@@ -63,6 +63,10 @@ make browser-test
 
 JavaScript line coverage measures the Node tests and the Node processes started by the Python suite. The separate browser suite exercises the generated pages and reports pass/fail. It covers opening a placement, switching handhelds with the keyboard, applying a saved System Explorer draft, and page reflow. It also runs axe against representative states of the three interactive views in light and dark themes. Traces for local failures are under `.cache/browser-tests/`. The pull request check runs both suites before uploading a beta.
 
+After installing Playwright and Chromium, run `make build` followed by `node tests/browser/guide-screenshots.cjs` to refresh the nine guide images from the offline site. Review the examples in the README and guides when changing labels, layouts or defaults.
+
+Maintain the built-in selections in `data/system-sets.json` alongside `tests/test_system_sets.py`. Check membership and overlap totals in [System sets](../docs/my-handhelds.md#system-sets) after catalog changes.
+
 For changes to a custom picker or sticky controls, also try keyboard navigation at browser zoom and check that focus stays visible. Automated scans cover only part of accessibility. [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing) · [W3C combobox keyboard patterns](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 
 ## What to keep when moving machines
@@ -76,7 +80,7 @@ A fresh checkout needs Python and Node.js for `make build`. The committed `data/
 | No-Intro Daily Pack, Redump and TOSEC | The committed inventories under `data/imports/` are available on every clone. Keep the manually obtained, extracted No-Intro pack and the dated Redump ZIPs if you want to repeat that exact census. Redump updates its downloads. The TOSEC release has a versioned download and recorded SHA-256. [Preservation research](../docs/research/preservation-display-research.md) |
 | `.cache/fbneo-dats/` | Keep matching emulator DATs if you use the revision-specific arcade organizer examples. The pinned site inventory and a collection's rebuild DAT can cover different revisions. The October 2026 arcade example uses FBNeo commit `b9888da256e4e2f81bd50bb5679bd1cb63964e07` and DAT SHA-256 `ae9b46b15548858c58dd4b0cf8709f888da6f59d3c44e5c7067f8318733a3c37`. |
 | Plans, audits, staging inventories and generated selection DATs | Recreate them against your own library and its matching DATs. Save historical results privately if you need the record of that particular collection. |
-| Browser preferences and mapping exports | Collections and picks live in browser storage. A mapping JSON export preserves a snapshot for the folder CLI. A Git clone carries the built-in defaults. |
+| Browser preferences and mapping exports | Version 2 settings backups preserve all custom sets, drafts, collections and picks from browser storage. A mapping JSON export preserves a snapshot for the folder CLI. A Git clone carries the built-in defaults. |
 
 Store reviewed hand edits and portable catalogs under `data/` in version control. The root cache mixes downloads with personal paths and library inventories. Keep any exact historical raw inputs you need in a separate private backup.
 

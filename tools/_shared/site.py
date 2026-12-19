@@ -18,6 +18,7 @@ from .criteria import criteria_data
 from .performance import model_performance
 from .review_page import discovery_page, review_page
 from .system_explorer import CATEGORIES, category_options, systems_page
+from .system_sets import system_selection_script
 from .theme import page_template
 
 STATE_LABELS = {"primary": "Primary", "secondary": "Also fits"}
@@ -55,13 +56,17 @@ def system_search_terms(facts):
     return {key: sorted({key, row["name"], *search_names[key], *aliases[key]}) for key, row in facts.items()}
 
 
-def overview(report=None, facts=None, search_terms=None):
-    devices = default_devices()
-    inventory = {d["id"]: d for d in devices}
-    all_groups = handheld_groups(
+def catalog_groups():
+    return handheld_groups(
         read_json("handheld-models.json")["models"],
         [d for d in read_json("devices.json") if d["role"] in ("owned", "reference")],
     )
+
+
+def overview(report=None, facts=None, search_terms=None):
+    devices = default_devices()
+    inventory = {d["id"]: d for d in devices}
+    all_groups = catalog_groups()
     shape = {key: group["label"] for group in all_groups for key in group["devices"]}
     visible_groups = [(label, list(ids)) for label, ids in groupby(inventory, key=shape.__getitem__)]
     columns = {key: [] for _, members in visible_groups for key in members}
@@ -153,7 +158,7 @@ def overview(report=None, facts=None, search_terms=None):
         hidden = ' hidden="hidden"' if state not in shown_states else ""
         legend.append(
             f'<li data-key="{state}"{hidden}><span class="assignment-mark" aria-hidden="true">{mark}</span>'
-            f'<span id="key-{state}">{STATE_LABELS[state]}</span></li>'
+            f'<span id="key-{state}">{STATE_LABELS[state]}</span><strong></strong></li>'
         )
     group_styles = []
     for category, kinds in CATEGORIES.items():
@@ -201,12 +206,13 @@ def overview(report=None, facts=None, search_terms=None):
             "CRITERIA_DATA",
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         )
-        .replace("/* SELECTION_JS */", (WEB / "system-selection.js").read_text())
+        .replace("/* SELECTION_JS */", system_selection_script())
         .replace("/* COLLECTION_JS */", (WEB / "collection.js").read_text())
         .replace("/* RANKING_JS */", (WEB / "placement-ranking.js").read_text())
         .replace("/* OVERVIEW_FILTER_JS */", (WEB / "overview-filters.js").read_text())
         .replace("/* OVERVIEW_FILTER_CSS */", (WEB / "overview-filters.css").read_text())
         .replace("/* BACKUP_JS */", (WEB / "settings-backup.js").read_text())
+        .replace("/* DIAGNOSTICS_JS */", (WEB / "placement-diagnostics.js").read_text())
         .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
         .replace("/* GROUP_FILTERS */", "\n".join(group_styles))
         .replace("<!-- COLGROUPS -->", colgroups)
@@ -236,7 +242,7 @@ def build(dist):
     discovery = build_audit()
     facts = criteria_data(report, default_devices())
     search_terms = system_search_terms(facts)
-    (dist / "systems.html").write_text(systems_page(facts, search_terms), encoding="utf-8")
+    (dist / "systems.html").write_text(systems_page(facts, search_terms, catalog_groups()), encoding="utf-8")
     (dist / "index.html").write_text(overview(report, facts, search_terms), encoding="utf-8")
     (dist / "display.html").write_text(render(include_overview=True, mapping_rows=facts), encoding="utf-8")
     (dist / "review.html").write_text(review_page(report), encoding="utf-8")

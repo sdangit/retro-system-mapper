@@ -5,18 +5,41 @@
 /* SYSTEMS_CSS */</style><!-- THEME_HEAD --></head>
 <body><header class="mast"><div class="mast-in"><div class="brand"><span class="mark" aria-hidden="true">✚</span> Retro System Mapper</div><!-- SITE_NAV --></div></header>
 <main id="system-library">
-  <div class="page-head"><div><h1>System explorer</h1><p>Choose which retro systems to map to your handhelds.</p></div></div>
+  <div class="page-head"><div><h1>System explorer</h1><p>Primary handhelds show where each system would map, even when excluded.</p></div></div>
+  <div id="system-sets" hidden>
+    <div class="set-tools">
+      <label>System set <select id="active-set"></select></label>
+      <button type="button" id="new-set">New</button>
+      <button type="button" id="copy-set">Save as…</button>
+      <button type="button" id="rename-set">Rename</button>
+      <button type="button" id="delete-set">Delete</button>
+    </div>
+    <div class="set-tools">
+      <label>Add from <select id="source-set"></select></label>
+      <button type="button" id="add-set" aria-describedby="add-hint">Add</button>
+    </div>
+    <small><span id="add-hint" aria-live="polite"></span><span id="set-help"></span></small>
+  </div>
+  <dialog id="set-dialog" aria-labelledby="set-title">
+    <form id="set-form">
+      <h2 id="set-title"></h2>
+      <label>Set name <input id="set-name" required maxlength="60" autocomplete="off"></label>
+      <p id="set-warning"></p>
+      <button type="button" id="cancel-set">Cancel</button>
+      <button id="confirm-set" type="submit"></button>
+    </form>
+  </dialog>
   <div class="library-controls" hidden>
     <label>Search systems<input id="library-search" type="search" placeholder="Name or folder alias" autocomplete="off"></label>
-    <label>Show<select id="library-show"><option value="all">All systems</option><option value="included">Included</option><option value="excluded">Excluded</option></select></label>
+    <label>Show<select id="library-show"><option value="all">All systems</option><option value="included">Included</option><option value="excluded">Excluded</option><option value="mapped">Mapped</option><option value="partial">Partially mapped</option><option value="unplaced">Unplaced</option></select></label>
     <label>Category<select id="library-category"><option value="">All categories</option><!-- CATEGORY_OPTIONS --></select></label>
     <label>Group by<select id="library-group"><option value="category">Category</option><option value="generation">Generation</option><option value="decade">Release decade</option><option value="none">None</option></select></label>
     <label>Sort by<select id="library-sort"><option value="name">Name A–Z</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
   </div>
   <div class="library-actions" hidden><strong id="library-count"></strong><span id="group-disclosures" role="group" aria-label="Group visibility"><button id="collapse-groups" type="button">Collapse all groups</button> <button id="expand-groups" type="button">Expand all groups</button></span><button id="include-matches" type="button"></button><button id="exclude-matches" type="button"></button></div>
   <noscript>Enable JavaScript to change which systems are included.</noscript>
-  <table id="library-table" aria-label="System inclusion"><thead><tr><th scope="col">Include</th><th scope="col">System</th><th scope="col" class="category-cell">Category</th><th scope="col" class="generation-cell">Generation</th><th scope="col" class="year-cell">Year</th></tr></thead><tbody><!-- SYSTEM_ROWS --></tbody></table>
+  <table id="library-table" aria-label="System inclusion"><thead><tr><th scope="col">Include</th><th scope="col">System</th><th scope="col" class="primary-cell" hidden>Primary handheld</th><th scope="col" class="category-cell">Category</th><th scope="col" class="generation-cell">Gen<span>eration</span></th><th scope="col" class="year-cell">Year</th></tr></thead><tbody><!-- SYSTEM_ROWS --></tbody></table>
   <p id="library-empty" hidden>No systems match these filters.</p>
   <div class="library-save" hidden><span role="status" id="library-status"></span><button id="discard-systems" type="button">Discard changes</button><button id="apply-systems" type="button">Apply changes</button></div>
   <footer><small>Retro System Mapper v<!-- SITE_VERSION --></small></footer>
-</main><script>/* SELECTION_JS */</script><script>/* SYSTEMS_JS */</script></body></html>
+</main><script>/* SELECTION_JS */</script><script type="application/json" id="criteria-data">CRITERIA_DATA</script><script>/* COLLECTION_JS */</script><script>/* RANKING_JS */</script><script>/* SYSTEMS_JS */</script></body></html>

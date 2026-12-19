@@ -4,7 +4,15 @@
 
 If you have a release ZIP, extract the entire archive and open `index.html`. Each page shows the website version in its footer.
 
-Run `make build` from the repository root with Python 3.9 or newer and Node.js on your path, then open `dist/index.html`. The generated site works offline. The initial view uses **Display first**, **Aspect fit**, and **Allow other aspect ratios**. The starting collection is the RG CubeXX, six-button Pocket Classic, G350, RG477V, Pocket Nova, and RG SP, in that order. Each documented source mode gets one primary when a target qualifies. **Allow overlap** adds qualifying handhelds in that primary’s aspect-ratio group with the same original or fallback screen arrangement. A manual primary can come from any qualifying group and determines where that mode overlaps. Mode links in the handheld table open the corresponding Display Explorer comparison.
+Run `make build` from the repository root with Python 3.9 or newer and Node.js on your path, then open `dist/index.html`. The generated site works offline. The initial view uses **Display first**, **Aspect fit**, and **Allow other aspect ratios**. The starting collection is the RG CubeXX, six-button Pocket Classic, G350, RG477V, Pocket Nova, and RG SP, in that order. Each documented source mode gets one primary when a target qualifies. Mode links in the handheld table open the corresponding Display Explorer comparison.
+
+**Mapping settings → Placement** controls where else a mode appears. All three options keep the same primary and respect manual picks.
+
+- **Overlap in primary aspect group** (default) adds qualifying handhelds with the same panel aspect ratios as the primary. For single-screen games this uses the selected panel, even on a dual-screen handheld.
+- **All qualifying handhelds** adds every other handheld that passes your controls, layout, scaling and coverage requirements. For example, a 1:1 CubeXX can show a vertical arcade mode under Also fits when a 3:5 Zero 40 is primary. The folder mapping export includes these additional destinations.
+- **Primary only** keeps one destination per qualifying mode.
+
+![Searching for TATE in System matrix shows both vertical arcade modes as primary on the Zero 40 and Also fits on the CubeXX.](images/placement-overlap.png)
 
 ## Edit your collection
 
@@ -24,33 +32,88 @@ Keep the generated `dist/models/` folder beside the HTML files when copying the 
 
 Clear **Allow other aspect ratios** to require a matching panel shape. **Min. coverage** uses aspect-fit coverage in both scaling modes and defaults to 60%. **Integer fit** also requires at least 1× and ranks display fit by the area the integer-scaled picture actually uses. A mode needs a known source grid for integer fit. Where a core offers a verified smaller output, the mapper can use it if native 1× exceeds the panel. With equal coverage, the higher integer multiplier or larger aspect-fit rendering wins. Both panels of a paired system must qualify.
 
-Two optional screen-layout fallbacks let a single display show both game screens or a dual-screen handheld use its best panel for a single-screen game. For DS, DSi and 3DS on one panel, choose equal scale or maximize the upper or lower screen. The mapper compares stacked and side-by-side layouts. Qualifying devices with the original screen arrangement get automatic priority. The handheld table names each selected fallback layout, and its link opens that preview.
+Two optional screen-layout fallbacks let a single display show both game screens or a dual-screen handheld use its best panel for a single-screen game. For DS, DSi and 3DS on one panel, choose equal scale or maximize the upper or lower screen. The mapper compares stacked and side-by-side layouts. All enabled layouts compete on your display and control criteria. The original screen arrangement breaks a tie before performance and collection order. The handheld table names each selected fallback layout, and its link opens that preview.
 
-Choose **Controls first** to prioritize native controls and original button layout. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned. Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Turn off editing to use the usual Display Explorer links. Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
+Choose **Controls first** to prioritize native controls and original button layout. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned. Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Select **Done editing** to use the usual Display Explorer links. Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
 
 ## Read and filter the table
 
-Search by system name or folder alias beside the table switch. Open **Filters** to narrow either view by category or placement. Select **Hide display modes** for shorter system names. In **By handheld**, expand a system name to choose among its mapped modes. The **System matrix** keeps one row per mode because assignments can differ. **Clear filters** restores the full labels and clears the search. Select a handheld’s column heading to read its performance estimates and sources.
+The active set name and included count appear above the table toolbar. Choose **Manage sets** to open System Explorer. Each included system counts once toward coverage. **Fully mapped** means every display mode has a primary handheld. **Partially mapped** means some modes have a primary. **Unplaced** means none do. Search and category narrow the coverage totals. A separate **Showing** count compares matches with the full set, whose included count stays visible. Applied exclusions remove systems from all counts on My handhelds. Pending edits take effect when you choose **Apply changes** in System Explorer.
+
+The placement legend counts systems with at least one **Primary** or **Also fits** placement. A system can appear in both counts. Primary includes fully and partially mapped systems. **Filters → Show in table** changes which placements and handheld counts appear in the table. The coverage totals, placement legend and lists below the table stay available. In **System matrix**, **Unplaced modes** includes failed modes of partially mapped systems.
+
+Each handheld header counts unique systems matching the current filters. **★** counts primary assignments and **◎** counts Also fits. If different modes of a system match both roles on one handheld, it counts once as Primary. Filtering to Also fits alone counts only the matching modes, still once per system. Primary only placement hides the ◎ count.
+
+Search by system name or folder alias beside the table switch. Open **Filters** to narrow either view by category or placement. Select a handheld’s column heading to read its performance estimates and sources.
+
+Under **Filters → Additional information**, choose **Show**, **Collapse** or **Hide** separately for **Display modes**, **Why unplaced** and **Game notes**. Show keeps the information visible. One arrow beside the system opens all collapsed sections for that entry. Hidden sections disappear from both tables. If nothing is collapsed, there’s no arrow. **Clear filters** clears the search and restores the defaults, with display modes shown and both explanations and game notes collapsed.
+
+In **By handheld**, selecting the system name opens the first mapped mode. Select a specific mode from the list when several are available. The **System matrix** keeps one row per mode because assignments can differ.
+
+![With Display modes collapsed, the arrow beside Atari Lynx reveals its Portrait mode on the CubeXX.](images/table-filters.png)
+
+## Find out why a mode is unplaced
+
+In **By handheld**, select **Partially mapped** or **Unplaced** above the table to open the corresponding list below the columns. Each system appears once, even when several modes fail. Partially mapped systems show which modes have a primary and which failed. Unplaced systems are grouped by reason. Expand a reason group to see its systems. Select the arrow beside a system for a short explanation, or select the name for a handheld comparison. In **System matrix**, select an unplaced mode’s name or a dash in its row. Selecting a dash puts that handheld first.
+
+When handhelds fail different checks, look under **Different blockers by handheld**. The arrow lists each reason alongside the affected handhelds. The dialog shows the full list. **Missing** indicates a confirmed shortfall. **Unverified** means the mapper lacks evidence for a required input.
+
+The comparison shows the best attempted layout and the requirements that prevented placement. The bar measures aspect-fit coverage, with a marker at your minimum for different aspect ratios. For example, a vertical 3:4 game fills 56.25% of a 4:3 panel. With a 60% minimum, it falls short by 3.75 percentage points.
+
+Suggestions appear only when the mapper verifies that changing one setting would place the mode. **Mapping settings** opens the controls without applying changes. **Compare displays** opens the attempted layout in Display Explorer. **Full review** opens the system’s reference information.
+
+![Lowering minimum coverage to 56% would place vertical MAME on the DS Plus upper panel and the DDS lower panel.](images/why-unplaced.png)
 
 ## Choose systems in System Explorer
 
 Open **System explorer** to choose the systems you want to map. Search by name or folder alias, or group by category, generation, or release decade. Click a group name to collapse or expand its rows, or use **Collapse all groups** for a compact index.
 
+### System sets
+
+**System set** loads a selection across the entire catalog. **All systems** follows the catalog as it grows. **Popular classics** includes 42 systems, combining our original 31 picks with the systems covered by Vimm’s Lair. Changing any built-in selection creates a named custom copy. Existing exclusions migrate to **Custom set 1**.
+
+The preservation sets match platforms in the project’s saved inventories. They include software beyond games, such as demos and educational titles. Membership does not guarantee that a particular title is preserved or playable.
+
+| Built-in set | Systems | Inventory |
+| --- | ---: | --- |
+| No-Intro | 94 | [No-Intro branch of the Daily Pack](research/research-no-intro.md) |
+| Redump | 42 | [Main disc DATs](research/research-redump.md) |
+| TOSEC | 118 | [Main TOSEC branch](research/research-tosec.md) |
+| TOSEC-ISO | 34 | [TOSEC disc image branch](research/research-tosec.md) |
+
+Together these sets cover 151 unique systems. For example, load **No-Intro** and add **Redump** to get 117 systems. The 19 systems they share count once.
+
+Use **New** for an empty set or **Save as** to copy the current selection. **Add from** includes missing members of another set and leaves existing selections intact. Its button shows how many systems will be added. **+ New** marks those systems in the table. Collapsed groups show how many additions they contain, and a message calls out any additions hidden by filters. These operations cover every system in the chosen set, even when a search or filter is active. Copies are independent. Custom sets keep their explicit membership when the catalog grows.
+
+With a search for `sony`, **+ New** marks PlayStation 2 and PlayStation 4. **Add 23** also includes 21 systems outside the search. You can clear the search to review them before adding.
+
+![No-Intro selected with a preview of the 23 systems Redump would add.](images/system-set-additions.png)
+
+**Rename** and **Delete** apply to custom sets. Deleting the selected set switches to **All systems**. You can edit multiple sets before choosing **Apply changes**, which saves all pending edits locally and activates the selected set. **Discard changes** cancels all pending set edits. Switching sets leaves handhelds, ranking and display preferences alone.
+
+### Review placements
+
+**Primary handheld** shows where a system would map with your current handhelds and settings, even when excluded. A plus sign and number indicate additional primaries across display modes. **Partial** means some modes have no primary. Expand either entry to see each mode. **Unplaced** means no mode has a primary.
+
+Use **Show** to filter for fully mapped, partially mapped or unplaced systems. These filters cover both included and excluded systems. The pending exclusion counts cover only systems you’re about to exclude. Changing your handhelds, criteria or manual picks in another tab updates the mappings without discarding pending edits.
+
 Search opens matching groups and clearing it restores your previous layout. Group checkboxes and bulk selection apply to every matching system, including those inside collapsed groups.
 
 ![System Explorer filtered to Game Boy, with Game Boy Color unchecked and one exclusion pending beside Discard changes and Apply changes.](images/system-selection.png)
 
-Pending edits stay in the same browser tab when you switch views or reload. Select **Apply changes** to use them for mapping, or **Discard changes** to return to the saved selection. Each exclusion covers all modes of a system and removes it from both mapping tables, unmapped counts, and the folder export. New catalog entries start included. Display Explorer and the research pages still cover the full catalog.
+Pending edits stay in the same browser tab when you switch views or reload. Select **Apply changes** to use them for mapping, or **Discard changes** to return to the saved selection. Each exclusion covers all modes of a system and removes it from both mapping tables, unmapped counts, and the folder export. Display Explorer and the research pages still cover the full catalog.
 
 ## Backup and restore
 
 In **My handhelds → Backup & restore**, choose **Export settings** to download a portable JSON file. Its default name is `retro-system-mapper-settings-YYYY-MM-DD_HH-mm-ss.json` using local time. You can rename the file. **Import settings** previews the backup date, app version, counts and any entries unavailable in the destination catalog. **Restore settings** replaces this installation’s preferences and recalculates placements. The preview also offers **Export current settings** before replacement.
 
-The file includes handhelds in order, mapping rules, manual picks, applied exclusions, pending system edits, theme, and the current tab’s view preferences. Display Explorer comparisons, table filters, system grouping and collapsed groups resume in the destination tab. Pending edits still require **Apply changes**. Backup files work across browsers and site paths, including beta and stable versions that support the backup format. The folder mapping export remains available for the folder CLI.
+The file includes handhelds in order, mapping rules, manual picks, all custom sets, the active set, pending system edits, theme, and the current tab’s view preferences. Display Explorer comparisons, table filters, system grouping and collapsed groups resume in the destination tab. Pending edits still require **Apply changes**. Version 2 backups include named sets. Older version 1 backups import automatically. Backup files work across browsers and site paths, including beta and stable versions that support the backup format. The folder mapping export remains available for the folder CLI.
 
 ## Explore the evidence
 
-Open **Game notes** beside a system to see exceptions such as a keypad used during setup or a stylus gesture. The mapper checks standard gameplay controls. A physical binding and a complete touchscreen scheme can qualify independently. A virtual stylus moved with a stick counts as physical input. Game notes never change scores, break ties or prevent a handheld from being **Primary** or **Also fits**. Screen and layout requirements still apply.
+By default, select the arrow beside a system to read **Game notes** about exceptions such as a keypad used during setup or a stylus gesture. The mapper checks standard gameplay controls. A physical binding and a complete touchscreen scheme can qualify independently. A virtual stylus moved with a stick counts as physical input. Game notes never change scores, break ties or prevent a handheld from being **Primary** or **Also fits**. Screen and layout requirements still apply.
+
+Dreamcast, GameCube, Xbox, Xbox 360, Xbox One, PS3 and PS4 prefer analog trigger travel. Two trigger buttons are still required. When travel is digital or unverified, the mapper assumes on/off input and flags the limitation in Game notes. Partial presses, gradual acceleration or braking may require extra bindings, and some games may be unplayable without them. Controls first favors the higher-fidelity binding. Display first compares display fit first.
 
 For Bally Astrocade, FinalBurn Neo uses the D-pad, a face button and the left stick for the rotary knob. Turn off analog-to-digital conversion to keep the knob separate from movement. Start supplies keypad 1. Some games need more keys. On a handheld without sticks, use [MAME’s analog input assignments](https://docs.mamedev.org/usingmame/ui.html) to turn the knob in steps with two shoulder buttons. Display Explorer uses MAME’s reference picture for the system, so the control and display references can come from different cores.
 

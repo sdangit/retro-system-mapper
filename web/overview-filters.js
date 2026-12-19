@@ -2,6 +2,14 @@
   const views = document.querySelector(".table-views");
   const viewLinks = document.querySelectorAll(".view-links a");
   const controls = document.getElementById("placement-filter");
+  const toggle = document.getElementById("filter-toggle");
+  function showFilters(open) {
+    controls.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  toggle.onclick = () => showFilters(controls.hidden);
+  showFilters(false);
+  toggle.hidden = false;
   const options = controls.querySelector(".placement-filter-options");
   const search = document.getElementById("system-search");
   const normalize = (text) =>
@@ -17,7 +25,9 @@
     ),
   );
   const group = document.getElementById("group");
-  const hideModes = document.getElementById("hide-modes");
+  const modes = document.getElementById("mode-visibility");
+  const reasons = document.getElementById("reason-visibility");
+  const notes = document.getElementById("note-visibility");
   const summary = document.getElementById("placement-filter-summary");
   const empty = document.getElementById("placement-filter-empty");
   const last = MapperState.view("table");
@@ -47,7 +57,10 @@
   }
 
   function readHeaders() {
-    if (compact) compact.classList.remove("is-pinned");
+    if (compact) {
+      compact.classList.remove("is-pinned");
+      compact.replaceChildren();
+    }
     for (const { header } of columns) {
       delete header.dataset.offscreen;
       header.removeAttribute("aria-description");
@@ -59,7 +72,8 @@
       const label = document.createElement("span");
       // The device name precedes the optional second line for dual-screen handhelds.
       label.textContent = header.firstChild.textContent;
-      if (!header.dataset.device) label.className = "system-column";
+      if (header.dataset.device) label.dataset.device = header.dataset.device;
+      else label.className = "system-column";
       return { header, label };
     });
     compact.replaceChildren(...columns.map((column) => column.label));
@@ -117,25 +131,86 @@
     });
   }
 
+  const coverage = document.getElementById("coverage-counts");
+  for (const button of coverage.querySelectorAll("button")) {
+    button.onclick = () => {
+      const section = document.getElementById(button.getAttribute("aria-controls"));
+      section.open = true;
+      section.querySelector("summary").focus({ preventScroll: true });
+      section.scrollIntoView({ block: "start" });
+    };
+  }
+
+  function updateCounts(byDevice, collection, filtered) {
+    const { primary, partial, unplaced } = collection;
+    const total = document.getElementById("coverage-total").textContent;
+    document.getElementById("matching-systems").textContent =
+      filtered && total ? "Showing " + (primary.size + unplaced) + " of " + total + " systems" : "";
+    document.getElementById("coverage-full").textContent = primary.size - partial;
+    document.getElementById("coverage-partial").textContent = partial;
+    document.getElementById("coverage-unplaced").textContent = unplaced;
+    for (const button of coverage.querySelectorAll("button")) {
+      button.disabled = matrixView() || button.querySelector("strong").textContent === "0";
+    }
+    coverage.hidden = !document.getElementById("unplaced-list");
+    const overlap = document.getElementById("placement").value !== "single";
+    for (const entry of document.querySelectorAll(".assignment-key li")) {
+      const role = entry.dataset.key;
+      entry.hidden = role === "secondary" && !overlap;
+      entry.querySelector("strong").textContent = collection[role].size;
+      entry.classList.toggle("filtered-role", !allows(role));
+    }
+    for (const header of views.querySelectorAll("thead th[data-device], .compact-headers > [data-device]")) {
+      const systems = byDevice.get(header.dataset.device);
+      let primary = 0;
+      for (const role of systems.values()) if (role === "primary") primary++;
+      const secondary = systems.size - primary;
+      let counts = header.querySelector(".placement-counts");
+      if (!counts) {
+        counts = document.createElement("span");
+        counts.className = "placement-counts";
+        counts.setAttribute("role", "img");
+        header.append(counts);
+      }
+      counts.textContent = "★ " + primary + (overlap ? "\u2003◎ " + secondary : "");
+      counts.title = "Primary: " + primary + (overlap ? ", Also fits: " + secondary : "");
+      counts.setAttribute("aria-label", counts.title);
+    }
+  }
+
   function renderFilters() {
     MapperState.remember("table", {
       view: matrixView() ? "matrix" : "by-handheld",
       search: search.value,
       category: group.value,
       roles: allowed === null ? null : [...allowed],
-      hideModes: hideModes.checked,
-      editPrimaries: document.getElementById("edit-primaries").checked,
+      modeVisibility: modes.value,
+      reasonVisibility: reasons.value,
+      noteVisibility: notes.value,
+      editPrimaries: document.getElementById("edit-primaries").ariaPressed === "true",
     });
     const query = normalize(search.value);
     const matches = new Set();
     for (const [id, names] of terms) {
       if (!query || names.some((name) => name.includes(query))) matches.add(id);
     }
+    // Both views share the same assignments. Count each matching system once per device.
+    const byDevice = new Map();
+    for (const col of views.querySelectorAll("#by-handheld td[data-device]"))
+      byDevice.set(col.dataset.device, new Map());
+    const collection = { primary: new Set(), secondary: new Set(), partial: 0, unplaced: 0 };
     let visible = 0;
     for (const item of list) {
-      const shown = matches.has(item.dataset.system) && allows(item.dataset.state);
+      const { system, state } = item.dataset;
+      const matched = matches.has(system) && !item.hidden && matchesGroup(item);
+      if (matched) collection[state].add(system);
+      const shown = matches.has(system) && allows(state);
       item.classList.toggle("placement-filter-hidden", !shown);
-      if (!matrixView() && shown && !item.hidden && matchesGroup(item)) visible++;
+      if (shown && matched) {
+        if (!matrixView()) visible++;
+        const systems = byDevice.get(item.closest("td").dataset.device);
+        if (state === "primary" || !systems.has(system)) systems.set(system, state);
+      }
     }
     for (const { section, items, count } of outside) {
       let total = 0;
@@ -144,7 +219,9 @@
         item.classList.toggle("placement-filter-hidden", !match);
         if (match) total++;
       }
-      const shown = total > 0 && allows("unplaced");
+      if (section.id === "partial-list") collection.partial = total;
+      else if (section.id === "unplaced-list") collection.unplaced = total;
+      const shown = total > 0;
       count.textContent = "(" + total + ")";
       section.classList.toggle("placement-filter-hidden", !shown);
       if (query && shown && !section.hasAttribute("data-open-before-search")) {
@@ -154,8 +231,8 @@
         section.open = section.dataset.openBeforeSearch === "true";
         delete section.dataset.openBeforeSearch;
       }
-      if (!matrixView() && shown) visible += total;
     }
+    updateCounts(byDevice, collection, query || group.value);
     for (const { row, cells, other } of rows) {
       let shown = allowed === null || (other && allows("unplaced"));
       for (const { cell, role } of cells) {
@@ -167,11 +244,22 @@
       row.classList.toggle("placement-filter-hidden", !shown);
       if (matrixView() && shown && matchesGroup(row)) visible++;
     }
-    for (const input of options.querySelectorAll("input")) input.checked = allows(input.value);
-    const count = [query, group.value, allowed !== null, hideModes.checked].filter(Boolean).length;
+    for (const input of options.querySelectorAll("input")) {
+      input.checked = allows(input.value);
+      input.disabled = input.checked && allowed?.size === 1;
+    }
+    const count = [
+      query,
+      group.value,
+      allowed !== null,
+      modes.value !== "show",
+      reasons.value !== "collapse",
+      notes.value !== "collapse",
+    ].filter(Boolean).length;
     summary.textContent = count ? " (" + count + ")" : "";
     document.getElementById("placement-filter-all").disabled = !count;
     empty.hidden = visible > 0;
+    scroller.closest(".placement-table").hidden = !visible;
     scheduleHeaders();
   }
 
@@ -211,13 +299,12 @@
       const replacement = Array.from(options.querySelectorAll("button, input")).find(
         (node) => node.tagName === previous.tagName && node.value === previous.value,
       );
-      (replacement || controls.querySelector("summary")).focus({ preventScroll: true });
+      (replacement || toggle).focus({ preventScroll: true });
     }
     renderFilters();
   }
 
   function readTables() {
-    const previous = labels;
     labels = new Map();
     systemNodes = new Map();
     for (const node of views.querySelectorAll(".system-highlight")) node.classList.remove("system-highlight");
@@ -229,12 +316,14 @@
       systemNodes.get(id).push(node);
     }
     list = Array.from(views.querySelectorAll("#by-handheld td li[data-system][data-state]"));
-    outside = Array.from(views.querySelectorAll("#by-handheld .outside"), (section) => ({
-      section,
-      items: Array.from(section.querySelectorAll("li[data-system]")),
-      count: section.querySelector(".total"),
-    }));
-    const outsideSystems = new Set(outside.flatMap(({ items }) => items.map((node) => node.dataset.system)));
+    outside = Array.from(
+      views.querySelectorAll("#outside > details[id], #unplaced-list > details"),
+      (section) => ({
+        section,
+        items: Array.from(section.querySelectorAll("li[data-system]")),
+        count: section.querySelector(":scope > summary > span"),
+      }),
+    );
     const tableLabels = new Map();
     rows = Array.from(views.querySelectorAll("#matrix tbody tr[data-system]"), (row) => {
       const cells = [];
@@ -245,7 +334,7 @@
         cells.push({ cell, role });
         if (!tableLabels.has(role)) tableLabels.set(role, label);
       }
-      return { row, cells, other: !!row.querySelector("th small") };
+      return { row, cells, other: !!row.dataset.unplaced };
     });
     const available = matrixView()
       ? new Set(tableLabels.keys())
@@ -259,13 +348,12 @@
     for (const role of available) {
       if (!labels.has(role)) labels.set(role, tableLabels.get(role) || role.replaceAll("_", " "));
     }
-    if (outsideSystems.size || (matrixView() && rows.some((entry) => entry.other))) {
-      labels.set("unplaced", "Unplaced");
+    if (matrixView() && rows.some((entry) => entry.other)) labels.set("unplaced", "Unplaced modes");
+    if (document.getElementById("unplaced-list") && allowed) {
+      allowed = new Set([...allowed].filter((role) => labels.has(role)));
+      if (!allowed.size || allowed.size === labels.size) allowed = null;
     }
-    // Keep a selected filter visible if the next criterion yields no such placements.
-    for (const role of allowed || []) {
-      if (!labels.has(role)) labels.set(role, previous.get(role) || role);
-    }
+    document.getElementById("role-filters").hidden = labels.size < 2;
     highlighted = null;
     readHeaders();
     updateHighlight(
@@ -310,11 +398,12 @@
   document.getElementById("placement-filter-all").onclick = () => {
     allowed = null;
     search.value = group.value = "";
-    if (hideModes.checked) {
-      hideModes.checked = false;
-      hideModes.dispatchEvent(new Event("change"));
+    if (modes.value !== "show" || reasons.value !== "collapse" || notes.value !== "collapse") {
+      modes.value = "show";
+      reasons.value = notes.value = "collapse";
+      modes.dispatchEvent(new Event("change"));
     } else readTables();
-    controls.querySelector("summary").focus();
+    toggle.focus();
   };
   document.addEventListener("placements-updated", readTables);
   function syncView() {
@@ -352,7 +441,7 @@
     for (const head of views.querySelectorAll("thead")) resize.observe(head);
   }
   syncView();
-  document.getElementById("role-filters").hidden = false;
+
   document.getElementById("placement-filter-all").hidden = false;
-  document.getElementById("system-search-field").hidden = false;
+  search.hidden = false;
 })();

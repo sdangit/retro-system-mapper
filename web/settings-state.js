@@ -6,6 +6,7 @@ const MapperState = (() => {
     theme: prefix + "theme",
     collection: prefix + "collection:v2:" + dir,
     mapping: prefix + "criteria:v2:" + dir + "index.html",
+    sets: prefix + "system-sets:v1:" + dir,
     excluded: prefix + "excluded-systems:v1:" + dir,
     draft: prefix + "system-draft:v1:" + dir + "systems.html",
     display: prefix + "explorer:v1:" + dir + "display.html",
@@ -18,7 +19,9 @@ const MapperState = (() => {
       category: "",
       roles: null,
       editPrimaries: false,
-      hideModes: false,
+      modeVisibility: "show",
+      reasonVisibility: "collapse",
+      noteVisibility: "collapse",
     },
     library: {
       search: "",
@@ -42,7 +45,9 @@ const MapperState = (() => {
     }
   }
   function view(name) {
-    return { ...defaults[name], ...readTab(name) };
+    const saved = readTab(name);
+    if (name === "table" && saved?.hideModes === true) saved.modeVisibility ??= "collapse";
+    return { ...defaults[name], ...saved };
   }
   function remember(name, value) {
     try {

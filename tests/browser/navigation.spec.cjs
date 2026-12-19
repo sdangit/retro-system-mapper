@@ -110,7 +110,7 @@ test("system exclusions survive navigation as a draft and affect placements only
   await expect(include).not.toBeChecked();
   await expect(apply).toBeDisabled();
   await nav.getByRole("link", { name: "My handhelds" }).click();
-  await expect(page.getByLabel("Edit primaries")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Edit primaries" })).toBeVisible();
   await expect(placements).toHaveCount(0);
   await expect(page.locator('#matrix tr[data-system="atari.lynx"]')).toHaveCount(0);
 });

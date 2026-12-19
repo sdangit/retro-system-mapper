@@ -61,5 +61,26 @@ const HandheldCollection = (() => {
     search.addEventListener("keydown", handleKey);
     results.addEventListener("keydown", handleKey);
   }
-  return { profiles, settings, save, load, bindPickerKeys };
+  function collectionGroups(ids, order, catalog) {
+    const aspectOf = new Map(catalog.flatMap((g) => g.devices.map((id) => [id, g.label])));
+    if (order === "aspect") {
+      const included = new Set(ids);
+      return catalog
+        .map((g) => ({ label: g.label, members: g.devices.filter((id) => included.has(id)) }))
+        .filter((g) => g.members.length);
+    }
+    const groups = [];
+    for (const id of ids) {
+      const label = aspectOf.get(id);
+      // In individual order each contiguous run gets its own table header.
+      let group = order === "individual" ? groups[groups.length - 1] : groups.find((g) => g.label === label);
+      if (group?.label !== label) {
+        group = { label, members: [] };
+        groups.push(group);
+      }
+      group.members.push(id);
+    }
+    return groups;
+  }
+  return { profiles, settings, save, load, bindPickerKeys, groups: collectionGroups };
 })();

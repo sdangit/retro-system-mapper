@@ -19,7 +19,7 @@
 <p id="system-empty" hidden>No matching systems</p></div>
 <span id="system-count" class="picker-announcement" role="status"></span></div></div>
 <section class="inspector" aria-label="Selected handheld">
-<div class="preview"><div class="preview-head"><strong>Viewport preview</strong><button type="button" id="pattern" aria-pressed="false">Test grid</button></div>
+<div class="preview-track"><div class="preview"><div class="preview-head"><strong>Viewport preview</strong><button type="button" id="pattern" aria-pressed="false">Test grid</button></div>
 <div class="preview-handhelds" role="group" aria-label="Handheld in preview">
   <button type="button" id="previous-handheld" aria-label="Previous handheld">‹</button>
   <select id="preview-handheld" aria-label="Choose handheld"></select>
@@ -28,7 +28,7 @@
 </div>
 <div id="stage" class="stage" role="img" aria-label="Panel viewport">
 <div id="paired-preview" hidden></div><div class="panel" id="panel"><div id="aperture"></div><div id="active"><canvas id="landscape" width="240" height="160" aria-hidden="true"></canvas><div class="grid-art" aria-hidden="true"><span></span></div></div><div id="gate-icon" aria-hidden="true">×</div></div></div>
-<div class="preview-foot"><span id="diagram-caption"></span><span id="panel-aspect"></span></div></div>
+<div class="preview-foot"><span id="diagram-caption"></span><span id="panel-aspect"></span></div></div></div>
 <div class="details" id="device-details" role="region" aria-labelledby="device-name" aria-live="polite"><div class="device-eyebrow"><span id="device-os"></span><span class="status" id="status"></span></div><h2 id="device-name"></h2>
 <p class="system-line" id="mode"></p><label class="field" id="source-mode-field" hidden>Source video mode<select id="source-mode"></select></label><label class="field" id="layout-field" hidden>Playback layout<select id="playback-layout"></select></label><div class="field balance-field" id="emphasis-field" hidden>
   <label for="preview-emphasis">Screen balance</label>
@@ -47,6 +47,8 @@
 <small>The preview moves up one whole step when it fits within your limit. At 0%, only the border can be trimmed.</small></div>
 <p class="note">Sizes are estimated diagonals in inches. <strong>◇ Largest image</strong> compares visible area at the selected scale, adding both pictures for paired screens. It doesn’t affect placement.</p><p id="comparison-status" role="status"></p><div class="cards" id="devices"></div></section>
 <section id="evidence" aria-labelledby="evidence-heading"><div class="section-head"><h2 id="evidence-heading">Evidence</h2><span id="evidence-context"></span></div>
-<div class="evidence-grid"><article><h3>Emulator routes</h3><p id="routes-note"></p><div id="routes"></div></article>
+<div class="evidence-grid">
+<article id="control-notes" hidden><h3>Control notes</h3><p></p></article>
+<article><h3>Emulator routes</h3><p id="routes-note"></p><div id="routes"></div></article>
 <article><h3>Sources &amp; checks</h3><p id="checks"></p><ul id="sources"></ul></article></div></section>
 </template><script type="application/json" id="catalog-data">EXPLORER_DATA</script><script>/* EXPLORER_JS */</script></body></html>

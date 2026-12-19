@@ -1,7 +1,10 @@
 """Generate the browsable, offline system selection table."""
 
+import json
 from html import escape
 
+from .collection import default_devices
+from .system_sets import system_selection_script
 from .theme import WEB, page_template
 
 # Keep the broad browsing categories and the catalog's more precise types together.
@@ -28,7 +31,12 @@ def category_options():
     )
 
 
-def systems_page(facts, search_terms):
+def systems_page(facts, search_terms, groups):
+    payload = dict(
+        devices={d["id"]: d["name"] for d in default_devices()},
+        handheld_groups=groups,
+        rows=facts,
+    )
     categories = {
         kind: (category, label) for category, kinds in CATEGORIES.items() for kind, label in kinds.items()
     }
@@ -38,6 +46,7 @@ def systems_page(facts, search_terms):
         history = row["history"]
         gen = history.get("generation")
         generation = f"Gen {gen} · {history['generation_family']}" if gen else ""
+        gen_cell = f"Gen {gen}<span> · {history['generation_family']}</span>" if gen else "—"
         year = history.get("year", "")
         name = escape(row["name"])
         rows.append(
@@ -46,14 +55,21 @@ def systems_page(facts, search_terms):
             f'<td class="include-cell"><label class="include-target">'
             f'<input type="checkbox" checked disabled aria-label="Include {name}"></label></td>'
             f'<th scope="row"><a href="review.html#{escape(key)}">{name}</a></th>'
-            f'<td class="category-cell">{category}</td><td class="generation-cell">{generation or "—"}</td>'
+            '<td class="primary-cell" hidden></td>'
+            f'<td class="category-cell">{category}</td><td class="generation-cell">{gen_cell}</td>'
             f'<td class="year-cell">{year or "—"}</td></tr>'
         )
     return (
         page_template("systems.html")
         .replace("/* BASE_CSS */", (WEB / "explorer.css").read_text())
         .replace("/* SYSTEMS_CSS */", (WEB / "systems.css").read_text())
-        .replace("/* SELECTION_JS */", (WEB / "system-selection.js").read_text())
+        .replace("/* SELECTION_JS */", system_selection_script())
+        .replace("/* COLLECTION_JS */", (WEB / "collection.js").read_text())
+        .replace("/* RANKING_JS */", (WEB / "placement-ranking.js").read_text())
+        .replace(
+            "CRITERIA_DATA",
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+        )
         .replace("/* SYSTEMS_JS */", (WEB / "systems.js").read_text())
         .replace("<!-- CATEGORY_OPTIONS -->", category_options())
         .replace("<!-- SYSTEM_ROWS -->", "".join(rows))

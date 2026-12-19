@@ -14,6 +14,7 @@ from ._shared.collection import default_devices
 from ._shared.controllers import ds_stylus, target_controls
 from ._shared.display_geometry import device_results
 from ._shared.policy import screen_requirement
+from ._shared.system_sets import system_selection_script
 from ._shared.theme import page_template
 
 WEB = ROOT / "web"
@@ -382,10 +383,11 @@ def render(*, include_overview=False, mapping_rows=None):
         .replace("/* EXPLORER_CSS */", (WEB / "explorer.css").read_text(encoding="utf-8"))
         .replace(
             "/* EXPLORER_JS */",
-            "\n".join(
+            system_selection_script()
+            + "\n"
+            + "\n".join(
                 (WEB / file).read_text(encoding="utf-8")
                 for file in (
-                    "system-selection.js",
                     "collection.js",
                     "placement-ranking.js",
                     "screen-balance.js",

@@ -2,6 +2,8 @@
 
 The overview compares two common single-raster layouts for each of MAME and FinalBurn Neo. Search for `mame`, `fbneo`, `FinalBurn Neo` or `TATE` in either overview table. The horizontal layout uses a 4:3 reference frame. The vertical layout uses its 3:4 portrait counterpart. The mapper measures how much of each handheld panel the picture fills in the device’s usual playing position. Integer fit uses a named game in each orientation. Deathsmiles supplies a 320 × 240 landscape example. Mushihimesama supplies a 240 × 320 portrait example after cabinet rotation. The lookup gives the actual raster for each set.
 
+For a 3:4 game, a square CubeXX uses 75% of its panel and a 3:5 Zero 40 uses 80%. With the Zero 40 as primary, choose [All qualifying handhelds](my-handhelds.md#get-started) to see the CubeXX under **Also fits** when both pass the other checks.
+
 The **arcade lookup** shows the actual recorded displays for a shortname such as `pacman` or `punchout`, or a driver family such as `cps1`. These four recommendations share their parent emulator's ES-DE launch routes. The folders `arcade`, `mame` and `fbneo` retain their upstream names and identities. A launcher listing establishes a frontend route. Game speed, controls and installation depend on the board and the handheld.
 
 Search for `19xxu` and leave **Inventory** set to **Both** to compare how the two catalogs describe the same vertical game. FBNeo gives the displayed 224 × 384 picture and its intended 3:4 shape. MAME gives the 384 × 224 grid and the cabinet’s 270° rotation.

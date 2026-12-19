@@ -1,6 +1,6 @@
 # Estimating original-system demand
 
-Workload tiers describe the original system at its native rendering resolution. My Handhelds uses the tier together with generation to select a comparable performance estimate when display and control fit are tied. Gameplay observations and emulator routes remain available in the evidence views. [Performance tie-breaks](performance.md)
+Workload tiers describe the original system at its native rendering resolution. My Handhelds uses the tier together with generation to select a comparable performance estimate when display fit, control fit and screen arrangement are tied. Gameplay observations and emulator routes remain available in the evidence views. [Performance tie-breaks](performance.md)
 
 | Tier | Reference workload |
 | --- | --- |

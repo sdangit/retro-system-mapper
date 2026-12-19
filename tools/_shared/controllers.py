@@ -89,6 +89,9 @@ def ds_stylus(device, controls):
 def differences(needs, controls):
     missing, unknown = [], []
     for key, count in needs.items():
+        # The L/R bindings remain mandatory. Their travel affects fidelity and ranking.
+        if key == "analog_triggers" and needs.get("triggers") == 2:
+            continue
         actual = controls.get(key)
         if actual is None:
             unknown.append(LABELS[key])
@@ -146,9 +149,29 @@ def original_fit(profile, controls):
     return [level, profile["family"] + " · " + note]
 
 
-def controller_fit(profile, controls):
+def controller_assessment(profile, controls):
     level, note = original_fit(profile, controls)
     records = profile.get("core_inputs", [])
+    routes = []
+    trigger_note = ""
+    if (
+        profile.get("needs", {}).get("analog_triggers")
+        and controls.get("triggers") == 2
+        and not controls.get("analog_triggers")
+    ):
+        trigger_note = (
+            "Digital triggers."
+            if controls.get("analog_triggers") is False
+            else "Analog travel unverified. Assuming digital triggers."
+        )
+        trigger_note += (
+            " On/off input only. Partial presses or gradual throttle and braking may need remapping."
+        )
+        if level == 3:
+            level = 2
+            note = profile["name"] + ". Use digital L2/R2 bindings."
+            if profile.get("note"):
+                note += " " + profile["note"]
     if level is None or level <= 2:
         # Only a complete, documented route can qualify a target. Optional peripherals
         # and game-specific shortcuts remain evidence for the individual game.
@@ -180,4 +203,26 @@ def controller_fit(profile, controls):
                 variant["needs"], controls
             ) == ([], []):
                 note += f" The physical layout suits the optional {variant['name']} after remapping. {variant['note']}"
-    return [level, note]
+    result = {}
+    if level is not None and level >= 2 and trigger_note:
+        result["digital_trigger_binding"] = True
+        result["trigger_note"] = trigger_note
+        note += " " + trigger_note
+    elif level in (1, None) and "needs" in profile:
+        # Describe one complete input scheme, never a mix of alternative bindings.
+        schemes = [profile]
+        if "alternative" in profile:
+            schemes.append(profile["alternative"])
+        schemes.extend(route for _, route in routes)
+        gaps = [differences(scheme["needs"], controls) for scheme in schemes]
+        missing, unknown = min(gaps, key=lambda pair: (bool(pair[0]), len(pair[0]) + len(pair[1])))
+        if missing:
+            result["missing_controls"] = missing
+        if unknown:
+            result["unverified_controls"] = unknown
+    result["controller"] = [level, note]
+    return result
+
+
+def controller_fit(profile, controls):
+    return controller_assessment(profile, controls)["controller"]
