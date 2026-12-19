@@ -826,6 +826,17 @@
       $("sources").append(li);
     }
   }
+  function appendScreen(container, label) {
+    if (pick.testGrid) {
+      container.append($("active").querySelector(".grid-art").cloneNode(true));
+    } else {
+      const art = $("landscape").cloneNode(false);
+      art.removeAttribute("id");
+      art.getContext("2d").drawImage($("landscape"), 0, 0);
+      container.append(art);
+    }
+    container.append(el("b", label));
+  }
   function renderPaired(fits, d, system) {
     const preview = $("paired-preview");
     const lcdInteger = system.mode?.layout && pick.scaling === "integer";
@@ -833,6 +844,7 @@
     $("detail-list").replaceChildren();
     $("views").replaceChildren();
     const descriptions = [];
+    let visibleScreens = 0;
     const sideBySide = system.mode?.layout === "side_by_side";
     preview.classList.toggle("side-by-side", sideBySide);
     const labels = sideBySide
@@ -856,13 +868,11 @@
       frame.style.aspectRatio = fit.panel.join("/");
       const active = el("span");
       active.className = "paired-active";
-      if (image) {
-        const art = $("landscape").cloneNode(false);
-        art.removeAttribute("id");
-        art.getContext("2d").drawImage($("landscape"), 0, 0);
-        active.append(art, el("b", label));
-      }
       position(active, image, fit.panel);
+      if (!active.hidden) {
+        appendScreen(active, label);
+        visibleScreens++;
+      }
       $(metric).textContent = image ? px(image) : lcdInteger ? "Undefined" : "No fit";
       frame.append(active);
       preview.append(frame);
@@ -901,12 +911,19 @@
       });
       $("views").append(button);
     }
-    $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
+    $("pattern").hidden = !visibleScreens;
+    const sample = pick.testGrid ? "Calibration grid" : "Illustration";
+    $("stage").setAttribute(
+      "aria-label",
+      [d.name, visibleScreens && sample, ...descriptions].filter(Boolean).join(". "),
+    );
     $("diagram-caption").textContent = lcdInteger
       ? "Integer scaling is undefined for segmented LCDs."
-      : system.tv_output_panel
-        ? "Illustration fills the TV frame above the GamePad preview"
-        : "Illustration fitted to each original screen";
+      : !visibleScreens
+        ? "No picture available at this scale"
+        : system.tv_output_panel
+          ? sample + " · TV and GamePad"
+          : sample + " · " + (visibleScreens === 1 ? "one screen available" : "both screens");
     $("panel-aspect").textContent = "";
     $("result-note").textContent = system.mode?.layout
       ? system.display_note
@@ -1157,7 +1174,7 @@
     const screenRequirement =
       s.screens == null ? "Unknown" : s.screens + " physical screen" + (s.screens === 1 ? "" : "s");
     const ruleLabel = s.screen_count_is_policy ? "Collection rule · " : "";
-    const illustration = $("active").classList.contains("test") ? "Calibration grid" : "Illustrative image";
+    const illustration = pick.testGrid ? "Calibration grid" : "Illustrative image";
     $("diagram-caption").textContent = excluded
       ? ruleLabel + screenRequirement + " required"
       : boundary
@@ -1342,15 +1359,12 @@
       pictures.className = "composed-pictures " + (stack ? "stacked" : "tiled");
       position(pictures, view.active, panel);
       $("active").hidden = true;
-      $("pattern").hidden = true;
+      $("pattern").hidden = pictures.hidden;
       const labels = s.mode?.layout === "side_by_side" ? ["Left", "Right"] : ["Upper", "Lower"];
       view.parts.forEach((size, i) => {
         const rect = el("span");
         position(rect, size, view.active);
-        const image = $("landscape").cloneNode(false);
-        image.removeAttribute("id");
-        image.getContext("2d").drawImage($("landscape"), 0, 0);
-        rect.append(image, el("b", labels[i]));
+        if (!rect.hidden) appendScreen(rect, labels[i]);
         pictures.append(rect);
         fact(
           labels[i] + " picture",
@@ -1358,10 +1372,16 @@
         );
       });
       $("panel").append(pictures);
-      $("diagram-caption").textContent = layoutNames[pick.layout] + " on one panel";
+      $("diagram-caption").textContent = layoutNames[pick.layout] + (pick.testGrid ? " · Grid" : " · Image");
       $("stage").setAttribute(
         "aria-label",
-        d.name + ". " + $("diagram-caption").textContent + ". " + view.parts.map(px).join(" and "),
+        d.name +
+          ". " +
+          illustration +
+          ". " +
+          layoutNames[pick.layout] +
+          " on one panel. " +
+          view.parts.map(px).join(" and "),
       );
     } else if (r.reason && !(alt && !view)) $("diagram-caption").textContent = r.reason;
     if (alt && s.mode?.layout && view)

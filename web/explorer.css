@@ -300,7 +300,8 @@ canvas {
   image-rendering: pixelated;
 }
 .grid-art {
-  display: none;
+  display: grid;
+  overflow: hidden;
   position: relative;
   background-color: #d9ebc1;
   background-image:
@@ -314,11 +315,9 @@ canvas {
   border: 2px solid #244c41;
   border-radius: 50%;
 }
-.test canvas {
+#active.test canvas,
+#active:not(.test) .grid-art {
   display: none;
-}
-.test .grid-art {
-  display: grid;
 }
 #gate-icon {
   inset: 0;
@@ -1052,7 +1051,9 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   margin-bottom: 0.3rem;
 }
 
-.paired-active canvas {
+.paired-active canvas,
+.paired-active .grid-art,
+.composed-pictures .grid-art {
   position: absolute;
   inset: 0;
 }
@@ -1162,11 +1163,13 @@ body:has(#group option:checked:not([value=""])) .outside .total {
 .composed-pictures.stacked {
   flex-direction: column;
 }
-.composed-pictures span {
+.composed-pictures > span {
   position: relative;
+  container-type: inline-size;
   min-width: 0;
   min-height: 0;
 }
+.paired-active .grid-art + b,
 .composed-pictures b {
   position: absolute;
   bottom: 2px;
@@ -1175,6 +1178,23 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   color: var(--preview-ink);
   padding: 1px 4px;
   font-size: var(--text-small);
+}
+/* Keep the smaller grid clear when the other screen gets most of the panel. */
+@container (max-width: 4.5rem) {
+  .composed-pictures b {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .composed-pictures.stacked b {
+    left: calc(100% + 2px);
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+  .composed-pictures.tiled b {
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 #crop-options:not([hidden]) {

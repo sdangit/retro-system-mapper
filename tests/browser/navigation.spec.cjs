@@ -179,3 +179,52 @@ test("DS screen emphasis follows the original screen across wide and vertical ha
   await page.locator("#mapping-settings summary").click();
   await expect(page.locator("#screen-emphasis")).toHaveValue("upper");
 });
+
+test("test grid follows both screens, layout changes and the original system", async ({ page }) => {
+  const params = new URLSearchParams({
+    system: "nintendo.ds",
+    device: "rg-ds",
+    collection: JSON.stringify(["rg-ds", "odin-3"]),
+  });
+  await page.goto("/display.html?" + params);
+  const toggle = page.getByRole("button", { name: "Test grid" });
+  const grids = page.locator("#stage .grid-art:visible");
+  const layout = page.locator("#playback-layout");
+  const original = page.getByRole("combobox", { name: "Original system" });
+  async function checkPair() {
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(grids).toHaveCount(2);
+    await expect(page.locator("#stage b:visible")).toHaveText(["Upper", "Lower"]);
+    await expect(page.locator("#stage canvas:visible")).toHaveCount(0);
+    await expect(page.locator("#stage")).toHaveAccessibleName(/Calibration grid/);
+  }
+  await toggle.click();
+  await checkPair();
+  await page.locator("#views").getByText("Integer scale").click();
+  await checkPair();
+  await page.locator("#preview-handheld").selectOption("odin-3");
+  await layout.selectOption("stacked");
+  await checkPair();
+  await layout.selectOption("side_by_side");
+  await page.locator("#preview-emphasis").press("Home");
+  await checkPair();
+  expect((await grids.first().boundingBox()).width).toBeGreaterThan((await grids.last().boundingBox()).width);
+  await original.fill("Nintendo Game Boy Advance");
+  await original.press("Enter");
+  await expect(grids).toHaveCount(1);
+  await original.fill("Nintendo DS");
+  await original.press("Enter");
+  await checkPair();
+  const pictureSizes = (locator) =>
+    locator.evaluateAll((nodes) => nodes.map((node) => [node.clientWidth, node.clientHeight]));
+  const gridSizes = await pictureSizes(grids);
+  await toggle.click();
+  await expect(grids).toHaveCount(0);
+  await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
+  expect(await pictureSizes(page.locator("#stage canvas:visible"))).toEqual(gridSizes);
+  await layout.selectOption("");
+  await expect(toggle).toBeHidden();
+  await page.locator("#preview-handheld").selectOption("rg-ds");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
+});
