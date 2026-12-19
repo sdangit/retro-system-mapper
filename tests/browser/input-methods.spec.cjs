@@ -36,6 +36,7 @@ test("Astrocade game notes leave G350 eligible for overlap and manual primary", 
   await expect(page.locator("#detail-list")).not.toContainText("FBNeo maps Start to 1");
   await expect(page.locator("#evidence #control-notes")).toContainText("FBNeo maps Start to 1");
   await expect(page.locator('#devices [data-device="g350"]')).toContainText("Primary · manual");
+  await expect(page.locator('#devices [data-device="g350"] .manual-pin')).toBeVisible();
 });
 
 test("one disclosure combines collapsed details and skips hidden sections", async ({ page }) => {

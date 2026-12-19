@@ -404,3 +404,27 @@
   color: var(--accent-ink, var(--ink));
   font-weight: 600;
 }
+
+.starting #system-sets[hidden],
+.starting .library-controls[hidden],
+.starting .library-actions[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+
+/* Static group labels become checkbox rows when the controls attach. */
+#library-table .group-row th {
+  height: calc(var(--control-size) + 0.3rem);
+}
+@media (min-width: 651px) {
+  .starting #library-table .primary-cell[hidden] {
+    display: table-cell !important;
+    visibility: hidden;
+    width: 27%;
+  }
+}
+@media (max-width: 650px) {
+  .starting .library-controls[hidden] {
+    display: grid !important;
+  }
+}

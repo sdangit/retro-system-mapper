@@ -23,7 +23,7 @@ class EmbeddedData(HTMLParser):
             self.reading = attributes.get("id") == "catalog-data"
         if tag in ("script", "img", "iframe", "link"):
             asset = attributes.get("src") or attributes.get("href")
-            if asset:
+            if asset and urlsplit(asset).scheme != "data":
                 self.dependencies.append(asset)
 
     def handle_endtag(self, tag):
@@ -363,6 +363,15 @@ class ExplorerTests(unittest.TestCase):
                     self.assertNotIn(pair, actual)
                     actual[pair] = state
             self.assertEqual(actual, expected)
+
+    def test_only_inline_icons_are_self_contained(self):
+        parser = EmbeddedData()
+        parser.feed(
+            '<link rel="icon" href="data:image/svg+xml,%3Csvg/%3E">'
+            '<link rel="icon" href="favicon.ico">'
+            '<link rel="icon" href="https://example.org/favicon.ico">'
+        )
+        self.assertEqual(parser.dependencies, ["favicon.ico", "https://example.org/favicon.ico"])
 
     def test_scoped_evidence_and_portable_export(self):
         parser = EmbeddedData()

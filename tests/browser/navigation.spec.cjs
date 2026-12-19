@@ -21,7 +21,7 @@ test("open a table placement at the top and cycle handhelds without losing its m
   const mode = page.getByLabel("Source video mode");
   await expect(picker).toHaveValue("cube-xx");
   await expect(picker.getByRole("option", { name: /Predator Atlas 8/i })).toHaveCount(1);
-  await expect(page.getByRole("combobox", { name: "Original system" })).toHaveValue("Atari Lynx");
+  await expect(page.getByRole("combobox", { name: "System", exact: true })).toHaveValue("Atari Lynx");
   await expect(mode).toHaveValue("1");
   expect(new URL(page.url()).hash).toBe("");
   expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -46,7 +46,7 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await expect(selected).toHaveAttribute("data-device", "cube-xx");
 });
 
-test("changing original systems keeps the handheld and recalls each playback layout", async ({ page }) => {
+test("changing systems keeps the handheld and recalls each playback layout", async ({ page }) => {
   const params = new URLSearchParams({
     system: "nintendo.game-boy-advance",
     collection: JSON.stringify(["rg-ds", "odin-3"]),
@@ -54,7 +54,7 @@ test("changing original systems keeps the handheld and recalls each playback lay
   await page.goto("/display.html?" + params);
   const handheld = page.getByRole("combobox", { name: "Choose handheld" });
   await handheld.selectOption("odin-3");
-  const original = page.getByRole("combobox", { name: "Original system" });
+  const original = page.getByRole("combobox", { name: "System", exact: true });
   const layout = page.locator("#playback-layout");
   async function choose(name) {
     await original.fill(name);
@@ -178,4 +178,53 @@ test("DS screen emphasis follows the original screen across wide and vertical ha
   await page.goto("/index.html");
   await page.locator("#mapping-settings summary").click();
   await expect(page.locator("#screen-emphasis")).toHaveValue("upper");
+});
+
+test("test grid follows both screens, layout changes and system changes", async ({ page }) => {
+  const params = new URLSearchParams({
+    system: "nintendo.ds",
+    device: "rg-ds",
+    collection: JSON.stringify(["rg-ds", "odin-3"]),
+  });
+  await page.goto("/display.html?" + params);
+  const toggle = page.getByRole("button", { name: "Test grid" });
+  const grids = page.locator("#stage .grid-art:visible");
+  const layout = page.locator("#playback-layout");
+  const original = page.getByRole("combobox", { name: "System", exact: true });
+  async function checkPair() {
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(grids).toHaveCount(2);
+    await expect(page.locator("#stage b:visible")).toHaveText(["Upper", "Lower"]);
+    await expect(page.locator("#stage canvas:visible")).toHaveCount(0);
+    await expect(page.locator("#stage")).toHaveAccessibleName(/Calibration grid/);
+  }
+  await toggle.click();
+  await checkPair();
+  await page.locator("#views").getByText("Integer scale").click();
+  await checkPair();
+  await page.locator("#preview-handheld").selectOption("odin-3");
+  await layout.selectOption("stacked");
+  await checkPair();
+  await layout.selectOption("side_by_side");
+  await page.locator("#preview-emphasis").press("Home");
+  await checkPair();
+  expect((await grids.first().boundingBox()).width).toBeGreaterThan((await grids.last().boundingBox()).width);
+  await original.fill("Nintendo Game Boy Advance");
+  await original.press("Enter");
+  await expect(grids).toHaveCount(1);
+  await original.fill("Nintendo DS");
+  await original.press("Enter");
+  await checkPair();
+  const pictureSizes = (locator) =>
+    locator.evaluateAll((nodes) => nodes.map((node) => [node.clientWidth, node.clientHeight]));
+  const gridSizes = await pictureSizes(grids);
+  await toggle.click();
+  await expect(grids).toHaveCount(0);
+  await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
+  expect(await pictureSizes(page.locator("#stage canvas:visible"))).toEqual(gridSizes);
+  await layout.selectOption("");
+  await expect(toggle).toBeHidden();
+  await page.locator("#preview-handheld").selectOption("rg-ds");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
 });

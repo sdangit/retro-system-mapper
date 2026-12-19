@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare aspect fit, integer scaling and physical image size across handheld screens, including dual-screen layouts and vertical arcade games.">
 <title>Display explorer · Retro System Mapper</title>
 <style>/* EXPLORER_CSS */</style><!-- THEME_HEAD -->
 </head>
@@ -12,10 +13,10 @@
 <footer class="explorer-footer"><small>Retro System Mapper v<!-- SITE_VERSION --></small></footer>
 <template id="interactive-template">
 <div class="page-head"><div><h1>Display explorer</h1><p id="scope"></p><a href="#evidence">Evidence</a></div><div class="field system-picker" id="system-picker">
-<label for="system">Original system</label>
+<label for="system">System</label>
 <div class="picker-control"><input id="system" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="system-options" placeholder="Search by name or folder" autocomplete="off" autocapitalize="none" spellcheck="false">
 <button id="system-toggle" type="button" tabindex="-1" aria-label="Browse systems" aria-controls="system-options">▾</button></div>
-<div class="picker-popup" id="system-popup" hidden><div role="listbox" id="system-options" aria-label="Original systems"></div>
+<div class="picker-popup" id="system-popup" hidden><div role="listbox" id="system-options" aria-label="Systems"></div>
 <p id="system-empty" hidden>No matching systems</p></div>
 <span id="system-count" class="picker-announcement" role="status"></span></div></div>
 <section class="inspector" aria-label="Selected handheld">
@@ -27,7 +28,7 @@
   <button type="button" id="next-handheld" aria-label="Next handheld">›</button>
 </div>
 <div id="stage" class="stage" role="img" aria-label="Panel viewport">
-<div id="paired-preview" hidden></div><div class="panel" id="panel"><div id="aperture"></div><div id="active"><canvas id="landscape" width="240" height="160" aria-hidden="true"></canvas><div class="grid-art" aria-hidden="true"><span></span></div></div><div id="gate-icon" aria-hidden="true">×</div></div></div>
+<div id="paired-preview" hidden></div><div class="panel" id="panel"><div id="aperture"></div><div id="active"><canvas id="landscape" width="240" height="160" aria-hidden="true"></canvas><span class="grid-art" aria-hidden="true"><span></span></span></div><div id="gate-icon" aria-hidden="true">×</div></div></div>
 <div class="preview-foot"><span id="diagram-caption"></span><span id="panel-aspect"></span></div></div></div>
 <div class="details" id="device-details" role="region" aria-labelledby="device-name" aria-live="polite"><div class="device-eyebrow"><span id="device-os"></span><span class="status" id="status"></span></div><h2 id="device-name"></h2>
 <p class="system-line" id="mode"></p><label class="field" id="source-mode-field" hidden>Source video mode<select id="source-mode"></select></label><label class="field" id="layout-field" hidden>Playback layout<select id="playback-layout"></select></label><div class="field balance-field" id="emphasis-field" hidden>

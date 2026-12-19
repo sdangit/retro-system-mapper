@@ -67,3 +67,64 @@ test("largest image moves with scaling and recognizes equal panels", async ({ pa
   await page.locator("#crop-enabled").uncheck();
   await expect(winners).toHaveCount(1);
 });
+
+test("one picture can switch physical panels without counting the inactive screen", async ({ page }) => {
+  const id = "rc-anbernic-rg-dds";
+  await display(page, "nintendo.game-boy-advance", [id, "odin-3"]);
+  const card = page.locator('[data-device="' + id + '"].card');
+  await expect(card.locator(".mini")).toHaveCount(2);
+  await expect(card.locator(".mini i:visible")).toHaveCount(1);
+  await expect(page.locator("#panel-aspect strong")).toHaveText("Upper 5:3");
+  await page.locator("#pattern").click();
+  await page.getByRole("button", { name: "Inactive · Use lower panel" }).click();
+  await expect(page.locator("#playback-layout")).toHaveValue("lower");
+  await expect(page.locator("#panel-aspect strong")).toHaveText("Lower 4:3");
+  await expect(page.locator("#paired-preview .paired-frame:last-child .grid-art")).toBeVisible();
+  await expect(card).toContainText("Lower panel · 4:3");
+  await expect(card).toContainText("6.83 in²");
+  await page.locator("#playback-layout").selectOption("upper");
+  await expect(page.locator("#paired-preview .paired-frame:first-child .grid-art")).toBeVisible();
+  await page.locator("#preview-handheld").selectOption("odin-3");
+  await expect(page.locator("#stage > #panel")).toBeVisible();
+  await expect(page.locator("#paired-preview")).toBeHidden();
+});
+
+test("native pairs compare each panel and preserve relative diagonals", async ({ page }) => {
+  const id = "rc-anbernic-rg-dds";
+  await display(page, "nintendo.ds", [id, "rc-anbernic-rg-ds-plus", "rc-ayaneo-flip-ds"]);
+  const card = page.locator('[data-device="' + id + '"].card');
+  await expect(card.locator(".mini i:visible")).toHaveCount(2);
+  await expect(card.locator(".panel-row").filter({ hasText: "Aspect" }).locator("span")).toHaveText([
+    "Aspect",
+    "80%",
+    "100%",
+  ]);
+  await expect(card.locator(".panel-row").filter({ hasText: "Integer" }).locator("span")).toHaveText([
+    "Integer",
+    "3× 51.2%",
+    "3× 64%",
+  ]);
+  await expect(page.locator("#panel-aspect")).toHaveText("Upper 5:3 · Lower 4:3");
+  await page.locator("#preview-handheld").selectOption("rc-anbernic-rg-ds-plus");
+  await expect(page.locator("#panel-aspect")).toHaveText("4:3 both panels");
+  await page.locator("#preview-handheld").selectOption("rc-ayaneo-flip-ds");
+  for (const selector of ["#paired-preview .paired-frame", '.card[data-device="rc-ayaneo-flip-ds"] .mini']) {
+    const [top, bottom] = await page.locator(selector).evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const { width, height } = node.getBoundingClientRect();
+        return Math.hypot(width, height);
+      }),
+    );
+    expect(top / bottom).toBeCloseTo(2, 1);
+  }
+});
+
+test("an incompatible default layout offers both available panels", async ({ page }) => {
+  await display(page, "nintendo.game-and-watch", ["rc-anbernic-rg-dds"]);
+  const stage = page.locator("#stage");
+  await expect(stage.getByRole("button")).toHaveCount(2);
+  await expect(page.locator("#panel-aspect strong")).toHaveCount(0);
+  await stage.getByRole("button", { name: "Use upper panel" }).press("Enter");
+  await expect(page.locator("#panel-aspect strong")).toHaveText("Upper 5:3");
+  await expect(stage.getByRole("button", { name: "Inactive · Use lower panel" })).toBeFocused();
+});

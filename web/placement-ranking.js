@@ -13,6 +13,15 @@ const layoutLabels = {
 
 const pickKey = (key, mode) => JSON.stringify([key, mode.name]);
 
+function manualPrimaryPin(label = "Manual primary") {
+  const pin = document.createElement("span");
+  pin.className = "manual-pin";
+  pin.setAttribute("role", "img");
+  pin.setAttribute("aria-label", label);
+  pin.title = label;
+  return pin;
+}
+
 function mappingStorageKey() {
   return MapperState.keys.mapping;
 }

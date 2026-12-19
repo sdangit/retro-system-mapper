@@ -28,6 +28,7 @@ test("excluded systems track primaries across tabs before and after Apply", asyn
     ),
   );
   await expect(cell).toContainText("G350");
+  await expect(cell.locator(".manual-pin")).toBeVisible();
   await collection([]);
   await expect(cell).toHaveText("Unplaced");
   await expect(page.locator("#library-status")).toHaveText("1 pending exclusion · 1 unplaced");
@@ -71,4 +72,79 @@ test("mode details and bulk exclusion counts follow mapping filters", async ({ p
   await expect(page.locator("#library-status")).toContainText(/partially mapped · \d+ unplaced/);
   await page.locator("#discard-systems").click();
   await expect(page.locator("#apply-systems")).toBeDisabled();
+});
+
+test("manual picks survive removing and re-adding a handheld until reset", async ({ page }) => {
+  await page.goto("/index.html");
+  const summary = page.locator("#manual-summary");
+  const pin = page.locator('#by-handheld [data-system="bally.astrocade"] .system-name .manual-pin');
+  const edit = page.locator("#edit-primaries");
+  const choose = page.locator(
+    '#by-handheld [data-system="bally.astrocade"][data-state="primary"] .system-name',
+  );
+  await edit.click();
+  await choose.click();
+  await page.locator("#primary-target").selectOption("g350");
+  await page.locator("#apply-primary").click();
+  await expect(pin).toBeVisible();
+  await expect(page.locator('#matrix [data-system="bally.astrocade"] .fit-button .manual-pin')).toHaveCount(
+    1,
+  );
+  await expect(summary).toContainText("1 active · 0 inactive");
+  const editor = page.getByText("Edit my handhelds", { exact: true });
+  await editor.click();
+  await page.getByRole("button", { name: "Reorder", exact: true }).click();
+  await page.getByRole("button", { name: /^Remove .*G350$/i }).click();
+  await expect(summary).toContainText("0 active · 1 inactive");
+  await expect(pin).toHaveCount(0);
+  await editor.click();
+  await choose.click();
+  await expect(page.locator("#primary-inactive")).toContainText("Handheld removed");
+  await expect(page.locator("#primary-target")).toHaveValue("g350");
+  await page.locator("#apply-primary").click();
+  await page.reload();
+  await summary.click();
+  await expect(page.locator("#manual-list")).toContainText("G350");
+  await page.locator("#manual-reset").click();
+  await page.locator("#manual-cancel").click();
+  await editor.click();
+  const search = page.getByLabel("Find a handheld");
+  if (!(await search.isVisible())) await page.locator("#collection-picker > summary").click();
+  await search.fill("g350");
+  await page.locator("#model-results").selectOption("g350");
+  await page.getByRole("button", { name: "Add handheld", exact: true }).click();
+  await expect(pin).toHaveCount(1);
+  await expect(summary).toContainText("1 active · 0 inactive");
+  await summary.click();
+  await page.locator("#manual-list button").click();
+  await page.locator("#manual-apply").click();
+  await expect(summary).toBeHidden();
+  await page.reload();
+  await expect(edit).toBeVisible();
+  await expect(pin).toHaveCount(0);
+});
+
+test("reset all includes inactive picks and supports individual undo", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "retro-system-mapper:criteria:v2:/index.html",
+      JSON.stringify({
+        picks: { '["bally.astrocade",""]': "g350", '["nintendo.ds",""]': "rc-anbernic-rg-dds" },
+      }),
+    ),
+  );
+  await page.reload();
+  const summary = page.locator("#manual-summary");
+  await expect(summary).toContainText("1 active · 1 inactive");
+  await summary.click();
+  await page.locator("#manual-reset").click();
+  await page.locator("#manual-list li").filter({ hasText: "G350" }).getByRole("button").click();
+  await page.locator("#manual-apply").click();
+  await expect(summary).toContainText("1 active · 0 inactive");
+  await summary.click();
+  await page.locator("#manual-reset").click();
+  await page.locator("#manual-apply").click();
+  await expect(summary).toBeHidden();
+  await expect(page.locator("#edit-primaries")).toBeFocused();
 });

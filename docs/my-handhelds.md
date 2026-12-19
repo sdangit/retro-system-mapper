@@ -36,6 +36,14 @@ Two optional screen-layout fallbacks let a single display show both game screens
 
 Choose **Controls first** to prioritize native controls and original button layout. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned. Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Select **Done editing** to use the usual Display Explorer links. Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
 
+### Manual primaries
+
+An outlined pushpin marks a manual primary in both tables and in System Explorer and Display Explorer. Picks are saved per display mode, even when you pick the same handheld the mapper would choose automatically. Expand grouped modes to see which ones have pins.
+
+Choose **Manual primaries** beside the placement legend to review all saved picks across system sets. Removing a handheld, excluding a system or changing criteria can make a pick inactive. The mapper uses automatic placement for included systems until the saved handheld qualifies again. Re-adding a handheld restores eligible picks.
+
+Choose **Reset** for one pick or **Reset all to automatic** for the entire list, including inactive picks. Review your changes and choose **Apply** to save them. **Cancel** discards the changes.
+
 ## Read and filter the table
 
 The active set name and included count appear above the table toolbar. Choose **Manage sets** to open System Explorer. Each included system counts once toward coverage. **Fully mapped** means every display mode has a primary handheld. **Partially mapped** means some modes have a primary. **Unplaced** means none do. Search and category narrow the coverage totals. A separate **Showing** count compares matches with the full set, whose included count stays visible. Applied exclusions remove systems from all counts on My handhelds. Pending edits take effect when you choose **Apply changes** in System Explorer.
@@ -102,6 +110,10 @@ Search opens matching groups and clearing it restores your previous layout. Grou
 ![System Explorer filtered to Game Boy, with Game Boy Color unchecked and one exclusion pending beside Discard changes and Apply changes.](images/system-selection.png)
 
 Pending edits stay in the same browser tab when you switch views or reload. Select **Apply changes** to use them for mapping, or **Discard changes** to return to the saved selection. Each exclusion covers all modes of a system and removes it from both mapping tables, unmapped counts, and the folder export. Display Explorer and the research pages still cover the full catalog.
+
+## Appearance
+
+Open the half-circle icon in the header. Choose **System** to follow your device’s light or dark setting, or select **Light** or **Dark** to keep it fixed. Choose a color palette independently. **Forest** is the original green, **Ocean** is blue, **Plum** is purple and **Ember** is warm orange. Checkmarks identify both active choices. The browser remembers them across pages and includes them in settings backups. Older backups use Forest.
 
 ## Backup and restore
 

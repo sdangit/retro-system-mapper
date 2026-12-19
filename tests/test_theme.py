@@ -35,8 +35,11 @@ class ThemeTests(unittest.TestCase):
                 parser = ThemeControls()
                 parser.feed(markup)
                 self.assertEqual(parser.controls, 1)
-                self.assertEqual(parser.options, ["system", "light", "dark"])
+                self.assertEqual(
+                    parser.options, ["system", "light", "dark", "forest", "ocean", "plum", "ember"]
+                )
                 self.assertIn("@media (prefers-color-scheme: dark)", markup)
                 self.assertIn('<meta name="color-scheme" content="light dark">', markup)
+                self.assertIn('rel="icon" type="image/svg+xml" href="data:image/svg+xml,', markup)
                 self.assertNotIn("<!-- THEME_", markup)
                 self.assertNotIn("/* DARK_PALETTE */", markup)

@@ -61,9 +61,12 @@ test("settings backup restores named sets, pending edits and legacy exclusions",
   await page.locator("#mapping-settings summary").click();
   await page.locator("#placement").selectOption("all");
   await page.locator("#backup-settings summary").click();
+  await page.locator("#appearance-button").click();
+  await page.getByRole("menuitemradio", { name: "Plum" }).click();
   const download = page.waitForEvent("download");
   await page.locator("#export-settings").click();
   const data = JSON.parse(await fs.readFile(await (await download).path(), "utf8"));
+  expect(data.palette).toBe("plum");
   expect(data.systems.sets.active).toBe("Pocket");
   async function restore() {
     await page.locator("#settings-file").setInputFiles({
@@ -79,16 +82,19 @@ test("settings backup restores named sets, pending edits and legacy exclusions",
     sessionStorage.clear();
   });
   await restore();
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "plum");
   await expect(page.locator("#placement")).toHaveValue("all");
   await expect(page.locator("#coverage-total")).toHaveText("42");
   await page.goto("/systems.html");
   await expect(page.locator("#active-set")).toHaveValue("Pocket");
   await expect(page.locator("#library-count")).toContainText("41 included");
   await page.goto("/index.html");
+  delete data.palette;
   data.format = "retro-system-mapper/settings-v1";
   data.mapping.placement = "overlap";
   data.systems = { excluded: ["atari.lynx"], draft: [{ system: "sega.saturn", include: false }] };
   await restore();
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "forest");
   await expect(page.locator("#coverage-total")).toHaveText("230");
   await page.goto("/systems.html");
   await expect(page.locator("#active-set")).toHaveValue("Custom set 1");

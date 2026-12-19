@@ -40,7 +40,7 @@ def systems_page(facts, search_terms, groups):
     categories = {
         kind: (category, label) for category, kinds in CATEGORIES.items() for kind, label in kinds.items()
     }
-    rows = []
+    rows = {kind: [] for kind in categories}
     for key, row in sorted(facts.items(), key=lambda item: item[1]["name"].casefold()):
         category, kind = categories[row["kind"]]
         history = row["history"]
@@ -49,7 +49,7 @@ def systems_page(facts, search_terms, groups):
         gen_cell = f"Gen {gen}<span> · {history['generation_family']}</span>" if gen else "—"
         year = history.get("year", "")
         name = escape(row["name"])
-        rows.append(
+        rows[row["kind"]].append(
             f'<tr data-system="{escape(key)}" data-category="{category}" data-kind="{kind}" '
             f'data-generation="{generation}" data-year="{year}" data-search="{escape(chr(10).join(search_terms[key]))}">'
             f'<td class="include-cell"><label class="include-target">'
@@ -59,6 +59,16 @@ def systems_page(facts, search_terms, groups):
             f'<td class="category-cell">{category}</td><td class="generation-cell">{gen_cell}</td>'
             f'<td class="year-cell">{year or "—"}</td></tr>'
         )
+    # Match the initial category view before the interactive controls load.
+    table = []
+    for category, kinds in CATEGORIES.items():
+        if not any(rows[kind] for kind in kinds):
+            continue
+        table.append(f'<tr class="group-row"><th colspan="4">{escape(category)}</th></tr>')
+        for kind, label in sorted(kinds.items(), key=lambda item: item[1]):
+            if len(kinds) > 1 and rows[kind]:
+                table.append(f'<tr class="group-row subgroup"><th colspan="4">{escape(label)}</th></tr>')
+            table.extend(rows[kind])
     return (
         page_template("systems.html")
         .replace("/* BASE_CSS */", (WEB / "explorer.css").read_text())
@@ -72,5 +82,6 @@ def systems_page(facts, search_terms, groups):
         )
         .replace("/* SYSTEMS_JS */", (WEB / "systems.js").read_text())
         .replace("<!-- CATEGORY_OPTIONS -->", category_options())
-        .replace("<!-- SYSTEM_ROWS -->", "".join(rows))
+        .replace("SYSTEM_COUNT", str(len(facts)))
+        .replace("<!-- SYSTEM_ROWS -->", "".join(table))
     )

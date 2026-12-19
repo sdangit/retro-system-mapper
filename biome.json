@@ -39,6 +39,7 @@
           "SystemSelection",
           "readMappingSettings",
           "pickKey",
+          "manualPrimaryPin",
           "rankPlacements",
           "diagnosePlacement",
           "placementPercent",

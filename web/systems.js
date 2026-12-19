@@ -8,7 +8,7 @@
       .replace(/\p{M}/gu, "")
       .replace(/\+/g, "plus")
       .replace(/[^\p{L}\p{N}]/gu, "");
-  const rows = Array.from(body.rows, (node) => ({
+  const rows = Array.from(body.querySelectorAll("tr[data-system]"), (node) => ({
     ...node.dataset,
     name: node.querySelector("a").textContent,
     node,
@@ -190,7 +190,9 @@
     if (!remove) input.select();
   }
   input.oninput = () => input.setCustomValidity("");
-  $("cancel-set").onclick = () => dialog.close();
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    $("cancel-set").onclick = () => dialog.close();
+  }
   $("new-set").onclick = () => openDialog("New");
   $("copy-set").onclick = () => openDialog("Save as");
   $("rename-set").onclick = () => openDialog("Rename");
@@ -209,18 +211,24 @@
     const label = mapping?.label || "Unavailable";
     if (!mapping?.modes) {
       cell.textContent = label;
+      if (mapping?.manual) cell.append(manualPrimaryPin());
       return;
     }
     const details = cell.querySelector("details") || document.createElement("details");
     const summary = document.createElement("summary");
     summary.textContent = label;
     summary.setAttribute("aria-label", label + " · Primary by display mode for " + row.name);
+    if (mapping.manual) {
+      summary.append(manualPrimaryPin("Manual primary in one or more modes"));
+      summary.setAttribute("aria-label", summary.getAttribute("aria-label") + " · Includes manual primaries");
+    }
     details.replaceChildren(summary);
     for (const mode of mapping.modes) {
       const line = document.createElement("div");
       const title = document.createElement("strong");
       title.textContent = mode.name;
       line.append(title, mode.device);
+      if (mode.manual) line.append(manualPrimaryPin());
       details.append(line);
     }
     if (!details.isConnected) cell.replaceChildren(details);
@@ -236,16 +244,23 @@
     const modes = facts.display_modes.map((mode, index) => {
       const pick = settings.picks[pickKey(key, mode)];
       const { first } = rankPlacements({ ...facts, devices }, index, settings, pick);
-      return { name: mode.label || mode.name, id: first, device: db.devices[first] || "Unplaced" };
+      return {
+        name: mode.label || mode.name,
+        id: first,
+        manual: !!first && first === pick,
+        device: db.devices[first] || "Unplaced",
+      };
     });
     const unique = [...new Set(modes.map((mode) => mode.id).filter(Boolean))];
     if (!unique.length) return { state: "unplaced", label: "Unplaced" };
     const partial = modes.some((mode) => !mode.id);
+    const manual = modes.some((mode) => mode.manual);
     const extra = unique.length > 1 ? " + " + (unique.length - 1) : "";
     return {
       state: partial ? "partial" : "mapped",
       label: db.devices[unique[0]] + extra + (partial ? " · Partial" : ""),
-      modes: partial || extra ? modes : null,
+      manual,
+      modes: partial || extra || (manual && modes.length > 1) ? modes : null,
     };
   }
 
@@ -259,10 +274,11 @@
     );
     const selected = groups.flatMap((group) => group.members);
     const settings = readMappingSettings(db.rows);
+    const added = selected.filter((id) => !defaults.includes(id));
+    // Only render an interim list when waiting for additional device profiles.
+    if (current === 1 && added.length) render();
     try {
-      const profiles = await Promise.all(
-        selected.filter((id) => !defaults.includes(id)).map(HandheldCollection.load),
-      );
+      const profiles = await Promise.all(added.map(HandheldCollection.load));
       if (current !== revision) return;
       for (const profile of profiles) db.devices[profile.device.id] = profile.device.name;
       for (const row of rows) row.mapping = summarize(row.system, selected, settings);
@@ -533,6 +549,5 @@
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refreshMappings();
   });
-  render();
   refreshMappings();
 })();

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Match retro systems to your handhelds by screen coverage, integer scaling and controls. Compare placements and see which systems need a different setup.">
   <title>My handhelds · Retro System Mapper</title>
   <style>/* EXPLORER_CSS */
   /* GROUP_FILTERS */
@@ -76,19 +77,20 @@
     <div class="set-summary">
       <div class="set-heading">
         <h2 id="system-set-name">All systems</h2>
-        <span id="included-count" hidden="hidden"><strong id="coverage-total"></strong> included</span>
+        <span id="included-count" hidden="hidden"><strong id="coverage-total">COVERAGE_TOTAL</strong> included</span>
         <a id="system-selection-link" href="systems.html">Manage sets</a>
       </div>
       <div id="matching-systems" role="status"></div>
       <div class="set-statistics">
         <div id="coverage-counts" hidden="hidden">
-          <span>Fully mapped <strong id="coverage-full"></strong></span>
-          <button type="button" aria-controls="partial-list">Partially mapped <strong id="coverage-partial"></strong></button>
-          <button type="button" aria-controls="unplaced-list">Unplaced <strong id="coverage-unplaced"></strong></button>
+          <span>Fully mapped <strong id="coverage-full">COVERAGE_FULL</strong></span>
+          <button type="button" aria-controls="partial-list">Partially mapped <strong id="coverage-partial">COVERAGE_PARTIAL</strong></button>
+          <button type="button" aria-controls="unplaced-list">Unplaced <strong id="coverage-unplaced">COVERAGE_UNPLACED</strong></button>
         </div>
         <ul class="assignment-key" aria-label="Systems by placement">
           <!-- ASSIGNMENT_KEY -->
         </ul>
+        <button type="button" id="manual-summary" hidden="hidden" aria-haspopup="dialog"></button>
       </div>
     </div>
     <div class="table-tools">
@@ -131,7 +133,7 @@
       <section id="by-handheld" aria-label="Systems by handheld">
         <div class="placement-table">
           <div class="table-scroll" tabindex="0" role="region" aria-label="Handheld columns">
-            <table><!-- COLGROUPS --><thead><tr class="aspect-groups"><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
+            <table style="--handheld-count: HANDHELD_COUNT"><!-- COLGROUPS --><thead><tr class="aspect-groups"><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
           </div>
           <div class="compact-headers" aria-hidden="true"></div>
         </div>
@@ -140,7 +142,7 @@
       <section id="matrix" aria-label="System assignment matrix">
         <div class="placement-table">
           <div class="table-scroll" tabindex="0" role="region" aria-label="System matrix columns">
-            <table><colgroup span="1"></colgroup><!-- COLGROUPS --><thead><tr class="aspect-groups"><th scope="col" rowspan="2">Original system</th><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><!-- MATRIX --></tbody></table>
+            <table><colgroup span="1"></colgroup><!-- COLGROUPS --><thead><tr class="aspect-groups"><th scope="col" rowspan="2">System</th><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><!-- MATRIX --></tbody></table>
           </div>
           <div class="compact-headers" aria-hidden="true"></div>
         </div>
@@ -159,7 +161,18 @@
     <form method="dialog" class="dialog-actions"><button autofocus="autofocus">Cancel</button><button type="button" id="confirm-restore">Restore settings</button></form>
   </dialog>
   <dialog id="performance-info" aria-labelledby="performance-title"><form method="dialog"><button>Close</button></form><h2 id="performance-title"></h2><div id="performance-profile"></div></dialog>
-  <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
+  <dialog id="manual-manager" aria-labelledby="manual-title">
+    <h2 id="manual-title">Manual primaries</h2>
+    <p id="manual-counts"></p>
+    <p>Saved per display mode across all system sets. Inactive picks resume when the system is included and the handheld qualifies again.</p>
+    <ul id="manual-list"></ul>
+    <div class="dialog-actions">
+      <button type="button" id="manual-reset">Reset all to automatic</button>
+      <button type="button" id="manual-cancel">Cancel</button>
+      <button type="button" id="manual-apply" disabled="disabled">Apply</button>
+    </div>
+  </dialog>
+  <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><p id="primary-inactive" hidden="hidden"></p><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
   <p class="sr-only" role="status" id="primary-status"></p>
   <dialog id="unplaced-info" aria-labelledby="unplaced-title">
     <form method="dialog"><strong>Why unplaced</strong><button autofocus="autofocus">Close</button></form>

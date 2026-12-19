@@ -417,6 +417,7 @@ thead .placement-counts {
   border-radius: 0.3rem;
 }
 #restore-settings,
+#manual-manager,
 #primary-editor,
 #performance-info {
   width: min(32rem, 92vw);
@@ -429,11 +430,13 @@ thead .placement-counts {
   color: var(--ink);
 }
 #restore-settings::backdrop,
+#manual-manager::backdrop,
 #primary-editor::backdrop,
 #performance-info::backdrop {
   background: #0007;
 }
 #restore-settings h2,
+#manual-manager h2,
 #primary-editor h2,
 #performance-info h2 {
   font-size: var(--text-heading);
@@ -480,6 +483,7 @@ thead .placement-counts {
 }
 
 .overview-settings > details > button,
+#manual-list button,
 .dialog-actions button {
   padding: 0.3rem 0.75rem;
   min-height: var(--control-size);
@@ -488,7 +492,7 @@ thead .placement-counts {
   border: 1px solid var(--control-border, #adbbad);
   border-radius: 0.4rem;
 }
-.dialog-actions :is(#apply-primary, #confirm-restore) {
+.dialog-actions :is(#apply-primary, #manual-apply:enabled, #confirm-restore) {
   background: var(--pine);
   color: white;
 }
@@ -1012,4 +1016,99 @@ thead .placement-counts {
 .mapped-modes,
 #outside .system-details strong {
   font-size: var(--text-small);
+}
+
+/* The fallback category picker is expanded only on the static page. */
+.starting #placement-filter {
+  display: none;
+}
+.starting .overview-settings > details[hidden],
+.starting .table-tools > [hidden],
+.starting #included-count[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+.starting #coverage-counts[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+.starting #by-handheld th[data-device]:not(:has(.placement-counts))::after {
+  content: "";
+  display: block;
+  height: calc(1.45rem + 0.2em);
+}
+/* Don't resize earlier columns as more of the default table arrives. */
+#by-handheld table {
+  table-layout: fixed;
+  min-width: calc(var(--handheld-count) * 13.5rem);
+}
+#by-handheld :is(th, td, .profile-button) {
+  overflow-wrap: anywhere;
+}
+
+#manual-summary {
+  font: inherit;
+  background: transparent;
+  color: var(--accent-ink, #356445);
+  border: 0;
+  padding: 0.2rem 0;
+  min-height: 1.75rem;
+  cursor: pointer;
+}
+#manual-summary:hover {
+  text-decoration: underline;
+}
+#manual-summary .manual-pin {
+  margin: 0;
+}
+#manual-manager {
+  width: min(38rem, 94vw);
+  font-size: var(--text-small);
+}
+#manual-manager[open] {
+  display: flex;
+  flex-direction: column;
+}
+#manual-manager p {
+  margin: 0 0 0.55rem;
+}
+#manual-counts {
+  font-weight: 600;
+}
+#manual-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 7rem;
+  overflow: auto;
+  border-block: 1px solid var(--hair);
+}
+#manual-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.2rem;
+  overflow-wrap: anywhere;
+}
+#manual-list li + li {
+  border-top: 1px solid var(--hair);
+}
+#manual-list button {
+  flex: none;
+}
+#manual-list span {
+  color: var(--muted);
+}
+#manual-list .pending-reset {
+  background: var(--pale);
+}
+#manual-list .pending-reset div div {
+  text-decoration: line-through;
+}
+#manual-reset {
+  margin-right: auto;
+}
+#manual-apply:disabled {
+  opacity: 0.6;
 }
