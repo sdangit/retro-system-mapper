@@ -887,6 +887,7 @@
       });
       for (const section of ["by-handheld", "matrix"]) {
         const grid = document.querySelector("#" + section + " table");
+        if (section === "by-handheld") grid.style.setProperty("--handheld-count", ids.length);
         grid.querySelectorAll("colgroup").forEach((group) => group.remove());
         const ratioRow = grid.tHead.rows[0];
         const systemHeader = ratioRow.querySelector("[rowspan]");
@@ -950,7 +951,6 @@
   HandheldCollection.bindPickerKeys(search, results, $("add-model"));
   results.ondblclick = () => $("add-model").click();
   $("collection").hidden = false;
-  filterModels();
   await updateCollection(selected, false);
   setupBackup(db, () => ({ ids: [...selected], order: collectionOrder }), settings, defaults);
   $("mapping-settings").hidden = false;

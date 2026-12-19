@@ -267,3 +267,9 @@ dialog::backdrop {
     border-top: 0;
   }
 }
+
+/* The appearance button can move the navigation onto a second row. */
+.starting .theme-control[hidden] {
+  display: block !important;
+  visibility: hidden;
+}

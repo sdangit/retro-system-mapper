@@ -8,7 +8,7 @@
       .replace(/\p{M}/gu, "")
       .replace(/\+/g, "plus")
       .replace(/[^\p{L}\p{N}]/gu, "");
-  const rows = Array.from(body.rows, (node) => ({
+  const rows = Array.from(body.querySelectorAll("tr[data-system]"), (node) => ({
     ...node.dataset,
     name: node.querySelector("a").textContent,
     node,
@@ -261,10 +261,11 @@
     );
     const selected = groups.flatMap((group) => group.members);
     const settings = readMappingSettings(db.rows);
+    const added = selected.filter((id) => !defaults.includes(id));
+    // Only render an interim list when waiting for additional device profiles.
+    if (current === 1 && added.length) render();
     try {
-      const profiles = await Promise.all(
-        selected.filter((id) => !defaults.includes(id)).map(HandheldCollection.load),
-      );
+      const profiles = await Promise.all(added.map(HandheldCollection.load));
       if (current !== revision) return;
       for (const profile of profiles) db.devices[profile.device.id] = profile.device.name;
       for (const row of rows) row.mapping = summarize(row.system, selected, settings);
@@ -535,6 +536,5 @@
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refreshMappings();
   });
-  render();
   refreshMappings();
 })();

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Match retro systems to your handhelds by screen coverage, integer scaling and controls. Compare placements and see which systems need a different setup.">
   <title>My handhelds · Retro System Mapper</title>
   <style>/* EXPLORER_CSS */
   /* GROUP_FILTERS */
@@ -76,15 +77,15 @@
     <div class="set-summary">
       <div class="set-heading">
         <h2 id="system-set-name">All systems</h2>
-        <span id="included-count" hidden="hidden"><strong id="coverage-total"></strong> included</span>
+        <span id="included-count" hidden="hidden"><strong id="coverage-total">COVERAGE_TOTAL</strong> included</span>
         <a id="system-selection-link" href="systems.html">Manage sets</a>
       </div>
       <div id="matching-systems" role="status"></div>
       <div class="set-statistics">
         <div id="coverage-counts" hidden="hidden">
-          <span>Fully mapped <strong id="coverage-full"></strong></span>
-          <button type="button" aria-controls="partial-list">Partially mapped <strong id="coverage-partial"></strong></button>
-          <button type="button" aria-controls="unplaced-list">Unplaced <strong id="coverage-unplaced"></strong></button>
+          <span>Fully mapped <strong id="coverage-full">COVERAGE_FULL</strong></span>
+          <button type="button" aria-controls="partial-list">Partially mapped <strong id="coverage-partial">COVERAGE_PARTIAL</strong></button>
+          <button type="button" aria-controls="unplaced-list">Unplaced <strong id="coverage-unplaced">COVERAGE_UNPLACED</strong></button>
         </div>
         <ul class="assignment-key" aria-label="Systems by placement">
           <!-- ASSIGNMENT_KEY -->
@@ -131,7 +132,7 @@
       <section id="by-handheld" aria-label="Systems by handheld">
         <div class="placement-table">
           <div class="table-scroll" tabindex="0" role="region" aria-label="Handheld columns">
-            <table><!-- COLGROUPS --><thead><tr class="aspect-groups"><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
+            <table style="--handheld-count: HANDHELD_COUNT"><!-- COLGROUPS --><thead><tr class="aspect-groups"><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
           </div>
           <div class="compact-headers" aria-hidden="true"></div>
         </div>

@@ -1013,3 +1013,31 @@ thead .placement-counts {
 #outside .system-details strong {
   font-size: var(--text-small);
 }
+
+/* The fallback category picker is expanded only on the static page. */
+.starting #placement-filter {
+  display: none;
+}
+.starting .overview-settings > details[hidden],
+.starting .table-tools > [hidden],
+.starting #included-count[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+.starting #coverage-counts[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+.starting #by-handheld th[data-device]:not(:has(.placement-counts))::after {
+  content: "";
+  display: block;
+  height: calc(1.45rem + 0.2em);
+}
+/* Don't resize earlier columns as more of the default table arrives. */
+#by-handheld table {
+  table-layout: fixed;
+  min-width: calc(var(--handheld-count) * 13.5rem);
+}
+#by-handheld :is(th, td, .profile-button) {
+  overflow-wrap: anywhere;
+}

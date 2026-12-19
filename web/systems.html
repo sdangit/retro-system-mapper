@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browse retro systems by category, generation or decade. Preview each primary handheld and build custom sets for your collection.">
 <title>System explorer · Retro System Mapper</title>
 <style>/* BASE_CSS */
 /* SYSTEMS_CSS */</style><!-- THEME_HEAD --></head>
@@ -11,14 +12,14 @@
       <label>System set <select id="active-set"></select></label>
       <button type="button" id="new-set">New</button>
       <button type="button" id="copy-set">Save as…</button>
-      <button type="button" id="rename-set">Rename</button>
-      <button type="button" id="delete-set">Delete</button>
+      <button type="button" id="rename-set" hidden>Rename</button>
+      <button type="button" id="delete-set" hidden>Delete</button>
     </div>
     <div class="set-tools">
       <label>Add from <select id="source-set"></select></label>
-      <button type="button" id="add-set" aria-describedby="add-hint">Add</button>
+      <button type="button" id="add-set" aria-describedby="add-hint">Included</button>
     </div>
-    <small><span id="add-hint" aria-live="polite"></span><span id="set-help"></span></small>
+    <small><span id="add-hint" aria-live="polite"></span><span id="set-help">Editing a built-in set creates a custom copy. Choose a set to load it, or add missing systems from another set.</span></small>
   </div>
   <dialog id="set-dialog" aria-labelledby="set-title">
     <form id="set-form">
@@ -36,9 +37,9 @@
     <label>Group by<select id="library-group"><option value="category">Category</option><option value="generation">Generation</option><option value="decade">Release decade</option><option value="none">None</option></select></label>
     <label>Sort by<select id="library-sort"><option value="name">Name A–Z</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
   </div>
-  <div class="library-actions" hidden><strong id="library-count"></strong><span id="group-disclosures" role="group" aria-label="Group visibility"><button id="collapse-groups" type="button">Collapse all groups</button> <button id="expand-groups" type="button">Expand all groups</button></span><button id="include-matches" type="button"></button><button id="exclude-matches" type="button"></button></div>
+  <div class="library-actions" hidden><strong id="library-count">SYSTEM_COUNT included · 0 excluded</strong><span id="group-disclosures" role="group" aria-label="Group visibility"><button id="collapse-groups" type="button">Collapse all groups</button> <button id="expand-groups" type="button">Expand all groups</button></span><button id="include-matches" type="button">Include SYSTEM_COUNT matches</button><button id="exclude-matches" type="button">Exclude SYSTEM_COUNT matches</button></div>
   <noscript>Enable JavaScript to change which systems are included.</noscript>
-  <table id="library-table" aria-label="System inclusion"><thead><tr><th scope="col">Include</th><th scope="col">System</th><th scope="col" class="primary-cell" hidden>Primary handheld</th><th scope="col" class="category-cell">Category</th><th scope="col" class="generation-cell">Gen<span>eration</span></th><th scope="col" class="year-cell">Year</th></tr></thead><tbody><!-- SYSTEM_ROWS --></tbody></table>
+  <table id="library-table" class="by-category" aria-label="System inclusion"><thead><tr><th scope="col">Include</th><th scope="col">System</th><th scope="col" class="primary-cell" hidden>Primary handheld</th><th scope="col" class="category-cell">Category</th><th scope="col" class="generation-cell">Gen<span>eration</span></th><th scope="col" class="year-cell">Year</th></tr></thead><tbody><!-- SYSTEM_ROWS --></tbody></table>
   <p id="library-empty" hidden>No systems match these filters.</p>
   <div class="library-save" hidden><span role="status" id="library-status"></span><button id="discard-systems" type="button">Discard changes</button><button id="apply-systems" type="button">Apply changes</button></div>
   <footer><small>Retro System Mapper v<!-- SITE_VERSION --></small></footer>

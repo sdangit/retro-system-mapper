@@ -1,4 +1,8 @@
 (() => {
+  // Reserve space only while the interactive pages start. If initialization
+  // fails, restore the static report and its controls when parsing finishes.
+  document.documentElement.classList.add("starting");
+  document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"));
   const { keys, palettes } = MapperState;
   const page = new URL(location.href);
   const offline = page.protocol === "file:";
