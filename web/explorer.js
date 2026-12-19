@@ -508,6 +508,110 @@
   const inches = (n) => n.toFixed(2) + "″";
   const areaText = (n) => n.toFixed(2) + " in²";
 
+  function panelPair(device, result) {
+    if (device.physical_screens !== 2) return null;
+    const horizontal = device.panel_arrangement === "side_by_side";
+    const sides = horizontal ? ["left", "right"] : ["upper", "lower"];
+    const active = result.panel && sides.includes(pick.layout) ? pick.layout : sides[0];
+    const inches = db.panel_inches[device.id];
+    const panels = sides.map((side, i) => {
+      const fit = result.screen_fits?.[side];
+      const px = fit?.panel || device.panels?.[side]?.px;
+      if (!px) return null;
+      // Without both diagonals, align the adjacent edges at equal height or width.
+      const unit = inches?.[0] && inches[1] ? inches[i] / Math.hypot(...px) : 1 / px[horizontal ? 0 : 1];
+      return {
+        side,
+        label: layoutNames[side].split(" ")[0],
+        px,
+        fit,
+        selected: !result.screen_fits && side === active && Object.keys(result.views).length > 0,
+        size: px.map((n) => n * unit),
+      };
+    });
+    return panels.every(Boolean) ? panels : null;
+  }
+
+  function arrangePair(container, panels, frames) {
+    const horizontal = panels[0].side === "left";
+    const bounds = panels[0].size.map((n, i) =>
+      i === (horizontal ? 0 : 1) ? (n + panels[1].size[i]) * 1.045 : Math.max(n, panels[1].size[i]),
+    );
+    container.classList.add("panel-pair");
+    container.classList.toggle("side-by-side", horizontal);
+    container.style.setProperty("--pair-ratio", bounds[0] / bounds[1]);
+    frames.forEach((frame, i) => position(frame, panels[i].size, bounds));
+    container.replaceChildren(...frames);
+  }
+
+  function panelMetrics(card, panels, current) {
+    function row(label, value) {
+      const line = el("small");
+      line.className = "panel-row";
+      line.append(el("span", label), ...panels.map((panel, i) => el("span", value(panel, i))));
+      card.append(line);
+    }
+    function coverage(fit, key) {
+      return pc(fillPct({ active: fit[key] }, { panel_px: fit.panel }));
+    }
+    row("Panel", (p) => p.label);
+    row("Ratio", (p) => ratio(p.px));
+    row("Aspect", (p) => (p.fit?.aspect ? coverage(p.fit, "aspect") : "—"));
+    row("Integer", (p) => (p.fit?.integer ? p.fit.scale + "×\n" + coverage(p.fit, "integer") : "—"));
+    row("Image", (_, i) => {
+      const image = current?.images.find((image) => image.index === i);
+      return image ? inches(image.inches) : "—";
+    });
+  }
+
+  function showPanels(panels, alternatives, picker) {
+    const preview = $("paired-preview");
+    const stage = $("stage");
+    const active = panels.find((p) => p.selected);
+    const caption = $("panel-aspect");
+    caption.replaceChildren();
+    if (!active && ratio(panels[0].px) === ratio(panels[1].px)) {
+      caption.textContent = ratio(panels[0].px) + " both panels";
+    } else {
+      for (const p of panels) {
+        if (caption.childNodes.length) caption.append(" · ");
+        caption.append(el(p.selected ? "strong" : "span", p.label + " " + ratio(p.px)));
+      }
+    }
+    if (preview.childElementCount) {
+      arrangePair(preview, panels, Array.from(preview.children));
+      return;
+    }
+    preview.hidden = false;
+    $("panel").hidden = !active;
+    if (active)
+      stage.setAttribute("aria-label", stage.getAttribute("aria-label") + ". " + layoutNames[active.side]);
+    const frames = panels.map((p) => {
+      const selectable = !p.selected && alternatives[p.side];
+      const frame = el(selectable ? "button" : "span");
+      frame.className = "paired-frame";
+      if (p.selected) frame.append($("panel"));
+      else {
+        frame.classList.add("inactive-panel");
+        frame.textContent = "Inactive";
+        if (selectable) {
+          stage.setAttribute("role", "group");
+          frame.type = "button";
+          frame.title = "Use " + layoutNames[p.side].toLowerCase();
+          if (!active) frame.textContent = frame.title;
+          else frame.setAttribute("aria-label", "Inactive · " + frame.title);
+          frame.onclick = (event) => {
+            picker.value = p.side;
+            picker.onchange();
+            if (!event.detail) preview.querySelector("button")?.focus({ preventScroll: true });
+          };
+        }
+      }
+      return frame;
+    });
+    arrangePair(preview, panels, frames);
+  }
+
   function physicalSize(system, device, result, scaling) {
     const diagonals = db.panel_inches[device.id];
     const images = [];
@@ -516,7 +620,7 @@
       if (!size || !panel || !diagonal) return;
       const ppi = Math.hypot(...panel) / diagonal;
       const [w, h] = visibleSize(size, panel).map((n) => n / ppi);
-      images.push({ label, diagonal, ppi, w, h, inches: Math.hypot(w, h), area: w * h });
+      images.push({ index, label, diagonal, ppi, w, h, inches: Math.hypot(w, h), area: w * h });
     }
     const view = result.views[viewForScaling(result.views, scaling)];
     const paired = result.screen_fits || view?.parts;
@@ -668,18 +772,48 @@
         picture.hidden = true;
       }
       mini.append(picture);
-      wrap.append(mini);
+      const panels = panelPair(device, r);
+      if (panels) {
+        const group = el("span");
+        const frames = panels.map((p) => {
+          if (p.selected) return mini;
+          const frame = el("span");
+          frame.className = "mini";
+          if (p.fit) {
+            const image = el("i");
+            position(image, p.fit[pick.scaling], p.px);
+            frame.append(image);
+          } else frame.classList.add("inactive-panel");
+          return frame;
+        });
+        arrangePair(group, panels, frames);
+        wrap.append(group);
+      } else wrap.append(mini);
       b.append(wrap, el("b", d.name));
       const pair = sizes.get(d.id);
       const current = pair[pick.scaling];
       if (pair.aspect || pair.integer) {
-        if (r.screen_fits)
-          b.append(el("small", Object.keys(r.screen_fits).length + " of 2 panel fits modeled"));
-        else if (pair.aspect?.kind && pair.aspect.kind !== "Visible image")
-          b.append(el("small", pair.aspect.kind));
-        else if (current?.images.length) b.append(el("small", inches(current.images[0].diagonal) + " panel"));
-        for (const [scaling, size] of Object.entries(pair)) {
-          if (size) b.append(sizeLine(scaling, size));
+        if (panels && r.screen_fits) panelMetrics(b, panels, current);
+        else {
+          const active = panels?.find((p) => p.selected);
+          if (active) {
+            const diagonal = db.panel_inches[d.id]?.[panels.indexOf(active)];
+            b.append(
+              el(
+                "small",
+                [layoutNames[active.side], ratio(active.px), diagonal && inches(diagonal)]
+                  .filter(Boolean)
+                  .join(" · "),
+              ),
+            );
+          }
+          if (pair.aspect?.kind && pair.aspect.kind !== "Visible image")
+            b.append(el("small", pair.aspect.kind));
+          else if (!active && current?.images.length)
+            b.append(el("small", inches(current.images[0].diagonal) + " panel"));
+          for (const [scaling, size] of Object.entries(pair)) {
+            if (size) b.append(sizeLine(scaling, size));
+          }
         }
         if (!pair.integer) b.append(el("small", r.lcd ? "Segmented LCD" : "No integer fit"));
         if (largest && current?.area && Math.abs(current.area - largest) < 1e-9) {
@@ -840,13 +974,11 @@
   function renderPaired(fits, d, system) {
     const preview = $("paired-preview");
     const lcdInteger = system.mode?.layout && pick.scaling === "integer";
-    preview.replaceChildren();
     $("detail-list").replaceChildren();
     $("views").replaceChildren();
     const descriptions = [];
     let visibleScreens = 0;
     const sideBySide = system.mode?.layout === "side_by_side";
-    preview.classList.toggle("side-by-side", sideBySide);
     const labels = sideBySide
       ? { left: "Left", right: "Right" }
       : system.tv_output_panel
@@ -924,7 +1056,6 @@
         : system.tv_output_panel
           ? sample + " · TV and GamePad"
           : sample + " · " + (visibleScreens === 1 ? "one screen available" : "both screens");
-    $("panel-aspect").textContent = "";
     $("result-note").textContent = system.mode?.layout
       ? system.display_note
       : system.tv_output_panel
@@ -1347,6 +1478,10 @@
       $("diagram-caption").textContent = issue;
       $("gate-icon").textContent = "No integer fit";
     }
+    const stage = $("stage");
+    stage.setAttribute("role", "img");
+    if ($("panel").parentElement !== stage) stage.append($("panel"));
+    $("paired-preview").replaceChildren();
     $("panel").hidden = !!r.screen_fits;
     $("paired-preview").hidden = !r.screen_fits;
     if (r.screen_fits) renderPaired(r.screen_fits, d, s);
@@ -1387,6 +1522,8 @@
     if (alt && s.mode?.layout && view)
       $("result-note").textContent =
         "Game & Watch LCD playfields. Repositioning requires separate screen views, such as MAME artwork layouts.";
+    const panels = panelPair(device, r);
+    if (panels) showPanels(panels, alternatives, picker);
     renderFleet(s, steps);
     renderEvidence(s, d);
     remember();

@@ -473,6 +473,7 @@ body:not([data-table-view]):has(#matrix:target) .view-links a:last-child {
   gap: 9px;
 }
 .card {
+  container-type: inline-size;
   min-width: 0;
   background: var(--surface, #fcfbf5);
   border: 1px solid var(--control-border, #bfc7b8);
@@ -958,28 +959,88 @@ body:has(#group option:checked:not([value=""])) .outside .total {
 }
 
 #paired-preview {
-  height: 100%;
-  width: 100%;
+  width: min(90cqw, calc(88cqh * var(--pair-ratio, 1)));
+}
+.panel-pair {
+  aspect-ratio: var(--pair-ratio);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
+  justify-content: space-between;
+}
+.panel-pair.side-by-side {
+  flex-direction: row;
 }
 .paired-frame {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  max-width: 90%;
-  height: 42%;
   background: #1b1c1e;
   outline: 1px solid #9c9ea3;
 }
-#paired-preview.side-by-side {
-  flex-direction: row;
+.paired-frame > .panel {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
 }
-#paired-preview.side-by-side .paired-frame {
-  width: 45%;
-  height: auto;
+.panel-pair .inactive-panel {
+  background: #303236;
+  color: var(--preview-muted);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: var(--text-small);
+}
+button.inactive-panel:is(:hover, :focus-visible) {
+  outline: 2px solid var(--preview-accent);
+  color: var(--preview-ink);
+  cursor: pointer;
+}
+#panel-aspect {
+  text-align: right;
+}
+#panel-aspect strong {
+  color: var(--preview-ink);
+}
+#panel-aspect > * {
+  white-space: nowrap;
+}
+.cards:has(.panel-pair) .mini-wrap {
+  height: 46px;
+}
+.mini-wrap .panel-pair {
+  height: min(46px, calc(68px / var(--pair-ratio)));
+}
+.panel-pair .mini {
+  border: none;
+  box-shadow: inset 0 0 0 1px #59725f;
+}
+.card .panel-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34% 33% 33%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.panel-row > :first-child {
+  text-align: left;
+}
+.panel-row:first-of-type {
+  font-weight: 600;
+}
+.panel-row > span {
+  white-space: pre-line;
+}
+@container (width < 9.75rem) {
+  .card .panel-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel-row > :first-child {
+    grid-column: 1 / -1;
+  }
+  .panel-row > :nth-child(2) {
+    text-align: left;
+  }
 }
 .paired-active {
   position: relative;
