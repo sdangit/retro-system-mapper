@@ -829,6 +829,7 @@
           "span",
           label + (role === "primary" && placements.manual === d.id ? " · manual" : ""),
         );
+        if (role === "primary" && placements.manual === d.id) badge.append(manualPrimaryPin());
         const layout = placements.saved.layouts?.[d.id];
         if (layout) badge.append(" · " + layoutNames[layout]);
         const emphasis = placements.saved.emphases?.[d.id];

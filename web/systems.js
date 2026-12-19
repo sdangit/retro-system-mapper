@@ -211,18 +211,24 @@
     const label = mapping?.label || "Unavailable";
     if (!mapping?.modes) {
       cell.textContent = label;
+      if (mapping?.manual) cell.append(manualPrimaryPin());
       return;
     }
     const details = cell.querySelector("details") || document.createElement("details");
     const summary = document.createElement("summary");
     summary.textContent = label;
     summary.setAttribute("aria-label", label + " · Primary by display mode for " + row.name);
+    if (mapping.manual) {
+      summary.append(manualPrimaryPin("Manual primary in one or more modes"));
+      summary.setAttribute("aria-label", summary.getAttribute("aria-label") + " · Includes manual primaries");
+    }
     details.replaceChildren(summary);
     for (const mode of mapping.modes) {
       const line = document.createElement("div");
       const title = document.createElement("strong");
       title.textContent = mode.name;
       line.append(title, mode.device);
+      if (mode.manual) line.append(manualPrimaryPin());
       details.append(line);
     }
     if (!details.isConnected) cell.replaceChildren(details);
@@ -238,16 +244,23 @@
     const modes = facts.display_modes.map((mode, index) => {
       const pick = settings.picks[pickKey(key, mode)];
       const { first } = rankPlacements({ ...facts, devices }, index, settings, pick);
-      return { name: mode.label || mode.name, id: first, device: db.devices[first] || "Unplaced" };
+      return {
+        name: mode.label || mode.name,
+        id: first,
+        manual: !!first && first === pick,
+        device: db.devices[first] || "Unplaced",
+      };
     });
     const unique = [...new Set(modes.map((mode) => mode.id).filter(Boolean))];
     if (!unique.length) return { state: "unplaced", label: "Unplaced" };
     const partial = modes.some((mode) => !mode.id);
+    const manual = modes.some((mode) => mode.manual);
     const extra = unique.length > 1 ? " + " + (unique.length - 1) : "";
     return {
       state: partial ? "partial" : "mapped",
       label: db.devices[unique[0]] + extra + (partial ? " · Partial" : ""),
-      modes: partial || extra ? modes : null,
+      manual,
+      modes: partial || extra || (manual && modes.length > 1) ? modes : null,
     };
   }
 

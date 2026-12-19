@@ -90,6 +90,7 @@
         <ul class="assignment-key" aria-label="Systems by placement">
           <!-- ASSIGNMENT_KEY -->
         </ul>
+        <button type="button" id="manual-summary" hidden="hidden" aria-haspopup="dialog"></button>
       </div>
     </div>
     <div class="table-tools">
@@ -160,7 +161,18 @@
     <form method="dialog" class="dialog-actions"><button autofocus="autofocus">Cancel</button><button type="button" id="confirm-restore">Restore settings</button></form>
   </dialog>
   <dialog id="performance-info" aria-labelledby="performance-title"><form method="dialog"><button>Close</button></form><h2 id="performance-title"></h2><div id="performance-profile"></div></dialog>
-  <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
+  <dialog id="manual-manager" aria-labelledby="manual-title">
+    <h2 id="manual-title">Manual primaries</h2>
+    <p id="manual-counts"></p>
+    <p>Saved per display mode across all system sets. Inactive picks resume when the system is included and the handheld qualifies again.</p>
+    <ul id="manual-list"></ul>
+    <div class="dialog-actions">
+      <button type="button" id="manual-reset">Reset all to automatic</button>
+      <button type="button" id="manual-cancel">Cancel</button>
+      <button type="button" id="manual-apply" disabled="disabled">Apply</button>
+    </div>
+  </dialog>
+  <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><p id="primary-inactive" hidden="hidden"></p><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
   <p class="sr-only" role="status" id="primary-status"></p>
   <dialog id="unplaced-info" aria-labelledby="unplaced-title">
     <form method="dialog"><strong>Why unplaced</strong><button autofocus="autofocus">Close</button></form>

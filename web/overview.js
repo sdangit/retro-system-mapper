@@ -147,6 +147,85 @@
     $("performance-info").showModal();
   });
 
+  const manualSummary = $("manual-summary");
+  const manager = $("manual-manager");
+  const manualRows = new Map();
+  const savedName = (id) => deviceName(id) || modelIndex.get(id)?.name || id;
+
+  function updateManualSummary() {
+    let active = 0;
+    for (const [preference, id] of picks) {
+      const row = manualRows.get(preference);
+      if (!row) manualRows.set(preference, { name: preference, id, issue: "System or mode unavailable" });
+      else if (!row.issue) active++;
+    }
+    manualSummary.hidden = !picks.size;
+    const counts = active + " active · " + (picks.size - active) + " inactive";
+    manualSummary.replaceChildren(manualPrimaryPin(), " Manual primaries · " + counts);
+    $("manual-counts").textContent = counts;
+  }
+
+  manualSummary.onclick = () => {
+    const list = $("manual-list");
+    const apply = $("manual-apply");
+    const reset = $("manual-reset");
+    const pending = new Set();
+    list.replaceChildren();
+    function refresh() {
+      apply.disabled = !pending.size;
+      apply.textContent = pending.size ? "Apply (" + pending.size + ")" : "Apply";
+      reset.textContent = pending.size === manualRows.size ? "Undo all" : "Reset all to automatic";
+      for (const button of list.querySelectorAll("button")) {
+        const marked = pending.has(button.value);
+        const row = manualRows.get(button.value);
+        const item = button.closest("li");
+        item.querySelector("span").textContent = marked
+          ? "Will reset to automatic"
+          : row.issue
+            ? "Inactive · " + row.issue
+            : "Active";
+        button.textContent = marked ? "Undo" : "Reset";
+        button.setAttribute(
+          "aria-label",
+          (marked ? "Undo reset for " : "Reset to automatic for ") + row.name,
+        );
+        item.classList.toggle("pending-reset", marked);
+      }
+    }
+    for (const [key, row] of manualRows) {
+      const item = element("li");
+      const text = element("div");
+      const name = element("strong", row.name);
+      const status = element("span");
+      text.append(name, element("div", savedName(row.id)), status);
+      const button = element("button");
+      button.type = "button";
+      button.value = key;
+      button.onclick = () => {
+        if (!pending.delete(key)) pending.add(key);
+        refresh();
+      };
+      item.append(text, button);
+      list.append(item);
+    }
+    reset.onclick = () => {
+      if (pending.size === manualRows.size) pending.clear();
+      else for (const key of manualRows.keys()) pending.add(key);
+      refresh();
+    };
+    apply.onclick = () => {
+      for (const key of pending) picks.delete(key);
+      manager.close();
+      save();
+      if (!picks.size) editPrimaries.focus();
+      $("primary-status").textContent = pending.size + " reset to automatic.";
+    };
+    refresh();
+    manager.showModal();
+    list.scrollTop = 0;
+  };
+  $("manual-cancel").onclick = () => manager.close();
+
   function editButton(key, index, text) {
     const button = element("button", text);
     button.type = "button";
@@ -175,7 +254,14 @@
         const layout = layoutLabels[result.layouts?.[id]];
         target.add(new Option([deviceName(id), layout].filter(Boolean).join(" · "), id));
       }
-      target.value = result.available.includes(picks.get(preference)) ? picks.get(preference) : "";
+      const savedPick = manualRows.get(preference);
+      const warning = $("primary-inactive");
+      warning.hidden = !savedPick?.issue;
+      if (savedPick?.issue) {
+        target.add(new Option("Keep inactive · " + savedName(savedPick.id), savedPick.id));
+        warning.textContent = savedPick.issue + " Choose Automatic to clear this saved pick.";
+      }
+      target.value = savedPick?.id || "";
       const dialog = $("primary-editor");
       $("apply-primary").onclick = () => {
         if (target.value) picks.set(preference, target.value);
@@ -334,7 +420,7 @@
     const base = names.get(key);
     const content = element("div");
     content.className = "system-details";
-    function action(entry, label) {
+    function action(entry, label, pinLabel = entry.manual && "Manual primary") {
       if (entry.diagnosis) {
         const button = element("button", label);
         button.type = "button";
@@ -346,15 +432,28 @@
       }
       const node =
         editPrimaries.ariaPressed === "true" ? editButton(key, entry.mode, label) : link(label, entry.target);
+      if (pinLabel) {
+        node.append(manualPrimaryPin(pinLabel));
+        if (node.hasAttribute("aria-label"))
+          node.setAttribute("aria-label", node.getAttribute("aria-label") + " · " + pinLabel);
+      }
       if (entry.reason) node.title = entry.reason;
       if (db.marks[role]) node.setAttribute("aria-describedby", "key-" + role);
       return node;
     }
     const first = entries[0];
-    const name = action(first, base);
+    const pinLabel = entries.every((entry) => entry.manual)
+      ? "Manual primary"
+      : entries.some((entry) => entry.manual)
+        ? "Manual primary in some modes"
+        : "";
+    const name = action(first, base, pinLabel);
     name.classList.add("system-name");
     if (first.label && name.tagName === "A" && (modeVisibility.value !== "show" || entries.length > 1))
-      name.setAttribute("aria-label", first.name || base + " (" + first.label + ")");
+      name.setAttribute(
+        "aria-label",
+        (first.name || base + " (" + first.label + ")") + (pinLabel ? " · " + pinLabel : ""),
+      );
     content.append(name);
     const folded = [];
     function section(visibility, title, body) {
@@ -507,13 +606,26 @@
     $("placement-filter-empty").textContent = count
       ? "No placements match these table filters."
       : "No systems included. Choose systems in System explorer.";
+    manualRows.clear();
     const buckets = new Map();
     const partial = new Map();
     const lists = columns.map(() => element("ul"));
     const matrix = document.createDocumentFragment();
     for (const [key, base] of names) {
-      if (excludedSystems.has(key)) continue;
       const facts = db.rows[key];
+      if (excludedSystems.has(key)) {
+        if (picks.size)
+          for (const mode of facts.display_modes) {
+            const preference = pickKey(key, mode);
+            if (picks.has(preference))
+              manualRows.set(preference, {
+                name: [base, mode.label].filter(Boolean).join(" · "),
+                id: picks.get(preference),
+                issue: "System excluded",
+              });
+          }
+        continue;
+      }
       const system = { targets: {}, modes: [], outside: "" };
       snapshot.systems[key] = system;
       const failed = [];
@@ -523,6 +635,18 @@
         const preference = pickKey(key, mode);
         if (picks.has(preference)) snapshot.picks[preference] = picks.get(preference);
         const result = rankPlacements(facts, i, options, picks.get(preference));
+        const pinned = picks.get(preference);
+        const manual = !!pinned && pinned === result.first;
+        if (pinned)
+          manualRows.set(preference, {
+            name,
+            id: pinned,
+            issue: manual
+              ? ""
+              : !devices.includes(pinned)
+                ? "Handheld removed"
+                : result.reasons[pinned] || "No qualifying layout",
+          });
         const targets = Object.fromEntries(
           Object.entries(result.states).filter(
             ([, role]) => options.placement !== "single" || role === "primary",
@@ -577,10 +701,15 @@
             const button = element("button", role ? labels[role] : "—");
             button.type = "button";
             button.className = "fit-button";
+            if (manual && role === "primary") button.append(manualPrimaryPin());
             button.title = reason;
             button.setAttribute(
               "aria-label",
-              name + " on " + deviceName(id) + " · " + (labels[role] || reason),
+              name +
+                " on " +
+                deviceName(id) +
+                " · " +
+                (manual && role === "primary" ? "Manual primary" : labels[role] || reason),
             );
             button.onclick = entry.diagnosis
               ? () => explain(key, entry, id)
@@ -591,6 +720,7 @@
             cell.dataset.state = role;
             if (!assignments[index].has(role)) assignments[index].set(role, []);
             assignments[index].get(role).push({
+              manual: manual && role === "primary",
               name: placementName,
               label,
               mode: i,
@@ -621,6 +751,7 @@
         for (const [role, entries] of roles) lists[index].append(labeledItem(key, role, entries));
       });
     }
+    updateManualSummary();
     table.replaceChildren(matrix);
     columns.forEach((col, index) => col.replaceChildren(lists[index]));
     function disclosure(id, title) {
