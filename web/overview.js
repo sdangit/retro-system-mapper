@@ -676,7 +676,7 @@
       .toLowerCase()
       .replace(/plus/g, "+")
       .replace(/[^a-z0-9+]/g, "");
-  const ordered = [...db.models].sort((a, b) => a.name.localeCompare(b.name));
+  const ordered = db.models.toSorted((a, b) => a.name.localeCompare(b.name));
   function showModel() {
     const m = modelIndex.get(results.value),
       box = $("model-details");
@@ -843,7 +843,7 @@
     updateCollection(selected, true, $("group-collection").checked ? "grouped" : "individual");
   $("sort-aspect").onclick = () =>
     updateCollection(
-      [...selected].sort((a, b) => rankOf(a) - rankOf(b)),
+      selected.toSorted((a, b) => rankOf(a) - rankOf(b)),
       true,
       "grouped",
     );

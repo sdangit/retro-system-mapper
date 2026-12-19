@@ -1,36 +1,39 @@
 (() => {
-  const key = MapperState.keys.theme;
-  const valid = (value) => ["system", "light", "dark"].includes(value);
+  const { keys, palettes } = MapperState;
   const page = new URL(location.href);
   const offline = page.protocol === "file:";
+  const modes = ["system", "light", "dark"];
   let mode = "system";
+  let palette = "forest";
 
-  function apply(value) {
-    mode = valid(value) ? value : "system";
-    if (mode === "system") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = mode;
+  function apply() {
+    const root = document.documentElement;
+    if (mode === "system") delete root.dataset.theme;
+    else root.dataset.theme = mode;
+    root.dataset.palette = palette;
     const trigger = document.getElementById("appearance-button");
-    if (trigger) {
-      for (const choice of document.querySelectorAll("#appearance-menu button")) {
-        choice.setAttribute("aria-checked", String(choice.value === mode));
-        if (choice.value === mode)
-          trigger.setAttribute("aria-label", "Appearance, currently " + choice.textContent);
-      }
+    if (!trigger) return;
+    const labels = [];
+    for (const choice of document.querySelectorAll("#appearance-menu button")) {
+      const checked = choice.value === mode || choice.value === palette;
+      choice.setAttribute("aria-checked", String(checked));
+      if (checked) labels.push(choice.textContent);
     }
+    trigger.setAttribute("aria-label", "Appearance, currently " + labels.join(", "));
   }
 
-  function save() {
+  function save(name, value) {
     let stored = false;
     try {
-      localStorage.setItem(key, mode);
+      localStorage.setItem(keys[name], value);
       stored = true;
     } catch {
       /* Storage can be disabled for files. */
     }
     if (!offline) return;
     const current = new URL(location.href);
-    if (stored) current.searchParams.delete("rsm-theme");
-    else current.searchParams.set("rsm-theme", mode);
+    if (stored) current.searchParams.delete("rsm-" + name);
+    else current.searchParams.set("rsm-" + name, value);
     if (current.href !== location.href) {
       try {
         history.replaceState(history.state, "", current);
@@ -40,17 +43,23 @@
     }
   }
 
-  const incoming = offline ? page.searchParams.get("rsm-theme") : null;
-  if (valid(incoming)) {
-    apply(incoming);
-    save();
-  } else {
-    try {
-      apply(localStorage.getItem(key));
-    } catch {
-      apply("system");
+  function initial(name, options) {
+    const incoming = offline && page.searchParams.get("rsm-" + name);
+    if (options.includes(incoming)) {
+      save(name, incoming);
+      return incoming;
     }
+    try {
+      const value = localStorage.getItem(keys[name]);
+      if (options.includes(value)) return value;
+    } catch {
+      /* Use the default when storage is unavailable. */
+    }
+    return options[0];
   }
+  mode = initial("theme", modes);
+  palette = initial("palette", palettes);
+  apply();
 
   // Browsers can isolate storage per file. Carry this preference on local
   // page-to-page navigation, leaving hash navigation and external links alone.
@@ -60,6 +69,7 @@
     const dest = new URL(link.href);
     if (dest.protocol !== "file:" || new URL(".", dest).href !== new URL(".", page).href) return;
     dest.searchParams.set("rsm-theme", mode);
+    dest.searchParams.set("rsm-palette", palette);
     link.href = dest.href;
   }
   if (offline) {
@@ -86,7 +96,7 @@
     if (!trigger || !menu) return;
     const control = trigger.parentElement;
     const choices = Array.from(menu.querySelectorAll("button"));
-    apply(mode);
+    apply();
     control.hidden = false;
 
     function openMenu(choice) {
@@ -112,8 +122,14 @@
     menu.addEventListener("click", (event) => {
       const choice = event.target.closest("button");
       if (!choice) return;
-      apply(choice.value);
-      save();
+      if (palettes.includes(choice.value)) {
+        palette = choice.value;
+        save("palette", palette);
+      } else {
+        mode = choice.value;
+        save("theme", mode);
+      }
+      apply();
       closeMenu(true);
     });
     menu.addEventListener("keydown", (event) => {
@@ -150,6 +166,12 @@
     });
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === key || event.key === null) apply(event.newValue);
+    if (event.storageArea !== localStorage) return;
+    if (event.key === keys.theme || event.key === null)
+      mode = modes.includes(event.newValue) ? event.newValue : modes[0];
+    else if (event.key !== keys.palette) return;
+    if (event.key === keys.palette || event.key === null)
+      palette = palettes.includes(event.newValue) ? event.newValue : palettes[0];
+    apply();
   });
 })();

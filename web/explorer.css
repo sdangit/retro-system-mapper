@@ -143,7 +143,7 @@ main {
   width: 29px;
   height: 29px;
   border-radius: 7px;
-  background: #bfed9e;
+  background: var(--mark, #bfed9e);
   color: var(--pine);
   font: 24px / 1 var(--mono);
 }

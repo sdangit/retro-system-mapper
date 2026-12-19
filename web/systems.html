@@ -23,9 +23,9 @@
   <dialog id="set-dialog" aria-labelledby="set-title">
     <form id="set-form">
       <h2 id="set-title"></h2>
-      <label>Set name <input id="set-name" required maxlength="60" autocomplete="off"></label>
+      <label>Set name <input id="set-name" name="set-name" required maxlength="60" autocomplete="off"></label>
       <p id="set-warning"></p>
-      <button type="button" id="cancel-set">Cancel</button>
+      <button type="button" id="cancel-set" commandfor="set-dialog" command="close">Cancel</button>
       <button id="confirm-set" type="submit"></button>
     </form>
   </dialog>

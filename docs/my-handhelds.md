@@ -103,6 +103,10 @@ Search opens matching groups and clearing it restores your previous layout. Grou
 
 Pending edits stay in the same browser tab when you switch views or reload. Select **Apply changes** to use them for mapping, or **Discard changes** to return to the saved selection. Each exclusion covers all modes of a system and removes it from both mapping tables, unmapped counts, and the folder export. Display Explorer and the research pages still cover the full catalog.
 
+## Appearance
+
+Open the half-circle icon in the header. Choose **System** to follow your device’s light or dark setting, or select **Light** or **Dark** to keep it fixed. Choose a color palette independently. **Forest** is the original green, **Ocean** is blue, **Plum** is purple and **Ember** is warm orange. Checkmarks identify both active choices. The browser remembers them across pages and includes them in settings backups. Older backups use Forest.
+
 ## Backup and restore
 
 In **My handhelds → Backup & restore**, choose **Export settings** to download a portable JSON file. Its default name is `retro-system-mapper-settings-YYYY-MM-DD_HH-mm-ss.json` using local time. You can rename the file. **Import settings** previews the backup date, app version, counts and any entries unavailable in the destination catalog. **Restore settings** replaces this installation’s preferences and recalculates placements. The preview also offers **Export current settings** before replacement.

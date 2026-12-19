@@ -7,7 +7,7 @@ test("appearance follows the system or saves an explicit choice across views", a
   const trigger = page.getByRole("button", { name: /^Appearance,/ });
   const menu = page.getByRole("menu", { name: "Appearance" });
   const option = (name) => menu.getByRole("menuitemradio", { name, exact: true });
-  await expect(trigger).toHaveAccessibleName("Appearance, currently System");
+  await expect(trigger).toHaveAccessibleName("Appearance, currently System, Forest");
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
   await trigger.click();
   await expect(option("System")).toBeFocused();
@@ -19,7 +19,7 @@ test("appearance follows the system or saves an explicit choice across views", a
   await expect(menu).toBeHidden();
   await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
   await page.goto("/display.html");
-  await expect(trigger).toHaveAccessibleName("Appearance, currently Light");
+  await expect(trigger).toHaveAccessibleName("Appearance, currently Light, Forest");
   await trigger.click();
   await option("Dark").click();
   await trigger.click();
@@ -33,4 +33,56 @@ test("appearance follows the system or saves an explicit choice across views", a
   await trigger.click();
   await page.locator(".brand").click();
   await expect(menu).toBeHidden();
+});
+
+test("palette and mode are independent and shared across pages and tabs", async ({ page, context }) => {
+  await page.goto("/index.html");
+  const second = await context.newPage();
+  await second.goto("/systems.html");
+  const trigger = page.locator("#appearance-button");
+  const menu = page.locator("#appearance-menu");
+  const choose = async (name) => {
+    await trigger.click();
+    await menu.getByRole("menuitemradio", { name, exact: true }).click();
+  };
+  await choose("Ocean");
+  await expect(second.locator("html")).toHaveAttribute("data-palette", "ocean");
+  await page.emulateMedia({ colorScheme: "light" });
+  const paper = () => page.locator("body").evaluate((node) => getComputedStyle(node).backgroundColor);
+  const light = await paper();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect.poll(paper).not.toBe(light);
+  await choose("Light");
+  await expect.poll(paper).toBe(light);
+  await page.goto("/display.html");
+  await expect(trigger).toHaveAccessibleName("Appearance, currently Light, Ocean");
+  await trigger.click();
+  await expect(menu.getByRole("menuitemradio", { checked: true })).toHaveCount(2);
+  await expect(menu.getByText("Ember")).toBeInViewport({ ratio: 0.95 });
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await expect(trigger).toHaveAccessibleName("Appearance, currently Light, Ember");
+  await expect(second.locator("html")).toHaveAttribute("data-palette", "ember");
+  await choose("Forest");
+  await expect.poll(paper).not.toBe(light);
+});
+
+test("set dialog contains wheel scrolling and cancel returns focus", async ({ page }) => {
+  await page.goto("/systems.html");
+  const trigger = page.locator("#new-set");
+  await trigger.click();
+  const dialog = page.locator("#set-dialog");
+  await expect(dialog).toBeVisible();
+  const start = await page.evaluate(() => scrollY);
+  await page.mouse.move(3, 5);
+  await page.mouse.wheel(0, 420);
+  await dialog.hover();
+  await page.mouse.wheel(0, 420);
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+  expect(await page.evaluate(() => scrollY)).toBe(start);
+  await page.locator("#cancel-set").click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
 });

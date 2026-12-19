@@ -54,6 +54,7 @@ function createSettingsBackup(db, collection, mapping, theme, date) {
     mapping: { ...mapping, picks },
     systems: { sets, draft },
     theme,
+    palette: document.documentElement.dataset.palette || "forest",
     views: {
       table: MapperState.view("table"),
       library: MapperState.view("library"),
@@ -118,6 +119,8 @@ function prepareSettingsRestore(file, db, categories) {
     "backup",
   );
   const warnings = new Set();
+  const palette = MapperState.palettes.includes(file.palette) ? file.palette : "forest";
+  if (file.palette !== undefined && file.palette !== palette) warnings.add("Unknown palette. Using Forest.");
   const devices = new Set([...Object.keys(db.devices), ...db.models.map((model) => model.id)]);
   const systems = new Set(Object.keys(db.rows));
   function known(ids, value, label) {
@@ -292,6 +295,7 @@ function prepareSettingsRestore(file, db, categories) {
     excluded: [...excluded],
     draft,
     theme: file.theme,
+    palette,
     views: { table, library, display, arcade, directories },
     warnings: [...warnings],
   };
@@ -305,6 +309,7 @@ function restoreSettings(plan) {
     [localStorage, keys.sets, JSON.stringify(plan.sets)],
     [localStorage, keys.excluded, null],
     [localStorage, keys.theme, plan.theme],
+    [localStorage, keys.palette, plan.palette],
     [sessionStorage, keys.draft, plan.draft ? JSON.stringify(plan.draft) : null],
     ...Object.entries(plan.views).map(([key, value]) => [sessionStorage, keys[key], JSON.stringify(value)]),
     [localStorage, keys.restored, Date.now() + "-" + Math.random()],
@@ -410,6 +415,7 @@ function setupBackup(db, currentCollection, currentMapping, bundledDevices) {
     }
     const url = new URL(location.href);
     url.searchParams.delete("rsm-theme");
+    url.searchParams.delete("rsm-palette");
     url.hash = plan.views.table.view === "matrix" ? "matrix" : "";
     history.replaceState({ ...history.state, settingsRestored: true }, "", url);
     location.reload();

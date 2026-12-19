@@ -190,7 +190,9 @@
     if (!remove) input.select();
   }
   input.oninput = () => input.setCustomValidity("");
-  $("cancel-set").onclick = () => dialog.close();
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    $("cancel-set").onclick = () => dialog.close();
+  }
   $("new-set").onclick = () => openDialog("New");
   $("copy-set").onclick = () => openDialog("Save as");
   $("rename-set").onclick = () => openDialog("Rename");

@@ -4,6 +4,7 @@ const MapperState = (() => {
   const prefix = "retro-system-mapper:";
   const keys = {
     theme: prefix + "theme",
+    palette: prefix + "palette",
     collection: prefix + "collection:v2:" + dir,
     mapping: prefix + "criteria:v2:" + dir + "index.html",
     sets: prefix + "system-sets:v1:" + dir,
@@ -71,5 +72,5 @@ const MapperState = (() => {
   } catch {
     /* Storage can be disabled for offline files. */
   }
-  return { keys, readTab, view, remember };
+  return { keys, readTab, view, remember, palettes: ["forest", "ocean", "plum", "ember"] };
 })();

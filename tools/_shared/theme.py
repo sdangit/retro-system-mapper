@@ -20,6 +20,12 @@ def with_theme(markup):
         f'tabindex="-1" value="{mode}">{mode.title()}</button>'
         for mode in ("system", "light", "dark")
     )
+    palettes = "".join(
+        f'<button type="button" role="menuitemradio" aria-checked="{str(name == "forest").lower()}" '
+        f'tabindex="-1" value="{name}">{name.title()}<span aria-hidden="true" class="swatch" '
+        f'data-palette="{name}"></span></button>'
+        for name in ("forest", "ocean", "plum", "ember")
+    )
     control = (
         '<div class="theme-control" hidden><button type="button" id="appearance-button" '
         'aria-label="Appearance, currently System" title="Appearance" aria-haspopup="menu" '
@@ -28,7 +34,10 @@ def with_theme(markup):
         '<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>'
         '<path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>'
         '<div id="appearance-menu" role="menu" aria-labelledby="appearance-title" hidden>'
-        '<span id="appearance-title" role="presentation">Appearance</span>' + choices + "</div></div>"
+        '<span id="appearance-title" role="presentation">Appearance</span>'
+        '<div role="group" aria-label="Mode">' + choices + "</div>"
+        '<span id="palette-title" role="presentation">Color palette</span>'
+        '<div role="group" aria-labelledby="palette-title">' + palettes + "</div></div></div>"
     )
     return markup.replace("<!-- THEME_HEAD -->", head).replace("<!-- THEME_CONTROL -->", control)
 

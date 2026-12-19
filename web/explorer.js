@@ -1461,7 +1461,7 @@
       const browsing = !text.trim();
       let matches;
       if (browsing) {
-        matches = entries.slice().sort((a, b) => a.group.localeCompare(b.group, "en"));
+        matches = entries.toSorted((a, b) => a.group.localeCompare(b.group, "en"));
       } else {
         matches = query
           ? entries
