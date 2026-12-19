@@ -86,3 +86,28 @@ test("set dialog contains wheel scrolling and cancel returns focus", async ({ pa
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+
+test("the preview follows the palette while the bezel and test grid stay constant", async ({ page }) => {
+  await page.goto("/display.html");
+  await page.locator("#pattern").click();
+  const preview = () =>
+    page.evaluate(() => {
+      const style = (selector) => getComputedStyle(document.querySelector(selector));
+      return {
+        backdrop: style(".preview-track").backgroundColor,
+        controls: style(".preview-handhelds").backgroundColor,
+        caption: style(".preview-foot").color,
+        pressed: style("#pattern").backgroundColor,
+        bezel: style("#panel").backgroundColor,
+        grid: style(".grid-art").background,
+      };
+    });
+  const forest = await preview();
+  await page.locator("#appearance-button").click();
+  await page.getByRole("menuitemradio", { name: "Plum" }).click();
+  const plum = await preview();
+  for (const key of ["backdrop", "controls", "caption", "pressed"]) expect(plum[key]).not.toBe(forest[key]);
+  expect(plum.bezel).toBe(forest.bezel);
+  expect(plum.grid).toBe(forest.grid);
+  await expect(page.locator(".grid-art")).toBeVisible();
+});

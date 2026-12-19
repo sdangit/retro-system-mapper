@@ -205,13 +205,23 @@ h1 {
   background: var(--surface, #fffef7);
 }
 .preview-track {
+  /* Keep the viewing surface dark in both page modes. */
+  color-scheme: dark;
+  --preview-accent: var(--mark, #bfed9e);
+  --preview-ink: color-mix(in srgb, var(--preview-accent) 22%, white);
+  --preview-muted: color-mix(in srgb, var(--preview-ink) 78%, var(--pine));
+  --preview-control: color-mix(in srgb, var(--pine) 45%, #101116);
+  --preview-border: color-mix(in srgb, var(--preview-ink) 52%, var(--preview-control));
   min-width: 0;
-  background-color: #203c36;
-  background-image: radial-gradient(#82998a55 0.8px, transparent 0.9px);
+  background-color: color-mix(in srgb, var(--pine) 67%, #191b20);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--preview-accent) 19%, transparent) 0.8px,
+    transparent 0.9px
+  );
   background-size: 14px 14px;
 }
 .preview {
-  color: #e9f1df;
+  color: var(--preview-ink);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -228,21 +238,25 @@ h1 {
   font-size: var(--text-small);
   font-weight: 600;
 }
+.preview-head button,
+.preview-handhelds {
+  background: var(--preview-control);
+  border: 1px solid var(--preview-border);
+  color: var(--preview-ink);
+}
 .preview-head button {
-  background: #182f28;
-  border: 1px solid #698478;
-  color: #eef2df;
   border-radius: 5px;
   padding: 5px 10px;
   font-size: var(--text-small);
 }
 .preview-head button[aria-pressed="true"] {
-  background: #c4e9a7;
-  color: #203a2f;
+  background: var(--preview-accent);
+  border-color: var(--preview-accent);
+  color: var(--preview-control);
 }
 .preview-foot {
   font-size: var(--text-small);
-  color: #c1d6c4;
+  color: var(--preview-muted);
 }
 .stage {
   container-type: size;
@@ -256,11 +270,11 @@ h1 {
   width: min(81cqw, calc(90cqh * var(--ratio)));
   aspect-ratio: var(--ratio);
   position: relative;
-  background: #11211e;
+  background: #1b1c1e;
   box-shadow:
-    0 0 0 4px #0f211f,
-    0 0 0 5px #627a6e,
-    0 10px 24px #091a1459;
+    0 0 0 4px #17181a,
+    0 0 0 5px #797b80,
+    0 10px 24px #08090b59;
 }
 .panel #aperture,
 .panel #active {
@@ -269,8 +283,8 @@ h1 {
   transform: translate(-50%, -50%);
 }
 #aperture {
-  background: #344c43;
-  outline: 1px dashed #a4b9a4;
+  background: #43454a;
+  outline: 1px dashed #b4b6bb;
 }
 #active {
   overflow: hidden;
@@ -312,7 +326,7 @@ canvas {
   display: grid;
   place-items: center;
   font: 48px var(--mono);
-  color: #a7bea7;
+  color: var(--preview-muted);
 }
 #diagram-caption {
   max-width: 78%;
@@ -958,8 +972,8 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   place-items: center;
   max-width: 90%;
   height: 42%;
-  background: #14201f;
-  outline: 1px solid #96a69b;
+  background: #1b1c1e;
+  outline: 1px solid #9c9ea3;
 }
 #paired-preview.side-by-side {
   flex-direction: row;
@@ -973,8 +987,8 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: #8cbd9e;
-  color: #14201f;
+  background: var(--preview-muted);
+  color: #1b1c1e;
   font-size: var(--text-small);
   font-weight: 600;
 }
@@ -1044,8 +1058,8 @@ body:has(#group option:checked:not([value=""])) .outside .total {
 }
 .paired-active b {
   position: relative;
-  background: #14201fde;
-  color: #fff;
+  background: var(--preview-control);
+  color: var(--preview-ink);
   padding: 0.1rem 0.35rem;
   border-radius: 0.2rem;
 }
@@ -1065,10 +1079,6 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   align-items: center;
   gap: 0.35rem;
   margin: 0 0.9rem 0.5rem;
-  color-scheme: dark;
-  color: #eef2df;
-  background: #182f28;
-  border: 1px solid #698478;
   border-radius: 0.4rem;
 }
 .preview-handhelds :is(button, select) {
@@ -1088,13 +1098,25 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   text-overflow: ellipsis;
 }
 .preview-handhelds option {
-  background: #182f28;
-  color: #eef2df;
+  background: var(--preview-control);
+  color: var(--preview-ink);
+}
+@media (hover: hover) {
+  .preview-head button:hover {
+    border-color: var(--preview-ink);
+  }
+  .preview-handhelds :is(button, select):hover {
+    color: var(--preview-accent);
+  }
+}
+.preview :is(button, select):focus-visible {
+  outline-color: var(--preview-accent);
 }
 .preview-handhelds :focus-visible {
   outline-offset: -3px;
 }
 #handheld-position {
+  color: var(--preview-muted);
   font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1149,8 +1171,8 @@ body:has(#group option:checked:not([value=""])) .outside .total {
   position: absolute;
   bottom: 2px;
   left: 2px;
-  background: #13241d;
-  color: white;
+  background: var(--preview-control);
+  color: var(--preview-ink);
   padding: 1px 4px;
   font-size: var(--text-small);
 }
