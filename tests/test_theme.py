@@ -40,5 +40,6 @@ class ThemeTests(unittest.TestCase):
                 )
                 self.assertIn("@media (prefers-color-scheme: dark)", markup)
                 self.assertIn('<meta name="color-scheme" content="light dark">', markup)
+                self.assertIn('rel="icon" type="image/svg+xml" href="data:image/svg+xml,', markup)
                 self.assertNotIn("<!-- THEME_", markup)
                 self.assertNotIn("/* DARK_PALETTE */", markup)

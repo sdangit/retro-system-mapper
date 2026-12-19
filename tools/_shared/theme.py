@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 WEB = Path(__file__).resolve().parents[2] / "web"
 
@@ -12,7 +13,14 @@ def with_theme(markup):
     script = "\n".join(
         (WEB / filename).read_text(encoding="utf-8") for filename in ("settings-state.js", "theme.js")
     )
+    # Keep the masthead mark available offline and on project subpaths.
+    icon = quote(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+        '<rect width="32" height="32" rx="8" fill="#bfed9e"/>'
+        '<path fill="#193c35" d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8z"/></svg>'
+    )
     head = (
+        f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{icon}">\n'
         f'<meta name="color-scheme" content="light dark">\n<style>{styles}</style>\n<script>{script}</script>'
     )
     choices = "".join(
