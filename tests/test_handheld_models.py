@@ -42,6 +42,22 @@ class ModelCollectionTests(unittest.TestCase):
             self.assertIn(f"RPC {count}-button", picker[key]["aliases"])
         self.assertEqual(picker["pocket-classic"]["source"], picker["pocket-classic-4"]["source"])
 
+    def test_rg_47g1_display_and_controls(self):
+        key = "rc-anbernic-rg-47g1"
+        model = next(m for m in read_json("handheld-models.json")["models"] if m["id"] == key)
+        self.assertEqual(model["panel_px"], [1280, 960])
+        self.assertEqual(model["size"], "4.7")
+        self.assertEqual(model["physical_screens"], 1)
+        self.assertEqual(model["ram_options"], ["4 GB", "8 GB"])
+        self.assertIn("RG47G1", next(m for m in index() if m["id"] == key)["aliases"])
+        controls = model["controls"]
+        self.assertTrue(controls["touch"])
+        self.assertEqual(controls["dpads"], 1)
+        self.assertEqual(controls["face_buttons"], 4)
+        for pair in ("sticks", "stick_clicks", "shoulders", "triggers"):
+            self.assertEqual(controls[pair], 2)
+        self.assertNotIn("analog_triggers", controls)
+
     def test_variants_and_two_physical_panels(self):
         models = {m["id"]: m for m in read_json("handheld-models.json")["models"]}
         self.assertEqual(models["rc-thor"]["panels"]["lower"]["px"], [1240, 1080])
