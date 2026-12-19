@@ -268,7 +268,7 @@ def comparison_report(data):
     links = " · ".join(f'<a href="#system-{escape(s["id"])}">{escape(s["name"])}</a>' for s in systems)
     parts = [
         '<div id="comparison-report"><div class="page-head"><div><h1>Display explorer</h1>',
-        f"<p>{len(systems)} original systems · {len(devices)} owned handhelds</p>",
+        f"<p>{len(systems)} systems · {len(devices)} owned handhelds</p>",
         '<a href="#comparison-sources">Evidence</a></div></div>',
         f'<p class="report-index">{links}</p>',
     ]

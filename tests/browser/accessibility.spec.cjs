@@ -18,7 +18,7 @@ for (const view of ["index", "display", "systems"]) {
     } else if (view === "systems") {
       await page.getByLabel("Search systems").fill("Atari Lynx");
     } else {
-      const picker = page.getByRole("combobox", { name: "Original system" });
+      const picker = page.getByRole("combobox", { name: "System", exact: true });
       await picker.fill("Atari Lynx");
       await picker.press("ArrowDown");
       await expect(picker).toHaveAttribute("aria-expanded", "true");
