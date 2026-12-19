@@ -674,8 +674,8 @@
   const normalize = (text) =>
     text
       .toLowerCase()
-      .replace(/plus/g, "+")
-      .replace(/[^a-z0-9+]/g, "");
+      .replace(/\+/g, "plus")
+      .replace(/[^a-z0-9]/g, "");
   const ordered = db.models.toSorted((a, b) => a.name.localeCompare(b.name));
   function showModel() {
     const m = modelIndex.get(results.value),

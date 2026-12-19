@@ -1,4 +1,21 @@
 const { test, expect } = require("@playwright/test");
+
+test("partial Plus searches match both spelled and symbolic model names", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.locator("#collection > summary").click();
+  const search = page.getByLabel("Find a handheld");
+  if (!(await search.isVisible())) await page.locator("#collection-picker > summary").click();
+  const results = page.locator("#model-results");
+  for (const query of ["ds p", "ds pl", "ds plu", "ds plus", "ds+", "RG DS +"]) {
+    await search.fill(query);
+    await expect(results).toContainText("Anbernic RG DS Plus");
+  }
+  for (const query of ["lite p", "lite plus", "lite+"]) {
+    await search.fill(query);
+    await expect(results).toContainText("Retroid Pocket Duo Lite+");
+  }
+});
+
 test("collection order keeps aspect labels and actions aligned in either mode", async ({ page }) => {
   await page.goto("/index.html");
   const editor = page.getByText("Edit my handhelds", { exact: true });
