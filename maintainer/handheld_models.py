@@ -98,6 +98,25 @@ LOWER_TOUCH_SOURCES = {
 }
 
 
+# A missing analog flag alone does not establish digital-only hardware.
+DIGITAL_TRIGGERS = {
+    "switch": "https://stevivor.com/reviews/nintendo-switch-review/",
+    "switch-2": "https://www.digitec.ch/en/page/nintendo-switch-2-tested-in-detail-useful-innovations-and-annoying-weaknesses-38410",
+    "anbernic-rg-ds-plus": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-ds-plus-quick-look/",
+    "anbernic-rg-ds": "https://techxreviews.com/anbernic-rg-ds-review/",
+    "rg-477v": "https://www.androidauthority.com/anbernic-rg-477v-review-3634194/",
+    "rg-477m": "https://www.zelpio.com/blog/anbernic-rg477m-review-2026/",
+    "trimui-brick-pro": "https://techtactician.com/trimui-brick-pro-hands-on-review/",
+    "batlexp-g350": "https://pocket-gaming.org/device/batlexp-batlexp-g350/",
+    "anbernic-rg-dds": LOWER_TOUCH_SOURCES["anbernic-rg-dds"],
+    "onexsugar-sugar-1": "https://pocket-gaming.org/device/onexsugar-onexsugar-sugar-1/",
+    **dict.fromkeys(
+        ("retroid-pocket-duo-lite", "retroid-pocket-duo-lite-plus"),
+        "https://www.androidauthority.com/retroid-pocket-duo-lite-plus-3713310/",
+    ),
+}
+
+
 def key(text):
     return re.sub(r"[^a-z0-9]", "", text.lower().replace("+", "plus"))
 
@@ -278,6 +297,9 @@ def normalize(raw, sheet, checked):
             model["sheet"] = dict(row=i, name=r[1], resolution=r[38], analogs=r[45], face_buttons=r[46])
         controls = imported_controls(x, next(iter(matches.values())) if len(matches) == 1 else None)
         model["controls"] = controls
+        if slug in DIGITAL_TRIGGERS and controls.get("triggers") == 2 and "analog_triggers" not in controls:
+            controls["analog_triggers"] = False
+            model["controls_source"] = DIGITAL_TRIGGERS[slug]
         if "face_buttons" not in controls and (reviewed := reviewed_face_buttons(slug)):
             controls["face_buttons"], model["face_buttons_source"] = reviewed
         if slug == "xperia-play":

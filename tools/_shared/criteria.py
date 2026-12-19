@@ -7,7 +7,7 @@ from math import prod
 from tools.mapping import REFERENCE_KINDS
 
 from .catalog import read_json
-from .controllers import controller_fit, layout_profiles, target_controls
+from .controllers import controller_assessment, layout_profiles, target_controls
 from .display_geometry import (
     LCD_PANELS,
     aspect_coverage,
@@ -244,7 +244,7 @@ def criteria_data(report, devices=None, performance=None):
             data[d["id"]] = dict(
                 limit=hardware_limit(entity, d),
                 display=display_facts(d, available, obs),
-                controller=controller_fit(layout, inputs),
+                **controller_assessment(layout, inputs),
                 catalog_score=score,
                 proxy=proxy,
                 catalog_upcoming=model.get("catalog_upcoming", False),

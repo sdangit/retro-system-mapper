@@ -215,6 +215,11 @@ def review_page(report):
                 f"<h3>Controller layout</h3><p>{escape(layout['name'])}. {escape(description)} "
                 f'<a href="{escape(layout["source"])}">Layout source</a></p>'
             )
+            if layout.get("needs", {}).get("analog_triggers"):
+                section.append(
+                    "<p>Analog triggers are preferred. Digital triggers can provide released and fully pressed "
+                    "inputs. Games that need partial presses may require extra bindings.</p>"
+                )
             if note := layout.get("game_note"):
                 section.append(f"<p><strong>Game notes</strong> · {escape(note)}</p>")
             section.append(input_section(key, layout["core_inputs"], candidates[key], library))

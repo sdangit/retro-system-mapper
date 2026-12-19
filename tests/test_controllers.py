@@ -4,6 +4,7 @@ from tools._shared.catalog import read_json
 from tools._shared.controllers import (
     LABELS,
     check_input_scheme,
+    controller_assessment,
     controller_fit,
     layout_profiles,
     reviewed_core_inputs,
@@ -171,15 +172,46 @@ class ControllerProfiles(unittest.TestCase):
         check_input_scheme("example", dict(mixed, scope="per_title"))
         check_input_scheme("example", dict(mixed, mixed_reason="Both inputs needed at launch"))
 
-    def test_unknown_travel_leaves_original_xbox_bumper_binding_open(self):
-        profile = layout_profiles()["microsoft.xbox"]
-        modern = read_json("controller-layouts.json")["baseline"]
-        self.assertEqual(controller_fit(profile, modern)[0], 2)
-        self.assertEqual(controller_fit(profile, dict(modern, analog_triggers=False))[0], 1)
-        del modern["analog_triggers"]
-        score, reason = controller_fit(profile, modern)
-        self.assertIsNone(score)
-        self.assertIn("needs verification of analog trigger support", reason)
+    def test_analog_travel_is_preferred_but_trigger_buttons_are_required(self):
+        profiles = layout_profiles()
+        pad = read_json("controller-layouts.json")["baseline"]
+        for key in (
+            "sega.dreamcast",
+            "nintendo.gamecube",
+            "sony.ps3",
+            "sony.ps4",
+            "microsoft.xbox",
+            "microsoft.xbox-360",
+            "microsoft.xbox-one",
+        ):
+            with self.subTest(key=key):
+                profile = profiles[key]
+                full = controller_assessment(profile, pad)
+                self.assertNotIn("trigger_note", full)
+                self.assertGreaterEqual(full["controller"][0], 2)
+                for travel in [False, None]:
+                    controls = dict(pad, analog_triggers=travel)
+                    fallback = controller_assessment(profile, controls)
+                    self.assertEqual(fallback["controller"][0], 2)
+                    self.assertTrue(fallback["digital_trigger_binding"])
+                    self.assertIn(
+                        "unverified" if travel is None else "Digital triggers", fallback["trigger_note"]
+                    )
+                    self.assertEqual(controller_fit(profile, dict(controls, triggers=1))[0], 1)
+                self.assertEqual(controller_fit(profile, dict(pad, triggers=0))[0], 1)
+        self.assertNotIn(
+            "trigger_note", controller_assessment(profiles["sony.ps2"], dict(pad, analog_triggers=False))
+        )
+
+    def test_ds_plus_and_dds_ps4_differ_on_sticks(self):
+        profile = layout_profiles()["sony.ps4"]
+        plus, dds = "rc-anbernic-rg-ds-plus", "rc-anbernic-rg-dds"
+        controls = target_controls([{"id": plus}, {"id": dds}])
+        self.assertEqual(
+            controller_assessment(profile, controls[plus])["missing_controls"],
+            ["sticks (1 of 2)", "stick clicks (1 of 2)"],
+        )
+        self.assertIn("Digital triggers", controller_assessment(profile, controls[dds])["trigger_note"])
 
     def test_calculator_overlay_and_my_vision_key_chords(self):
         profiles = layout_profiles()

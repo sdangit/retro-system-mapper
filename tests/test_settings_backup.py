@@ -26,11 +26,11 @@ class SettingsBackupTests(unittest.TestCase):
             }
             const localStorage = storage([['theme','dark'],['collection','old']]);
             const sessionStorage = storage([['draft','pending']]);
-            const keys = Object.fromEntries('collection mapping excluded theme draft table restored'.split(' ').map(k=>[k,k]));
+            const keys = Object.fromEntries('collection mapping excluded sets theme draft table restored'.split(' ').map(k=>[k,k]));
             const ctx = vm.createContext({localStorage,sessionStorage,MapperState:{keys}});
             vm.runInContext(fs.readFileSync('web/settings-backup.js','utf8'),ctx,{filename:fs.realpathSync('web/settings-backup.js')});
             const plan = {collection:{ids:[],order:'individual'},mapping:{picks:{}},excluded:['one'],
-                          theme:'light',draft:{},views:{table:{view:'matrix'}}};
+                          sets:{active:'All systems',custom:[]},theme:'light',draft:null,views:{table:{view:'matrix'}}};
             sessionStorage.failOn = 'table';
             assert.throws(()=>ctx.restoreSettings(plan),/Quota exceeded/);
             assert.deepEqual([...localStorage.data],[['theme','dark'],['collection','old']]);

@@ -12,10 +12,22 @@
     anchor.href = url;
     return anchor;
   }
-  let excludedSystems = SystemSelection.read();
-  $("edit-primaries").checked = MapperState.view("table").editPrimaries;
-  const hideModes = $("hide-modes");
-  hideModes.checked = MapperState.view("table").hideModes;
+  const catalogIds = Object.keys(db.rows);
+  let systemSets = SystemSelection.load(catalogIds);
+  let excludedSystems = SystemSelection.exclusions(catalogIds, systemSets);
+  const editPrimaries = $("edit-primaries");
+  function setEditing(enabled) {
+    editPrimaries.setAttribute("aria-pressed", String(enabled));
+    editPrimaries.textContent = enabled ? "Done editing" : "Edit primaries";
+  }
+  setEditing(MapperState.view("table").editPrimaries);
+  const modeVisibility = $("mode-visibility");
+  const reasonVisibility = $("reason-visibility");
+  const noteVisibility = $("note-visibility");
+  const preferences = MapperState.view("table");
+  modeVisibility.value = preferences.modeVisibility;
+  reasonVisibility.value = preferences.reasonVisibility;
+  noteVisibility.value = preferences.noteVisibility;
   const saved = readMappingSettings(db.rows);
   function moveButtons(name, items, index, applyOrder) {
     return [-1, 1].map((step) => {
@@ -49,7 +61,7 @@
     ? Math.min(100, Math.max(0, saved.minimum))
     : DEFAULT_MINIMUM_COVERAGE;
   $("scaling").value = saved.scaling === "integer" ? "integer" : "aspect";
-  $("placement").value = saved.placement === "single" ? "single" : "overlap";
+  $("placement").value = ["single", "all"].includes(saved.placement) ? saved.placement : "overlap";
   const columns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
   const devices = columns.map((column) => column.dataset.device);
   const defaults = Object.keys(db.devices);
@@ -190,20 +202,211 @@
     };
     return button;
   }
-  function modeSuffix(text) {
-    const span = element("span", text);
-    span.className = "mode-suffix";
-    return span;
+  function hint(entries) {
+    const body = element("div");
+    body.className = "placement-hint";
+    for (const { diagnosis, label } of entries) {
+      const line = element("div");
+      if (entries.length > 1) line.append(element("strong", label + " · "));
+      if (diagnosis.mixed) {
+        for (const [blockers, ids] of [...diagnosis.breakdown].slice(0, 3)) {
+          const part = element("div");
+          const targets = ids.length <= 2 ? ids.map(deviceName).join(", ") : ids.length + " handhelds";
+          part.append(element("strong", targets), " · " + blockers);
+          line.append(part);
+        }
+        if (diagnosis.breakdown.size > 3) line.append(element("div", "Open for all handhelds."));
+      } else line.append(diagnosis.summary);
+      const suggestion = diagnosis.suggestions[0];
+      if (suggestion) line.append(element("div", suggestion.text));
+      body.append(line);
+    }
+    return body;
   }
-  function addGameNote(parent, key) {
-    const note = db.rows[key].game_note;
-    if (!note) return;
-    const details = element("details");
-    details.className = "game-note";
-    const summary = element("summary", "Game notes");
-    summary.setAttribute("aria-label", "Game notes for " + names.get(key));
-    details.append(summary, element("span", note));
-    parent.append(details);
+
+  function explain(key, entry, focusDevice) {
+    const dialog = $("unplaced-info");
+    const body = $("unplaced-body");
+    const { diagnosis, mode, label } = entry;
+    $("unplaced-title").textContent = names.get(key);
+    if (label) $("unplaced-title").append(element("small", label));
+    const summary = element("p", diagnosis.summary);
+    summary.className = "diagnosis-summary";
+    summary.dataset.problem = diagnosis.kind;
+    body.replaceChildren(summary);
+    const describe = (id, layout) => deviceName(id) + (layout ? " · " + layoutLabels[layout] : "");
+    for (const suggestion of diagnosis.suggestions) {
+      const box = element("div");
+      box.className = "placement-suggestion";
+      box.append(element("strong", suggestion.text));
+      const target = (id) => describe(id, suggestion.layouts[id]);
+      box.append(element("div", "★ Would be primary · " + target(suggestion.first)));
+      if (suggestion.others.length)
+        box.append(element("div", "◎ Would also fit · " + suggestion.others.map(target).join(", ")));
+      body.append(box);
+    }
+    const actions = element("div");
+    actions.className = "explanation-actions";
+    const settingsButton = element("button", "Mapping settings");
+    settingsButton.type = "button";
+    settingsButton.onclick = () => {
+      dialog.close();
+      $("mapping-settings").open = true;
+      const ids = {
+        minimum: "minimum",
+        scaling: "scaling",
+        allowDifferent: "allow-different",
+        useOnePanel: "use-one-panel",
+        combineScreens: "combine-screens",
+      };
+      const control = $(ids[diagnosis.suggestions[0]?.option] || "priority");
+      control.focus();
+      control.scrollIntoView({ block: "center" });
+    };
+    actions.append(settingsButton, link("Full review", "review.html#" + key));
+    body.append(actions);
+    const grid = element("div");
+    grid.className = "device-checks";
+    const devices = [...diagnosis.comparisons];
+    if (focusDevice) devices.sort((a, b) => Number(b.id === focusDevice) - Number(a.id === focusDevice));
+    for (const { id, best, attempts, controller, blockers } of devices) {
+      const card = element("section");
+      card.append(element("h3", deviceName(id)));
+      const control = best.issues.find((issue) => issue.control);
+      const blocked = element("div", "Blocked · " + blockers);
+      blocked.className = "device-blocker";
+      blocked.dataset.problem =
+        best.issues.find((issue) => ["controls", "layout"].includes(issue.kind))?.kind ||
+        best.issues[0]?.kind ||
+        "unknown";
+      card.append(blocked);
+      const tied = attempts.filter(
+        (a) => a.coverage === best.coverage && a.issues.length === best.issues.length,
+      );
+      if (best.layout)
+        card.append(element("div", "Best fit · " + tied.map((a) => layoutLabels[a.layout]).join(" / ")));
+      if (best.screens.length) {
+        const ratios = [...new Set(best.screens.map((s) => s.source + " → " + s.target))];
+        card.append(element("div", ratios.join(" · ")));
+        const coverage = element("strong", placementPercent(best.coverage) + " aspect fit");
+        if (best.issues.some((issue) => issue.kind === "coverage")) {
+          coverage.dataset.problem = "coverage";
+          coverage.append(" · " + diagnosis.minimum + "% required");
+        }
+        card.append(coverage);
+        const bar = element("div");
+        bar.className = "coverage-bar";
+        bar.setAttribute("aria-hidden", "true");
+        bar.style.setProperty("--used", best.coverage + "%");
+        if (best.screens.some((s) => s.source !== s.target))
+          bar.style.setProperty("--threshold", diagnosis.minimum + "%");
+        card.append(bar);
+      }
+      for (const other of attempts.slice(1)) {
+        if (!tied.includes(other))
+          card.append(element("div", layoutLabels[other.layout] + " · " + placementPercent(other.coverage)));
+      }
+      const problems = new Set();
+      for (const { kind, issue } of best.issues) {
+        if (kind === "coverage" || problems.has(issue) || blockers.includes(issue)) continue;
+        problems.add(issue);
+        if (control?.issue === issue) {
+          const details = element("details");
+          details.append(element("summary", "Control details"), element("p", issue));
+          card.append(details);
+        } else card.append(element("p", issue));
+      }
+      if (!controller) card.append(element("div", "Controls not assessed"));
+      if (controller && !control) {
+        const digital = db.rows[key].devices[id].digital_trigger_binding;
+        const status = digital ? "✓ Controls pass with on/off triggers" : "✓ Controls pass";
+        card.append(element("div", controller[0] == null ? "Controls vary by game" : status));
+      }
+      card.append(link("Compare displays", displayLink(key, id, mode, best.layout)));
+      grid.append(card);
+    }
+    body.append(grid);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function systemDetails(key, entries, role) {
+    const base = names.get(key);
+    const content = element("div");
+    content.className = "system-details";
+    function action(entry, label) {
+      if (entry.diagnosis) {
+        const button = element("button", label);
+        button.type = "button";
+        button.className = "explain-placement";
+        button.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-label", "Why unplaced · " + entry.name);
+        button.onclick = () => explain(key, entry);
+        return button;
+      }
+      const node =
+        editPrimaries.ariaPressed === "true" ? editButton(key, entry.mode, label) : link(label, entry.target);
+      if (entry.reason) node.title = entry.reason;
+      if (db.marks[role]) node.setAttribute("aria-describedby", "key-" + role);
+      return node;
+    }
+    const first = entries[0];
+    const name = action(first, base);
+    name.classList.add("system-name");
+    if (first.label && name.tagName === "A" && (modeVisibility.value !== "show" || entries.length > 1))
+      name.setAttribute("aria-label", first.name || base + " (" + first.label + ")");
+    content.append(name);
+    const folded = [];
+    function section(visibility, title, body) {
+      if (visibility === "collapse") {
+        const heading = element("strong", title);
+        heading.className = "detail-heading";
+        folded.push({ title, heading, body });
+      } else content.append(body);
+    }
+    if (first.diagnosis && reasonVisibility.value !== "hide")
+      section(reasonVisibility.value, "Why unplaced", hint(entries));
+    if (modeVisibility.value !== "hide" && (first.label || entries.length > 1 || role === "partial")) {
+      const modes = element("span");
+      modes.className = "mode-suffix";
+      if (entries.length === 1 && modeVisibility.value === "show" && role !== "partial") {
+        modes.textContent = first.label;
+        name.append(modes);
+      } else {
+        if (role === "partial" && modeVisibility.value === "show")
+          modes.append(element("strong", "Unplaced modes"));
+        for (const entry of entries)
+          modes.append(action(entry, entry.label || db.rows[key].display_modes[entry.mode].name));
+        section(modeVisibility.value, first.diagnosis ? "Unplaced modes" : "Display modes", modes);
+        if (role === "partial") {
+          const mapped = element("div");
+          mapped.className = "mapped-modes";
+          if (modeVisibility.value === "show") mapped.append(element("strong", "Mapped modes"));
+          for (const mode of snapshot.systems[key].modes) {
+            if (!mode.primary) continue;
+            const label = db.rows[key].display_modes[mode.index].label || mode.name;
+            mapped.append(element("div", label + " → " + deviceName(mode.primary)));
+          }
+          section(modeVisibility.value, "Mapped modes", mapped);
+        }
+      }
+    }
+    const note = [db.rows[key].game_note, first.triggerNote].filter(Boolean).join(" ");
+    if (note && noteVisibility.value !== "hide") {
+      const body = element("span", note);
+      body.className = "game-note";
+      section(noteVisibility.value, "Game notes", body);
+    }
+    if (folded.length) {
+      const details = element("details");
+      details.className = "system-disclosure";
+      const summary = element("summary");
+      summary.setAttribute("aria-label", folded.map((s) => s.title).join(" and ") + " for " + base);
+      details.append(summary);
+      for (const { heading, body } of folded) details.append(heading, body);
+      content.append(details);
+    }
+    return content;
   }
   function labeledItem(key, role, entries) {
     const item = element("li");
@@ -215,33 +418,7 @@
       mark.title = labels[role];
       item.append(mark);
     }
-    const base = names.get(key);
-    const grouped = entries.length > 1;
-    const folded = hideModes.checked && grouped;
-    const text = element(folded ? "details" : "span");
-    if (folded) {
-      text.className = "mode-list";
-      const summary = element("summary", base);
-      if (db.marks[role]) summary.setAttribute("aria-describedby", "key-" + role);
-      text.append(summary);
-    } else if (grouped) text.append(base);
-    const links = grouped ? modeSuffix(folded ? "" : " (") : text;
-    if (grouped) text.append(links);
-    entries.forEach(({ name, label, target, reason, mode }, i) => {
-      if (i && !folded) links.append(", ");
-      const textLabel = grouped ? label : base;
-      const a = $("edit-primaries").checked ? editButton(key, mode, textLabel) : link(textLabel, target);
-      if (!grouped && !hideModes.checked && label) a.append(modeSuffix(" (" + label + ")"));
-      a.title = hideModes.checked ? name + " · " + reason : reason;
-      if (hideModes.checked && !grouped && a.tagName === "A") a.setAttribute("aria-label", name);
-      if (db.marks[role]) a.setAttribute("aria-describedby", "key-" + role);
-      links.append(a);
-    });
-    if (grouped && !folded) links.append(")");
-    const content = element("div");
-    content.append(text);
-    addGameNote(content, key);
-    item.append(content);
+    item.append(systemDetails(key, entries, role));
     return item;
   }
   function inspect(key, id, reason, sourceMode, name, layout) {
@@ -312,7 +489,9 @@
   function draw() {
     const options = settings();
     const count = [...names.keys()].filter((key) => !excludedSystems.has(key)).length;
-    $("system-selection-link").textContent = "Systems included: " + count + " of " + names.size + " · Edit";
+    $("system-set-name").textContent = systemSets.active;
+    $("coverage-total").textContent = count;
+    $("included-count").hidden = false;
     $("screen-emphasis").disabled = !options.combineScreens;
     $("minimum").disabled = !options.allowDifferent;
     document.querySelector('.mast nav a[href^="display.html"]').href = displayLink();
@@ -326,10 +505,10 @@
     };
     snapshot.picks = {};
     $("placement-filter-empty").textContent = count
-      ? "No systems match these filters."
+      ? "No placements match these table filters."
       : "No systems included. Choose systems in System explorer.";
-    const buckets = new Map(),
-      visibleRoles = new Set();
+    const buckets = new Map();
+    const partial = new Map();
     const lists = columns.map(() => element("ul"));
     const matrix = document.createDocumentFragment();
     for (const [key, base] of names) {
@@ -337,6 +516,7 @@
       const facts = db.rows[key];
       const system = { targets: {}, modes: [], outside: "" };
       snapshot.systems[key] = system;
+      const failed = [];
       const assignments = devices.map(() => new Map());
       for (const [i, mode] of facts.display_modes.entries()) {
         const name = mode.label ? base + " (" + mode.label + ")" : base;
@@ -345,7 +525,7 @@
         const result = rankPlacements(facts, i, options, picks.get(preference));
         const targets = Object.fromEntries(
           Object.entries(result.states).filter(
-            ([, role]) => options.placement === "overlap" || role === "primary",
+            ([, role]) => options.placement !== "single" || role === "primary",
           ),
         );
         const layouts = Object.fromEntries(
@@ -367,26 +547,14 @@
         Object.assign(row.dataset, { system: key, kind: facts.kind, mode: i, default: result.first });
         const header = element("th");
         header.scope = "row";
-        const action = $("edit-primaries").checked
-          ? editButton(key, i, base)
-          : link(base, "review.html#" + key);
-        if (!hideModes.checked && mode.label) action.append(modeSuffix(" (" + mode.label + ")"));
-        if (hideModes.checked && mode.label) {
-          action.title = name;
-          if (action.tagName === "A") action.setAttribute("aria-label", name);
-        }
-        header.append(action);
-        addGameNote(header, key);
+        const entry = { name, label: mode.label, mode: i, target: "review.html#" + key };
         if (result.outside) {
-          header.append(element("small", result.outside));
-          if (!buckets.has(result.outside)) buckets.set(result.outside, []);
-          buckets
-            .get(result.outside)
-            .push([
-              key,
-              { name, label: mode.label, mode: i, target: "review.html#" + key, reason: result.outside },
-            ]);
+          const diagnosis = diagnosePlacement(facts, i, devices, options, picks.get(preference));
+          entry.diagnosis = diagnosis;
+          row.dataset.unplaced = diagnosis.group;
+          failed.push(entry);
         }
+        header.append(systemDetails(key, [entry]));
         row.append(header);
         devices.forEach((id, index) => {
           const cell = element("td"),
@@ -401,7 +569,10 @@
               ? mode.label + " → " + layoutLabels[layout] + " on one display"
               : [mode.label, layoutLabels[layout], emphasisLabel].filter(Boolean).join(" · ");
           const placementName = label ? base + " (" + label + ")" : base;
-          const reason = result.reasons[id] || "Outside this device’s placement scope.";
+          const reason =
+            entry.diagnosis?.comparisons[index].blockers ||
+            result.reasons[id] ||
+            "Outside this device’s placement scope.";
           if (role || !result.states[id]) {
             const button = element("button", role ? labels[role] : "—");
             button.type = "button";
@@ -411,16 +582,22 @@
               "aria-label",
               name + " on " + deviceName(id) + " · " + (labels[role] || reason),
             );
-            button.onclick = () => inspect(key, id, reason, i, placementName, layout);
+            button.onclick = entry.diagnosis
+              ? () => explain(key, entry, id)
+              : () => inspect(key, id, reason, i, placementName, layout);
             cell.append(button);
           }
           if (role) {
             cell.dataset.state = role;
-            visibleRoles.add(role);
             if (!assignments[index].has(role)) assignments[index].set(role, []);
-            assignments[index]
-              .get(role)
-              .push({ name: placementName, label, mode: i, target: displayLink(key, id, i, layout), reason });
+            assignments[index].get(role).push({
+              name: placementName,
+              label,
+              mode: i,
+              target: displayLink(key, id, i, layout),
+              reason,
+              triggerNote: facts.devices[id]?.trigger_note,
+            });
           }
           row.append(cell);
         });
@@ -430,36 +607,48 @@
         const issues = new Set(system.modes.map((m) => m.outside));
         system.outside = issues.size === 1 ? system.modes[0].outside : "No qualifying mode.";
       }
+      if (failed.length) {
+        if (failed.length === system.modes.length) {
+          const reasons = new Set(failed.map((entry) => entry.diagnosis.group));
+          const group = reasons.size === 1 ? failed[0].diagnosis.group : "Different blockers by mode";
+          if (!buckets.has(group)) buckets.set(group, new Map());
+          buckets.get(group).set(key, failed);
+        } else {
+          partial.set(key, failed);
+        }
+      }
       assignments.forEach((roles, index) => {
         for (const [role, entries] of roles) lists[index].append(labeledItem(key, role, entries));
       });
     }
     table.replaceChildren(matrix);
     columns.forEach((col, index) => col.replaceChildren(lists[index]));
-    $("outside").replaceChildren();
-    for (const [label, entries] of buckets) {
+    function disclosure(id, title) {
+      const section = element("details");
+      section.id = id;
+      section.open = $(id)?.open ?? false;
+      const summary = element("summary", title + " ");
+      summary.append(element("span"));
+      section.append(summary);
+      return section;
+    }
+    const partialList = disclosure("partial-list", "Partially mapped systems");
+    const unplacedList = disclosure("unplaced-list", "Unplaced systems");
+    const ul = element("ul");
+    for (const [key, entries] of partial) ul.append(labeledItem(key, "partial", entries));
+    partialList.className = "outside";
+    partialList.append(ul);
+    for (const [label, systems] of buckets) {
       const section = element("details");
       section.className = "outside";
       const summary = element("summary", label + " ");
-      const count = element("span", "(" + entries.length + ")");
-      count.className = "total";
-      summary.append(count);
-      const ul = element("ul");
-      if (hideModes.checked) {
-        const systems = new Map();
-        for (const [key, entry] of entries) {
-          if (!systems.has(key)) systems.set(key, []);
-          systems.get(key).push(entry);
-        }
-        for (const [key, modes] of systems) ul.append(labeledItem(key, "unplaced", modes));
-      } else {
-        for (const [key, entry] of entries) ul.append(labeledItem(key, "unplaced", [entry]));
-      }
-      section.append(summary, ul);
-      $("outside").append(section);
+      summary.append(element("span"));
+      const list = element("ul");
+      for (const [key, entries] of systems) list.append(labeledItem(key, "unplaced", entries));
+      section.append(summary, list);
+      unplacedList.append(section);
     }
-    for (const li of document.querySelectorAll(".assignment-key li"))
-      li.hidden = !visibleRoles.has(li.dataset.key);
+    $("outside").replaceChildren(partialList, unplacedList);
     document.dispatchEvent(new Event("placements-updated"));
   }
   function save() {
@@ -474,8 +663,11 @@
     }
   }
   $("criteria").onchange = save;
-  $("edit-primaries").onchange = draw;
-  hideModes.onchange = draw;
+  editPrimaries.onclick = () => {
+    setEditing(editPrimaries.ariaPressed !== "true");
+    draw();
+  };
+  modeVisibility.onchange = reasonVisibility.onchange = noteVisibility.onchange = draw;
   const search = $("model-query"),
     results = $("model-results"),
     status = $("collection-status");
@@ -516,26 +708,6 @@
   const aspectOf = new Map(db.handheld_groups.flatMap((g) => g.devices.map((id) => [id, g.label])));
   const aspectRank = new Map(db.handheld_groups.map((g, i) => [g.label, i]));
   const rankOf = (id) => aspectRank.get(aspectOf.get(id));
-  function collectionGroups(ids, order) {
-    if (order === "aspect") {
-      const included = new Set(ids);
-      return db.handheld_groups
-        .map((g) => ({ label: g.label, members: g.devices.filter((id) => included.has(id)) }))
-        .filter((g) => g.members.length);
-    }
-    const groups = [];
-    for (const id of ids) {
-      const label = aspectOf.get(id);
-      // In individual order each contiguous run gets its own table header.
-      let group = order === "individual" ? groups[groups.length - 1] : groups.find((g) => g.label === label);
-      if (group?.label !== label) {
-        group = { label, members: [] };
-        groups.push(group);
-      }
-      group.members.push(id);
-    }
-    return groups;
-  }
   const picker = $("collection-picker");
   const wideEditor = matchMedia("(min-width: 52rem)");
   function setPickerLayout() {
@@ -682,7 +854,7 @@
     editor.inert = true;
     exportButton.disabled = true;
     try {
-      const groups = collectionGroups(requested, order);
+      const groups = HandheldCollection.groups(requested, order, db.handheld_groups);
       const ids = groups.flatMap((g) => g.members);
       const loaded = await Promise.all(
         ids.filter((id) => !defaults.includes(id)).map((id) => HandheldCollection.load(id)),
@@ -782,10 +954,11 @@
   await updateCollection(selected, false);
   setupBackup(db, () => ({ ids: [...selected], order: collectionOrder }), settings, defaults);
   $("mapping-settings").hidden = false;
-  $("edit-mode-field").hidden = false;
-  $("hide-modes-field").hidden = false;
-  SystemSelection.onChange((next) => {
-    excludedSystems = next;
+  editPrimaries.hidden = false;
+  $("detail-preferences").hidden = false;
+  SystemSelection.onChange(() => {
+    systemSets = SystemSelection.load(catalogIds);
+    excludedSystems = SystemSelection.exclusions(catalogIds, systemSets);
     draw();
   });
 })();

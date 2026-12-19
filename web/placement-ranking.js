@@ -78,13 +78,20 @@ const emphasisLabels = {
   lower: "Maximize lower screen",
 };
 
-function geometryIssue(s, settings) {
+function geometryIssues(s, settings) {
+  const issues = [];
   const different = s.source !== s.target;
   if (different && !settings.allowDifferent)
-    return { mismatch: true, issue: "Requires " + s.source + " · target is " + s.target + "." };
+    issues.push({
+      kind: "ratio",
+      mismatch: true,
+      issue: "Requires " + s.source + " · target is " + s.target + ".",
+    });
   const minimum = settings.minimum ?? DEFAULT_MINIMUM_COVERAGE;
   if (different && s.aspect_coverage < minimum)
-    return {
+    issues.push({
+      kind: "coverage",
+      coverage: s.aspect_coverage,
       issue:
         s.label +
         " has " +
@@ -92,12 +99,16 @@ function geometryIssue(s, settings) {
         "% aspect-fit coverage. Minimum is " +
         minimum +
         "%.",
-    };
+    });
   if (settings.scaling === "integer") {
-    if (s.scale == null) return { issue: s.label + " · source resolution unknown." };
-    if (!s.scale) return { issue: s.label + " · minimum aspect-correct 1× fit exceeds panel dimensions." };
+    if (s.scale == null) issues.push({ kind: "unknown", issue: s.label + " · source resolution unknown." });
+    else if (!s.scale)
+      issues.push({
+        kind: "integer",
+        issue: s.label + " · minimum aspect-correct 1× fit exceeds panel dimensions.",
+      });
   }
-  return null;
+  return issues;
 }
 
 function selectedEmphasis(measure, settings) {
@@ -109,33 +120,65 @@ function selectedEmphasis(measure, settings) {
       ? preferred.scales[0] === preferred.scales[1]
       : preferred.equal_aspect_scale;
   if (sameScale) return "equal";
-  return geometryIssue(preferred, settings) && !geometryIssue(measure, settings) ? "equal" : requested;
+  return geometryIssues(preferred, settings).length && !geometryIssues(measure, settings).length
+    ? "equal"
+    : requested;
 }
 
-// Assess a system mode on one target before comparing it with the collection.
-function assessFit(row, mode, facts, settings) {
-  if (row.per_title_layout) return { issue: "Screen layout varies by model." };
-  if (facts.limit) return { issue: facts.limit };
+function controlIssue(row, facts) {
+  const [controller, issue] = facts.controller;
+  if (controller === 1 || (controller == null && !row.controller_per_title))
+    return { kind: controller === 1 ? "controls" : "unknown", issue, control: true };
+}
+
+// Preserve the first failure for ranking, but keep independent checks for the explanation.
+function fitChecks(row, mode, facts, settings) {
+  const issues = [];
+  if (row.per_title_layout) issues.push({ kind: "unknown", issue: "Screen layout varies by model." });
+  if (facts.limit)
+    issues.push({
+      kind: facts.limit === "Command entry unverified." ? "unknown" : "layout",
+      issue: facts.limit,
+      control: facts.limit === "Command entry unverified.",
+    });
   const screens = mode.measures.map((i) => facts.display[i]);
-  if (!screens.length || screens.some((s) => !s))
-    return { issue: "Source or target display geometry unknown." };
+  if ((!screens.length || screens.some((s) => !s)) && !facts.limit && !row.per_title_layout)
+    issues.push({ kind: "unknown", issue: "Source or target display geometry unknown." });
+  if (settings.scaling === "integer" && mode.layout)
+    issues.push({ kind: "integer", issue: "Segmented LCDs have no native pixel grid for integer scaling." });
+  for (const s of screens) if (s?.issue) issues.push({ kind: "layout", issue: s.issue });
+  for (const s of screens) {
+    if (!s || s.issue) continue;
+    const options = mode.layout ? { ...settings, scaling: "aspect" } : settings;
+    issues.push(...geometryIssues(s, options));
+  }
+  const control = controlIssue(row, facts);
+  if (control) issues.push(control);
+  return { screens, issues };
+}
+
+function assessFit(row, mode, facts, settings, layout = null) {
+  const { screens, issues } = fitChecks(row, mode, facts, settings);
+  if (issues.length) return issues[0];
   const integer = settings.scaling === "integer";
-  if (integer && mode.layout)
-    return { issue: "Segmented LCDs have no native pixel grid for integer scaling." };
-  const incompatible = screens.find((s) => s.issue);
-  if (incompatible) return { issue: incompatible.issue };
   const coverage = [],
     detail = [],
     notes = [];
   for (const s of screens) {
     const different = s.source !== s.target;
-    const issue = geometryIssue(s, settings);
-    if (issue) return issue;
     const aspectFit = Number(s.aspect_coverage.toFixed(1)) + "%";
     const percent = integer ? s.integer_coverage : s.aspect_coverage;
     const used = Number(percent.toFixed(1)) + "%";
-    coverage.push(percent);
-    detail.push(integer ? s.scale : s.pixels);
+    // Two pictures on one panel share its coverage. Compare picture detail
+    // in the same positions as the two independent panels of a native device.
+    if (layout?.name === "stacked" || layout?.name === "side_by_side") {
+      coverage.push(percent, percent);
+      if (integer) detail.push(...(s.scales ?? [s.scale, s.scale]));
+      else detail.push(...(s.aspect_parts ?? [s.pixels / 2, s.pixels / 2]));
+    } else {
+      coverage.push(percent);
+      detail.push(integer ? s.scale : s.pixels);
+    }
     const scalingNote = integer
       ? used +
         " coverage at " +
@@ -152,17 +195,39 @@ function assessFit(row, mode, facts, settings) {
     );
   }
   const [controller, controlNote] = facts.controller;
-  if (controller === 1 || (controller == null && !row.controller_per_title)) return { issue: controlNote };
   notes.push(controlNote);
   // Compare the least well-served physical panel first, then the remaining panels.
   const ascending = (a, b) => a - b;
   const display = [...coverage.sort(ascending), ...detail.sort(ascending)];
   if (integer) display.unshift(screens.some((s) => s.output_setting) ? 0 : 1);
-  const controls = controller ?? 0;
+  // Emphasis applies to composed layouts only. A native layout never
+  // needs to fall back to equal scale to fit the requested picture.
+  if (settings.screenEmphasis && settings.screenEmphasis !== "equal") {
+    display.unshift(Number(!layout?.preferred || layout.emphasis !== "equal"));
+  }
+  // An analog alternate binding (e.g. Xbox bumpers) beats an on/off alternate binding.
+  const controls = (controller ?? 0) - (facts.digital_trigger_binding ? 0.5 : 0);
   return {
     reason: notes.join(" "),
     group: screens.map((s) => s.target).join("/"),
     fit: settings.priority === "controls" ? [controls, ...display] : [...display, controls],
+  };
+}
+
+function layoutEnabled(name, settings) {
+  return ["stacked", "side_by_side"].includes(name) ? settings.combineScreens : settings.useOnePanel;
+}
+
+function fallbackFit(mode, facts, name, measure, settings) {
+  const emphasis = selectedEmphasis(measure, settings);
+  const preferred = measure.emphases && settings.screenEmphasis && settings.screenEmphasis !== "equal";
+  const label = preferred ? layoutLabels[name] + " · " + emphasisLabels[emphasis] : layoutLabels[name];
+  const selected = measure.emphases?.[emphasis] || measure;
+  return {
+    emphasis,
+    preferred,
+    mode: { ...mode, measures: [0] },
+    facts: { ...facts, limit: facts.fallback_limit, display: [{ ...selected, label }] },
   };
 }
 
@@ -176,33 +241,20 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
   const emphases = {};
   for (const [id, facts] of Object.entries(row.devices)) {
     const alternatives = facts.fallbacks?.[modeIndex];
-    const candidates = Object.entries(alternatives || {}).filter(([name]) =>
-      ["stacked", "side_by_side"].includes(name) ? settings.combineScreens : settings.useOnePanel,
-    );
+    const candidates = Object.entries(alternatives || {}).filter(([name]) => layoutEnabled(name, settings));
     if (facts.fallback_only && !candidates.length) continue;
-    let result = assessFit(row, mode, facts, settings);
-    if (candidates.length) {
+    let result;
+    if (!candidates.length) result = assessFit(row, mode, facts, settings);
+    else {
       const fits = candidates.map(([name, measure]) => {
-        const emphasis = selectedEmphasis(measure, settings);
-        const preferred = measure.emphases && settings.screenEmphasis && settings.screenEmphasis !== "equal";
-        const label = preferred ? layoutLabels[name] + " · " + emphasisLabels[emphasis] : layoutLabels[name];
-        const selected = measure.emphases?.[emphasis] || measure;
+        const fallback = fallbackFit(mode, facts, name, measure, settings);
+        const { emphasis, preferred } = fallback;
+        const selected = fallback.facts.display[0];
         const parts = settings.scaling === "integer" ? selected.integer_parts : selected.aspect_parts;
         const favoredPixels = preferred && parts ? parts[settings.screenEmphasis === "upper" ? 0 : 1] : 0;
-        const fit = assessFit(
-          row,
-          { ...mode, measures: [0] },
-          {
-            ...facts,
-            limit: facts.fallback_limit,
-            display: [{ ...selected, label }],
-          },
-          settings,
-        );
-        if (preferred && !fit.issue) {
-          fit.fit.splice(settings.priority === "controls" ? 1 : 0, 0, Number(emphasis !== "equal"));
-          if (emphasis === "equal") fit.reason += " Equal scale meets the settings for this layout.";
-        }
+        const fit = assessFit(row, fallback.mode, fallback.facts, settings, { name, preferred, emphasis });
+        if (preferred && !fit.issue && emphasis === "equal")
+          fit.reason += " Equal scale meets the settings for this layout.";
         return { ...fit, layout: name, emphasis: measure.emphases ? emphasis : null, favoredPixels };
       });
       const passing = fits
@@ -235,11 +287,16 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
     }
     return { first: "", available: [], leaders: [], states, reasons, outside };
   }
-  const original = eligible.filter((p) => !p.layout);
-  let peers = original.length ? original : eligible;
+  let peers = eligible;
   for (let i = 0; i < peers[0].fit.length && peers.length > 1; i++) {
     const best = Math.max(...peers.map((p) => p.fit[i]));
     peers = peers.filter((p) => p.fit[i] === best);
+  }
+  const original = peers.filter((p) => !p.layout);
+  if (original.length && original.length < peers.length) {
+    for (const p of original)
+      reasons[p.id] += " Original screen arrangement broke a tie on display and controls.";
+    peers = original;
   }
   // Performance comparisons are local to targets with the same panel shape(s).
   const groups = new Map();
@@ -284,11 +341,8 @@ function rankPlacements(row, modeIndex = 0, settings = {}, preference = "") {
   if (manual) reasons[first] += " Chosen by you.";
   else if (leaders.size > 1) reasons[first] += " Collection order decided the remaining tie.";
   for (const p of eligible) {
-    if (Boolean(p.layout) !== Boolean(primary.layout)) {
-      reasons[p.id] += p.layout
-        ? " Available as a screen-layout fallback."
-        : " Uses the original physical screen arrangement.";
-    } else if (p.group === primary.group) states[p.id] = p.id === first ? "primary" : "secondary";
+    if (settings.placement === "all" || p.group === primary.group)
+      states[p.id] = p.id === first ? "primary" : "secondary";
     else
       reasons[p.id] +=
         " Eligible for a manual primary pick. Automatic overlap is limited to the primary’s " +

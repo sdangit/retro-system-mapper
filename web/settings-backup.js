@@ -13,7 +13,8 @@ function downloadJson(filename, value) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-const backupFormat = "retro-system-mapper/settings-v1";
+const legacyBackup = "retro-system-mapper/settings-v1";
+const backupFormat = "retro-system-mapper/settings-v2";
 function backupFilename(date) {
   const two = (n) => String(n).padStart(2, "0");
   return (
@@ -41,10 +42,9 @@ function createSettingsBackup(db, collection, mapping, theme, date) {
     const [system, mode] = JSON.parse(key);
     return { system, mode, device };
   });
-  const excluded = SystemSelection.read();
-  const draft = Object.entries(MapperState.readTab("draft") || {})
-    .filter(([id, include]) => typeof include === "boolean" && include === excluded.has(id))
-    .map(([system, include]) => ({ system, include }));
+  const ids = Object.keys(db.rows);
+  const sets = SystemSelection.load(ids);
+  const draft = SystemSelection.draft(ids, sets, MapperState.readTab("draft"));
   return {
     format: backupFormat,
     appVersion: db.appVersion,
@@ -52,7 +52,7 @@ function createSettingsBackup(db, collection, mapping, theme, date) {
     catalogSha256: db.catalog_sha256,
     collection,
     mapping: { ...mapping, picks },
-    systems: { excluded: [...excluded], draft },
+    systems: { sets, draft },
     theme,
     views: {
       table: MapperState.view("table"),
@@ -99,7 +99,7 @@ function prepareSettingsRestore(file, db, categories) {
     }
     return result;
   }
-  if (file?.format !== backupFormat) {
+  if (file?.format !== backupFormat && file?.format !== legacyBackup) {
     throw Error(
       file?.format === "retro-system-mapper/folders-v1"
         ? "This is a folder mapping. Choose a settings backup."
@@ -147,7 +147,7 @@ function prepareSettingsRestore(file, db, categories) {
       combineScreens: boolean,
       screenEmphasis: oneOf("equal", "upper", "lower"),
       useOnePanel: boolean,
-      placement: oneOf("single", "overlap"),
+      placement: oneOf("single", "overlap", "all"),
       picks: list,
     },
     "mapping",
@@ -170,25 +170,48 @@ function prepareSettingsRestore(file, db, categories) {
     picks[key] = device;
   }
   mapping.picks = picks;
-  const selection = fields(file.systems, { excluded: texts, draft: list }, "systems");
-  const excluded = new Set(selection.excluded.filter((id) => known(systems, id, "Excluded system")));
-  const draft = Object.create(null);
-  for (const item of selection.draft) {
-    const { system, include } = fields(item, { system: text, include: boolean }, "pending edit");
-    if (!known(systems, system, "Pending edit")) continue;
-    if (Object.hasOwn(draft, system) || include !== excluded.has(system))
-      throw Error("Conflicting pending edit for " + system + ".");
-    draft[system] = include;
+  const ids = [...systems];
+  let sets, draft;
+  if (file.format === legacyBackup) {
+    const selection = fields(file.systems, { excluded: texts, draft: list }, "systems");
+    const excluded = new Set(selection.excluded.filter((id) => known(systems, id, "Excluded system")));
+    const edits = Object.create(null);
+    for (const item of selection.draft) {
+      const { system, include } = fields(item, { system: text, include: boolean }, "pending edit");
+      if (!known(systems, system, "Pending edit")) continue;
+      if (Object.hasOwn(edits, system) || include !== excluded.has(system))
+        throw Error("Conflicting pending edit for " + system + ".");
+      edits[system] = include;
+    }
+    sets = SystemSelection.migrate(ids, excluded);
+    draft = SystemSelection.draft(ids, sets, edits);
+  } else {
+    const selection = fields(
+      file.systems,
+      { sets: object, draft: (v) => v === null || object(v) },
+      "systems",
+    );
+    const validate = (value) => SystemSelection.validate(value, (id) => known(systems, id, "Set member"));
+    sets = validate(selection.sets);
+    draft = selection.draft && { base: validate(selection.draft.base), work: validate(selection.draft.work) };
   }
+  const excluded = SystemSelection.exclusions(ids, sets);
   const views = file.views;
   const table = fields(
-    { hideModes: false, ...views.table },
+    {
+      modeVisibility: views.table?.hideModes === true ? "collapse" : "show",
+      reasonVisibility: "collapse",
+      noteVisibility: "collapse",
+      ...views.table,
+    },
     {
       view: oneOf("by-handheld", "matrix"),
       search: text,
       category: text,
       editPrimaries: boolean,
-      hideModes: boolean,
+      modeVisibility: oneOf("show", "collapse", "hide"),
+      reasonVisibility: oneOf("show", "collapse", "hide"),
+      noteVisibility: oneOf("show", "collapse", "hide"),
       roles: (v) => v === null || (texts(v) && v.every(oneOf("primary", "secondary", "unplaced"))),
     },
     "table",
@@ -197,7 +220,7 @@ function prepareSettingsRestore(file, db, categories) {
     views.library,
     {
       search: text,
-      show: oneOf("all", "included", "excluded"),
+      show: oneOf("all", "included", "excluded", "mapped", "partial", "unplaced"),
       category: text,
       group: oneOf("category", "generation", "decade", "none"),
       sort: oneOf("name", "oldest", "newest"),
@@ -265,6 +288,7 @@ function prepareSettingsRestore(file, db, categories) {
   return {
     collection,
     mapping,
+    sets,
     excluded: [...excluded],
     draft,
     theme: file.theme,
@@ -278,9 +302,10 @@ function restoreSettings(plan) {
   const entries = [
     [localStorage, keys.collection, JSON.stringify(plan.collection)],
     [localStorage, keys.mapping, JSON.stringify(plan.mapping)],
-    [localStorage, keys.excluded, JSON.stringify(plan.excluded)],
+    [localStorage, keys.sets, JSON.stringify(plan.sets)],
+    [localStorage, keys.excluded, null],
     [localStorage, keys.theme, plan.theme],
-    [sessionStorage, keys.draft, Object.keys(plan.draft).length ? JSON.stringify(plan.draft) : null],
+    [sessionStorage, keys.draft, plan.draft ? JSON.stringify(plan.draft) : null],
     ...Object.entries(plan.views).map(([key, value]) => [sessionStorage, keys[key], JSON.stringify(value)]),
     [localStorage, keys.restored, Date.now() + "-" + Math.random()],
   ];
@@ -347,7 +372,9 @@ function setupBackup(db, currentCollection, currentMapping, bundledDevices) {
         count(plan.collection.ids.length, "handheld"),
         count(plan.excluded.length, "excluded system"),
         count(Object.keys(plan.mapping.picks).length, "manual primary", "manual primaries"),
-        count(Object.keys(plan.draft).length, "pending edit"),
+        count(plan.sets.custom.length, "custom set"),
+        "Active set · " + plan.sets.active,
+        ...(plan.draft ? ["Includes pending set edits"] : []),
       ].join(" · ");
       $("restore-skips").replaceChildren(
         ...plan.warnings.map((warning) => {

@@ -2,7 +2,7 @@
 
 Find a home for each retro system in your handheld collection. Compare how its picture fills each screen, how its original controls map to the handheld, and which device best fits each display mode. Emulator and firmware availability have separate evidence on the Review page.
 
-![My handhelds groups six devices by aspect ratio. Stars mark primary placements, including Atari Lynx in portrait on the RG CubeXX and landscape on the RG SP.](docs/images/my-handhelds-overview.png)
+![My handhelds shows 11 Atari systems across six handhelds grouped by aspect ratio. Stars mark primary placements, including Atari Lynx in portrait on the RG CubeXX and landscape on the RG SP.](docs/images/my-handhelds-overview.png)
 
 [Open Retro System Mapper](https://sdangit.github.io/retro-system-mapper/)
 
@@ -14,9 +14,11 @@ Edge and Brave can remember a different zoom level for each local file URL. To k
 
 1. Open **Edit my handhelds** and choose your devices.
 2. Select **Display first** or **Controls first**, then **Aspect fit** or **Integer fit**.
-3. Browse **By handheld** to see what to play on each device. Open a system to compare its display modes, or use **System matrix** to inspect why a placement qualifies.
+3. Choose **Manage sets** to start with a built-in set or save your own selection. **Apply changes** updates the mapping.
+4. Browse **By handheld** to see what to play on each device. Open a system to compare its display modes, or use **System matrix** to inspect why a placement qualifies.
+5. Open **Partially mapped** or **Unplaced** to see what prevented a fit on each handheld and which settings could help.
 
-The browser remembers your collection and preferences locally. You can export the placements to create a folder tree for your devices.
+The browser saves your collection locally. Use **Backup & restore → Export settings** to transfer your preferences and all custom sets. Use **Mapping settings → Export folder mapping** to [create a folder tree](docs/command-line.md#create-a-device-folder-tree) for the active set.
 
 ## Guides
 

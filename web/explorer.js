@@ -81,7 +81,7 @@
     while (b) [a, b] = [b, a % b];
     return w / a + ":" + h / a;
   };
-  let excludedSystems = db.mapping_rows ? SystemSelection.read() : new Set();
+  let excludedSystems = db.mapping_rows ? SystemSelection.read(db.mapping_rows) : new Set();
   const pick = {
     system: db.systems.find((s) => s.id === "nintendo.game-boy-advance")?.id ?? db.systems[0].id,
     device: db.devices[0].id,
@@ -689,7 +689,7 @@
         } else if (current?.area) b.append(el("small", "Visible area · " + areaText(current.area)));
       } else b.append(el("small", screenStatus(s, d, r.gate)));
       const role = placements?.saved.states[d.id];
-      if (role === "primary" || (role === "secondary" && mapping.placement === "overlap")) {
+      if (role === "primary" || (role === "secondary" && mapping.placement !== "single")) {
         const label = role === "primary" ? "★ Primary" : "◎ Also fits";
         const badge = el(
           "span",
@@ -727,6 +727,12 @@
   };
   function renderEvidence(s, d) {
     $("evidence-context").textContent = s.name + " · " + d.name;
+    const mappingRow = db.mapping_rows?.[s.id];
+    const gameNote = [mappingRow?.game_note, mappingRow?.devices[d.id]?.trigger_note]
+      .filter(Boolean)
+      .join(" ");
+    $("control-notes").hidden = !gameNote;
+    $("control-notes").querySelector("p").textContent = gameNote;
     const observations = db.routes.filter((r) => r.entity === s.id);
     for (const [profile, labels] of Object.entries(s.launchers || s.arcade_launchers || {})) {
       for (const label of labels) {
@@ -1361,8 +1367,6 @@
     if (alt && s.mode?.layout && view)
       $("result-note").textContent =
         "Game & Watch LCD playfields. Repositioning requires separate screen views, such as MAME artwork layouts.";
-    const gameNote = db.mapping_rows?.[s.id]?.game_note;
-    if (gameNote) fact("Game notes", gameNote);
     renderFleet(s, steps);
     renderEvidence(s, d);
     remember();
@@ -1387,8 +1391,8 @@
     $("crop-limit").value = pick.cropLimit;
   };
   if (db.mapping_rows)
-    SystemSelection.onChange((next) => {
-      excludedSystems = next;
+    SystemSelection.onChange(() => {
+      excludedSystems = SystemSelection.read(db.mapping_rows);
       mapping = readMappingSettings(db.mapping_rows);
       render();
     });

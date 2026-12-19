@@ -14,7 +14,7 @@ for (const view of ["index", "display", "systems"]) {
       await search.fill("Predator Atlas");
       await page.getByRole("button", { name: "Reorder" }).click();
       await page.locator("#mapping-settings summary").click();
-      await page.locator("#placement-filter summary").click();
+      await page.locator("#filter-toggle").click();
     } else if (view === "systems") {
       await page.getByLabel("Search systems").fill("Atari Lynx");
     } else {

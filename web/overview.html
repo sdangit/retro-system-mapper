@@ -62,7 +62,7 @@
             <label>Screen sizes <select id="screen-emphasis" disabled="disabled"><option value="equal">Equal scale</option><option value="upper">Maximize upper screen</option><option value="lower">Maximize lower screen</option></select></label>
           </div>
           <label><input type="checkbox" id="use-one-panel"/> Allow single-screen games on dual-screen handhelds</label>
-          <label>Placement <select id="placement"><option value="overlap">Overlap in primary aspect group</option><option value="single">Primary only</option></select></label>
+          <label>Placement <select id="placement"><option value="overlap">Overlap in primary aspect group</option><option value="all">All qualifying handhelds</option><option value="single">Primary only</option></select></label>
         </fieldset>
         <button type="button" id="export-mapping" disabled="disabled">Export folder mapping</button>
       </details>
@@ -73,33 +73,62 @@
         <p role="status" id="backup-status"></p>
       </details>
     </div>
-    <div class="table-tools">
-      <a id="system-selection-link" href="systems.html">Choose systems</a>
-      <nav class="view-links" aria-label="Table view">
-        <a href="#by-handheld">By handheld</a><a href="#matrix">System matrix</a>
-      </nav>
-      <label id="edit-mode-field" hidden="hidden"><input id="edit-primaries" type="checkbox"/> Edit primaries</label>
-      <div class="table-filters" role="group" aria-label="Table filters">
-        <label id="system-search-field" hidden="hidden"><input type="search" id="system-search" aria-label="Filter systems by name or folder alias" placeholder="Filter systems…" autocomplete="off" aria-controls="by-handheld matrix"/></label>
-        <details id="placement-filter">
-          <summary>Filters<span id="placement-filter-summary"></span></summary>
-          <div class="filter-panel">
-            <label class="group-filter">Category
-              <select id="group"><option value="">All categories</option><!-- GROUPS --></select>
-            </label>
-            <fieldset id="role-filters" hidden="hidden"><legend>Placements</legend>
-              <div class="placement-filter-options"></div>
-            </fieldset>
-            <label id="hide-modes-field" hidden="hidden"><input type="checkbox" id="hide-modes" aria-controls="by-handheld matrix"/> Hide display modes</label>
-            <button type="button" id="placement-filter-all" hidden="hidden">Clear filters</button>
-          </div>
-        </details>
+    <div class="set-summary">
+      <div class="set-heading">
+        <h2 id="system-set-name">All systems</h2>
+        <span id="included-count" hidden="hidden"><strong id="coverage-total"></strong> included</span>
+        <a id="system-selection-link" href="systems.html">Manage sets</a>
+      </div>
+      <div id="matching-systems" role="status"></div>
+      <div class="set-statistics">
+        <div id="coverage-counts" hidden="hidden">
+          <span>Fully mapped <strong id="coverage-full"></strong></span>
+          <button type="button" aria-controls="partial-list">Partially mapped <strong id="coverage-partial"></strong></button>
+          <button type="button" aria-controls="unplaced-list">Unplaced <strong id="coverage-unplaced"></strong></button>
+        </div>
+        <ul class="assignment-key" aria-label="Systems by placement">
+          <!-- ASSIGNMENT_KEY -->
+        </ul>
       </div>
     </div>
-    <p id="placement-filter-empty" role="status" hidden="hidden">No systems match these filters.</p>
+    <div class="table-tools">
+      <nav class="view-links" aria-label="Table view">
+        <a href="#by-handheld">By handheld</a><a href="#matrix" aria-label="System matrix"><span>System&#160;</span>matrix</a>
+      </nav>
+      <button id="edit-primaries" type="button" hidden="hidden">Edit primaries</button>
+      <input type="search" name="system" id="system-search" aria-label="Filter systems by name or folder alias" placeholder="Search systems…" autocomplete="off" spellcheck="false" aria-controls="by-handheld matrix" hidden="hidden"/>
+      <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="placement-filter" hidden="hidden">Filters<span id="placement-filter-summary"></span></button>
+    </div>
+    <div id="placement-filter" class="filter-panel" role="group" aria-label="Table filters">
+      <label class="group-filter">Category
+        <select id="group"><option value="">All categories</option><!-- GROUPS --></select>
+      </label>
+      <fieldset id="role-filters" hidden="hidden"><legend>Show in table</legend>
+        <div class="placement-filter-options"></div>
+      </fieldset>
+      <fieldset id="detail-preferences" hidden="hidden">
+        <legend>Additional information</legend>
+        <label>Display modes
+          <select id="mode-visibility" aria-controls="by-handheld matrix">
+            <option value="show">Show</option><option value="collapse">Collapse</option><option value="hide">Hide</option>
+          </select>
+        </label>
+        <label>Why unplaced
+          <select id="reason-visibility" aria-controls="by-handheld matrix">
+            <option value="show">Show</option><option value="collapse" selected="selected">Collapse</option><option value="hide">Hide</option>
+          </select>
+        </label>
+        <label>Game notes
+          <select id="note-visibility" aria-controls="by-handheld matrix">
+            <option value="show">Show</option><option value="collapse" selected="selected">Collapse</option><option value="hide">Hide</option>
+          </select>
+        </label>
+      </fieldset>
+      <button type="button" id="placement-filter-all" hidden="hidden">Clear filters</button>
+    </div>
+    <p id="placement-filter-empty" role="status" hidden="hidden">No table rows match these filters.</p>
     <div class="table-views">
       <section id="by-handheld" aria-label="Systems by handheld">
-        <ul class="assignment-key" aria-label="Assignment symbols"><!-- ASSIGNMENT_KEY --></ul>
         <div class="placement-table">
           <div class="table-scroll" tabindex="0" role="region" aria-label="Handheld columns">
             <table><!-- COLGROUPS --><thead><tr class="aspect-groups"><!-- RATIO_HEADERS --></tr><tr><!-- DEVICES --></tr></thead><tbody><tr><!-- NAMES --></tr></tbody></table>
@@ -132,6 +161,11 @@
   <dialog id="performance-info" aria-labelledby="performance-title"><form method="dialog"><button>Close</button></form><h2 id="performance-title"></h2><div id="performance-profile"></div></dialog>
   <dialog id="primary-editor" aria-labelledby="primary-title"><form method="dialog"><h2 id="primary-title"></h2><label>Primary handheld <select id="primary-target"></select></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="apply-primary" type="button">Apply</button></div></form></dialog>
   <p class="sr-only" role="status" id="primary-status"></p>
+  <dialog id="unplaced-info" aria-labelledby="unplaced-title">
+    <form method="dialog"><strong>Why unplaced</strong><button autofocus="autofocus">Close</button></form>
+    <h2 id="unplaced-title"></h2>
+    <div id="unplaced-body"></div>
+  </dialog>
   <dialog id="fit-info" aria-labelledby="fit-info-title"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="fit-info-title"></h2><p></p><div></div></dialog>
   <script id="system-search-data" type="application/json">SYSTEM_SEARCH_DATA</script>
   <script id="criteria-data" type="application/json">CRITERIA_DATA</script>
@@ -139,6 +173,7 @@
   <script>/* COLLECTION_JS */</script>
   <script>/* RANKING_JS */</script>
   <script>/* BACKUP_JS */</script>
+  <script>/* DIAGNOSTICS_JS */</script>
   <script>/* OVERVIEW_JS */</script>
   <script>/* OVERVIEW_FILTER_JS */</script>
 </body>

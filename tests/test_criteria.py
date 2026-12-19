@@ -196,7 +196,7 @@ class CriteriaTests(unittest.TestCase):
         self.assertEqual(self.rank(key, 1)["first"], "odin-3")
         self.assertFalse(self.rank(key, 4, allowDifferent=True, minimum=90)["available"])
 
-    def test_screen_fallbacks_respect_tiers_layouts_and_cutoffs(self):
+    def test_screen_fallbacks_compete_on_fit_and_respect_cutoffs(self):
         ids = {
             "rc-anbernic-rg-dds",
             "rc-zero-40",
@@ -222,10 +222,16 @@ class CriteriaTests(unittest.TestCase):
 
         wide = "fantasy.vircon32"
         collection = [dds, "g350"]
-        for minimum, expected in ((60, "g350"), (75, "g350"), (80, dds), (95, "")):
+        for minimum, expected in ((60, dds), (75, dds), (80, dds), (95, "")):
             r = check(wide, collection, minimum=minimum, useOnePanel=True)
             self.assertEqual(r["first"], expected, r)
             self.assertEqual(set(r["states"]), {expected} if expected else set())
+        self.assertEqual(check(wide, collection)["states"], {"g350": "primary"})
+        self.assertEqual(check(wide, collection, pick="g350", useOnePanel=True)["first"], "g350")
+        shared = check("sony.ps2", collection, useOnePanel=True)
+        self.assertEqual(shared["states"], {dds: "primary", "g350": "secondary"})
+        manual = check("sony.ps2", collection, useOnePanel=True, pick="g350")
+        self.assertEqual(manual["states"], {dds: "secondary", "g350": "primary"})
         picked = check(wide, collection, pick=dds, useOnePanel=True)
         self.assertEqual(picked["states"], {dds: "primary"})
         self.assertEqual(picked["layouts"][dds], "upper")

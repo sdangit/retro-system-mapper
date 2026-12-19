@@ -13,7 +13,13 @@ function storage() {
 
 function openView(pathname, localStorage, sessionStorage) {
   const window = new EventTarget();
-  const context = vm.createContext({ location: { pathname }, window, localStorage, sessionStorage });
+  const context = vm.createContext({
+    location: { pathname },
+    window,
+    localStorage,
+    sessionStorage,
+    structuredClone,
+  });
   for (const script of ["settings-state", "system-selection"]) {
     const filename = require.resolve("../web/" + script + ".js");
     vm.runInContext(fs.readFileSync(filename, "utf8"), context, { filename });
@@ -26,27 +32,32 @@ test("stable and beta remember independent collections of excluded systems and t
     session = storage();
   const stable = openView("/mapper/systems.html", local, session);
   const beta = openView("/mapper/beta/systems.html", local, session);
-  stable.selection.apply([["sega.saturn", false]]);
+  const catalog = { "sega.saturn": {}, "microsoft.xbox": {} };
+  local.setItem(stable.state.keys.excluded, JSON.stringify(["sega.saturn"]));
   stable.state.remember("table", { hideModes: true });
   const table = openView("/mapper/index.html", local, session);
-  assert.deepEqual([...table.selection.read()], ["sega.saturn"]);
-  assert.equal(table.state.view("table").hideModes, true);
-  assert.deepEqual([...beta.selection.read()], []);
-  assert.equal(beta.state.view("table").hideModes, false);
+  assert.deepEqual([...table.selection.read(catalog)], ["sega.saturn"]);
+  assert.equal(table.state.view("table").modeVisibility, "collapse");
+  assert.deepEqual([...beta.selection.read(catalog)], []);
+  assert.equal(beta.state.view("table").modeVisibility, "show");
+  assert.deepEqual([...table.selection.read({ ...catalog, newSystem: {} })], ["sega.saturn", "newSystem"]);
 });
 
-test("applying a pending selection preserves exclusions saved in another tab", () => {
+test("saved sets track explicit members and notify other tabs", () => {
   const local = storage();
   const first = openView("/mapper/systems.html", local, storage());
   const second = openView("/mapper/systems.html", local, storage());
-  const pending = [["sega.saturn", false]];
-  second.selection.apply([["microsoft.xbox", false]]);
-  first.selection.apply(pending);
-  assert.deepEqual([...second.selection.read()], ["microsoft.xbox", "sega.saturn"]);
-  second.selection.apply([["sega.saturn", true]]);
+  const catalog = { "microsoft.xbox": {}, "sega.saturn": {} };
+  const saved = { active: "Travel", custom: [{ name: "Travel", ids: ["sega.saturn"] }] };
+  second.selection.save(saved);
   let notifications = [];
-  first.selection.onChange((ids) => notifications.push([...ids]));
-  first.window.dispatchEvent(Object.assign(new Event("storage"), { key: first.state.keys.excluded }));
+  first.selection.onChange(() => notifications.push([...first.selection.read(catalog)]));
+  first.window.dispatchEvent(Object.assign(new Event("storage"), { key: first.state.keys.sets }));
   first.window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
   assert.deepEqual(notifications, [["microsoft.xbox"], ["microsoft.xbox"]]);
+  assert.throws(
+    () => first.selection.validate({ ...saved, custom: [...saved.custom, ...saved.custom] }, () => true),
+    /duplicate/,
+  );
+  assert.throws(() => first.selection.validate({ ...saved, active: "missing" }, () => true), /Unknown/);
 });

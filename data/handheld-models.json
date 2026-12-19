@@ -92,7 +92,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 1,
       "performance_ceiling": "ds",
@@ -127,7 +128,8 @@
         "resolution": "640 x 480",
         "analogs": "Dual thumbsticks (L3/R3)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://pocket-gaming.org/device/batlexp-batlexp-g350/"
     },
     {
       "id": "odin-3",
@@ -1049,7 +1051,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 2,
       "performance_ceiling": "switch",
@@ -1102,7 +1105,8 @@
         "resolution": "Primary: \n1200 x 720\nSecondary: \n960 x 720",
         "analogs": "Dual thumbsticks (L3/R3, Capacitive)\nLeft: Upper placement\nRight: Lower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://www.geeky-gadgets.com/anbernic-rg-dds-console-review/"
     },
     {
       "id": "rc-anbernic-rg-ds-plus",
@@ -1127,7 +1131,8 @@
         "face_buttons": 4,
         "stick_clicks": 1,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 2,
       "performance_ceiling": "psp",
@@ -1180,7 +1185,8 @@
         "resolution": "1024 x 768\n(x2)",
         "analogs": "Single thumbstick (L3, Hall?)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-ds-plus-quick-look/"
     },
     {
       "id": "rc-anbernic-rg-rotate",
@@ -9280,7 +9286,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 2,
       "performance_ceiling": "currentGen",
@@ -9333,7 +9340,8 @@
         "resolution": "Primary: 2160 x 1080\nSecondary: 1240 x 1080",
         "analogs": "Dual thumbsticks (L3/R3 / Hall)\nLeft: Upper placement\nRight: Lower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://pocket-gaming.org/device/onexsugar-onexsugar-sugar-1/"
     },
     {
       "id": "rc-piboy-xrs",
@@ -11802,7 +11810,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 2,
       "performance_ceiling": "3ds",
@@ -11855,7 +11864,8 @@
         "resolution": "Primary: 1920 x 1080\nSecondary: 1280 x 960",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://www.androidauthority.com/retroid-pocket-duo-lite-plus-3713310/"
     },
     {
       "id": "rc-retroid-pocket-duo-lite-plus",
@@ -11881,7 +11891,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 2,
       "performance_ceiling": "ps2",
@@ -11934,7 +11945,8 @@
         "resolution": "Primary: \n1920 x 1080\nSecondary: \n1280 x 960",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://www.androidauthority.com/retroid-pocket-duo-lite-plus-3713310/"
     },
     {
       "id": "rc-retroid-pocket-flip",
@@ -13758,7 +13770,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -13793,7 +13806,8 @@
         "resolution": "1280 x 960",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://www.zelpio.com/blog/anbernic-rg477m-review-2026/"
     },
     {
       "id": "rc-rg-503",
@@ -15262,6 +15276,7 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
+        "analog_triggers": false,
         "face_buttons": 4
       },
       "physical_screens": 1,
@@ -15290,6 +15305,7 @@
         1280,
         720
       ],
+      "controls_source": "https://stevivor.com/reviews/nintendo-switch-review/",
       "face_buttons_source": "https://www.nintendo.com/us/gaming-systems/switch/tech-specs/"
     },
     {
@@ -15315,6 +15331,7 @@
         "stick_clicks": 2,
         "shoulders": 2,
         "triggers": 2,
+        "analog_triggers": false,
         "face_buttons": 4
       },
       "physical_screens": 1,
@@ -15343,6 +15360,7 @@
         1920,
         1080
       ],
+      "controls_source": "https://www.digitec.ch/en/page/nintendo-switch-2-tested-in-detail-useful-innovations-and-annoying-weaknesses-38410",
       "face_buttons_source": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/"
     },
     {
@@ -15979,7 +15997,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 1,
       "performance_ceiling": "psp",
@@ -16014,7 +16033,8 @@
         "resolution": "1024 x 768",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://techtactician.com/trimui-brick-pro-hands-on-review/"
     },
     {
       "id": "rc-trimui-model-s",
@@ -17223,7 +17243,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 2,
       "performance_ceiling": "psp",
@@ -17276,7 +17297,8 @@
         "resolution": "640 x 480",
         "analogs": "Dual thumbsticks (L3/R3, Hall?)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://techxreviews.com/anbernic-rg-ds-review/"
     },
     {
       "id": "rg-sp",
@@ -17360,7 +17382,8 @@
         "face_buttons": 4,
         "stick_clicks": 2,
         "shoulders": 2,
-        "triggers": 2
+        "triggers": 2,
+        "analog_triggers": false
       },
       "physical_screens": 1,
       "performance_ceiling": "switch",
@@ -17395,7 +17418,8 @@
         "resolution": "1280 x 960",
         "analogs": "Dual thumbsticks (L3/R3, Hall)\nLower placement",
         "face_buttons": "4 Buttons"
-      }
+      },
+      "controls_source": "https://www.androidauthority.com/anbernic-rg-477v-review-3634194/"
     }
   ]
 }
