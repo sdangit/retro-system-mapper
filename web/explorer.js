@@ -105,14 +105,6 @@
   let mapping = db.mapping_rows && readMappingSettings(db.mapping_rows);
   const sameSystem = pick.system === last.system && !deepLink;
   const requestedDevice = query.get("device") || (!deepLink && last.device);
-  if (db.devices.some((d) => d.id === requestedDevice)) pick.device = requestedDevice;
-  else {
-    const system = db.systems.find((s) => s.id === pick.system);
-    if (system.screen_pixels && !system.results[pick.device]?.screen_fits) {
-      const candidate = db.devices.find((d) => system.results[d.id]?.screen_fits);
-      if (candidate) pick.device = candidate.id;
-    }
-  }
   const scaling =
     (deepLink ? query.get("scaling") : last.scaling) || query.get("scaling") || mapping?.scaling;
   pick.scaling = scaling === "integer" ? "integer" : "aspect";
@@ -147,6 +139,25 @@
   const initialMode = Number(query.get("mode") ?? (sameSystem ? storedIndex : 0));
   if (Number.isInteger(initialMode) && initialMode >= 0 && initialMode < variants.length)
     pick.sourceMode = initialMode;
+  if (db.devices.some((d) => d.id === requestedDevice)) pick.device = requestedDevice;
+  else {
+    const primary = savedPlacements(original.id)?.saved;
+    const results = variants[pick.sourceMode].results;
+    const supportsLayout = (id) => results[id]?.fallbacks?.[pick.layout];
+    const requestedPanel =
+      pick.layout && !supportsLayout(primary?.first)
+        ? db.devices.find((device) => supportsLayout(device.id))
+        : null;
+    if (requestedPanel) pick.device = requestedPanel.id;
+    else if (primary?.first) {
+      pick.device = primary.first;
+      if (!query.has("layout") && !(sameSystem && last.layout))
+        pick.layout = primary.layouts?.[pick.device] || "";
+    } else if (original.screen_pixels && !results[pick.device]?.screen_fits) {
+      const candidate = db.devices.find((d) => results[d.id]?.screen_fits);
+      if (candidate) pick.device = candidate.id;
+    }
+  }
   function remember() {
     const base = db.systems.find((s) => s.id === pick.system);
     pick.modeName = (pick.sourceMode ? base.alternate_modes[pick.sourceMode - 1] : base)?.mode?.mode ?? "";
@@ -452,13 +463,19 @@
     return steps;
   }
 
+  function savedPlacements(id) {
+    const row = db.mapping_rows?.[id];
+    const index = pick.sourceMode;
+    const mode = row?.display_modes[index];
+    if (!mode) return null;
+    const manual = mapping.picks[pickKey(id, mode)];
+    return { row, index, mode, manual, saved: rankPlacements(row, index, mapping, manual) };
+  }
+
   function comparePlacements(system, steps) {
-    const row = db.mapping_rows?.[system.id];
-    if (!row) return null;
-    const index = pick.sourceMode,
-      mode = row.display_modes[index];
-    const manual = mapping.picks[pickKey(system.id, mode)];
-    const saved = rankPlacements(row, index, mapping, manual);
+    const placements = savedPlacements(system.id);
+    if (!placements) return null;
+    const { row, index, mode, manual, saved } = placements;
     const settings = {
       ...mapping,
       scaling: pick.scaling,
@@ -708,24 +725,32 @@
     $("crop-limit").disabled = !pick.cropEnabled;
     if (document.activeElement !== $("crop-limit")) $("crop-limit").value = pick.cropLimit;
     const excluded = excludedSystems.has(s.id);
-    const placements = excluded ? null : comparePlacements(s, steps);
+    const placements = comparePlacements(s, steps);
     const changed = placements && placements.saved.first !== placements.preview.first;
     const status = $("comparison-status");
     const name = (id) => db.devices.find((d) => d.id === id)?.name || "Unmapped";
-    status.textContent = excluded
-      ? "Excluded from mapping in System explorer."
-      : !placements
-        ? ""
-        : changed
-          ? "My handhelds · " +
-            name(placements.saved.first) +
-            " → " +
-            placements.label +
-            " · " +
-            name(placements.preview.first)
-          : placements.saved.first
-            ? ""
-            : "This mode is unmapped in My handhelds and in this preview.";
+    const messages = [];
+    if (excluded) messages.push("Excluded from the current system set.");
+    if (changed) {
+      messages.push(
+        (excluded ? "If included" : "My handhelds") +
+          " · " +
+          name(placements.saved.first) +
+          " → " +
+          placements.label +
+          " · " +
+          name(placements.preview.first),
+      );
+    } else if (placements && !placements.saved.first) {
+      messages.push(
+        excluded
+          ? "This mode would be unplaced if included."
+          : "This mode is unmapped in My handhelds and in this preview.",
+      );
+    } else if (excluded && placements) {
+      messages.push("Potential placements show where this mode would fit if included.");
+    }
+    status.textContent = messages.join(" ");
     const sizes = new Map();
     const areas = [];
     for (const device of db.devices) {
@@ -824,7 +849,13 @@
       } else b.append(el("small", screenStatus(s, d, r.gate)));
       const role = placements?.saved.states[d.id];
       if (role === "primary" || (role === "secondary" && mapping.placement !== "single")) {
-        const label = role === "primary" ? "★ Primary" : "◎ Also fits";
+        const label = excluded
+          ? role === "primary"
+            ? "★ Potential primary"
+            : "◎ Potential also fits"
+          : role === "primary"
+            ? "★ Primary"
+            : "◎ Also fits";
         const badge = el(
           "span",
           label + (role === "primary" && placements.manual === d.id ? " · manual" : ""),
@@ -1548,12 +1579,17 @@
   $("crop-limit").onblur = () => {
     $("crop-limit").value = pick.cropLimit;
   };
-  if (db.mapping_rows)
-    SystemSelection.onChange(() => {
+  if (db.mapping_rows) {
+    function refreshPlacements() {
       excludedSystems = SystemSelection.read(db.mapping_rows);
       mapping = readMappingSettings(db.mapping_rows);
       render();
+    }
+    SystemSelection.onChange(refreshPlacements);
+    window.addEventListener("storage", (event) => {
+      if (event.key === MapperState.keys.mapping) refreshPlacements();
     });
+  }
   render();
   document.getElementById("explorer").replaceChildren(explorer);
   if (collectionWarning) document.getElementById("explorer").prepend(collectionWarning);

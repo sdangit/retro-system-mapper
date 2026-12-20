@@ -20,8 +20,8 @@ const MapperState = (() => {
       category: "",
       roles: null,
       editPrimaries: false,
-      modeVisibility: "show",
-      reasonVisibility: "collapse",
+      modeVisibility: "auto",
+      reasonVisibility: "show",
       noteVisibility: "collapse",
     },
     library: {
@@ -73,5 +73,12 @@ const MapperState = (() => {
   } catch {
     /* Storage can be disabled for offline files. */
   }
-  return { keys, readTab, view, remember, palettes: ["forest", "ocean", "plum", "ember"] };
+  return {
+    keys,
+    tableDefaults: defaults.table,
+    readTab,
+    view,
+    remember,
+    palettes: ["forest", "ocean", "plum", "ember"],
+  };
 })();

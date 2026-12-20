@@ -50,7 +50,7 @@
       </details>
       <details id="mapping-settings" hidden="hidden"><summary>Mapping settings</summary>
         <fieldset id="criteria"><legend>Rank handhelds</legend>
-          <label>Priority <select id="priority"><option value="display">Display first</option><option value="controls">Controls first</option></select></label>
+          <label>Priority <select id="priority"><option value="display">Display first</option><option value="controls" selected="selected">Controls first</option></select></label>
           <label>Scaling <select id="scaling"><option value="aspect">Aspect fit</option><option value="integer">Integer fit</option></select></label>
           <div class="mapping-option">
             <input type="checkbox" id="allow-different" checked="checked"/>
@@ -112,12 +112,12 @@
         <legend>Additional information</legend>
         <label>Display modes
           <select id="mode-visibility" aria-controls="by-handheld matrix">
-            <option value="show">Show</option><option value="collapse">Collapse</option><option value="hide">Hide</option>
+            <option value="auto" selected="selected">Auto</option><option value="show">Show</option><option value="collapse">Collapse</option><option value="hide">Hide</option>
           </select>
         </label>
         <label>Why unplaced
           <select id="reason-visibility" aria-controls="by-handheld matrix">
-            <option value="show">Show</option><option value="collapse" selected="selected">Collapse</option><option value="hide">Hide</option>
+            <option value="show" selected="selected">Show</option><option value="collapse">Collapse</option><option value="hide">Hide</option>
           </select>
         </label>
         <label>Game notes

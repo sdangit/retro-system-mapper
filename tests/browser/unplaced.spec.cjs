@@ -33,7 +33,7 @@ test("vertical arcade games explain near misses and verify a change without appl
   for (const core of ["fbneo", "mame"]) {
     await page.locator("#system-search").fill(core);
     const item = page.locator('#outside li[data-system="arcade.' + core + '-vertical"]');
-    await item.locator("summary").click();
+    await expect(item.locator(".placement-hint")).toBeVisible();
     await expect(item.locator(".placement-hint")).toContainText("3.75 percentage points short");
     await item.locator(".system-name").click();
     const dialog = page.locator("#unplaced-info");

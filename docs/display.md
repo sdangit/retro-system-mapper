@@ -59,7 +59,11 @@ Integer fit requires a known source grid or documented CRT scanline reference an
 
 Display notes appear alongside the preview measurements. Under **Evidence**, **Control notes** lists game-specific input requirements and trigger limitations for the selected system and handheld when applicable.
 
+On a first visit, Display Explorer opens Game Boy Advance on its primary handheld. Links to a specific system and mode also open on its primary when no handheld is specified. A link requesting a particular panel or layout favors a handheld that supports it.
+
 Cards follow collection order. **★ Primary** and **◎ Also fits** show the placements in My handhelds for the selected source mode. The checkmark identifies the handheld in the viewport. A hollow star marks a different winner in Display Explorer. **☆ Primary with crop** means the extra integer step changed the winner. When the uncropped winner already differs from My handhelds, **☆ Integer primary** or **☆ Aspect primary** identifies the selected scaling mode. Other preview changes use **☆ Preview primary**. A manual primary keeps its place while it qualifies.
+
+For a system outside the active set, **★ Potential primary** and **◎ Potential also fits** show where that mode would map if included. The comparison uses your saved mapping settings and any qualifying manual primary. If no handheld qualifies, the comparison says the mode would be unplaced. Exploring these systems leaves your set, counts and exported placements unchanged.
 
 The viewport and comparison cards show both physical panels of a dual-screen handheld. Their relative sizes use the recorded diagonals when both are known. For a single picture, tap **Inactive** to switch panels when the playback layout allows it. Only the selected panel contributes to coverage and visible area. The viewport footer shows the panel aspect ratios and highlights the selected panel.
 

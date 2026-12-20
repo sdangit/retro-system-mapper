@@ -72,7 +72,9 @@ test("one disclosure combines collapsed details and skips hidden sections", asyn
   await expect(item.locator(".game-note")).toBeVisible();
   await expect(item.locator("summary")).toHaveCount(0);
   await page.locator("#placement-filter-all").click();
-  await expect(modes).toHaveValue("show");
+  await expect(modes).toHaveValue("auto");
+  await expect(page.locator("#reason-visibility")).toHaveValue("show");
+  await expect(page.locator("#placement-filter-all")).toBeDisabled();
   await expect(notes).toHaveValue("collapse");
   await expect(item.locator("summary")).toHaveAttribute("aria-label", /^Game notes for /);
 });

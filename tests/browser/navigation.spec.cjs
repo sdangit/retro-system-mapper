@@ -228,3 +228,64 @@ test("test grid follows both screens, layout changes and system changes", async 
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
 });
+
+test("Display Explorer opens on the mode primary and respects a chosen handheld", async ({ page }) => {
+  await page.goto("/display.html");
+  const picker = page.locator("#preview-handheld");
+  await expect(picker).toHaveValue("rc-anbernic-rg-476h");
+  await picker.selectOption("pocket-nova");
+  await page.reload();
+  await expect(picker).toHaveValue("pocket-nova");
+  await page.goto("/display.html?system=atari.lynx&mode=1");
+  await expect(picker).toHaveValue("rc-anbernic-rg-rotate");
+  await page.goto("/display.html?system=atari.lynx&mode=1&device=pocket-nova");
+  await expect(picker).toHaveValue("pocket-nova");
+});
+
+test("potential placements follow saved rules without adding excluded systems", async ({ page, context }) => {
+  const mapper = await context.newPage();
+  await mapper.goto("/index.html");
+  await page.goto("/display.html?system=bally.astrocade");
+  const selected = page.locator('#devices [aria-pressed="true"]');
+  const status = page.locator("#comparison-status");
+  await expect(status).toContainText("Excluded from the current system set");
+  await expect(selected).toContainText("★ Potential primary");
+  const alternate = page.locator('#devices [data-device="pocket-nova"]');
+  await expect(alternate).toContainText("◎ Potential also fits");
+  await expect(mapper.locator("#coverage-total")).toHaveText("58");
+  await expect(mapper.locator('#matrix tr[data-system="bally.astrocade"]')).toHaveCount(0);
+  await mapper.locator("#mapping-settings summary").click();
+  await mapper.locator("#placement").selectOption("single");
+  await expect(alternate).not.toContainText("Potential also fits");
+  await expect(selected).toContainText("★ Potential primary");
+  await mapper.goto("/systems.html");
+  await mapper.locator("#active-set").selectOption("All systems");
+  await expect(selected).toContainText("★ Potential primary");
+  await mapper.locator("#apply-systems").click();
+  await expect(selected).toContainText("★ Primary");
+  await expect(status).toBeEmpty();
+});
+
+test("excluded modes with no qualifying handheld explain the outcome", async ({ page }) => {
+  await page.goto("/display.html?system=runtime.flash");
+  await expect(page.locator("#comparison-status")).toContainText("would be unplaced if included");
+  await expect(page.locator("#devices")).not.toContainText("Potential primary");
+});
+
+test("a saved primary still guides the preview of an excluded system", async ({ page }) => {
+  await page.goto("/index.html");
+  await expect(page.locator("#coverage-total")).toHaveText("58");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "retro-system-mapper:criteria:v2:/index.html",
+      JSON.stringify({ priority: "display", picks: { '["bally.astrocade",""]': "pocket-nova" } }),
+    );
+  });
+  await page.reload();
+  await expect(page.locator("#priority")).toHaveValue("display");
+  await page.goto("/display.html?system=bally.astrocade");
+  await expect(page.locator("#preview-handheld")).toHaveValue("pocket-nova");
+  const card = page.locator('#devices [data-device="pocket-nova"]');
+  await expect(card).toContainText("★ Potential primary · manual");
+  await expect(card.locator(".manual-pin")).toBeVisible();
+});

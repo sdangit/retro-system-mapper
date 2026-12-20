@@ -417,6 +417,12 @@
   }
 
   function systemDetails(key, entries, role) {
+    let visibility = modeVisibility.value;
+    if (visibility === "auto") {
+      // Matrix rows each represent one mode. Grouped lists need labels when placements split.
+      const modes = snapshot.systems[key].modes;
+      visibility = !role || modes.some((mode) => mode.primary !== modes[0].primary) ? "show" : "collapse";
+    }
     const base = names.get(key);
     const content = element("div");
     content.className = "system-details";
@@ -449,7 +455,7 @@
         : "";
     const name = action(first, base, pinLabel);
     name.classList.add("system-name");
-    if (first.label && name.tagName === "A" && (modeVisibility.value !== "show" || entries.length > 1))
+    if (first.label && name.tagName === "A" && (visibility !== "show" || entries.length > 1))
       name.setAttribute(
         "aria-label",
         (first.name || base + " (" + first.label + ")") + (pinLabel ? " · " + pinLabel : ""),
@@ -465,28 +471,27 @@
     }
     if (first.diagnosis && reasonVisibility.value !== "hide")
       section(reasonVisibility.value, "Why unplaced", hint(entries));
-    if (modeVisibility.value !== "hide" && (first.label || entries.length > 1 || role === "partial")) {
+    if (visibility !== "hide" && (first.label || entries.length > 1 || role === "partial")) {
       const modes = element("span");
       modes.className = "mode-suffix";
-      if (entries.length === 1 && modeVisibility.value === "show" && role !== "partial") {
+      if (entries.length === 1 && visibility === "show" && role !== "partial") {
         modes.textContent = first.label;
         name.append(modes);
       } else {
-        if (role === "partial" && modeVisibility.value === "show")
-          modes.append(element("strong", "Unplaced modes"));
+        if (role === "partial" && visibility === "show") modes.append(element("strong", "Unplaced modes"));
         for (const entry of entries)
           modes.append(action(entry, entry.label || db.rows[key].display_modes[entry.mode].name));
-        section(modeVisibility.value, first.diagnosis ? "Unplaced modes" : "Display modes", modes);
+        section(visibility, first.diagnosis ? "Unplaced modes" : "Display modes", modes);
         if (role === "partial") {
           const mapped = element("div");
           mapped.className = "mapped-modes";
-          if (modeVisibility.value === "show") mapped.append(element("strong", "Mapped modes"));
+          if (visibility === "show") mapped.append(element("strong", "Mapped modes"));
           for (const mode of snapshot.systems[key].modes) {
             if (!mode.primary) continue;
             const label = db.rows[key].display_modes[mode.index].label || mode.name;
             mapped.append(element("div", label + " → " + deviceName(mode.primary)));
           }
-          section(modeVisibility.value, "Mapped modes", mapped);
+          section(visibility, "Mapped modes", mapped);
         }
       }
     }

@@ -29,7 +29,7 @@ function mappingStorageKey() {
 function readMappingSettings(rows) {
   const directory = location.pathname.replace(/[^/]*$/, "");
   const defaults = {
-    priority: "display",
+    priority: "controls",
     scaling: "aspect",
     allowDifferent: true,
     minimum: DEFAULT_MINIMUM_COVERAGE,
@@ -47,12 +47,10 @@ function readMappingSettings(rows) {
     const saved = JSON.parse(previous("criteria:v2") || "{}");
     if (!saved.picks) {
       const old = JSON.parse(previous("criteria:v1") || previous("placement:v1") || "{}");
-      saved.priority =
-        old.priority?.find((p) => ["controller", "display"].includes(p)) === "controller"
-          ? "controls"
-          : "display";
-      saved.scaling = old.scaling || defaults.scaling;
-      saved.placement = old.placement || defaults.placement;
+      const legacyPriority = old.priority?.find((p) => ["controller", "display"].includes(p));
+      saved.priority ??= legacyPriority === "display" ? "display" : defaults.priority;
+      saved.scaling ??= old.scaling || defaults.scaling;
+      saved.placement ??= old.placement || defaults.placement;
       saved.picks = {};
       for (const [key, id] of Object.entries(old.picks || {})) {
         const modes = rows[key]?.display_modes;
@@ -375,7 +373,10 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { rankPlacements };
   if (require.main === module) {
     const rows = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
-    const settings = { allowDifferent: process.argv.includes("--allow-different") };
+    const settings = {
+      priority: process.argv.includes("--controls-first") ? "controls" : "display",
+      allowDifferent: process.argv.includes("--allow-different"),
+    };
     const ranked = Object.fromEntries(
       Object.entries(rows).map(([id, row]) => [
         id,

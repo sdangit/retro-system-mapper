@@ -13,7 +13,7 @@ Extract the complete release ZIP and open `index.html` in your browser. To build
 Edge and Brave can remember a different zoom level for each local file URL. To keep one browser zoom level across views, run `make serve` from your checkout and open [the local site](http://127.0.0.1:8000/).
 
 1. Open **Edit my handhelds** and choose your devices.
-2. Select **Display first** or **Controls first**, then **Aspect fit** or **Integer fit**.
+2. Start with **Controls first** and **Aspect fit**. You can change either setting to try **Display first** or **Integer fit**.
 3. Choose **Manage sets** to start with a built-in set or save your own selection. **Apply changes** updates the mapping.
 4. Browse **By handheld** to see what to play on each device. Open a system to compare its display modes, or use **System matrix** to inspect why a placement qualifies.
 5. Open **Partially mapped** or **Unplaced** to see what prevented a fit on each handheld and which settings could help.

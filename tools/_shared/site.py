@@ -85,7 +85,7 @@ def overview(report=None, facts=None, search_terms=None):
         facts = criteria_data(report, [inventory[key] for key in columns], performance=performance)
     ranked = json.loads(
         subprocess.run(
-            ["node", str(WEB / "placement-ranking.js"), "--allow-different"],
+            ["node", str(WEB / "placement-ranking.js"), "--allow-different", "--controls-first"],
             input=json.dumps(facts),
             capture_output=True,
             check=True,

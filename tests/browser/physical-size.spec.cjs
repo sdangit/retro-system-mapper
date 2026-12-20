@@ -35,7 +35,7 @@ test("visible area follows scaling and crop independently of mapping", async ({ 
 });
 
 test("dual panels and composed layouts measure only their pictures", async ({ page }) => {
-  await display(page, "nintendo.ds", ["rg-ds", "cube-xx"], { layout: "stacked" });
+  await display(page, "nintendo.ds", ["rg-ds", "cube-xx"], { device: "rg-ds", layout: "stacked" });
   const details = page.locator("#detail-list");
   await expect(details).toContainText("15.36 in²");
   await expect(page.locator(".largest-image")).toContainText("15.36 in²");
@@ -70,7 +70,7 @@ test("largest image moves with scaling and recognizes equal panels", async ({ pa
 
 test("one picture can switch physical panels without counting the inactive screen", async ({ page }) => {
   const id = "rc-anbernic-rg-dds";
-  await display(page, "nintendo.game-boy-advance", [id, "odin-3"]);
+  await display(page, "nintendo.game-boy-advance", [id, "odin-3"], { device: id });
   const card = page.locator('[data-device="' + id + '"].card');
   await expect(card.locator(".mini")).toHaveCount(2);
   await expect(card.locator(".mini i:visible")).toHaveCount(1);
@@ -91,7 +91,7 @@ test("one picture can switch physical panels without counting the inactive scree
 
 test("native pairs compare each panel and preserve relative diagonals", async ({ page }) => {
   const id = "rc-anbernic-rg-dds";
-  await display(page, "nintendo.ds", [id, "rc-anbernic-rg-ds-plus", "rc-ayaneo-flip-ds"]);
+  await display(page, "nintendo.ds", [id, "rc-anbernic-rg-ds-plus", "rc-ayaneo-flip-ds"], { device: id });
   const card = page.locator('[data-device="' + id + '"].card');
   await expect(card.locator(".mini i:visible")).toHaveCount(2);
   await expect(card.locator(".panel-row").filter({ hasText: "Aspect" }).locator("span")).toHaveText([

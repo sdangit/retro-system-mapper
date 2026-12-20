@@ -63,7 +63,7 @@ function createSettingsBackup(db, collection, mapping, theme, date) {
       display: {
         system,
         mode,
-        device: last.device ?? collection.ids[0] ?? null,
+        device: last.device ?? null,
         scaling: last.scaling ?? mapping.scaling,
         layout: last.layout ?? "",
         systemLayouts: last.systemLayouts ?? {},
@@ -212,7 +212,7 @@ function prepareSettingsRestore(file, db, categories) {
       search: text,
       category: text,
       editPrimaries: boolean,
-      modeVisibility: oneOf("show", "collapse", "hide"),
+      modeVisibility: oneOf("auto", "show", "collapse", "hide"),
       reasonVisibility: oneOf("show", "collapse", "hide"),
       noteVisibility: oneOf("show", "collapse", "hide"),
       roles: (v) => v === null || (texts(v) && v.every(oneOf("primary", "secondary", "unplaced"))),

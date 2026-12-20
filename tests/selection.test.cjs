@@ -42,7 +42,7 @@ test("stable and beta remember independent collections of excluded systems and t
   assert.deepEqual([...table.selection.read(catalog)], ["sega.saturn"]);
   assert.equal(table.state.view("table").modeVisibility, "collapse");
   assert.deepEqual([...beta.selection.read(catalog)], []);
-  assert.equal(beta.state.view("table").modeVisibility, "show");
+  assert.equal(beta.state.view("table").modeVisibility, "auto");
   assert.deepEqual([...table.selection.read({ ...catalog, newSystem: {} })], ["sega.saturn", "newSystem"]);
 });
 

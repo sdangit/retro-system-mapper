@@ -9,10 +9,15 @@ test("handheld totals count matching systems once across modes and views", async
   await expect(totals).toHaveText(["★ 0 ◎ 1", "★ 0 ◎ 1"]);
   await page.locator("#edit-primaries").click();
   const entries = page.locator('#by-handheld td[data-device="pocket-nova"] li[data-system="atari.7800"]');
+  await expect(page.locator("#priority")).toHaveValue("controls");
+  await expect(page.locator("#mode-visibility")).toHaveValue("auto");
+  await expect(entries.locator(".system-disclosure .mode-suffix")).toBeHidden();
+  await expect(entries.locator(".system-disclosure .mode-suffix")).toHaveCount(1);
   await entries.locator(".system-name").click();
   await page.locator("#primary-target").selectOption("pocket-nova");
   await page.locator("#apply-primary").click();
   await expect(entries).toHaveCount(2);
+  await expect(entries.locator(".system-name .mode-suffix:visible")).toHaveCount(2);
   await expect(totals).toHaveText(["★ 1 ◎ 0", "★ 1 ◎ 0"]);
   await page.locator('.view-links a[href="#matrix"]').click();
   const pinned = page.locator('#matrix .compact-headers [data-device="pocket-nova"] .placement-counts');

@@ -25,6 +25,7 @@
     ),
   );
   const group = document.getElementById("group");
+  const defaults = MapperState.tableDefaults;
   const modes = document.getElementById("mode-visibility");
   const reasons = document.getElementById("reason-visibility");
   const notes = document.getElementById("note-visibility");
@@ -252,9 +253,9 @@
       query,
       group.value,
       allowed !== null,
-      modes.value !== "show",
-      reasons.value !== "collapse",
-      notes.value !== "collapse",
+      modes.value !== defaults.modeVisibility,
+      reasons.value !== defaults.reasonVisibility,
+      notes.value !== defaults.noteVisibility,
     ].filter(Boolean).length;
     summary.textContent = count ? " (" + count + ")" : "";
     document.getElementById("placement-filter-all").disabled = !count;
@@ -398,9 +399,14 @@
   document.getElementById("placement-filter-all").onclick = () => {
     allowed = null;
     search.value = group.value = "";
-    if (modes.value !== "show" || reasons.value !== "collapse" || notes.value !== "collapse") {
-      modes.value = "show";
-      reasons.value = notes.value = "collapse";
+    if (
+      modes.value !== defaults.modeVisibility ||
+      reasons.value !== defaults.reasonVisibility ||
+      notes.value !== defaults.noteVisibility
+    ) {
+      modes.value = defaults.modeVisibility;
+      reasons.value = defaults.reasonVisibility;
+      notes.value = defaults.noteVisibility;
       modes.dispatchEvent(new Event("change"));
     } else readTables();
     toggle.focus();
