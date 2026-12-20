@@ -2,7 +2,7 @@
 
 Find a home for each retro system in your handheld collection. Compare how its picture fills each screen, how its original controls map to the handheld, and which device best fits each display mode. Emulator and firmware availability have separate evidence on the Review page.
 
-![My handhelds shows 11 Atari systems across six handhelds grouped by aspect ratio. Stars mark primary placements, including Atari Lynx in portrait on the RG CubeXX and landscape on the RG SP.](docs/images/my-handhelds-overview.png)
+![My handhelds shows Nintendo systems across five starter handhelds. The RG476H and Pocket Nova share 4:3 placements, and the AYN Thor handles dual-screen systems.](docs/images/my-handhelds-overview.png)
 
 [Open Retro System Mapper](https://sdangit.github.io/retro-system-mapper/)
 

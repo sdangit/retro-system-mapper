@@ -4,7 +4,7 @@
 
 If you have a release ZIP, extract the entire archive and open `index.html`. Each page shows the website version in its footer.
 
-Run `make build` from the repository root with Python 3.9 or newer and Node.js on your path, then open `dist/index.html`. The generated site works offline. The initial view uses **Display first**, **Aspect fit**, and **Allow other aspect ratios**. The starting collection is the RG CubeXX, six-button Pocket Classic, G350, RG477V, Pocket Nova, and RG SP, in that order. Each documented source mode gets one primary when a target qualifies. Mode links in the handheld table open the corresponding Display Explorer comparison.
+Run `make build` from the repository root with Python 3.9 or newer and Node.js on your path, then open `dist/index.html`. The generated site works offline. The initial view uses **Display first**, **Aspect fit**, and **Allow other aspect ratios**. The starting collection is the Anbernic RG Rotate, Anbernic RG476H, Retroid Pocket Nova, Retroid Pocket 6 and AYN Thor, in that order. The Rotate shows how a square panel handles vertical arcade games. The two 4:3 handhelds demonstrate overlap, the Pocket 6 covers widescreen games and the Thor handles dual-screen systems. A saved collection takes precedence over these starters. Each documented source mode gets one primary when a target qualifies. Mode links in the handheld table open the corresponding Display Explorer comparison.
 
 **Mapping settings → Placement** controls where else a mode appears. All three options keep the same primary and respect manual picks.
 
@@ -58,7 +58,7 @@ Under **Filters → Additional information**, choose **Show**, **Collapse** or *
 
 In **By handheld**, selecting the system name opens the first mapped mode. Select a specific mode from the list when several are available. The **System matrix** keeps one row per mode because assignments can differ.
 
-![With Display modes collapsed, the arrow beside Atari Lynx reveals its Portrait mode on the CubeXX.](images/table-filters.png)
+![With Display modes collapsed, the arrow beside Atari Lynx reveals its Portrait mode on the RG Rotate.](images/table-filters.png)
 
 ## Find out why a mode is unplaced
 

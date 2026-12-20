@@ -51,7 +51,7 @@ def handheld_groups(models, inventory):
 
 
 def system_search_terms(facts):
-    aliases = system_folder_aliases(default_devices(), read_json("imports/baseline.json"))
+    aliases = system_folder_aliases(read_json("devices.json"), read_json("imports/baseline.json"))
     search_names = system_search_names()
     return {key: sorted({key, row["name"], *search_names[key], *aliases[key]}) for key, row in facts.items()}
 

@@ -10,7 +10,7 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await page.getByRole("button", { name: "Add handheld", exact: true }).click();
   await expect(page.locator("#owned-models")).toContainText("Predator Atlas 8");
   const entry = page.locator(
-    '#by-handheld td[data-device="cube-xx"] [data-system="atari.lynx"] a[href*="collection="]',
+    '#by-handheld td[data-device="rc-anbernic-rg-rotate"] [data-system="atari.lynx"] a[href*="collection="]',
   );
   await expect(entry).toContainText(/portrait/i);
   await entry.evaluate((link) => link.scrollIntoView({ block: "center" }));
@@ -19,7 +19,7 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await entry.click();
   const picker = page.getByRole("combobox", { name: "Choose handheld" });
   const mode = page.getByLabel("Source video mode");
-  await expect(picker).toHaveValue("cube-xx");
+  await expect(picker).toHaveValue("rc-anbernic-rg-rotate");
   await expect(picker.getByRole("option", { name: /Predator Atlas 8/i })).toHaveCount(1);
   await expect(page.getByRole("combobox", { name: "System", exact: true })).toHaveValue("Atari Lynx");
   await expect(mode).toHaveValue("1");
@@ -42,8 +42,8 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await expect(next).toBeFocused();
   expect(Math.abs((await page.evaluate(() => scrollY)) - previewY)).toBeLessThanOrEqual(1);
   await page.getByRole("button", { name: "Previous handheld" }).click();
-  await expect(picker).toHaveValue("cube-xx");
-  await expect(selected).toHaveAttribute("data-device", "cube-xx");
+  await expect(picker).toHaveValue("rc-anbernic-rg-rotate");
+  await expect(selected).toHaveAttribute("data-device", "rc-anbernic-rg-rotate");
 });
 
 test("changing systems keeps the handheld and recalls each playback layout", async ({ page }) => {

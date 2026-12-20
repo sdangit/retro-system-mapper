@@ -116,7 +116,18 @@ class ModelCollectionTests(unittest.TestCase):
             )
             assets = {p.stem: p for p in (Path(folder) / "models").glob("*.js")}
             self.assertEqual(assets.keys(), {m["id"] for m in index()} - set(DEFAULT_COLLECTION))
-            for key in ("rc-thor", "rg-ds", "odin-3", "rc-digi-dock-2", "pocket-classic-4"):
+            for key in (
+                "rc-anbernic-rg-dds",
+                "rg-ds",
+                "cube-xx",
+                "g350",
+                "rg-sp",
+                "rg477v",
+                "pocket-classic",
+                "odin-3",
+                "rc-digi-dock-2",
+                "pocket-classic-4",
+            ):
                 payload = json.loads(assets[key].read_text().split("]=", 1)[1].rstrip(";\n"))
                 self.assertEqual(payload["device"]["id"], key)
                 self.assertEqual(payload["views"].keys(), {s["id"] for s in systems})
@@ -130,7 +141,7 @@ class ModelCollectionTests(unittest.TestCase):
                     self.assertNotIn(
                         "classic-te", payload["performance"]["systems"]["sega.saturn"]["sources"]
                     )
-                if key == "rc-thor":
+                if key == "rc-anbernic-rg-dds":
                     self.assertEqual(payload["device"]["panel_arrangement"], "stacked")
                     self.assertTrue(payload["facts"]["nintendo.snes"]["fallback_only"])
                     self.assertEqual(len(payload["facts"]["nintendo.ds"]["display"]), 2)

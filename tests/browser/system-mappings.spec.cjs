@@ -93,7 +93,7 @@ test("manual picks survive removing and re-adding a handheld until reset", async
   );
   await edit.click();
   await choose.click();
-  await page.locator("#primary-target").selectOption("g350");
+  await page.locator("#primary-target").selectOption("pocket-nova");
   await page.locator("#apply-primary").click();
   await expect(pin).toBeVisible();
   await expect(page.locator('#matrix [data-system="bally.astrocade"] .fit-button .manual-pin')).toHaveCount(
@@ -103,24 +103,24 @@ test("manual picks survive removing and re-adding a handheld until reset", async
   const editor = page.getByText("Edit my handhelds", { exact: true });
   await editor.click();
   await page.getByRole("button", { name: "Reorder", exact: true }).click();
-  await page.getByRole("button", { name: /^Remove .*G350$/i }).click();
+  await page.getByRole("button", { name: /^Remove .*Pocket Nova$/i }).click();
   await expect(summary).toContainText("0 active · 1 inactive");
   await expect(pin).toHaveCount(0);
   await editor.click();
   await choose.click();
   await expect(page.locator("#primary-inactive")).toContainText("Handheld removed");
-  await expect(page.locator("#primary-target")).toHaveValue("g350");
+  await expect(page.locator("#primary-target")).toHaveValue("pocket-nova");
   await page.locator("#apply-primary").click();
   await page.reload();
   await summary.click();
-  await expect(page.locator("#manual-list")).toContainText("G350");
+  await expect(page.locator("#manual-list")).toContainText("Pocket Nova");
   await page.locator("#manual-reset").click();
   await page.locator("#manual-cancel").click();
   await editor.click();
   const search = page.getByLabel("Find a handheld");
   if (!(await search.isVisible())) await page.locator("#collection-picker > summary").click();
-  await search.fill("g350");
-  await page.locator("#model-results").selectOption("g350");
+  await search.fill("Pocket Nova");
+  await page.locator("#model-results").selectOption("pocket-nova");
   await page.getByRole("button", { name: "Add handheld", exact: true }).click();
   await expect(pin).toHaveCount(1);
   await expect(summary).toContainText("1 active · 0 inactive");
@@ -139,7 +139,7 @@ test("reset all includes inactive picks and supports individual undo", async ({ 
     localStorage.setItem(
       "retro-system-mapper:criteria:v2:/index.html",
       JSON.stringify({
-        picks: { '["bally.astrocade",""]': "g350", '["nintendo.ds",""]': "rc-anbernic-rg-dds" },
+        picks: { '["bally.astrocade",""]': "pocket-nova", '["nintendo.ds",""]': "rc-anbernic-rg-dds" },
       }),
     ),
   );
@@ -148,7 +148,7 @@ test("reset all includes inactive picks and supports individual undo", async ({ 
   await expect(summary).toContainText("1 active · 1 inactive");
   await summary.click();
   await page.locator("#manual-reset").click();
-  await page.locator("#manual-list li").filter({ hasText: "G350" }).getByRole("button").click();
+  await page.locator("#manual-list li").filter({ hasText: "Pocket Nova" }).getByRole("button").click();
   await page.locator("#manual-apply").click();
   await expect(summary).toContainText("1 active · 0 inactive");
   await summary.click();

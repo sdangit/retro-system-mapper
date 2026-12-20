@@ -333,8 +333,14 @@ class ExplorerTests(unittest.TestCase):
         )
         handheld = main.find('.//section[@id="by-handheld"]//table')
         matrix = main.find('.//section[@id="matrix"]//table')
-        devices = ["cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nova", "rg-sp"]
-        expected_groups = [("1:1", 1), ("31:27", 1), ("4:3", 3), ("3:2", 1)]
+        devices = [
+            "rc-anbernic-rg-rotate",
+            "rc-anbernic-rg-476h",
+            "pocket-nova",
+            "rc-retroid-pocket-6",
+            "rc-thor",
+        ]
+        expected_groups = [("1:1", 1), ("4:3", 2), ("16:9", 2)]
         for table in (handheld, matrix):
             groups = table.findall(".//thead/tr/th[@scope='colgroup']")
             self.assertEqual([(g.text, int(g.get("colspan"))) for g in groups], expected_groups)

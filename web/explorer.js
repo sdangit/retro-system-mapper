@@ -207,7 +207,7 @@
     db.systems.filter((s) => s.frame_dar && !s.mode).length +
     " with monitor references · " +
     db.devices.length +
-    " owned handhelds";
+    (db.devices.length === 1 ? " handheld" : " handhelds");
 
   pick.testGrid = last.testGrid === true;
   $("pattern").setAttribute("aria-pressed", String(pick.testGrid));

@@ -10,7 +10,7 @@ from pathlib import Path
 from tools.mapping import REFERENCE_KINDS, mapping_review
 
 from ._shared.catalog import ROOT, crt_route_observations, read_json
-from ._shared.collection import default_devices
+from ._shared.collection import starter_profiles
 from ._shared.controllers import ds_stylus, target_controls
 from ._shared.display_geometry import device_results
 from ._shared.policy import screen_requirement
@@ -79,7 +79,7 @@ def arcade_launchers(profiles, source):
     }
 
 
-def build_data(devices=None):
+def build_data(devices=None, device_sources=None):
     entities = {e["id"]: e for e in read_json("catalog.json")}
     modes = defaultdict(list)
     for mode in read_json("display-modes.json"):
@@ -93,7 +93,7 @@ def build_data(devices=None):
     controls = target_controls(devices)
     devices = [dict(d, ds_stylus=ds_stylus(d, controls[d["id"]])) for d in devices]
     baseline = read_json("imports/baseline.json")
-    aliases = system_folder_aliases(devices, baseline)
+    aliases = system_folder_aliases(read_json("devices.json"), baseline)
     launcher_profiles = read_json("imports/mapping-routes.json")
     search_names = system_search_names()
     systems = []
@@ -156,6 +156,7 @@ def build_data(devices=None):
         ]
         systems.append(system)
     refs = {s["id"]: s for s in read_json("references.json") + read_json("sources.lock.json")}
+    refs.update(device_sources or {})
     evidence = {e.split("#")[0] for row in systems + devices for e in row["evidence"]}
     routes = read_json("compatibility.json") + crt_route_observations(baseline)
     evidence.update(r["frontend_profile"] for r in routes)
@@ -268,7 +269,7 @@ def comparison_report(data):
     links = " · ".join(f'<a href="#system-{escape(s["id"])}">{escape(s["name"])}</a>' for s in systems)
     parts = [
         '<div id="comparison-report"><div class="page-head"><div><h1>Display explorer</h1>',
-        f"<p>{len(systems)} systems · {len(devices)} owned handhelds</p>",
+        f"<p>{len(systems)} systems · {len(devices)} handhelds</p>",
         '<a href="#comparison-sources">Evidence</a></div></div>',
         f'<p class="report-index">{links}</p>',
     ]
@@ -321,7 +322,7 @@ def comparison_report(data):
         parts.append("</section>")
     parts.append(
         '<section id="comparison-sources" class="report-section"><h2>Evidence</h2>'
-        "<p>ES-DE profiles record launcher configuration. Gameplay performance on the owned devices is untested.</p><ul>"
+        "<p>ES-DE profiles record launcher configuration. Gameplay performance on these devices is untested.</p><ul>"
     )
     for key, source in data["sources"].items():
         label = escape(source.get("description") or source.get("path") or key)
@@ -364,7 +365,7 @@ def render(*, include_overview=False, mapping_rows=None):
         "<!-- SYSTEM_RESEARCH -->",
         '<a id="system-research" href="review.html">View system research</a>' if include_overview else "",
     )
-    snapshot = build_data(default_devices() if include_overview else None)
+    snapshot = build_data(*starter_profiles()) if include_overview else build_data()
     snapshot["editable_collection"] = include_overview
     snapshot["panel_inches"] = {
         model["id"]: sizes

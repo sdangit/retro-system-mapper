@@ -31,13 +31,13 @@ test("collection order keeps aspect labels and actions aligned in either mode", 
   await reorder.click();
   for (const grouped of [true, false]) {
     await grouping.setChecked(grouped);
-    await expect(device("rg477v").locator(".order-aspect")).toHaveText("4:3");
-    await expect(device("pocket-classic").locator(".order-aspect")).toHaveText("31:27");
-    await expect(list.locator(".order-group")).toHaveCount(grouped ? 4 : 0);
-    const box1 = await device("rg477v")
+    await expect(device("pocket-nova").locator(".order-aspect")).toHaveText("4:3");
+    await expect(device("rc-thor").locator(".order-aspect")).toHaveText("16:9");
+    await expect(list.locator(".order-group")).toHaveCount(grouped ? 3 : 0);
+    const box1 = await device("pocket-nova")
       .getByRole("button", { name: /^Remove/ })
       .boundingBox();
-    const box2 = await device("pocket-classic")
+    const box2 = await device("rc-thor")
       .getByRole("button", { name: /^Remove/ })
       .boundingBox();
     expect(Math.abs(box1.x - box2.x)).toBeLessThan(1);
@@ -45,26 +45,26 @@ test("collection order keeps aspect labels and actions aligned in either mode", 
       1,
     );
   }
-  const up = device("rg477v").getByRole("button", { name: /^Move up,/ });
+  const up = device("pocket-nova").getByRole("button", { name: /^Move up,/ });
   await up.focus();
   await up.press("Enter");
   await expect(up).toBeFocused();
-  expect((await keys()).indexOf("rg477v")).toBe(original.indexOf("rg477v") - 1);
+  expect((await keys()).indexOf("pocket-nova")).toBe(original.indexOf("pocket-nova") - 1);
   await grouping.check();
   const group = device("group-4:3");
   const moveGroup = group.getByRole("button", { name: /^Move up,/ });
   await moveGroup.click();
-  await expect(moveGroup).toBeFocused();
-  expect((await keys()).indexOf("rg477v")).toBe(1);
+  await expect(group.getByRole("button", { name: /^Move down,/ })).toBeFocused();
+  expect((await keys()).indexOf("pocket-nova")).toBe(0);
   await page.getByRole("button", { name: "Sort by aspect ratio" }).click();
-  expect((await keys())[0]).toBe("cube-xx");
+  expect((await keys())[0]).toBe("rc-anbernic-rg-rotate");
   // A singleton in grouped order can be removed, and focus stays in the collection.
-  await expect(device("cube-xx").getByRole("button")).toHaveCount(1);
-  await device("cube-xx")
+  await expect(device("rc-anbernic-rg-rotate").getByRole("button")).toHaveCount(1);
+  await device("rc-anbernic-rg-rotate")
     .getByRole("button", { name: /Remove/ })
     .click();
-  await expect(device("cube-xx")).toHaveCount(0);
-  await expect(device("pocket-classic").getByRole("button", { name: /^Remove/ })).toBeFocused();
+  await expect(device("rc-anbernic-rg-rotate")).toHaveCount(0);
+  await expect(device("pocket-nova").getByRole("button", { name: /^Remove/ })).toBeFocused();
   await page.getByRole("button", { name: "Done", exact: true }).click();
   await expect(list.getByRole("button")).toHaveCount(0);
   await reorder.click();
@@ -74,7 +74,7 @@ test("collection order keeps aspect labels and actions aligned in either mode", 
   await expect(list.getByRole("button")).toHaveCount(0);
   await page.reload();
   await page.getByText("Edit my handhelds", { exact: true }).click();
-  await expect(device("cube-xx")).toHaveCount(0);
+  await expect(device("rc-anbernic-rg-rotate")).toHaveCount(0);
 });
 
 test("removing all handhelds requires confirmation and leaves the picker ready to add", async ({ page }) => {
@@ -102,4 +102,51 @@ test("removing all handhelds requires confirmation and leaves the picker ready t
   await page.getByRole("button", { name: "Add handheld", exact: true }).click();
   await expect(rows).toHaveCount(1);
   await expect(start).toBeVisible();
+});
+
+test("starter handhelds share the same order and assignments across all three views", async ({ page }) => {
+  const ids = [
+    "rc-anbernic-rg-rotate",
+    "rc-anbernic-rg-476h",
+    "pocket-nova",
+    "rc-retroid-pocket-6",
+    "rc-thor",
+  ];
+  await page.goto("/index.html");
+  const headers = page.locator("#by-handheld thead th[data-device]");
+  await expect(headers.locator(".placement-counts")).toHaveText([
+    "★ 7 ◎ 0",
+    "★ 37 ◎ 6",
+    "★ 6 ◎ 37",
+    "★ 8 ◎ 0",
+    "★ 4 ◎ 0",
+  ]);
+  expect(await headers.evaluateAll((nodes) => nodes.map((node) => node.dataset.device))).toEqual(ids);
+  await expect(page.locator("#coverage-full")).toHaveText("58");
+  await expect(page.locator(".assignment-key strong")).toHaveText(["58", "43"]);
+  await page.goto("/systems.html");
+  await expect(page.locator('tr[data-system="nintendo.ds"] .primary-cell')).toHaveText("AYN Thor");
+  await page.goto("/display.html?system=nintendo.ds");
+  await expect(page.locator("#preview-handheld")).toHaveValue("rc-thor");
+  await expect(page.locator("#paired-preview .paired-frame")).toHaveCount(2);
+  expect(
+    await page.locator("#devices .card").evaluateAll((nodes) => nodes.map((node) => node.dataset.device)),
+  ).toEqual(ids);
+});
+
+test("a saved former starter collection still loads all six handhelds", async ({ page }) => {
+  const ids = ["cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nova", "rg-sp"];
+  await page.goto("/index.html");
+  await page.evaluate(
+    (ids) =>
+      localStorage.setItem("retro-system-mapper:collection:v2:/", JSON.stringify({ ids, order: "grouped" })),
+    ids,
+  );
+  await page.reload();
+  const headers = page.locator("#by-handheld thead th[data-device]");
+  await expect(headers).toHaveCount(6);
+  expect(await headers.evaluateAll((nodes) => nodes.map((node) => node.dataset.device))).toEqual(ids);
+  await page.goto("/display.html?system=nintendo.game-boy-advance&device=rg-sp");
+  await expect(page.locator("#preview-handheld")).toHaveValue("rg-sp");
+  await expect(page.locator("#devices .card")).toHaveCount(6);
 });
