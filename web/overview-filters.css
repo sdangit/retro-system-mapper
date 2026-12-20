@@ -293,6 +293,7 @@ thead .placement-counts {
   font-size: var(--text-small);
 }
 .table-tools button,
+#primary-session button,
 #system-search {
   padding: 0.4rem 0.75rem;
   font: inherit;
@@ -312,6 +313,50 @@ thead .placement-counts {
 #filter-toggle[aria-expanded="true"] {
   background: var(--pale);
 }
+#primary-session {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  padding: 0.55rem 0.7rem max(0.55rem, env(safe-area-inset-bottom));
+  margin-top: 0.8rem;
+  background: var(--surface, #fffef7);
+  border-block: 1px solid var(--hair);
+  border-top: 2px solid var(--pine);
+  font-size: var(--text-small);
+}
+#primary-session > span {
+  margin-right: auto;
+}
+#primary-session button:disabled {
+  opacity: 0.55;
+}
+#revert-primaries:enabled:hover {
+  background: var(--pale);
+}
+html:has(#primary-session:not([hidden])) {
+  scroll-padding-bottom: calc(var(--control-size) + 2rem + env(safe-area-inset-bottom));
+}
+@media (max-width: 36rem) {
+  #primary-session {
+    padding-inline: 0;
+    gap: 0.35rem;
+  }
+  #primary-session > span {
+    flex-basis: 100%;
+  }
+  #primary-session button {
+    flex: auto;
+    padding-inline: 0.35rem;
+  }
+  html:has(#primary-session:not([hidden])) {
+    scroll-padding-bottom: calc(var(--control-size) + 4rem + env(safe-area-inset-bottom));
+  }
+}
+#primary-session #finish-primaries,
 #edit-primaries[aria-pressed="true"] {
   background: var(--pine);
   color: white;

@@ -6,6 +6,7 @@ const MapperState = (() => {
     theme: prefix + "theme",
     palette: prefix + "palette",
     collection: prefix + "collection:v2:" + dir,
+    primaryEdits: prefix + "primary-edits:v1:" + dir,
     mapping: prefix + "criteria:v2:" + dir + "index.html",
     sets: prefix + "system-sets:v1:" + dir,
     excluded: prefix + "excluded-systems:v1:" + dir,

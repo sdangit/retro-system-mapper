@@ -16,11 +16,6 @@
   let systemSets = SystemSelection.load(catalogIds);
   let excludedSystems = SystemSelection.exclusions(catalogIds, systemSets);
   const editPrimaries = $("edit-primaries");
-  function setEditing(enabled) {
-    editPrimaries.setAttribute("aria-pressed", String(enabled));
-    editPrimaries.textContent = enabled ? "Done editing" : "Edit primaries";
-  }
-  setEditing(MapperState.view("table").editPrimaries);
   const modeVisibility = $("mode-visibility");
   const reasonVisibility = $("reason-visibility");
   const noteVisibility = $("note-visibility");
@@ -28,7 +23,6 @@
   modeVisibility.value = preferences.modeVisibility;
   reasonVisibility.value = preferences.reasonVisibility;
   noteVisibility.value = preferences.noteVisibility;
-  const saved = readMappingSettings(db.rows);
   function moveButtons(name, items, index, applyOrder) {
     return [-1, 1].map((step) => {
       const position = index + step;
@@ -51,17 +45,52 @@
       return button;
     });
   }
-  const picks = new Map(Object.entries(saved.picks || {}));
-  $("priority").value = saved.priority === "controls" ? "controls" : "display";
-  $("combine-screens").checked = saved.combineScreens === true;
-  $("screen-emphasis").value = saved.screenEmphasis || "equal";
-  $("use-one-panel").checked = saved.useOnePanel === true;
-  $("allow-different").checked = saved.allowDifferent ?? true;
-  $("minimum").value = Number.isFinite(saved.minimum)
-    ? Math.min(100, Math.max(0, saved.minimum))
-    : DEFAULT_MINIMUM_COVERAGE;
-  $("scaling").value = saved.scaling === "integer" ? "integer" : "aspect";
-  $("placement").value = ["single", "all"].includes(saved.placement) ? saved.placement : "overlap";
+  const picks = new Map();
+  const session = $("primary-session");
+  const revert = $("revert-primaries");
+  const finish = $("finish-primaries");
+  // Only undo picks changed in this tab that still match our last edit.
+  const edits = new Map(Object.entries(MapperState.readTab("primaryEdits") || {}));
+  function updateSession() {
+    revert.disabled = !edits.size;
+    $("primary-changes").textContent = edits.size + (edits.size === 1 ? " change" : " changes");
+    MapperState.remember("primaryEdits", Object.fromEntries(edits));
+  }
+  function setEditing(enabled) {
+    editPrimaries.setAttribute("aria-pressed", String(enabled));
+    editPrimaries.textContent = enabled ? "Done editing" : "Edit primaries";
+    session.hidden = !enabled;
+    if (!enabled) edits.clear();
+    updateSession();
+  }
+
+  function changePick(key, id) {
+    const before = edits.has(key) ? edits.get(key).before : (picks.get(key) ?? null);
+    if (id) picks.set(key, id);
+    else picks.delete(key);
+    if (!session.hidden && before !== id) edits.set(key, { before, after: id });
+    else edits.delete(key);
+  }
+  function loadMapping() {
+    const saved = readMappingSettings(db.rows);
+    picks.clear();
+    for (const [key, id] of Object.entries(saved.picks)) picks.set(key, id);
+    for (const [key, edit] of edits) {
+      if (edit?.after !== (picks.get(key) ?? null)) edits.delete(key);
+    }
+    $("priority").value = saved.priority === "controls" ? "controls" : "display";
+    $("combine-screens").checked = saved.combineScreens === true;
+    $("screen-emphasis").value = saved.screenEmphasis || "equal";
+    $("use-one-panel").checked = saved.useOnePanel === true;
+    $("allow-different").checked = saved.allowDifferent ?? true;
+    $("minimum").value = Number.isFinite(saved.minimum)
+      ? Math.min(100, Math.max(0, saved.minimum))
+      : DEFAULT_MINIMUM_COVERAGE;
+    $("scaling").value = saved.scaling === "integer" ? "integer" : "aspect";
+    $("placement").value = ["single", "all"].includes(saved.placement) ? saved.placement : "overlap";
+  }
+  loadMapping();
+  setEditing(preferences.editPrimaries);
   const columns = Array.from(document.querySelectorAll("#by-handheld tbody td"));
   const devices = columns.map((column) => column.dataset.device);
   const defaults = Object.keys(db.devices);
@@ -214,7 +243,7 @@
       refresh();
     };
     apply.onclick = () => {
-      for (const key of pending) picks.delete(key);
+      for (const key of pending) changePick(key, null);
       manager.close();
       save();
       if (!picks.size) editPrimaries.focus();
@@ -264,8 +293,7 @@
       target.value = savedPick?.id || "";
       const dialog = $("primary-editor");
       $("apply-primary").onclick = () => {
-        if (target.value) picks.set(preference, target.value);
-        else picks.delete(preference);
+        changePick(preference, target.value || null);
         const previousCell = button.closest("td");
         const view = button.closest("section[id]");
         const choice = target.selectedOptions[0].text;
@@ -788,6 +816,7 @@
     document.dispatchEvent(new Event("placements-updated"));
   }
   function save() {
+    if (!session.hidden) updateSession();
     const minimum = $("minimum");
     if (!minimum.value || !minimum.checkValidity())
       minimum.value = snapshot?.minimum ?? DEFAULT_MINIMUM_COVERAGE;
@@ -802,6 +831,16 @@
   editPrimaries.onclick = () => {
     setEditing(editPrimaries.ariaPressed !== "true");
     draw();
+  };
+  finish.onclick = () => {
+    editPrimaries.click();
+    editPrimaries.focus({ preventScroll: true });
+  };
+  revert.onclick = () => {
+    for (const [key, { before }] of edits) changePick(key, before);
+    save();
+    finish.focus({ preventScroll: true });
+    $("primary-status").textContent = "Primary changes reverted.";
   };
   modeVisibility.onchange = reasonVisibility.onchange = noteVisibility.onchange = draw;
   const search = $("model-query"),
@@ -1092,6 +1131,12 @@
   $("mapping-settings").hidden = false;
   editPrimaries.hidden = false;
   $("detail-preferences").hidden = false;
+  window.addEventListener("storage", (event) => {
+    if (event.key !== MapperState.keys.mapping) return;
+    loadMapping();
+    updateSession();
+    draw();
+  });
   SystemSelection.onChange(() => {
     systemSets = SystemSelection.load(catalogIds);
     excludedSystems = SystemSelection.exclusions(catalogIds, systemSets);

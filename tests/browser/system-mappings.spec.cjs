@@ -145,6 +145,7 @@ test("reset all includes inactive picks and supports individual undo", async ({ 
   );
   await page.reload();
   const summary = page.locator("#manual-summary");
+  await page.locator("#edit-primaries").click();
   await expect(summary).toContainText("1 active · 1 inactive");
   await summary.click();
   await page.locator("#manual-reset").click();
@@ -156,4 +157,85 @@ test("reset all includes inactive picks and supports individual undo", async ({ 
   await page.locator("#manual-apply").click();
   await expect(summary).toBeHidden();
   await expect(page.locator("#edit-primaries")).toBeFocused();
+  await expect(page.locator("#primary-changes")).toHaveText("2 changes");
+  await page.locator("#revert-primaries").click();
+  await expect(summary).toContainText("1 active · 1 inactive");
+});
+
+test("editing footer follows scrolling and reverts only this session's primary changes", async ({ page }) => {
+  await page.goto("/index.html");
+  const edit = page.locator("#edit-primaries");
+  const footer = page.locator("#primary-session");
+  const count = footer.locator("#primary-changes");
+  const revert = footer.locator("#revert-primaries");
+  const finish = footer.locator("#finish-primaries");
+  const choose = async (id) => {
+    await page
+      .locator('#by-handheld [data-system="bally.astrocade"][data-state="primary"] .system-name')
+      .click();
+    await page.locator("#primary-target").selectOption(id);
+    await page.locator("#apply-primary").click();
+  };
+  const savedPick = () =>
+    page.evaluate(() => {
+      const { picks } = JSON.parse(localStorage.getItem("retro-system-mapper:criteria:v2:/index.html"));
+      return Object.entries(picks).find(([key]) => JSON.parse(key)[0] === "bally.astrocade")?.[1];
+    });
+  await expect(footer).toBeHidden();
+  await edit.click();
+  await expect(count).toHaveText("0 changes");
+  await expect(revert).toBeDisabled();
+  await choose("pocket-nova");
+  await expect(count).toHaveText("1 change");
+  expect(await savedPick()).toBe("pocket-nova");
+  await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight / 2);
+    const table = document.querySelector("#by-handheld .table-scroll");
+    table.scrollLeft = table.scrollWidth;
+  });
+  await expect(edit).not.toBeInViewport();
+  await expect(footer).toBeInViewport({ ratio: 1 });
+  await expect(finish).toBeInViewport({ ratio: 1 });
+  await expect(revert).toBeInViewport({ ratio: 1 });
+  await finish.click();
+  await expect(footer).toBeHidden();
+  await expect(edit).toHaveText("Edit primaries");
+  expect(await savedPick()).toBe("pocket-nova");
+  await edit.click();
+  await expect(count).toHaveText("0 changes");
+  await choose("");
+  await expect(count).toHaveText("1 change");
+  await choose("pocket-nova");
+  await expect(revert).toBeDisabled();
+  await choose("rc-anbernic-rg-476h");
+  await choose("");
+  await expect(count).toHaveText("1 change");
+  await page.reload();
+  await expect(count).toHaveText("1 change");
+  await revert.click();
+  expect(await savedPick()).toBe("pocket-nova");
+  await expect(count).toHaveText("0 changes");
+  await expect(revert).toBeDisabled();
+  await expect(finish).toBeFocused();
+  await edit.click();
+  await expect(footer).toBeHidden();
+});
+
+test("reverting skips assignments replaced in another tab", async ({ page, context }) => {
+  await page.goto("/index.html");
+  await page.locator("#edit-primaries").click();
+  await page
+    .locator('#by-handheld [data-system="bally.astrocade"][data-state="primary"] .system-name')
+    .click();
+  await page.locator("#primary-target").selectOption("pocket-nova");
+  await page.locator("#apply-primary").click();
+  await expect(page.locator("#primary-changes")).toHaveText("1 change");
+  const other = await context.newPage();
+  await other.goto("/index.html");
+  await other.locator("#manual-summary").click();
+  await other.locator("#manual-reset").click();
+  await other.locator("#manual-apply").click();
+  await expect(page.locator("#primary-changes")).toHaveText("0 changes");
+  await expect(page.locator("#revert-primaries")).toBeDisabled();
+  await expect(page.locator("#manual-summary")).toBeHidden();
 });

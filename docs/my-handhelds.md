@@ -34,7 +34,13 @@ Clear **Allow other aspect ratios** to require a matching panel shape. **Min. co
 
 Two optional screen-layout fallbacks let a single display show both game screens or a dual-screen handheld use its best panel for a single-screen game. For DS, DSi and 3DS on one panel, choose equal scale or maximize the upper or lower screen. The mapper compares stacked and side-by-side layouts. All enabled layouts compete on your display and control criteria. The original screen arrangement breaks a tie before performance and collection order. The handheld table names each selected fallback layout, and its link opens that preview.
 
-**Controls first** prioritizes native controls and the original button layout. Choose **Display first** to prioritize the screen fit. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned. Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Select **Done editing** to use the usual Display Explorer links. Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
+**Controls first** prioritizes native controls and the original button layout. Choose **Display first** to prioritize the screen fit. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned.
+
+Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Each change takes effect immediately.
+
+While editing, a bar stays at the bottom of the screen. It counts the display modes whose manual assignments differ from when you started, even if you change the same mode several times. **Revert changes** restores those assignments and keeps editing open. It leaves filters, mapping settings and your handheld collection alone. Reloading in the same tab keeps the session. Select **Done editing** in the bar or above the table to keep your changes, end the session and restore the usual Display Explorer links.
+
+Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
 
 ### Manual primaries
 

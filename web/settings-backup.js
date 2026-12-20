@@ -311,6 +311,7 @@ function restoreSettings(plan) {
     [localStorage, keys.excluded, null],
     [localStorage, keys.theme, plan.theme],
     [localStorage, keys.palette, plan.palette],
+    [sessionStorage, keys.primaryEdits, null],
     [sessionStorage, keys.draft, plan.draft ? JSON.stringify(plan.draft) : null],
     ...Object.entries(plan.views).map(([key, value]) => [sessionStorage, keys[key], JSON.stringify(value)]),
     [localStorage, keys.restored, Date.now() + "-" + Math.random()],
