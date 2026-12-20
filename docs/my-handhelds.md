@@ -74,11 +74,22 @@ Suggestions appear only when the mapper verifies that changing one setting would
 
 ## Choose systems in System Explorer
 
-Open **System explorer** to choose the systems you want to map. Search by name or folder alias, or group by category, generation, or release decade. Click a group name to collapse or expand its rows, or use **Collapse all groups** for a compact index.
+Open **System explorer** to choose the systems you want to map. Search by name or folder alias, or group by category, popularity, generation, or release decade. Click a group name to collapse or expand its rows, or use **Collapse all groups** for a compact index.
 
 ### System sets
 
-**System set** loads a selection across the entire catalog. **All systems** follows the catalog as it grows. **Popular classics** includes 42 systems, combining our original 31 picks with the systems covered by Vimm’s Lair. Changing any built-in selection creates a named custom copy. Existing exclusions migrate to **Custom set 1**.
+New installations start with **Popular classics**. Choose **System set** to load a different selection, then **Apply changes** to update My handhelds. An existing collection or mapping configuration that previously used the full catalog keeps **All systems**. Saved custom sets keep their members.
+
+| System set | Rating | Systems |
+| --- | --- | ---: |
+| Essentials | 4–5 | 30 |
+| Popular classics | 3–5 | 58 |
+| Extended classics | 2–5 | 90 |
+| All systems | 1–5 | 231 |
+
+Popularity is an editorial estimate of how common each system is in handheld emulation collections. The five levels run from specialist (1) through enthusiast (2), popular (3), very popular (4) and core (5). We consider handheld community interest, emulator availability and established game libraries. These are estimates without usage telemetry. Ratings affect preset membership only. The mapper still ranks handhelds using the same placement rules.
+
+Use **Popularity** to filter by a minimum rating, **Group by → Popularity** to select individual tiers or **Sort by → Most popular** to order each group. Select **Group by → None** for one ranked list. Filters leave your selection intact until you edit it. For example, choose **Essentials** and add **Popular classics** to include 28 more systems. Changing a built-in selection creates a named custom copy. Older exclusions migrate to **Custom set 1**.
 
 The preservation sets match platforms in the project’s saved inventories. They include software beyond games, such as demos and educational titles. Membership does not guarantee that a particular title is preserved or playable.
 

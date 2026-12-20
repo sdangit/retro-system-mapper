@@ -40,6 +40,9 @@ test("Astrocade game notes leave G350 eligible for overlap and manual primary", 
 });
 
 test("one disclosure combines collapsed details and skips hidden sections", async ({ page }) => {
+  await page.goto("/systems.html");
+  await page.locator("#active-set").selectOption("All systems");
+  await page.locator("#apply-systems").click();
   await page.goto("/index.html");
   const filters = page.locator("#filter-toggle");
   const modes = page.locator("#mode-visibility");

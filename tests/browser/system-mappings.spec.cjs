@@ -1,5 +1,14 @@
 const { test, expect } = require("@playwright/test");
 
+// These cases exercise partial and niche systems outside the starter selection.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const key = "retro-system-mapper:system-sets:v1:/";
+    if (!localStorage.getItem(key))
+      localStorage.setItem(key, JSON.stringify({ active: "All systems", custom: [] }));
+  });
+});
+
 test("excluded systems track primaries across tabs before and after Apply", async ({ page, context }) => {
   await page.goto("/systems.html");
   const other = await context.newPage();

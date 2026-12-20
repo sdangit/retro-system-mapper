@@ -28,6 +28,7 @@ const MapperState = (() => {
       search: "",
       show: "all",
       category: "",
+      popularity: "",
       group: "category",
       sort: "name",
       collapsed: [],

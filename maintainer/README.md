@@ -65,7 +65,7 @@ JavaScript line coverage measures the Node tests and the Node processes started 
 
 After installing Playwright and Chromium, run `make build` followed by `node tests/browser/guide-screenshots.cjs` to refresh the nine guide images from the offline site. Review the examples in the README and guides when changing labels, layouts or defaults.
 
-Maintain the built-in selections in `data/system-sets.json` alongside `tests/test_system_sets.py`. Check membership and overlap totals in [System sets](../docs/my-handhelds.md#system-sets) after catalog changes.
+Maintain the preservation selections in `data/system-sets.json`. Assign each selectable system to exactly one tier in `data/system-popularity.json`. The build derives the three cumulative popularity presets from the thresholds in `tools/_shared/system_sets.py`. Update the expected counts in `tests/test_system_sets.py` and the browser tests when membership changes. Check membership and overlap totals in [System sets](../docs/my-handhelds.md#system-sets) after catalog changes.
 
 For changes to a custom picker or sticky controls, also try keyboard navigation at browser zoom and check that focus stays visible. Automated scans cover only part of accessibility. [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing) · [W3C combobox keyboard patterns](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 

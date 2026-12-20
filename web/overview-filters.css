@@ -249,6 +249,16 @@ thead .placement-counts {
   gap: 0.35rem 0.7rem;
   flex-wrap: wrap;
 }
+@media (max-width: 24rem) {
+  .set-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  #system-selection-link {
+    grid-area: 1 / 2;
+  }
+}
 .set-heading h2 {
   min-width: 0;
   margin: 0;

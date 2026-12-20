@@ -92,10 +92,21 @@ const SystemSelection = (() => {
         }
         return sets;
       }
+      // Older installations could use the whole catalog without ever saving a set.
+      const existing =
+        localStorage.getItem(keys.collection) ||
+        localStorage.getItem(keys.mapping) ||
+        MapperState.readTab("draft");
+      const sets = { active: existing ? all : "Popular classics", custom: [] };
+      try {
+        save(sets);
+      } catch {
+        /* The initial selection can still be viewed. */
+      }
+      return sets;
     } catch {
-      /* Keep the catalog available when storage is disabled. */
+      return { active: "Popular classics", custom: [] };
     }
-    return { active: all, custom: [] };
   }
   function save(sets) {
     localStorage.setItem(keys.sets, JSON.stringify(sets));

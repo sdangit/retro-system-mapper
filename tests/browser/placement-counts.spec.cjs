@@ -32,6 +32,9 @@ test("handheld totals count matching systems once across modes and views", async
 test("the legend counts unique systems across handhelds and separates partial from unplaced", async ({
   page,
 }) => {
+  await page.goto("/systems.html");
+  await page.locator("#active-set").selectOption("All systems");
+  await page.locator("#apply-systems").click();
   await page.goto("/index.html");
   const legend = page.locator(".assignment-key");
   const counts = legend.locator("strong");

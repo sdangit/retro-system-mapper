@@ -18,23 +18,23 @@ test("editing a built-in creates a copy, additive selection and management respe
   const other = await context.newPage();
   await other.goto("/index.html");
   await active.selectOption("Popular classics");
-  await expect(count).toContainText("42 included");
+  await expect(count).toContainText("58 included");
   await page.locator('tr[data-system="atari.lynx"] input').uncheck();
   await expect(active).toHaveValue("Custom set 1");
   await nameSet(page, "rename", "Travel");
-  await expect(other.locator("#coverage-total")).toHaveText("231");
+  await expect(other.locator("#coverage-total")).toHaveText("58");
   await apply.click();
-  await expect(other.locator("#coverage-total")).toHaveText("41");
+  await expect(other.locator("#coverage-total")).toHaveText("57");
   await nameSet(page, "new", "Arcade");
   await expect(count).toContainText("0 included");
   await page.locator('tr[data-system="atari.st"] input').check();
   await page.locator("#source-set").selectOption("Travel");
   await page.locator("#add-set").click();
-  await expect(count).toContainText("42 included");
+  await expect(count).toContainText("58 included");
   await page.locator("#source-set").selectOption("Popular classics");
   await expect(page.locator("#add-set")).toHaveText("Add 1");
   await page.locator("#add-set").click();
-  await expect(count).toContainText("43 included");
+  await expect(count).toContainText("59 included");
   await nameSet(page, "copy", "Extra");
   await apply.click();
   await page.reload();
@@ -45,9 +45,9 @@ test("editing a built-in creates a copy, additive selection and management respe
   await page.locator("#discard-systems").click();
   await expect(active).toHaveValue("Extra");
   await active.selectOption("Travel");
-  await expect(count).toContainText("41 included");
+  await expect(count).toContainText("57 included");
   await active.selectOption("Popular classics");
-  await expect(count).toContainText("42 included");
+  await expect(count).toContainText("58 included");
   await expect(page.locator("#rename-set")).toBeHidden();
 });
 
@@ -57,6 +57,10 @@ test("settings backup restores named sets, pending edits and legacy exclusions",
   await nameSet(page, "copy", "Pocket");
   await page.locator("#apply-systems").click();
   await page.locator('tr[data-system="atari.lynx"] input').uncheck();
+  await page.locator("#library-group").selectOption("popularity");
+  await page.locator("#library-popularity").selectOption("3");
+  await page.locator("#library-sort").selectOption("popularity");
+  await page.locator("#collapse-groups").click();
   await page.goto("/index.html");
   await page.locator("#mapping-settings summary").click();
   await page.locator("#placement").selectOption("all");
@@ -84,11 +88,18 @@ test("settings backup restores named sets, pending edits and legacy exclusions",
   await restore();
   await expect(page.locator("html")).toHaveAttribute("data-palette", "plum");
   await expect(page.locator("#placement")).toHaveValue("all");
-  await expect(page.locator("#coverage-total")).toHaveText("42");
+  await expect(page.locator("#coverage-total")).toHaveText("58");
   await page.goto("/systems.html");
   await expect(page.locator("#active-set")).toHaveValue("Pocket");
-  await expect(page.locator("#library-count")).toContainText("41 included");
+  await expect(page.locator("#library-popularity")).toHaveValue("3");
+  await expect(page.locator("#library-group")).toHaveValue("popularity");
+  await expect(page.locator("#library-sort")).toHaveValue("popularity");
+  await expect(page.locator("#library-table tr[data-system]")).toHaveCount(0);
+  await expect(page.locator("#library-count")).toContainText("57 included");
   await page.goto("/index.html");
+  delete data.views.library.popularity;
+  data.views.library.group = "category";
+  data.views.library.sort = "name";
   delete data.palette;
   data.format = "retro-system-mapper/settings-v1";
   data.mapping.placement = "overlap";
@@ -106,20 +117,20 @@ test("another tab cannot silently replace local set edits", async ({ page, conte
   const second = await context.newPage();
   await second.goto("/systems.html");
   await page.locator('tr[data-system="atari.lynx"] input').uncheck();
-  await second.locator("#active-set").selectOption("Popular classics");
+  await second.locator("#active-set").selectOption("Essentials");
   await second.locator("#apply-systems").click();
   await expect(page.locator("#apply-systems")).toBeDisabled();
   await expect(page.locator("#set-help")).toContainText("another tab");
   await nameSet(page, "copy", "Recovered");
   await page.locator("#apply-systems").click();
   await expect(second.locator("#active-set")).toHaveValue("Recovered");
-  await expect(second.locator("#library-count")).toContainText("230 included");
+  await expect(second.locator("#library-count")).toContainText("57 included");
   await page.locator("#delete-set").click();
   await page.locator("#confirm-set").click();
   await page.locator("#apply-systems").click();
   await page.reload();
   await expect(page.locator("#active-set")).toHaveValue("All systems");
-  await expect(page.locator("#active-set option")).toHaveCount(6);
+  await expect(page.locator("#active-set option")).toHaveCount(8);
 });
 
 test("preservation sets load separately and add only missing systems", async ({ page }) => {
@@ -204,4 +215,48 @@ test("Add marks exact additions including collapsed groups and filtered systems"
   await expect(markers).toHaveCount(0);
   await expect(page.locator("#add-hint")).toBeEmpty();
   await expect(page.locator("#library-count")).toContainText("117 included");
+});
+
+test("popularity presets are cumulative and filtering leaves the active selection alone", async ({
+  page,
+}) => {
+  await page.goto("/index.html");
+  await expect(page.locator("#system-set-name")).toHaveText("Popular classics");
+  await expect(page.locator("#coverage-total")).toHaveText("58");
+  await page.goto("/systems.html");
+  const active = page.locator("#active-set");
+  const rating = page.locator("#library-popularity");
+  const rows = page.locator("tr[data-system]");
+  await expect(active).toHaveValue("Popular classics");
+  await expect(page.locator(".set-addition:visible")).toHaveCount(0);
+  for (const [name, level, count] of [
+    ["Essentials", "4", 30],
+    ["Popular classics", "3", 58],
+    ["Extended classics", "2", 90],
+    ["All systems", "", 231],
+  ]) {
+    await active.selectOption(name);
+    await rating.selectOption(level);
+    await expect(rows).toHaveCount(count);
+    await expect(rows.locator("input:checked")).toHaveCount(count);
+  }
+  await active.selectOption("Essentials");
+  await page.locator("#source-set").selectOption("Popular classics");
+  await expect(page.locator("#add-set")).toHaveText("Add 28");
+  await page.locator("#library-group").selectOption("popularity");
+  await expect(page.locator(".group-row")).toHaveCount(5);
+  await expect(page.locator(".group-row").first()).toContainText("5/5");
+  await rating.selectOption("3");
+  await expect(page.locator(".group-row")).toHaveCount(3);
+  await page.locator("#library-group").selectOption("none");
+  await page.locator("#library-sort").selectOption("popularity");
+  await expect(rows.first()).toHaveAttribute("data-popularity", "5");
+  await expect(rows.last()).toHaveAttribute("data-popularity", "3");
+  await expect(active).toHaveValue("Essentials");
+  await page.reload();
+  await expect(rating).toHaveValue("3");
+  await expect(rows).toHaveCount(58);
+  await expect(rows.locator("input:checked")).toHaveCount(30);
+  await page.locator("#discard-systems").click();
+  await expect(active).toHaveValue("Popular classics");
 });

@@ -18,7 +18,7 @@ from .criteria import criteria_data
 from .performance import model_performance
 from .review_page import discovery_page, review_page
 from .system_explorer import CATEGORIES, category_options, systems_page
-from .system_sets import system_selection_script
+from .system_sets import POPULARITY_LABELS, system_selection_script
 from .theme import page_template
 
 STATE_LABELS = {"primary": "Primary", "secondary": "Also fits"}
@@ -179,6 +179,7 @@ def overview(report=None, facts=None, search_terms=None):
     if search_terms is None:
         search_terms = system_search_terms(facts)
     system_groups = set(CATEGORIES) | {"Unknown year", "No assigned generation"}
+    system_groups.update(f"{n}/5 · {label}" for n, label in POPULARITY_LABELS.items())
     system_groups.update(
         label + "-subgroup" for kinds in CATEGORIES.values() if len(kinds) > 1 for label in kinds.values()
     )

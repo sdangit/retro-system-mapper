@@ -220,13 +220,14 @@ function prepareSettingsRestore(file, db, categories) {
     "table",
   );
   const library = fields(
-    views.library,
+    { popularity: "", ...views.library },
     {
       search: text,
       show: oneOf("all", "included", "excluded", "mapped", "partial", "unplaced"),
       category: text,
-      group: oneOf("category", "generation", "decade", "none"),
-      sort: oneOf("name", "oldest", "newest"),
+      popularity: oneOf("", "2", "3", "4", "5"),
+      group: oneOf("category", "popularity", "generation", "decade", "none"),
+      sort: oneOf("name", "popularity", "oldest", "newest"),
       collapsed: texts,
       searchCollapsed: texts,
     },
