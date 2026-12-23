@@ -105,14 +105,6 @@
   let mapping = db.mapping_rows && readMappingSettings(db.mapping_rows);
   const sameSystem = pick.system === last.system && !deepLink;
   const requestedDevice = query.get("device") || (!deepLink && last.device);
-  if (db.devices.some((d) => d.id === requestedDevice)) pick.device = requestedDevice;
-  else {
-    const system = db.systems.find((s) => s.id === pick.system);
-    if (system.screen_pixels && !system.results[pick.device]?.screen_fits) {
-      const candidate = db.devices.find((d) => system.results[d.id]?.screen_fits);
-      if (candidate) pick.device = candidate.id;
-    }
-  }
   const scaling =
     (deepLink ? query.get("scaling") : last.scaling) || query.get("scaling") || mapping?.scaling;
   pick.scaling = scaling === "integer" ? "integer" : "aspect";
@@ -147,6 +139,25 @@
   const initialMode = Number(query.get("mode") ?? (sameSystem ? storedIndex : 0));
   if (Number.isInteger(initialMode) && initialMode >= 0 && initialMode < variants.length)
     pick.sourceMode = initialMode;
+  if (db.devices.some((d) => d.id === requestedDevice)) pick.device = requestedDevice;
+  else {
+    const primary = savedPlacements(original.id)?.saved;
+    const results = variants[pick.sourceMode].results;
+    const supportsLayout = (id) => results[id]?.fallbacks?.[pick.layout];
+    const requestedPanel =
+      pick.layout && !supportsLayout(primary?.first)
+        ? db.devices.find((device) => supportsLayout(device.id))
+        : null;
+    if (requestedPanel) pick.device = requestedPanel.id;
+    else if (primary?.first) {
+      pick.device = primary.first;
+      if (!query.has("layout") && !(sameSystem && last.layout))
+        pick.layout = primary.layouts?.[pick.device] || "";
+    } else if (original.screen_pixels && !results[pick.device]?.screen_fits) {
+      const candidate = db.devices.find((d) => results[d.id]?.screen_fits);
+      if (candidate) pick.device = candidate.id;
+    }
+  }
   function remember() {
     const base = db.systems.find((s) => s.id === pick.system);
     pick.modeName = (pick.sourceMode ? base.alternate_modes[pick.sourceMode - 1] : base)?.mode?.mode ?? "";
@@ -207,7 +218,7 @@
     db.systems.filter((s) => s.frame_dar && !s.mode).length +
     " with monitor references · " +
     db.devices.length +
-    " owned handhelds";
+    (db.devices.length === 1 ? " handheld" : " handhelds");
 
   pick.testGrid = last.testGrid === true;
   $("pattern").setAttribute("aria-pressed", String(pick.testGrid));
@@ -452,13 +463,19 @@
     return steps;
   }
 
+  function savedPlacements(id) {
+    const row = db.mapping_rows?.[id];
+    const index = pick.sourceMode;
+    const mode = row?.display_modes[index];
+    if (!mode) return null;
+    const manual = mapping.picks[pickKey(id, mode)];
+    return { row, index, mode, manual, saved: rankPlacements(row, index, mapping, manual) };
+  }
+
   function comparePlacements(system, steps) {
-    const row = db.mapping_rows?.[system.id];
-    if (!row) return null;
-    const index = pick.sourceMode,
-      mode = row.display_modes[index];
-    const manual = mapping.picks[pickKey(system.id, mode)];
-    const saved = rankPlacements(row, index, mapping, manual);
+    const placements = savedPlacements(system.id);
+    if (!placements) return null;
+    const { row, index, mode, manual, saved } = placements;
     const settings = {
       ...mapping,
       scaling: pick.scaling,
@@ -508,6 +525,110 @@
   const inches = (n) => n.toFixed(2) + "″";
   const areaText = (n) => n.toFixed(2) + " in²";
 
+  function panelPair(device, result) {
+    if (device.physical_screens !== 2) return null;
+    const horizontal = device.panel_arrangement === "side_by_side";
+    const sides = horizontal ? ["left", "right"] : ["upper", "lower"];
+    const active = result.panel && sides.includes(pick.layout) ? pick.layout : sides[0];
+    const inches = db.panel_inches[device.id];
+    const panels = sides.map((side, i) => {
+      const fit = result.screen_fits?.[side];
+      const px = fit?.panel || device.panels?.[side]?.px;
+      if (!px) return null;
+      // Without both diagonals, align the adjacent edges at equal height or width.
+      const unit = inches?.[0] && inches[1] ? inches[i] / Math.hypot(...px) : 1 / px[horizontal ? 0 : 1];
+      return {
+        side,
+        label: layoutNames[side].split(" ")[0],
+        px,
+        fit,
+        selected: !result.screen_fits && side === active && Object.keys(result.views).length > 0,
+        size: px.map((n) => n * unit),
+      };
+    });
+    return panels.every(Boolean) ? panels : null;
+  }
+
+  function arrangePair(container, panels, frames) {
+    const horizontal = panels[0].side === "left";
+    const bounds = panels[0].size.map((n, i) =>
+      i === (horizontal ? 0 : 1) ? (n + panels[1].size[i]) * 1.045 : Math.max(n, panels[1].size[i]),
+    );
+    container.classList.add("panel-pair");
+    container.classList.toggle("side-by-side", horizontal);
+    container.style.setProperty("--pair-ratio", bounds[0] / bounds[1]);
+    frames.forEach((frame, i) => position(frame, panels[i].size, bounds));
+    container.replaceChildren(...frames);
+  }
+
+  function panelMetrics(card, panels, current) {
+    function row(label, value) {
+      const line = el("small");
+      line.className = "panel-row";
+      line.append(el("span", label), ...panels.map((panel, i) => el("span", value(panel, i))));
+      card.append(line);
+    }
+    function coverage(fit, key) {
+      return pc(fillPct({ active: fit[key] }, { panel_px: fit.panel }));
+    }
+    row("Panel", (p) => p.label);
+    row("Ratio", (p) => ratio(p.px));
+    row("Aspect", (p) => (p.fit?.aspect ? coverage(p.fit, "aspect") : "—"));
+    row("Integer", (p) => (p.fit?.integer ? p.fit.scale + "×\n" + coverage(p.fit, "integer") : "—"));
+    row("Image", (_, i) => {
+      const image = current?.images.find((image) => image.index === i);
+      return image ? inches(image.inches) : "—";
+    });
+  }
+
+  function showPanels(panels, alternatives, picker) {
+    const preview = $("paired-preview");
+    const stage = $("stage");
+    const active = panels.find((p) => p.selected);
+    const caption = $("panel-aspect");
+    caption.replaceChildren();
+    if (!active && ratio(panels[0].px) === ratio(panels[1].px)) {
+      caption.textContent = ratio(panels[0].px) + " both panels";
+    } else {
+      for (const p of panels) {
+        if (caption.childNodes.length) caption.append(" · ");
+        caption.append(el(p.selected ? "strong" : "span", p.label + " " + ratio(p.px)));
+      }
+    }
+    if (preview.childElementCount) {
+      arrangePair(preview, panels, Array.from(preview.children));
+      return;
+    }
+    preview.hidden = false;
+    $("panel").hidden = !active;
+    if (active)
+      stage.setAttribute("aria-label", stage.getAttribute("aria-label") + ". " + layoutNames[active.side]);
+    const frames = panels.map((p) => {
+      const selectable = !p.selected && alternatives[p.side];
+      const frame = el(selectable ? "button" : "span");
+      frame.className = "paired-frame";
+      if (p.selected) frame.append($("panel"));
+      else {
+        frame.classList.add("inactive-panel");
+        frame.textContent = "Inactive";
+        if (selectable) {
+          stage.setAttribute("role", "group");
+          frame.type = "button";
+          frame.title = "Use " + layoutNames[p.side].toLowerCase();
+          if (!active) frame.textContent = frame.title;
+          else frame.setAttribute("aria-label", "Inactive · " + frame.title);
+          frame.onclick = (event) => {
+            picker.value = p.side;
+            picker.onchange();
+            if (!event.detail) preview.querySelector("button")?.focus({ preventScroll: true });
+          };
+        }
+      }
+      return frame;
+    });
+    arrangePair(preview, panels, frames);
+  }
+
   function physicalSize(system, device, result, scaling) {
     const diagonals = db.panel_inches[device.id];
     const images = [];
@@ -516,7 +637,7 @@
       if (!size || !panel || !diagonal) return;
       const ppi = Math.hypot(...panel) / diagonal;
       const [w, h] = visibleSize(size, panel).map((n) => n / ppi);
-      images.push({ label, diagonal, ppi, w, h, inches: Math.hypot(w, h), area: w * h });
+      images.push({ index, label, diagonal, ppi, w, h, inches: Math.hypot(w, h), area: w * h });
     }
     const view = result.views[viewForScaling(result.views, scaling)];
     const paired = result.screen_fits || view?.parts;
@@ -604,24 +725,32 @@
     $("crop-limit").disabled = !pick.cropEnabled;
     if (document.activeElement !== $("crop-limit")) $("crop-limit").value = pick.cropLimit;
     const excluded = excludedSystems.has(s.id);
-    const placements = excluded ? null : comparePlacements(s, steps);
+    const placements = comparePlacements(s, steps);
     const changed = placements && placements.saved.first !== placements.preview.first;
     const status = $("comparison-status");
     const name = (id) => db.devices.find((d) => d.id === id)?.name || "Unmapped";
-    status.textContent = excluded
-      ? "Excluded from mapping in System explorer."
-      : !placements
-        ? ""
-        : changed
-          ? "My handhelds · " +
-            name(placements.saved.first) +
-            " → " +
-            placements.label +
-            " · " +
-            name(placements.preview.first)
-          : placements.saved.first
-            ? ""
-            : "This mode is unmapped in My handhelds and in this preview.";
+    const messages = [];
+    if (excluded) messages.push("Excluded from the current system set.");
+    if (changed) {
+      messages.push(
+        (excluded ? "If included" : "My handhelds") +
+          " · " +
+          name(placements.saved.first) +
+          " → " +
+          placements.label +
+          " · " +
+          name(placements.preview.first),
+      );
+    } else if (placements && !placements.saved.first) {
+      messages.push(
+        excluded
+          ? "This mode would be unplaced if included."
+          : "This mode is unmapped in My handhelds and in this preview.",
+      );
+    } else if (excluded && placements) {
+      messages.push("Potential placements show where this mode would fit if included.");
+    }
+    status.textContent = messages.join(" ");
     const sizes = new Map();
     const areas = [];
     for (const device of db.devices) {
@@ -668,18 +797,48 @@
         picture.hidden = true;
       }
       mini.append(picture);
-      wrap.append(mini);
+      const panels = panelPair(device, r);
+      if (panels) {
+        const group = el("span");
+        const frames = panels.map((p) => {
+          if (p.selected) return mini;
+          const frame = el("span");
+          frame.className = "mini";
+          if (p.fit) {
+            const image = el("i");
+            position(image, p.fit[pick.scaling], p.px);
+            frame.append(image);
+          } else frame.classList.add("inactive-panel");
+          return frame;
+        });
+        arrangePair(group, panels, frames);
+        wrap.append(group);
+      } else wrap.append(mini);
       b.append(wrap, el("b", d.name));
       const pair = sizes.get(d.id);
       const current = pair[pick.scaling];
       if (pair.aspect || pair.integer) {
-        if (r.screen_fits)
-          b.append(el("small", Object.keys(r.screen_fits).length + " of 2 panel fits modeled"));
-        else if (pair.aspect?.kind && pair.aspect.kind !== "Visible image")
-          b.append(el("small", pair.aspect.kind));
-        else if (current?.images.length) b.append(el("small", inches(current.images[0].diagonal) + " panel"));
-        for (const [scaling, size] of Object.entries(pair)) {
-          if (size) b.append(sizeLine(scaling, size));
+        if (panels && r.screen_fits) panelMetrics(b, panels, current);
+        else {
+          const active = panels?.find((p) => p.selected);
+          if (active) {
+            const diagonal = db.panel_inches[d.id]?.[panels.indexOf(active)];
+            b.append(
+              el(
+                "small",
+                [layoutNames[active.side], ratio(active.px), diagonal && inches(diagonal)]
+                  .filter(Boolean)
+                  .join(" · "),
+              ),
+            );
+          }
+          if (pair.aspect?.kind && pair.aspect.kind !== "Visible image")
+            b.append(el("small", pair.aspect.kind));
+          else if (!active && current?.images.length)
+            b.append(el("small", inches(current.images[0].diagonal) + " panel"));
+          for (const [scaling, size] of Object.entries(pair)) {
+            if (size) b.append(sizeLine(scaling, size));
+          }
         }
         if (!pair.integer) b.append(el("small", r.lcd ? "Segmented LCD" : "No integer fit"));
         if (largest && current?.area && Math.abs(current.area - largest) < 1e-9) {
@@ -690,11 +849,18 @@
       } else b.append(el("small", screenStatus(s, d, r.gate)));
       const role = placements?.saved.states[d.id];
       if (role === "primary" || (role === "secondary" && mapping.placement !== "single")) {
-        const label = role === "primary" ? "★ Primary" : "◎ Also fits";
+        const label = excluded
+          ? role === "primary"
+            ? "★ Potential primary"
+            : "◎ Potential also fits"
+          : role === "primary"
+            ? "★ Primary"
+            : "◎ Also fits";
         const badge = el(
           "span",
           label + (role === "primary" && placements.manual === d.id ? " · manual" : ""),
         );
+        if (role === "primary" && placements.manual === d.id) badge.append(manualPrimaryPin());
         const layout = placements.saved.layouts?.[d.id];
         if (layout) badge.append(" · " + layoutNames[layout]);
         const emphasis = placements.saved.emphases?.[d.id];
@@ -826,15 +992,25 @@
       $("sources").append(li);
     }
   }
+  function appendScreen(container, label) {
+    if (pick.testGrid) {
+      container.append($("active").querySelector(".grid-art").cloneNode(true));
+    } else {
+      const art = $("landscape").cloneNode(false);
+      art.removeAttribute("id");
+      art.getContext("2d").drawImage($("landscape"), 0, 0);
+      container.append(art);
+    }
+    container.append(el("b", label));
+  }
   function renderPaired(fits, d, system) {
     const preview = $("paired-preview");
     const lcdInteger = system.mode?.layout && pick.scaling === "integer";
-    preview.replaceChildren();
     $("detail-list").replaceChildren();
     $("views").replaceChildren();
     const descriptions = [];
+    let visibleScreens = 0;
     const sideBySide = system.mode?.layout === "side_by_side";
-    preview.classList.toggle("side-by-side", sideBySide);
     const labels = sideBySide
       ? { left: "Left", right: "Right" }
       : system.tv_output_panel
@@ -856,13 +1032,11 @@
       frame.style.aspectRatio = fit.panel.join("/");
       const active = el("span");
       active.className = "paired-active";
-      if (image) {
-        const art = $("landscape").cloneNode(false);
-        art.removeAttribute("id");
-        art.getContext("2d").drawImage($("landscape"), 0, 0);
-        active.append(art, el("b", label));
-      }
       position(active, image, fit.panel);
+      if (!active.hidden) {
+        appendScreen(active, label);
+        visibleScreens++;
+      }
       $(metric).textContent = image ? px(image) : lcdInteger ? "Undefined" : "No fit";
       frame.append(active);
       preview.append(frame);
@@ -901,13 +1075,19 @@
       });
       $("views").append(button);
     }
-    $("stage").setAttribute("aria-label", d.name + ". " + descriptions.join(". "));
+    $("pattern").hidden = !visibleScreens;
+    const sample = pick.testGrid ? "Calibration grid" : "Illustration";
+    $("stage").setAttribute(
+      "aria-label",
+      [d.name, visibleScreens && sample, ...descriptions].filter(Boolean).join(". "),
+    );
     $("diagram-caption").textContent = lcdInteger
       ? "Integer scaling is undefined for segmented LCDs."
-      : system.tv_output_panel
-        ? "Illustration fills the TV frame above the GamePad preview"
-        : "Illustration fitted to each original screen";
-    $("panel-aspect").textContent = "";
+      : !visibleScreens
+        ? "No picture available at this scale"
+        : system.tv_output_panel
+          ? sample + " · TV and GamePad"
+          : sample + " · " + (visibleScreens === 1 ? "one screen available" : "both screens");
     $("result-note").textContent = system.mode?.layout
       ? system.display_note
       : system.tv_output_panel
@@ -1157,7 +1337,7 @@
     const screenRequirement =
       s.screens == null ? "Unknown" : s.screens + " physical screen" + (s.screens === 1 ? "" : "s");
     const ruleLabel = s.screen_count_is_policy ? "Collection rule · " : "";
-    const illustration = $("active").classList.contains("test") ? "Calibration grid" : "Illustrative image";
+    const illustration = pick.testGrid ? "Calibration grid" : "Illustrative image";
     $("diagram-caption").textContent = excluded
       ? ruleLabel + screenRequirement + " required"
       : boundary
@@ -1330,6 +1510,10 @@
       $("diagram-caption").textContent = issue;
       $("gate-icon").textContent = "No integer fit";
     }
+    const stage = $("stage");
+    stage.setAttribute("role", "img");
+    if ($("panel").parentElement !== stage) stage.append($("panel"));
+    $("paired-preview").replaceChildren();
     $("panel").hidden = !!r.screen_fits;
     $("paired-preview").hidden = !r.screen_fits;
     if (r.screen_fits) renderPaired(r.screen_fits, d, s);
@@ -1342,15 +1526,12 @@
       pictures.className = "composed-pictures " + (stack ? "stacked" : "tiled");
       position(pictures, view.active, panel);
       $("active").hidden = true;
-      $("pattern").hidden = true;
+      $("pattern").hidden = pictures.hidden;
       const labels = s.mode?.layout === "side_by_side" ? ["Left", "Right"] : ["Upper", "Lower"];
       view.parts.forEach((size, i) => {
         const rect = el("span");
         position(rect, size, view.active);
-        const image = $("landscape").cloneNode(false);
-        image.removeAttribute("id");
-        image.getContext("2d").drawImage($("landscape"), 0, 0);
-        rect.append(image, el("b", labels[i]));
+        if (!rect.hidden) appendScreen(rect, labels[i]);
         pictures.append(rect);
         fact(
           labels[i] + " picture",
@@ -1358,15 +1539,23 @@
         );
       });
       $("panel").append(pictures);
-      $("diagram-caption").textContent = layoutNames[pick.layout] + " on one panel";
+      $("diagram-caption").textContent = layoutNames[pick.layout] + (pick.testGrid ? " · Grid" : " · Image");
       $("stage").setAttribute(
         "aria-label",
-        d.name + ". " + $("diagram-caption").textContent + ". " + view.parts.map(px).join(" and "),
+        d.name +
+          ". " +
+          illustration +
+          ". " +
+          layoutNames[pick.layout] +
+          " on one panel. " +
+          view.parts.map(px).join(" and "),
       );
     } else if (r.reason && !(alt && !view)) $("diagram-caption").textContent = r.reason;
     if (alt && s.mode?.layout && view)
       $("result-note").textContent =
         "Game & Watch LCD playfields. Repositioning requires separate screen views, such as MAME artwork layouts.";
+    const panels = panelPair(device, r);
+    if (panels) showPanels(panels, alternatives, picker);
     renderFleet(s, steps);
     renderEvidence(s, d);
     remember();
@@ -1390,12 +1579,17 @@
   $("crop-limit").onblur = () => {
     $("crop-limit").value = pick.cropLimit;
   };
-  if (db.mapping_rows)
-    SystemSelection.onChange(() => {
+  if (db.mapping_rows) {
+    function refreshPlacements() {
       excludedSystems = SystemSelection.read(db.mapping_rows);
       mapping = readMappingSettings(db.mapping_rows);
       render();
+    }
+    SystemSelection.onChange(refreshPlacements);
+    window.addEventListener("storage", (event) => {
+      if (event.key === MapperState.keys.mapping) refreshPlacements();
     });
+  }
   render();
   document.getElementById("explorer").replaceChildren(explorer);
   if (collectionWarning) document.getElementById("explorer").prepend(collectionWarning);
@@ -1461,7 +1655,7 @@
       const browsing = !text.trim();
       let matches;
       if (browsing) {
-        matches = entries.slice().sort((a, b) => a.group.localeCompare(b.group, "en"));
+        matches = entries.toSorted((a, b) => a.group.localeCompare(b.group, "en"));
       } else {
         matches = query
           ? entries

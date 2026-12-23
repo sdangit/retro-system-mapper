@@ -22,7 +22,10 @@ function openView(pathname, localStorage, sessionStorage) {
   });
   for (const script of ["settings-state", "system-selection"]) {
     const filename = require.resolve("../web/" + script + ".js");
-    vm.runInContext(fs.readFileSync(filename, "utf8"), context, { filename });
+    const code = fs
+      .readFileSync(filename, "utf8")
+      .replace("/* SYSTEM_PRESETS */", '["Popular classics",["sega.saturn","microsoft.xbox"]]');
+    vm.runInContext(code, context, { filename });
   }
   return { window, ...vm.runInContext("({ state: MapperState, selection: SystemSelection })", context) };
 }
@@ -39,7 +42,7 @@ test("stable and beta remember independent collections of excluded systems and t
   assert.deepEqual([...table.selection.read(catalog)], ["sega.saturn"]);
   assert.equal(table.state.view("table").modeVisibility, "collapse");
   assert.deepEqual([...beta.selection.read(catalog)], []);
-  assert.equal(beta.state.view("table").modeVisibility, "show");
+  assert.equal(beta.state.view("table").modeVisibility, "auto");
   assert.deepEqual([...table.selection.read({ ...catalog, newSystem: {} })], ["sega.saturn", "newSystem"]);
 });
 
@@ -60,4 +63,16 @@ test("saved sets track explicit members and notify other tabs", () => {
     /duplicate/,
   );
   assert.throws(() => first.selection.validate({ ...saved, active: "missing" }, () => true), /Unknown/);
+});
+
+test("the starter selection survives first settings changes and preserves legacy collections", () => {
+  const local = storage();
+  const { state, selection } = openView("/systems.html", local, storage());
+  const ids = ["sega.saturn", "microsoft.xbox", "bally.astrocade"];
+  assert.equal(selection.load(ids).active, "Popular classics");
+  local.setItem(state.keys.mapping, "{}");
+  assert.equal(selection.load(ids).active, "Popular classics");
+  const existing = storage();
+  existing.setItem(state.keys.collection, JSON.stringify({ ids: ["g350"] }));
+  assert.equal(openView("/systems.html", existing, storage()).selection.load(ids).active, "All systems");
 });

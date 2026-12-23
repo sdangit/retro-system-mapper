@@ -8,7 +8,7 @@
       .replace(/\p{M}/gu, "")
       .replace(/\+/g, "plus")
       .replace(/[^\p{L}\p{N}]/gu, "");
-  const rows = Array.from(body.rows, (node) => ({
+  const rows = Array.from(body.querySelectorAll("tr[data-system]"), (node) => ({
     ...node.dataset,
     name: node.querySelector("a").textContent,
     node,
@@ -82,7 +82,7 @@
   const active = $("active-set"),
     source = $("source-set");
   function populate(menu, value) {
-    const options = [];
+    const options = menu === source ? [new Option("Choose set…", "")] : [];
     for (const [label, names] of [
       ["Built-in", sets.builtins],
       ["My sets", work.custom.map((s) => s.name)],
@@ -103,9 +103,11 @@
   function showSets() {
     populate(active, work.active);
     populate(source, source.value);
-    additions = new Set([...sets.members(ids, work, source.value)].filter((id) => !selected.has(id)));
+    additions = new Set(
+      source.value ? [...sets.members(ids, work, source.value)].filter((id) => !selected.has(id)) : [],
+    );
     const count = additions.size;
-    $("add-set").textContent = count ? "Add " + count : "Included";
+    $("add-set").textContent = count ? "Add " + count : source.value ? "Included" : "Add";
     $("add-set").disabled = !count;
     const filtered = count - matches.filter((row) => additions.has(row.system)).length;
     $("add-hint").textContent = count
@@ -114,16 +116,20 @@
         ". " +
         (filtered ? "Add includes " + filtered + " hidden by filters. " : "")
       : "";
+    const minimum = Object.hasOwn(db.popularityPresets, work.active) && db.popularityPresets[work.active];
     const builtin = sets.builtins.includes(work.active);
     $("rename-set").hidden = $("delete-set").hidden = builtin;
     const pending = dirty();
     const stale = pending && conflict();
     $("set-help").textContent = stale
       ? "Sets changed in another tab. Save as a new copy to keep this selection or discard changes to reload."
-      : (builtin ? "Editing a built-in set creates a custom copy. " : "") +
+      : (minimum ? "Includes ratings of " + minimum + "/5 and up. " : "") +
+        (builtin ? "Editing a built-in set creates a custom copy. " : "") +
         (pending
           ? "Select Apply changes to save all edits and activate “" + work.active + "”."
-          : "Choose a set to load it, or add missing systems from another set.");
+          : minimum
+            ? ""
+            : "Choose a set to load it, or add missing systems from another set.");
     $("apply-systems").disabled = !pending || stale;
     $("discard-systems").disabled = !pending;
   }
@@ -190,7 +196,9 @@
     if (!remove) input.select();
   }
   input.oninput = () => input.setCustomValidity("");
-  $("cancel-set").onclick = () => dialog.close();
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    $("cancel-set").onclick = () => dialog.close();
+  }
   $("new-set").onclick = () => openDialog("New");
   $("copy-set").onclick = () => openDialog("Save as");
   $("rename-set").onclick = () => openDialog("Rename");
@@ -209,18 +217,24 @@
     const label = mapping?.label || "Unavailable";
     if (!mapping?.modes) {
       cell.textContent = label;
+      if (mapping?.manual) cell.append(manualPrimaryPin());
       return;
     }
     const details = cell.querySelector("details") || document.createElement("details");
     const summary = document.createElement("summary");
     summary.textContent = label;
     summary.setAttribute("aria-label", label + " · Primary by display mode for " + row.name);
+    if (mapping.manual) {
+      summary.append(manualPrimaryPin("Manual primary in one or more modes"));
+      summary.setAttribute("aria-label", summary.getAttribute("aria-label") + " · Includes manual primaries");
+    }
     details.replaceChildren(summary);
     for (const mode of mapping.modes) {
       const line = document.createElement("div");
       const title = document.createElement("strong");
       title.textContent = mode.name;
       line.append(title, mode.device);
+      if (mode.manual) line.append(manualPrimaryPin());
       details.append(line);
     }
     if (!details.isConnected) cell.replaceChildren(details);
@@ -236,16 +250,23 @@
     const modes = facts.display_modes.map((mode, index) => {
       const pick = settings.picks[pickKey(key, mode)];
       const { first } = rankPlacements({ ...facts, devices }, index, settings, pick);
-      return { name: mode.label || mode.name, id: first, device: db.devices[first] || "Unplaced" };
+      return {
+        name: mode.label || mode.name,
+        id: first,
+        manual: !!first && first === pick,
+        device: db.devices[first] || "Unplaced",
+      };
     });
     const unique = [...new Set(modes.map((mode) => mode.id).filter(Boolean))];
     if (!unique.length) return { state: "unplaced", label: "Unplaced" };
     const partial = modes.some((mode) => !mode.id);
+    const manual = modes.some((mode) => mode.manual);
     const extra = unique.length > 1 ? " + " + (unique.length - 1) : "";
     return {
       state: partial ? "partial" : "mapped",
       label: db.devices[unique[0]] + extra + (partial ? " · Partial" : ""),
-      modes: partial || extra ? modes : null,
+      manual,
+      modes: partial || extra || (manual && modes.length > 1) ? modes : null,
     };
   }
 
@@ -259,10 +280,11 @@
     );
     const selected = groups.flatMap((group) => group.members);
     const settings = readMappingSettings(db.rows);
+    const added = selected.filter((id) => !defaults.includes(id));
+    // Only render an interim list when waiting for additional device profiles.
+    if (current === 1 && added.length) render();
     try {
-      const profiles = await Promise.all(
-        selected.filter((id) => !defaults.includes(id)).map(HandheldCollection.load),
-      );
+      const profiles = await Promise.all(added.map(HandheldCollection.load));
       if (current !== revision) return;
       for (const profile of profiles) db.devices[profile.device.id] = profile.device.name;
       for (const row of rows) row.mapping = summarize(row.system, selected, settings);
@@ -284,6 +306,7 @@
       groups.get(label).push(row);
     }
     return [...groups].sort(([a], [b]) => {
+      if (field === "popularity") return b - a;
       if (field === "category")
         return categories.findIndex((o) => o.value === a) - categories.findIndex((o) => o.value === b);
       return Number(!a) - Number(!b) || a.localeCompare(b, "en", { numeric: true });
@@ -292,7 +315,7 @@
 
   const headings = new Map();
   const lastView = MapperState.view("library");
-  for (const key of ["search", "show", "category", "group", "sort"])
+  for (const key of ["search", "show", "category", "popularity", "group", "sort"])
     $("library-" + key).value = lastView[key];
   const browseCollapsed = new Set(lastView.collapsed);
   const searchCollapsed = new Set(lastView.searchCollapsed);
@@ -333,7 +356,7 @@
     matchingGroups.push(key);
     const expanded = !collapsed.has(key);
     toggle.setAttribute("aria-expanded", String(expanded));
-    th.colSpan = $("library-group").value === "decade" ? 6 : 5;
+    th.colSpan = $("library-group").value === "decade" ? 7 : 6;
     const count = items.filter(included).length;
     check.checked = count === items.length;
     check.indeterminate = count > 0 && count < items.length;
@@ -378,11 +401,13 @@
   function render(message) {
     const query = normalize($("library-search").value);
     const category = $("library-category").value;
+    const popularity = $("library-popularity").value;
     const show = $("library-show").value,
       group = $("library-group").value,
       sort = $("library-sort").value;
     matches = rows.filter(
       (row) =>
+        Number(row.popularity) >= Number(popularity) &&
         (!category || row.category === category) &&
         (!query || row.terms.some((term) => term.includes(query))) &&
         (show === "all" ||
@@ -391,6 +416,7 @@
             : row.state === show)),
     );
     matches.sort((a, b) => {
+      if (sort === "popularity") return b.popularity - a.popularity || a.name.localeCompare(b.name);
       if (sort !== "name" && a.year !== b.year) {
         if (!a.year || !b.year) return a.year ? -1 : 1;
         return sort === "oldest" ? a.year - b.year : b.year - a.year;
@@ -403,6 +429,7 @@
       search: $("library-search").value,
       show,
       category,
+      popularity,
       group,
       sort,
       collapsed: [...browseCollapsed],
@@ -424,7 +451,9 @@
     else
       for (const [label, items] of groupRows(matches, group)) {
         const parent = heading(
-          label || (group === "generation" ? "No assigned generation" : "Unknown year"),
+          group === "popularity"
+            ? label + "/5 · " + db.popularityLabels[label]
+            : label || (group === "generation" ? "No assigned generation" : "Unknown year"),
           items,
         );
         ordered.push(parent.tr);
@@ -522,7 +551,13 @@
     searchCollapsed.clear();
     render();
   };
-  for (const id of ["library-show", "library-category", "library-group", "library-sort"])
+  for (const id of [
+    "library-show",
+    "library-category",
+    "library-popularity",
+    "library-group",
+    "library-sort",
+  ])
     $(id).onchange = () => render();
   for (const node of document.querySelectorAll(".library-controls,.library-actions,.library-save"))
     node.hidden = false;
@@ -533,6 +568,5 @@
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refreshMappings();
   });
-  render();
   refreshMappings();
 })();

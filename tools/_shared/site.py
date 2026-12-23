@@ -18,7 +18,7 @@ from .criteria import criteria_data
 from .performance import model_performance
 from .review_page import discovery_page, review_page
 from .system_explorer import CATEGORIES, category_options, systems_page
-from .system_sets import system_selection_script
+from .system_sets import POPULARITY_LABELS, system_selection_script
 from .theme import page_template
 
 STATE_LABELS = {"primary": "Primary", "secondary": "Also fits"}
@@ -51,7 +51,7 @@ def handheld_groups(models, inventory):
 
 
 def system_search_terms(facts):
-    aliases = system_folder_aliases(default_devices(), read_json("imports/baseline.json"))
+    aliases = system_folder_aliases(read_json("devices.json"), read_json("imports/baseline.json"))
     search_names = system_search_names()
     return {key: sorted({key, row["name"], *search_names[key], *aliases[key]}) for key, row in facts.items()}
 
@@ -85,13 +85,17 @@ def overview(report=None, facts=None, search_terms=None):
         facts = criteria_data(report, [inventory[key] for key in columns], performance=performance)
     ranked = json.loads(
         subprocess.run(
-            ["node", str(WEB / "placement-ranking.js"), "--allow-different"],
+            ["node", str(WEB / "placement-ranking.js"), "--allow-different", "--controls-first"],
             input=json.dumps(facts),
             capture_output=True,
             check=True,
             text=True,
         ).stdout
     )
+
+    # Size the first paint using the same default assignments as the static tables.
+    unplaced = sum(not any(mode["first"] for mode in modes) for modes in ranked.values())
+    full = sum(all(mode["first"] for mode in modes) for modes in ranked.values())
 
     def device_header(device):
         scope = "<br/><small>Dual-screen handheld</small>" if device.get("dual_screen_only") else ""
@@ -100,7 +104,7 @@ def overview(report=None, facts=None, search_terms=None):
     headers = "".join(device_header(inventory[key]) for key in columns)
     rows = []
     other_destinations = {}
-    shown_states = set()
+    shown_states = {state: set() for state in MARKS}
     for key in sorted(facts, key=lambda k: reviews[k]["name"].casefold()):
         base = escape(facts[key]["name"])
         kind = facts[key]["kind"]
@@ -117,7 +121,7 @@ def overview(report=None, facts=None, search_terms=None):
                     cells.append(f'<td title="{reason}">—</td>')
                     continue
                 cells.append(f'<td data-state="{state}" title="{reason}">{STATE_LABELS[state]}</td>')
-                shown_states.add(state)
+                shown_states[state].add(key)
                 query = {"device": device, "system": key, "scaling": "aspect", "mode": i}
                 href = f"display.html?{escape(urlencode(query))}#system-{escape(key)}"
                 assignments[device].setdefault(state, []).append((label, name, href, reason))
@@ -155,10 +159,10 @@ def overview(report=None, facts=None, search_terms=None):
     )
     legend = []
     for state, mark in MARKS.items():
-        hidden = ' hidden="hidden"' if state not in shown_states else ""
+        hidden = ' hidden="hidden"' if not shown_states[state] else ""
         legend.append(
             f'<li data-key="{state}"{hidden}><span class="assignment-mark" aria-hidden="true">{mark}</span>'
-            f'<span id="key-{state}">{STATE_LABELS[state]}</span><strong></strong></li>'
+            f'<span id="key-{state}">{STATE_LABELS[state]}</span><strong>{len(shown_states[state])}</strong></li>'
         )
     group_styles = []
     for category, kinds in CATEGORIES.items():
@@ -175,6 +179,7 @@ def overview(report=None, facts=None, search_terms=None):
     if search_terms is None:
         search_terms = system_search_terms(facts)
     system_groups = set(CATEGORIES) | {"Unknown year", "No assigned generation"}
+    system_groups.update(f"{n}/5 · {label}" for n, label in POPULARITY_LABELS.items())
     system_groups.update(
         label + "-subgroup" for kinds in CATEGORIES.values() if len(kinds) > 1 for label in kinds.values()
     )
@@ -215,6 +220,11 @@ def overview(report=None, facts=None, search_terms=None):
         .replace("/* DIAGNOSTICS_JS */", (WEB / "placement-diagnostics.js").read_text())
         .replace("/* OVERVIEW_JS */", (WEB / "overview.js").read_text(encoding="utf-8"))
         .replace("/* GROUP_FILTERS */", "\n".join(group_styles))
+        .replace("COVERAGE_TOTAL", str(len(ranked)))
+        .replace("COVERAGE_FULL", str(full))
+        .replace("COVERAGE_PARTIAL", str(len(ranked) - full - unplaced))
+        .replace("COVERAGE_UNPLACED", str(unplaced))
+        .replace("HANDHELD_COUNT", str(len(columns)))
         .replace("<!-- COLGROUPS -->", colgroups)
         .replace("<!-- RATIO_HEADERS -->", aspect_headers)
         .replace("<!-- DEVICES -->", headers)

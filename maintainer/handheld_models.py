@@ -308,6 +308,16 @@ def normalize(raw, sheet, checked):
             model["controls_source"] = "https://genretrogames.com/pages/r36s-user-manual"
         if slug in PLAYBACK_GRIDS:
             model["panel_px"], model["display_source"] = PLAYBACK_GRIDS[slug]
+        if slug == "anbernic-rg-47g1":
+            model.update(
+                hardware_source="https://anbernic.com/products/rg-47g1",
+                ram=None,
+                ram_options=["4 GB", "8 GB"],
+                aliases=["RG47G1"],
+            )
+            # The listing shares this placeholder with other upcoming models.
+            if model["upcoming"] and model["released"] == "2027 / 11":
+                model["released"] = None
         if slug == "ayaneo-geek-1s":
             model["panel_px"] = None
             model["resolution"] = "1920 x 1200 or 1280 x 800"

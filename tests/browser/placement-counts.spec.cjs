@@ -5,17 +5,22 @@ test("handheld totals count matching systems once across modes and views", async
   await page.goto("/index.html");
   const search = page.locator("#system-search");
   await search.fill("Atari 7800 ProSystem");
-  const totals = page.locator('th[data-device="g350"] .placement-counts');
+  const totals = page.locator('th[data-device="pocket-nova"] .placement-counts');
   await expect(totals).toHaveText(["★ 0 ◎ 1", "★ 0 ◎ 1"]);
   await page.locator("#edit-primaries").click();
-  const entries = page.locator('#by-handheld td[data-device="g350"] li[data-system="atari.7800"]');
+  const entries = page.locator('#by-handheld td[data-device="pocket-nova"] li[data-system="atari.7800"]');
+  await expect(page.locator("#priority")).toHaveValue("controls");
+  await expect(page.locator("#mode-visibility")).toHaveValue("auto");
+  await expect(entries.locator(".system-disclosure .mode-suffix")).toBeHidden();
+  await expect(entries.locator(".system-disclosure .mode-suffix")).toHaveCount(1);
   await entries.locator(".system-name").click();
-  await page.locator("#primary-target").selectOption("g350");
+  await page.locator("#primary-target").selectOption("pocket-nova");
   await page.locator("#apply-primary").click();
   await expect(entries).toHaveCount(2);
+  await expect(entries.locator(".system-name .mode-suffix:visible")).toHaveCount(2);
   await expect(totals).toHaveText(["★ 1 ◎ 0", "★ 1 ◎ 0"]);
   await page.locator('.view-links a[href="#matrix"]').click();
-  const pinned = page.locator('#matrix .compact-headers [data-device="g350"] .placement-counts');
+  const pinned = page.locator('#matrix .compact-headers [data-device="pocket-nova"] .placement-counts');
   await expect(pinned).toHaveText("★ 1 ◎ 0");
   await page.locator("#filter-toggle").click();
   await page.getByRole("button", { name: "Show only Also fits" }).click();
@@ -32,6 +37,9 @@ test("handheld totals count matching systems once across modes and views", async
 test("the legend counts unique systems across handhelds and separates partial from unplaced", async ({
   page,
 }) => {
+  await page.goto("/systems.html");
+  await page.locator("#active-set").selectOption("All systems");
+  await page.locator("#apply-systems").click();
   await page.goto("/index.html");
   const legend = page.locator(".assignment-key");
   const counts = legend.locator("strong");

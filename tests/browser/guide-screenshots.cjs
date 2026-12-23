@@ -56,7 +56,7 @@ async function capture(browser) {
 
   const overview = await open("index.html", 1360, 1500);
   await overview.locator("#coverage-counts").waitFor();
-  await overview.fill("#system-search", "Atari");
+  await overview.fill("#system-search", "Nintendo");
   await save(overview, "my-handhelds-overview", null, "#by-handheld table");
 
   const editor = await open("index.html", 1200, 1150);
@@ -99,7 +99,13 @@ async function capture(browser) {
   await blocked.close();
 
   const display = await open(
-    "display.html?system=nintendo.game-boy-advance&device=rg-sp&scaling=integer",
+    "display.html?" +
+      new URLSearchParams({
+        system: "nintendo.game-boy-advance",
+        device: "rg-sp",
+        scaling: "integer",
+        collection: JSON.stringify(["rg-sp", "rc-anbernic-rg-476h"]),
+      }),
     1200,
     1010,
   );
@@ -111,7 +117,7 @@ async function capture(browser) {
   await filters.selectOption("#mode-visibility", "collapse");
   await filters.fill("#system-search", "Atari Lynx");
   await filters.click(
-    '#by-handheld td[data-device=cube-xx] li[data-system="atari.lynx"] .system-disclosure summary',
+    '#by-handheld td[data-device=rc-anbernic-rg-rotate] li[data-system="atari.lynx"] .system-disclosure summary',
   );
   await save(filters, "table-filters", ".set-summary", "#by-handheld table");
 

@@ -4,7 +4,9 @@ const MapperState = (() => {
   const prefix = "retro-system-mapper:";
   const keys = {
     theme: prefix + "theme",
+    palette: prefix + "palette",
     collection: prefix + "collection:v2:" + dir,
+    primaryEdits: prefix + "primary-edits:v1:" + dir,
     mapping: prefix + "criteria:v2:" + dir + "index.html",
     sets: prefix + "system-sets:v1:" + dir,
     excluded: prefix + "excluded-systems:v1:" + dir,
@@ -19,14 +21,15 @@ const MapperState = (() => {
       category: "",
       roles: null,
       editPrimaries: false,
-      modeVisibility: "show",
-      reasonVisibility: "collapse",
+      modeVisibility: "auto",
+      reasonVisibility: "show",
       noteVisibility: "collapse",
     },
     library: {
       search: "",
       show: "all",
       category: "",
+      popularity: "",
       group: "category",
       sort: "name",
       collapsed: [],
@@ -71,5 +74,12 @@ const MapperState = (() => {
   } catch {
     /* Storage can be disabled for offline files. */
   }
-  return { keys, readTab, view, remember };
+  return {
+    keys,
+    tableDefaults: defaults.table,
+    readTab,
+    view,
+    remember,
+    palettes: ["forest", "ocean", "plum", "ember"],
+  };
 })();

@@ -10,7 +10,7 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await page.getByRole("button", { name: "Add handheld", exact: true }).click();
   await expect(page.locator("#owned-models")).toContainText("Predator Atlas 8");
   const entry = page.locator(
-    '#by-handheld td[data-device="cube-xx"] [data-system="atari.lynx"] a[href*="collection="]',
+    '#by-handheld td[data-device="rc-anbernic-rg-rotate"] [data-system="atari.lynx"] a[href*="collection="]',
   );
   await expect(entry).toContainText(/portrait/i);
   await entry.evaluate((link) => link.scrollIntoView({ block: "center" }));
@@ -19,9 +19,9 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await entry.click();
   const picker = page.getByRole("combobox", { name: "Choose handheld" });
   const mode = page.getByLabel("Source video mode");
-  await expect(picker).toHaveValue("cube-xx");
+  await expect(picker).toHaveValue("rc-anbernic-rg-rotate");
   await expect(picker.getByRole("option", { name: /Predator Atlas 8/i })).toHaveCount(1);
-  await expect(page.getByRole("combobox", { name: "Original system" })).toHaveValue("Atari Lynx");
+  await expect(page.getByRole("combobox", { name: "System", exact: true })).toHaveValue("Atari Lynx");
   await expect(mode).toHaveValue("1");
   expect(new URL(page.url()).hash).toBe("");
   expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -42,11 +42,11 @@ test("open a table placement at the top and cycle handhelds without losing its m
   await expect(next).toBeFocused();
   expect(Math.abs((await page.evaluate(() => scrollY)) - previewY)).toBeLessThanOrEqual(1);
   await page.getByRole("button", { name: "Previous handheld" }).click();
-  await expect(picker).toHaveValue("cube-xx");
-  await expect(selected).toHaveAttribute("data-device", "cube-xx");
+  await expect(picker).toHaveValue("rc-anbernic-rg-rotate");
+  await expect(selected).toHaveAttribute("data-device", "rc-anbernic-rg-rotate");
 });
 
-test("changing original systems keeps the handheld and recalls each playback layout", async ({ page }) => {
+test("changing systems keeps the handheld and recalls each playback layout", async ({ page }) => {
   const params = new URLSearchParams({
     system: "nintendo.game-boy-advance",
     collection: JSON.stringify(["rg-ds", "odin-3"]),
@@ -54,7 +54,7 @@ test("changing original systems keeps the handheld and recalls each playback lay
   await page.goto("/display.html?" + params);
   const handheld = page.getByRole("combobox", { name: "Choose handheld" });
   await handheld.selectOption("odin-3");
-  const original = page.getByRole("combobox", { name: "Original system" });
+  const original = page.getByRole("combobox", { name: "System", exact: true });
   const layout = page.locator("#playback-layout");
   async function choose(name) {
     await original.fill(name);
@@ -178,4 +178,114 @@ test("DS screen emphasis follows the original screen across wide and vertical ha
   await page.goto("/index.html");
   await page.locator("#mapping-settings summary").click();
   await expect(page.locator("#screen-emphasis")).toHaveValue("upper");
+});
+
+test("test grid follows both screens, layout changes and system changes", async ({ page }) => {
+  const params = new URLSearchParams({
+    system: "nintendo.ds",
+    device: "rg-ds",
+    collection: JSON.stringify(["rg-ds", "odin-3"]),
+  });
+  await page.goto("/display.html?" + params);
+  const toggle = page.getByRole("button", { name: "Test grid" });
+  const grids = page.locator("#stage .grid-art:visible");
+  const layout = page.locator("#playback-layout");
+  const original = page.getByRole("combobox", { name: "System", exact: true });
+  async function checkPair() {
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(grids).toHaveCount(2);
+    await expect(page.locator("#stage b:visible")).toHaveText(["Upper", "Lower"]);
+    await expect(page.locator("#stage canvas:visible")).toHaveCount(0);
+    await expect(page.locator("#stage")).toHaveAccessibleName(/Calibration grid/);
+  }
+  await toggle.click();
+  await checkPair();
+  await page.locator("#views").getByText("Integer scale").click();
+  await checkPair();
+  await page.locator("#preview-handheld").selectOption("odin-3");
+  await layout.selectOption("stacked");
+  await checkPair();
+  await layout.selectOption("side_by_side");
+  await page.locator("#preview-emphasis").press("Home");
+  await checkPair();
+  expect((await grids.first().boundingBox()).width).toBeGreaterThan((await grids.last().boundingBox()).width);
+  await original.fill("Nintendo Game Boy Advance");
+  await original.press("Enter");
+  await expect(grids).toHaveCount(1);
+  await original.fill("Nintendo DS");
+  await original.press("Enter");
+  await checkPair();
+  const pictureSizes = (locator) =>
+    locator.evaluateAll((nodes) => nodes.map((node) => [node.clientWidth, node.clientHeight]));
+  const gridSizes = await pictureSizes(grids);
+  await toggle.click();
+  await expect(grids).toHaveCount(0);
+  await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
+  expect(await pictureSizes(page.locator("#stage canvas:visible"))).toEqual(gridSizes);
+  await layout.selectOption("");
+  await expect(toggle).toBeHidden();
+  await page.locator("#preview-handheld").selectOption("rg-ds");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#stage canvas:visible")).toHaveCount(2);
+});
+
+test("Display Explorer opens on the mode primary and respects a chosen handheld", async ({ page }) => {
+  await page.goto("/display.html");
+  const picker = page.locator("#preview-handheld");
+  await expect(picker).toHaveValue("rc-anbernic-rg-476h");
+  await picker.selectOption("pocket-nova");
+  await page.reload();
+  await expect(picker).toHaveValue("pocket-nova");
+  await page.goto("/display.html?system=atari.lynx&mode=1");
+  await expect(picker).toHaveValue("rc-anbernic-rg-rotate");
+  await page.goto("/display.html?system=atari.lynx&mode=1&device=pocket-nova");
+  await expect(picker).toHaveValue("pocket-nova");
+});
+
+test("potential placements follow saved rules without adding excluded systems", async ({ page, context }) => {
+  const mapper = await context.newPage();
+  await mapper.goto("/index.html");
+  await page.goto("/display.html?system=bally.astrocade");
+  const selected = page.locator('#devices [aria-pressed="true"]');
+  const status = page.locator("#comparison-status");
+  await expect(status).toContainText("Excluded from the current system set");
+  await expect(selected).toContainText("★ Potential primary");
+  const alternate = page.locator('#devices [data-device="pocket-nova"]');
+  await expect(alternate).toContainText("◎ Potential also fits");
+  await expect(mapper.locator("#coverage-total")).toHaveText("58");
+  await expect(mapper.locator('#matrix tr[data-system="bally.astrocade"]')).toHaveCount(0);
+  await mapper.locator("#mapping-settings summary").click();
+  await mapper.locator("#placement").selectOption("single");
+  await expect(alternate).not.toContainText("Potential also fits");
+  await expect(selected).toContainText("★ Potential primary");
+  await mapper.goto("/systems.html");
+  await mapper.locator("#active-set").selectOption("All systems");
+  await expect(selected).toContainText("★ Potential primary");
+  await mapper.locator("#apply-systems").click();
+  await expect(selected).toContainText("★ Primary");
+  await expect(status).toBeEmpty();
+});
+
+test("excluded modes with no qualifying handheld explain the outcome", async ({ page }) => {
+  await page.goto("/display.html?system=runtime.flash");
+  await expect(page.locator("#comparison-status")).toContainText("would be unplaced if included");
+  await expect(page.locator("#devices")).not.toContainText("Potential primary");
+});
+
+test("a saved primary still guides the preview of an excluded system", async ({ page }) => {
+  await page.goto("/index.html");
+  await expect(page.locator("#coverage-total")).toHaveText("58");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "retro-system-mapper:criteria:v2:/index.html",
+      JSON.stringify({ priority: "display", picks: { '["bally.astrocade",""]': "pocket-nova" } }),
+    );
+  });
+  await page.reload();
+  await expect(page.locator("#priority")).toHaveValue("display");
+  await page.goto("/display.html?system=bally.astrocade");
+  await expect(page.locator("#preview-handheld")).toHaveValue("pocket-nova");
+  const card = page.locator('#devices [data-device="pocket-nova"]');
+  await expect(card).toContainText("★ Potential primary · manual");
+  await expect(card.locator(".manual-pin")).toBeVisible();
 });

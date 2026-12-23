@@ -23,7 +23,7 @@ class EmbeddedData(HTMLParser):
             self.reading = attributes.get("id") == "catalog-data"
         if tag in ("script", "img", "iframe", "link"):
             asset = attributes.get("src") or attributes.get("href")
-            if asset:
+            if asset and urlsplit(asset).scheme != "data":
                 self.dependencies.append(asset)
 
     def handle_endtag(self, tag):
@@ -333,8 +333,14 @@ class ExplorerTests(unittest.TestCase):
         )
         handheld = main.find('.//section[@id="by-handheld"]//table')
         matrix = main.find('.//section[@id="matrix"]//table')
-        devices = ["cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nova", "rg-sp"]
-        expected_groups = [("1:1", 1), ("31:27", 1), ("4:3", 3), ("3:2", 1)]
+        devices = [
+            "rc-anbernic-rg-rotate",
+            "rc-anbernic-rg-476h",
+            "pocket-nova",
+            "rc-retroid-pocket-6",
+            "rc-thor",
+        ]
+        expected_groups = [("1:1", 1), ("4:3", 2), ("16:9", 2)]
         for table in (handheld, matrix):
             groups = table.findall(".//thead/tr/th[@scope='colgroup']")
             self.assertEqual([(g.text, int(g.get("colspan"))) for g in groups], expected_groups)
@@ -363,6 +369,15 @@ class ExplorerTests(unittest.TestCase):
                     self.assertNotIn(pair, actual)
                     actual[pair] = state
             self.assertEqual(actual, expected)
+
+    def test_only_inline_icons_are_self_contained(self):
+        parser = EmbeddedData()
+        parser.feed(
+            '<link rel="icon" href="data:image/svg+xml,%3Csvg/%3E">'
+            '<link rel="icon" href="favicon.ico">'
+            '<link rel="icon" href="https://example.org/favicon.ico">'
+        )
+        self.assertEqual(parser.dependencies, ["favicon.ico", "https://example.org/favicon.ico"])
 
     def test_scoped_evidence_and_portable_export(self):
         parser = EmbeddedData()

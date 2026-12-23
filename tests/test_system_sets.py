@@ -3,6 +3,7 @@
 import unittest
 
 from tools._shared.catalog import read_json
+from tools._shared.system_sets import popularity_presets, popularity_scores
 from tools.mapping import REFERENCE_KINDS
 
 
@@ -13,8 +14,15 @@ class SystemSetTests(unittest.TestCase):
         for name, members in sets.items():
             self.assertFalse(set(members) - selectable, name)
             self.assertEqual(len(members), len(set(members)), name)
-        classics = sets.pop("Popular classics")
-        self.assertEqual(len(classics), 42)
+        tiers = read_json("system-popularity.json")
+        self.assertEqual(set(tiers), set("12345"))
+        self.assertEqual(sum(map(len, tiers.values())), len(selectable))
+        self.assertEqual(set(popularity_scores()), selectable)
+        presets = popularity_presets()
+        essentials, classics, extended = map(set, presets.values())
+        self.assertEqual([len(essentials), len(classics), len(extended)], [30, 58, 90])
+        self.assertTrue(essentials < classics < extended < selectable)
+        self.assertTrue({"runtime.dos", "sony.vita", "engine.scummvm", "commodore.amiga-family"} <= classics)
         self.assertTrue(
             set(
                 "atari.5200 atari.jaguar atari.jaguar-cd platform.3do philips.cd-i nintendo.virtual-boy nintendo.dsi nintendo.wii-u microsoft.xbox microsoft.xbox-360 sony.ps3".split()

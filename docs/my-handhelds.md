@@ -4,7 +4,7 @@
 
 If you have a release ZIP, extract the entire archive and open `index.html`. Each page shows the website version in its footer.
 
-Run `make build` from the repository root with Python 3.9 or newer and Node.js on your path, then open `dist/index.html`. The generated site works offline. The initial view uses **Display first**, **Aspect fit**, and **Allow other aspect ratios**. The starting collection is the RG CubeXX, six-button Pocket Classic, G350, RG477V, Pocket Nova, and RG SP, in that order. Each documented source mode gets one primary when a target qualifies. Mode links in the handheld table open the corresponding Display Explorer comparison.
+Run `make build` from the repository root with Python 3.9 or newer and Node.js on your path, then open `dist/index.html`. The generated site works offline. The initial view uses **Controls first**, **Aspect fit**, and **Allow other aspect ratios**. The starting collection is the Anbernic RG Rotate, Anbernic RG476H, Retroid Pocket Nova, Retroid Pocket 6 and AYN Thor, in that order. The Rotate shows how a square panel handles vertical arcade games. The two 4:3 handhelds demonstrate overlap, the Pocket 6 covers widescreen games and the Thor handles dual-screen systems. A saved collection takes precedence over these starters. Each documented source mode gets one primary when a target qualifies. Mode links in the handheld table open the corresponding Display Explorer comparison.
 
 **Mapping settings → Placement** controls where else a mode appears. All three options keep the same primary and respect manual picks.
 
@@ -34,7 +34,21 @@ Clear **Allow other aspect ratios** to require a matching panel shape. **Min. co
 
 Two optional screen-layout fallbacks let a single display show both game screens or a dual-screen handheld use its best panel for a single-screen game. For DS, DSi and 3DS on one panel, choose equal scale or maximize the upper or lower screen. The mapper compares stacked and side-by-side layouts. All enabled layouts compete on your display and control criteria. The original screen arrangement breaks a tie before performance and collection order. The handheld table names each selected fallback layout, and its link opens that preview.
 
-Choose **Controls first** to prioritize native controls and original button layout. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned. Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Select **Done editing** to use the usual Display Explorer links. Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
+**Controls first** prioritizes native controls and the original button layout. Choose **Display first** to prioritize the screen fit. Click a matrix cell to inspect coverage, controls and the reason for a placement or exclusion. RetroCatalog estimates can break ties within a panel-shape group. Collection order settles remaining ties. Open **Mapping settings** to change how systems are assigned.
+
+Turn on **Edit primaries** beside the table switch, then select a system or mode in either table. Choose a qualifying handheld or **Automatic** and select **Apply**. Each change takes effect immediately.
+
+While editing, a bar stays at the bottom of the screen. It counts the display modes whose manual assignments differ from when you started, even if you change the same mode several times. **Revert changes** restores those assignments and keeps editing open. It leaves filters, mapping settings and your handheld collection alone. Reloading in the same tab keeps the session. Select **Done editing** in the bar or above the table to keep your changes, end the session and restore the usual Display Explorer links.
+
+Emulator availability and gameplay research are available on the Review page. [Display calculations](display.md) · [Performance estimates](performance.md)
+
+### Manual primaries
+
+An outlined pushpin marks a manual primary in both tables and in System Explorer and Display Explorer. Picks are saved per display mode, even when you pick the same handheld the mapper would choose automatically. Expand grouped modes to see which ones have pins.
+
+Choose **Manual primaries** beside the placement legend to review all saved picks across system sets. Removing a handheld, excluding a system or changing criteria can make a pick inactive. The mapper uses automatic placement for included systems until the saved handheld qualifies again. Re-adding a handheld restores eligible picks.
+
+Choose **Reset** for one pick or **Reset all to automatic** for the entire list, including inactive picks. Review your changes and choose **Apply** to save them. **Cancel** discards the changes.
 
 ## Read and filter the table
 
@@ -46,11 +60,13 @@ Each handheld header counts unique systems matching the current filters. **★**
 
 Search by system name or folder alias beside the table switch. Open **Filters** to narrow either view by category or placement. Select a handheld’s column heading to read its performance estimates and sources.
 
-Under **Filters → Additional information**, choose **Show**, **Collapse** or **Hide** separately for **Display modes**, **Why unplaced** and **Game notes**. Show keeps the information visible. One arrow beside the system opens all collapsed sections for that entry. Hidden sections disappear from both tables. If nothing is collapsed, there’s no arrow. **Clear filters** clears the search and restores the defaults, with display modes shown and both explanations and game notes collapsed.
+Under **Filters → Additional information**, **Display modes** starts on **Auto**. In **By handheld**, mode labels appear inline when modes have different primary handhelds or only some modes are mapped. For example, Atari Lynx shows which handheld gets Portrait and which gets Landscape. Other mode labels stay behind the arrow. In **System matrix**, Auto shows mode labels on every row that has one.
+
+**Why unplaced** starts on **Show** so you can read the reason immediately. **Game notes** starts on **Collapse**. You can choose **Show**, **Collapse** or **Hide** for each detail. One arrow opens all collapsed sections for that entry. **Clear filters** clears the search, shows all categories and roles, and restores these detail defaults.
 
 In **By handheld**, selecting the system name opens the first mapped mode. Select a specific mode from the list when several are available. The **System matrix** keeps one row per mode because assignments can differ.
 
-![With Display modes collapsed, the arrow beside Atari Lynx reveals its Portrait mode on the CubeXX.](images/table-filters.png)
+![With Display modes collapsed, the arrow beside Atari Lynx reveals its Portrait mode on the RG Rotate.](images/table-filters.png)
 
 ## Find out why a mode is unplaced
 
@@ -66,11 +82,22 @@ Suggestions appear only when the mapper verifies that changing one setting would
 
 ## Choose systems in System Explorer
 
-Open **System explorer** to choose the systems you want to map. Search by name or folder alias, or group by category, generation, or release decade. Click a group name to collapse or expand its rows, or use **Collapse all groups** for a compact index.
+Open **System explorer** to choose the systems you want to map. Search by name or folder alias, or group by category, popularity, generation, or release decade. Click a group name to collapse or expand its rows, or use **Collapse all groups** for a compact index.
 
 ### System sets
 
-**System set** loads a selection across the entire catalog. **All systems** follows the catalog as it grows. **Popular classics** includes 42 systems, combining our original 31 picks with the systems covered by Vimm’s Lair. Changing any built-in selection creates a named custom copy. Existing exclusions migrate to **Custom set 1**.
+New installations start with **Popular classics**. Choose **System set** to load a different selection, then **Apply changes** to update My handhelds. An existing collection or mapping configuration that previously used the full catalog keeps **All systems**. Saved custom sets keep their members.
+
+| System set | Rating | Systems |
+| --- | --- | ---: |
+| Essentials | 4–5 | 30 |
+| Popular classics | 3–5 | 58 |
+| Extended classics | 2–5 | 90 |
+| All systems | 1–5 | 231 |
+
+Popularity is an editorial estimate of how common each system is in handheld emulation collections. The five levels run from specialist (1) through enthusiast (2), popular (3), very popular (4) and core (5). We consider handheld community interest, emulator availability and established game libraries. These are estimates without usage telemetry. Ratings affect preset membership only. The mapper still ranks handhelds using the same placement rules.
+
+Use **Popularity** to filter by a minimum rating, **Group by → Popularity** to select individual tiers or **Sort by → Most popular** to order each group. Select **Group by → None** for one ranked list. Filters leave your selection intact until you edit it. For example, choose **Essentials** and add **Popular classics** to include 28 more systems. Changing a built-in selection creates a named custom copy. Older exclusions migrate to **Custom set 1**.
 
 The preservation sets match platforms in the project’s saved inventories. They include software beyond games, such as demos and educational titles. Membership does not guarantee that a particular title is preserved or playable.
 
@@ -102,6 +129,10 @@ Search opens matching groups and clearing it restores your previous layout. Grou
 ![System Explorer filtered to Game Boy, with Game Boy Color unchecked and one exclusion pending beside Discard changes and Apply changes.](images/system-selection.png)
 
 Pending edits stay in the same browser tab when you switch views or reload. Select **Apply changes** to use them for mapping, or **Discard changes** to return to the saved selection. Each exclusion covers all modes of a system and removes it from both mapping tables, unmapped counts, and the folder export. Display Explorer and the research pages still cover the full catalog.
+
+## Appearance
+
+Open the half-circle icon in the header. Choose **System** to follow your device’s light or dark setting, or select **Light** or **Dark** to keep it fixed. Choose a color palette independently. **Forest** is the original green, **Ocean** is blue, **Plum** is purple and **Ember** is warm orange. Checkmarks identify both active choices. The browser remembers them across pages and includes them in settings backups. Older backups use Forest.
 
 ## Backup and restore
 

@@ -36,9 +36,13 @@ test("Astrocade game notes leave G350 eligible for overlap and manual primary", 
   await expect(page.locator("#detail-list")).not.toContainText("FBNeo maps Start to 1");
   await expect(page.locator("#evidence #control-notes")).toContainText("FBNeo maps Start to 1");
   await expect(page.locator('#devices [data-device="g350"]')).toContainText("Primary · manual");
+  await expect(page.locator('#devices [data-device="g350"] .manual-pin')).toBeVisible();
 });
 
 test("one disclosure combines collapsed details and skips hidden sections", async ({ page }) => {
+  await page.goto("/systems.html");
+  await page.locator("#active-set").selectOption("All systems");
+  await page.locator("#apply-systems").click();
   await page.goto("/index.html");
   const filters = page.locator("#filter-toggle");
   const modes = page.locator("#mode-visibility");
@@ -68,7 +72,9 @@ test("one disclosure combines collapsed details and skips hidden sections", asyn
   await expect(item.locator(".game-note")).toBeVisible();
   await expect(item.locator("summary")).toHaveCount(0);
   await page.locator("#placement-filter-all").click();
-  await expect(modes).toHaveValue("show");
+  await expect(modes).toHaveValue("auto");
+  await expect(page.locator("#reason-visibility")).toHaveValue("show");
+  await expect(page.locator("#placement-filter-all")).toBeDisabled();
   await expect(notes).toHaveValue("collapse");
   await expect(item.locator("summary")).toHaveAttribute("aria-label", /^Game notes for /);
 });

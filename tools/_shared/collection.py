@@ -3,19 +3,29 @@
 import json
 
 from .catalog import read_json
-from .controllers import ds_stylus, target_controls
+from .controllers import ds_stylus
 from .criteria import criteria_data
 from .display_geometry import device_results
 from .performance import model_performance
 
-DEFAULT_COLLECTION = ("cube-xx", "pocket-classic", "g350", "rg477v", "pocket-nova", "rg-sp")
+DEFAULT_COLLECTION = (
+    "rc-anbernic-rg-rotate",
+    "rc-anbernic-rg-476h",
+    "pocket-nova",
+    "rc-retroid-pocket-6",
+    "rc-thor",
+)
+
+
+def starter_profiles():
+    """Build the starter collection in tie-break order from the same profiles as the picker."""
+    profiles = {device["id"]: (device, refs) for device, refs, _ in catalog_devices(DEFAULT_COLLECTION)}
+    sources = {key: ref for _, refs in profiles.values() for key, ref in refs.items()}
+    return [profiles[key][0] for key in DEFAULT_COLLECTION], sources
 
 
 def default_devices():
-    inventory = {d["id"]: d for d in read_json("devices.json")}
-    devices = [inventory[key] for key in DEFAULT_COLLECTION]
-    controls = target_controls(devices)
-    return [dict(d, controls=controls[d["id"]]) for d in devices]
+    return starter_profiles()[0]
 
 
 def index():
@@ -41,16 +51,14 @@ def index():
     ]
 
 
-def build_profiles(dist, report, systems):
+def catalog_devices(ids):
     source = read_json("handheld-models.json")
     sources_meta = source["sources"]
     inventory = {d["id"]: d for d in read_json("devices.json")}
-    performance = model_performance({m["id"] for m in source["models"]})
     references = read_json("references.json")
-    devices, extras = [], {}
     for m in source["models"]:
         key = m["id"]
-        if key in DEFAULT_COLLECTION:
+        if key not in ids:
             continue
         device = dict(
             id=key,
@@ -92,15 +100,22 @@ def build_profiles(dist, report, systems):
             )
         refs = {v["id"]: v for v in references if v["id"] in device.get("evidence", [])}
         device["evidence"] = list(sources) + list(refs)
+        yield device, {**refs, **sources}, m["performance_ceiling"]
+
+
+def build_profiles(dist, report, systems):
+    ids = {model["id"] for model in read_json("handheld-models.json")["models"]} - set(DEFAULT_COLLECTION)
+    performance = model_performance(ids)
+    devices, extras = [], {}
+    for device, sources, ceiling in catalog_devices(ids):
+        key = device["id"]
         profile = performance["devices"].get(key)
         if profile:
             refs_used = set(profile["sources"]) | {
                 r for entry in profile["systems"].values() for r in entry["sources"]
             }
             sources.update({r: performance["sources"][r] for r in sorted(refs_used)})
-        extras[key] = dict(
-            device=device, sources={**refs, **sources}, performance=profile, ceiling=m["performance_ceiling"]
-        )
+        extras[key] = dict(device=device, sources=sources, performance=profile, ceiling=ceiling)
         devices.append(device)
     rows = criteria_data(report, devices, performance)
     folder = dist / "models"

@@ -42,6 +42,22 @@ class ModelCollectionTests(unittest.TestCase):
             self.assertIn(f"RPC {count}-button", picker[key]["aliases"])
         self.assertEqual(picker["pocket-classic"]["source"], picker["pocket-classic-4"]["source"])
 
+    def test_rg_47g1_display_and_controls(self):
+        key = "rc-anbernic-rg-47g1"
+        model = next(m for m in read_json("handheld-models.json")["models"] if m["id"] == key)
+        self.assertEqual(model["panel_px"], [1280, 960])
+        self.assertEqual(model["size"], "4.7")
+        self.assertEqual(model["physical_screens"], 1)
+        self.assertEqual(model["ram_options"], ["4 GB", "8 GB"])
+        self.assertIn("RG47G1", next(m for m in index() if m["id"] == key)["aliases"])
+        controls = model["controls"]
+        self.assertTrue(controls["touch"])
+        self.assertEqual(controls["dpads"], 1)
+        self.assertEqual(controls["face_buttons"], 4)
+        for pair in ("sticks", "stick_clicks", "shoulders", "triggers"):
+            self.assertEqual(controls[pair], 2)
+        self.assertNotIn("analog_triggers", controls)
+
     def test_variants_and_two_physical_panels(self):
         models = {m["id"]: m for m in read_json("handheld-models.json")["models"]}
         self.assertEqual(models["rc-thor"]["panels"]["lower"]["px"], [1240, 1080])
@@ -100,7 +116,18 @@ class ModelCollectionTests(unittest.TestCase):
             )
             assets = {p.stem: p for p in (Path(folder) / "models").glob("*.js")}
             self.assertEqual(assets.keys(), {m["id"] for m in index()} - set(DEFAULT_COLLECTION))
-            for key in ("rc-thor", "rg-ds", "odin-3", "rc-digi-dock-2", "pocket-classic-4"):
+            for key in (
+                "rc-anbernic-rg-dds",
+                "rg-ds",
+                "cube-xx",
+                "g350",
+                "rg-sp",
+                "rg477v",
+                "pocket-classic",
+                "odin-3",
+                "rc-digi-dock-2",
+                "pocket-classic-4",
+            ):
                 payload = json.loads(assets[key].read_text().split("]=", 1)[1].rstrip(";\n"))
                 self.assertEqual(payload["device"]["id"], key)
                 self.assertEqual(payload["views"].keys(), {s["id"] for s in systems})
@@ -114,7 +141,7 @@ class ModelCollectionTests(unittest.TestCase):
                     self.assertNotIn(
                         "classic-te", payload["performance"]["systems"]["sega.saturn"]["sources"]
                     )
-                if key == "rc-thor":
+                if key == "rc-anbernic-rg-dds":
                     self.assertEqual(payload["device"]["panel_arrangement"], "stacked")
                     self.assertTrue(payload["facts"]["nintendo.snes"]["fallback_only"])
                     self.assertEqual(len(payload["facts"]["nintendo.ds"]["display"]), 2)
